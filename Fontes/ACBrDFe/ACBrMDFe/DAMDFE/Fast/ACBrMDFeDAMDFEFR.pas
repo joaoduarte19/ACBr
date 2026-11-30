@@ -423,7 +423,7 @@ begin
   begin
     Close;
     Clear;
-    Add('UFPer', ftString, 2);
+    Add('UFPer', ftMemo);
     CreateDataSet;
   end;
 
@@ -1373,11 +1373,9 @@ var i:integer;
 begin
   with cdsPercurso do
   begin
+    Append;
     for i := 0 to FMDFe.Ide.infPercurso.Count - 1 do
-    begin
-      Append;
-      FieldByName('UFPer').AsString:=FMDFe.Ide.infPercurso[i].UFPer;
-    end;
+      FieldByName('UFPer').AsString := FieldByName('UFPer').AsString + ' ' + FMDFe.Ide.infPercurso[i].UFPer;
   end;
 end;
 
