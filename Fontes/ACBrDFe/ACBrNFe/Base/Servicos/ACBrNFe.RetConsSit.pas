@@ -193,7 +193,7 @@ begin
         dhRecbto := ObterConteudoTag(ANode.Childrens.FindAnyNs('dhRecbto'), tcDatHor);
         chNFe := ObterConteudoTag(ANode.Childrens.FindAnyNs('chNFe'), tcStr);
 
-        if cStat in [100, 101, 104, 150, 151, 155] then
+        if cStat in [100, 101, 104, 120, 150, 151, 155] then
         begin
           ANodeAux := ANode.Childrens.FindAnyNs('protNFe');
 
