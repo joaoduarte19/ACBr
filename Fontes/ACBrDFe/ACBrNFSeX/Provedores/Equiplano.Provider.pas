@@ -1084,11 +1084,13 @@ function TACBrNFSeXWebserviceEquiplano.ConsultarNFSePorRps(const ACabecalho,
   AMSG: String): string;
 var
   Request: string;
+  Versao:string;
 begin
   FPMsgOrig := AMSG;
+  Versao:='1';
 
   Request := '<ser:esConsultarNfsePorRps>';
-  Request := Request + '<ser:nrVersaoXml>' + ACabecalho + '</ser:nrVersaoXml>';
+  Request := Request + '<ser:nrVersaoXml>' + Versao + '</ser:nrVersaoXml>';
   Request := Request + '<ser:xml>' + XmlToStr(AMSG) + '</ser:xml>';
   Request := Request + '</ser:esConsultarNfsePorRps>';
 

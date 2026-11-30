@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 30/11/2026
+-- Equiplano.Provider --
+[*] ACBR-10323 - Para o envio a versão tem que ser 2, mas para a consulta continua sendo a versão 1.
+	Por: Juliana R Lima
 -- ACBrNFSeXServicos --
 [*] ACBR-10332 - O município de Portão/RS aderiu ao Padrão Nacional
 	Veja: https://www.projetoacbr.com.br/forum/topic/96266-acbr-10332-portao-rs-agora-%C3%A9-padraonacional/
