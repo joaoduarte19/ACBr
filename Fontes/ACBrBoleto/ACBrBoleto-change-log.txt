@@ -48,6 +48,12 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+30/11/2026
+-- ACBrBoletoW_Bradesco.pas --
+[+] Portal Developers: implementadas as ocorrências Conceder Desconto e Alterar Desconto no boleto híbrido (QRCode) com credenciais.
+	[ACBR-10116] https://www.projetoacbr.com.br/forum/topic/95568-acbr-10116-altera%C3%A7%C3%A3o-do-valor-do-desconto-em-boleto-ja-registrado
+	Por: Daniel de Morais
+
 23/11/2026
 -- ACBrBoletoW_Bradesco.pas, ACBrBoletoRet_Bradesco.pas --
 [-] Portal Developers: ajustados desconto, abatimento, sacador avalista e retorno do registro do boleto sem QRCode, e data do desconto do boleto híbrido.
