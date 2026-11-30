@@ -2549,7 +2549,7 @@ object framePacotes: TframePacotes
       TabOrder = 67
       OnClick = VerificarCheckboxes
     end
-    object CheckBox3: TCheckBox
+    object ACBr_CTeDacteFPDF_dpk: TCheckBox
       Tag = 9
       Left = 50
       Top = 1190

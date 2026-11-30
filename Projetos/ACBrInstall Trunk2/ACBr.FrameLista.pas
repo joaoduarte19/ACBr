@@ -445,7 +445,7 @@ begin
     Result := ACBr_NFeABI_dpk
   else
   if (Sender = ACBr_CTeDacteFR_dpk) or (Sender = ACBr_CTeDacteRL_dpk) or
-     (Sender = CheckBox3) then // ACBr_CTeDacteFPDF.dpk
+     (Sender = ACBr_CTeDacteFPDF_dpk) then
     Result := ACBr_CTe_dpk
   else
   if (Sender = ACBr_NFSeDanfseFR_dpk) or (Sender = ACBr_NFSeDanfseRL_dpk) then
