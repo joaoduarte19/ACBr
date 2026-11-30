@@ -758,7 +758,7 @@ begin
     if (fpNFe.procNFe.cStat > 0) then
     begin
       case fpNFe.procNFe.cStat of
-        100, 150:
+        100, 120, 150:
         begin
           rlbCodigoBarras.Visible := True;
           rllXMotivo.Visible := False;

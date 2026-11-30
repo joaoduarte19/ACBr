@@ -365,7 +365,7 @@ begin
       rllMsgTipoEmissao.Enabled := True;
     end;
 
-    if not (fpNFe.procNFe.cStat in [100, 101, 110, 151, 155]) then
+    if not (fpNFe.procNFe.cStat in [100, 101, 110, 120, 151, 155]) then
     begin
       rllMsgTipoEmissao.Caption := fpNFe.procNFe.xMotivo;
       rllMsgTipoEmissao.Visible := True;
@@ -612,7 +612,7 @@ begin
   // Normal **************************************************************
   if (fpNFe.Ide.tpEmis in [teNormal, teSCAN]) then
   begin
-    if (fpNFe.procNFe.cStat = 100) then
+    if (fpNFe.procNFe.cStat in [100, 120]) then
       rllDescricao.Caption := ACBrStr('Protocolo de Autorização');
 
     if (fpNFe.procNFe.cStat in [101, 151, 155]) then

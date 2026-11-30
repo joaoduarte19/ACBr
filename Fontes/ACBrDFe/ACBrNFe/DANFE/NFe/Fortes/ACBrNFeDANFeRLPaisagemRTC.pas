@@ -964,7 +964,7 @@ begin
           rllHomologacao.Visible := True;
           rllHomologacao.Caption := ACBrStr('NF-e NÃO PROTOCOLADA NA SEFAZ - SEM VALOR FISCAL');
         end;
-      100, 150:
+      100, 120, 150:
         ;
       101, 135, 151, 155:
         LSituacao := 'NF-e CANCELADA';

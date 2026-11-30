@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/11/2026
+-- Diversos --
+[*] ACBr 10300 - Ajustes para mostrar o numero do protocolo quando o status for 120
+    (Nota Autorizada com Alerta).
+  Por: mcnonino
+
 26/11/2026
 -- ACBrNFe.RetEnvEvento --
 [-] ACBr 10068 - Ajustes para a leitura correta do atributo nItem de vários eventos.
