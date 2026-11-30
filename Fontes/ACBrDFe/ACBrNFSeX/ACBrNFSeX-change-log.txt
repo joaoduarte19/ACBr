@@ -42,6 +42,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/11/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10332 - O município de Portão/RS aderiu ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/96266-acbr-10332-portao-rs-agora-%C3%A9-padraonacional/
+	Por: Larissa Santos/thi4182
+[*] ACBR-10307 - Migração para o Layout Nacional no município de Beberibe/CE
+	Veja: https://www.projetoacbr.com.br/forum/topic/96222-beberibece-%E2%80%94-emiss%C3%A3o-de-nfs-e-via-api-p%C5%95opria-speedgov/
+	Por: Larissa Santos/pedrommelo
+	
 27/11/2026
 -- ACBrNFSeXConversao/ACBrNFSeXClass/ACBrNFSeXGravarXml/ACBrNFSeXLerXml --
 -- PadraoNacional.GravarXml/PadraoNacional.LerXml --
