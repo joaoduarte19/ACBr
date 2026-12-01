@@ -57,6 +57,7 @@ type
     FCamposFatObrigatorios: boolean;
     FForcarGerarTagRejeicao938: TForcarGeracaoTag;
     FForcarGerarTagRejeicao906: TForcarGeracaoTag;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
   public
     property AjustarTagNro: boolean read FAjustarTagNro write FAjustarTagNro;
@@ -70,6 +71,7 @@ type
     // ForcarGerarTagRejeicao938 (NT 2018.005 v 1.20) -> Campo-Seq: N12-81 e N12a-50 | Campos: N26, N26a, N26b
     property ForcarGerarTagRejeicao938: TForcarGeracaoTag read FForcarGerarTagRejeicao938 write FForcarGerarTagRejeicao938;
     property ForcarGerarTagRejeicao906: TForcarGeracaoTag read FForcarGerarTagRejeicao906 write FForcarGerarTagRejeicao906;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN;
   end;
 
   { TNFeXmlWriter }
@@ -224,6 +226,7 @@ begin
   Opcoes.CamposFatObrigatorios := True;
   Opcoes.FForcarGerarTagRejeicao938 := fgtNunca;
   Opcoes.FForcarGerarTagRejeicao906 := fgtNunca;
+  Opcoes.FGerargIBSCBSEgTribSN := fggSempre;
 
   FNFe := AOwner;
 end;
@@ -308,6 +311,39 @@ begin
     FpGerarGrupoICMS := False;
 
   tpNFDebito := NFe.Ide.tpNFDebito;
+
+  case TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
+    fggNunca:
+      begin
+        GerargIBSCBS := False;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
+    fggSempre:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := True;
+        GerargCBSSN := True;
+      end
+  else
+    begin
+      GerargIBSCBS := not ((NFe.Emit.CRT in [crtSimplesNacional]) and
+                           (NFe.Emit.tpRegimeIBSCBS = trNenhum));
+
+      GerargIBSSN :=
+        ((NFe.Emit.CRT = crtSimplesNacional) and
+         (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((NFe.Emit.CRT = crtRegimeNormal) and
+         (NFe.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
+
+      GerargCBSSN :=
+        ((NFe.Emit.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
+         (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((NFe.Emit.CRT = crtRegimeNormal) and
+         (NFe.Emit.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
+                                      trNormalPendenteCRT2SemRegimeRegular]));
+    end;
+  end;
 
   ListaDeAlertas.Clear;
 
@@ -2015,7 +2051,8 @@ var
 begin
   Result := nil;
 
-  if not FpGerarGrupoICMS then
+  if (not FpGerarGrupoICMS) or ((NFe.Det[i].Imposto.ICMS.CST = cstVazio) and
+     (NFe.Emit.CRT in [crtRegimeNormal, crtSimplesExcessoReceita])) then
     Exit;
 
   Result := FDocument.CreateElement('ICMS');
@@ -2061,8 +2098,8 @@ begin
           begin
             xmlNode.AppendChild(AddNode(tcDe2, 'N15', 'pRedAdRem',
               01, 05, 1, NFe.Det[i].Imposto.ICMS.pRedAdRem, DSC_PREDADREM));
-            xmlNode.AppendChild(AddNode(tcStr, 'N33b', 'motRedAdRem', 
-			  01, 01, 1, motRedAdRemToStr(nfe.Det[i].Imposto.ICMS.motRedAdRem), DSC_MOTREDADREM));
+            xmlNode.AppendChild(AddNode(tcStr, 'N33b', 'motRedAdRem',
+              01, 01, 1, motRedAdRemToStr(nfe.Det[i].Imposto.ICMS.motRedAdRem), DSC_MOTREDADREM));
           end;
         end;
 
@@ -3133,7 +3170,7 @@ var
 begin
   Result := nil;
 
-  if not FpGerarGrupoPIS then
+  if (not FpGerarGrupoPIS) or (NFe.Det[i].Imposto.PIS.CST = pisVazio) then
     Exit;
 
   if (NFe.Ide.modelo <> 55) and ((NFe.Det[i].Imposto.PIS.vBC = 0) and
@@ -3303,7 +3340,7 @@ var
 begin
   Result := nil;
 
-  if not FpGerarGrupoCOFINS then
+  if (not FpGerarGrupoCOFINS) or (NFe.Det[i].Imposto.COFINS.CST = cofVazio) then
     Exit;
 
   if (NFe.Ide.modelo <> 55) and ((NFe.Det[i].Imposto.COFINS.vBC = 0) and

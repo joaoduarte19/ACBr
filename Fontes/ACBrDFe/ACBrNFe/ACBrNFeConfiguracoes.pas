@@ -59,6 +59,7 @@ type
     FCamposFatObrigatorios: Boolean;
     FForcarGerarTagRejeicao938: TForcarGeracaoTag;
     FForcarGerarTagRejeicao906: TForcarGeracaoTag;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
     procedure SetCSC(const AValue: String);
     procedure SetIdCSC(const AValue: String);
@@ -83,6 +84,7 @@ type
       read FCamposFatObrigatorios write FCamposFatObrigatorios default True;
     property ForcarGerarTagRejeicao938: TForcarGeracaoTag read FForcarGerarTagRejeicao938 write FForcarGerarTagRejeicao938 default fgtNunca;
     property ForcarGerarTagRejeicao906: TForcarGeracaoTag read FForcarGerarTagRejeicao906 write FForcarGerarTagRejeicao906 default fgtNunca;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
   end;
 
   { TArquivosConfNFe }
@@ -206,6 +208,7 @@ begin
   FCamposFatObrigatorios     := True;
   FForcarGerarTagRejeicao938 := fgtNunca;
   FForcarGerarTagRejeicao906 := fgtNunca;
+  FGerargIBSCBSEgTribSN := fggSempre;
 end;
 
 procedure TGeralConfNFe.Assign(DeGeralConfNFe: TGeralConfNFe);
@@ -221,6 +224,7 @@ begin
   CamposFatObrigatorios := DeGeralConfNFe.CamposFatObrigatorios;
   ForcarGerarTagRejeicao938 := DeGeralConfNFe.ForcarGerarTagRejeicao938;
   ForcarGerarTagRejeicao906 := DeGeralConfNFe.ForcarGerarTagRejeicao906;
+  GerargIBSCBSEgTribSN := DeGeralConfNFe.GerargIBSCBSEgTribSN;
 end;
 
 procedure TGeralConfNFe.GravarIni(const AIni: TCustomIniFile);
@@ -236,6 +240,7 @@ begin
   AIni.WriteBool(fpConfiguracoes.SessaoIni, 'CamposFatObrigatorios', CamposFatObrigatorios);
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'TagNT2018005', Integer(ForcarGerarTagRejeicao938));
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'ForcarGerarTagRejeicao906', Integer(ForcarGerarTagRejeicao906));
+  AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN));
 end;
 
 procedure TGeralConfNFe.LerIni(const AIni: TCustomIniFile);
@@ -251,6 +256,7 @@ begin
   CamposFatObrigatorios     := AIni.ReadBool(fpConfiguracoes.SessaoIni, 'CamposFatObrigatorios', CamposFatObrigatorios);
   ForcarGerarTagRejeicao938 := TForcarGeracaoTag(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'TagNT2018005', Integer(ForcarGerarTagRejeicao938)));
   ForcarGerarTagRejeicao906 := TForcarGeracaoTag(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'ForcarGerarTagRejeicao906', Integer(ForcarGerarTagRejeicao906)));
+  GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN)));
 end;
 
 procedure TGeralConfNFe.SetModeloDF(AValue: TModeloDF);

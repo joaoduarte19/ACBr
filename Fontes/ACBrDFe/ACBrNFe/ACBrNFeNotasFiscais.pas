@@ -648,6 +648,7 @@ begin
     FNFeW.Opcoes.ForcarGerarTagRejeicao938 := Configuracoes.Geral.ForcarGerarTagRejeicao938;
     FNFeW.Opcoes.ForcarGerarTagRejeicao906 := Configuracoes.Geral.ForcarGerarTagRejeicao906;
     FNFeW.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
+    FNFeW.Opcoes.GerargIBSCBSEgTribSN := Configuracoes.Geral.GerargIBSCBSEgTribSN;
 {$Else}
     FNFeW.Gerador.Opcoes.FormatoAlerta  := Configuracoes.Geral.FormatoAlerta;
     FNFeW.Gerador.Opcoes.RetirarAcentos := Configuracoes.Geral.RetirarAcentos;

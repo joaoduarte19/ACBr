@@ -1126,7 +1126,7 @@ type
     procedure Assign(Source: TICMS);
 
     property orig: TOrigemMercadoria read Forig write Forig default oeNacional;
-    property CST: TCSTIcms read FCST write FCST default cst00;
+    property CST: TCSTIcms read FCST write FCST default cstVazio;
     property CSOSN: TCSOSNIcms read FCSOSN write FCSOSN;
     property modBC: TDeterminacaoBaseIcms read FmodBC write FmodBC default dbiMargemValorAgregado;
     property pRedBC: Currency read FpRedBC write FpRedBC;
@@ -1254,8 +1254,9 @@ type
     FqBCProd: Currency;
     FvAliqProd: Currency;
   public
+    constructor Create;
     procedure Assign(Source: TPIS);
-    property CST: TCstPis read FCST write FCST default pis01;
+    property CST: TCstPis read FCST write FCST default pisvazio;
     property vBC: Currency read FvBC write FvBC;
     property pPIS: Currency read FpPIS write FpPIS;
     property vPIS: Currency read FvPIS write FvPIS;
@@ -1295,8 +1296,9 @@ type
     FvAliqProd: Currency;
     FqBCProd: Currency;
   public
+    constructor Create;
     procedure Assign(Source: TCOFINS);
-    property CST: TCstCofins read FCST write FCST default cof01;
+    property CST: TCstCofins read FCST write FCST default cofVazio;
     property vBC: Currency read FvBC write FvBC;
     property pCOFINS: Currency read FpCOFINS write FpCOFINS;
     property vCOFINS: Currency read FvCOFINS write FvCOFINS;
@@ -4194,6 +4196,7 @@ begin
   inherited Create;
 
   FindDeduzDeson := tieNenhum;
+  FCST := cstVazio;
 end;
 
 { TIPI }
@@ -4235,6 +4238,13 @@ begin
   vAliqProd := Source.vAliqProd;
 end;
 
+constructor TPIS.Create;
+begin
+  inherited Create;
+
+  FCST := pisVazio;
+end;
+
 { TPISST }
 
 procedure TPISST.Assign(Source: TPISST);
@@ -4258,6 +4268,13 @@ begin
   vBCProd   := Source.vBCProd;
   vAliqProd := Source.vAliqProd;
   qBCProd   := Source.qBCProd;
+end;
+
+constructor TCOFINS.Create;
+begin
+  inherited Create;
+
+  FCST := cofVazio;
 end;
 
 { TICMSTot }

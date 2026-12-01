@@ -44,6 +44,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+01/12/2026
+-- ACBrNFeConfiguracoes/ACBrNFeNotasFiscais/ACBrNFe.Classes/ACBrNFe.XmlWriter --
+[*] Acrescentado nas propriedades de configuração Geral a propriedade GerarGIBSCBSEgTribSN e 
+    o seu uso para definir se os grupos gIBSCBS e gTribSN vão ser sempre gerados ou não ou
+    se deve ser aplicado as Regras da NT 2026/005.
+[*] Alterado o valor padrão dos campos: CST do ICMS de cst00 para cstVazio, CST do PIS de
+    pis01 para pisVazio e CST do COFINS de cof01 para cofVazio, essa alteração visa permitir
+    que os tributos ICMS, PIS e COFINS possam ser gerados ou não mediante o seu CST.
+  Por: Italo Giurizzato Junior/Diego Foliei
+
 30/11/2026
 -- Diversos --
 [*] ACBr 10300 - Ajustes para mostrar o numero do protocolo quando o status for 120
