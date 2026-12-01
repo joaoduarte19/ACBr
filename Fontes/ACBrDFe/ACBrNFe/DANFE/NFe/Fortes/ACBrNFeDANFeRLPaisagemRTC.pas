@@ -1114,27 +1114,33 @@ const
   cPorLinha = 3;
   cLarguraGrupo = 332;
 var
-  I, LLeft, LTop, LTopoDup: Integer;
+  I, LLeft, LTop, LTopoDup, LQtdDup: Integer;
   LDup: TDupCollectionItem;
-  LExibeFat: Boolean;
+  LExibeFat, LExibeDup: Boolean;
 begin
   // Quadro FATURA / DUPLICATAS (NT 2026.010 - quadro facultativo, grupo cobr - Y01).
-  // - Linha "DADOS DA FATURA": impressa quando cobr/fat/nFat estiver preenchido,
-  //   mesma regra do DANFE clássico (rlbFaturaReal), inclusive em venda à vista
-  //   sem duplicatas.
-  // - Duplicatas: 3 por linha, conforme o modelo da NT, sem limite de quantidade.
-  // - O quadro todo é controlado por ExibeCampoFatura; ExibeCampoDuplicata não é
-  //   considerado aqui.
+  // - Linha "DADOS DA FATURA": impressa quando cobr/fat/nFat estiver preenchido e
+  //   ExibeCampoFatura = True, mesma regra do DANFE clássico (rlbFaturaReal),
+  //   inclusive em venda à vista sem duplicatas.
+  // - Duplicatas: impressas quando ExibeCampoDuplicata = True, mesma regra do
+  //   DANFE clássico (rlbFatura); 3 por linha, conforme o modelo da NT, sem
+  //   limite de quantidade.
+  // - O quadro é impresso quando houver fatura ou duplicatas a exibir.
   // - Diferente das demais bandas, as células desta banda são criadas em tempo de
   //   execução (CriarCelula) e não desenhadas no form: a quantidade de duplicatas
   //   é variável e rlbFatura é btTitle, então não é possível usar TRLSubDetail
   //   (subdetalhes são impressos após todas as bandas de título). No form fica
   //   apenas o título rllSecFatura.
-  LExibeFat := NaoEstaVazio(fpNFe.Cobr.Fat.nFat);
-  rlbFatura.Visible := (fpRTC.ExibeFatura or LExibeFat) and fpDANFe.ExibeCampoFatura;
+  LExibeFat := NaoEstaVazio(fpNFe.Cobr.Fat.nFat) and fpDANFe.ExibeCampoFatura;
+  LExibeDup := fpRTC.ExibeFatura and fpDANFe.ExibeCampoDuplicata;
+  rlbFatura.Visible := LExibeFat or LExibeDup;
 
   if not rlbFatura.Visible then
     Exit;
+
+  LQtdDup := 0;
+  if LExibeDup then
+    LQtdDup := fpNFe.Cobr.Dup.Count;
 
   LTopoDup := cTopoCelulas;
   if LExibeFat then
@@ -1146,7 +1152,7 @@ begin
     LTopoDup := cTopoCelulas + (cAlturaCelula - 1);
   end;
 
-  for I := 0 to (fpNFe.Cobr.Dup.Count - 1) do
+  for I := 0 to (LQtdDup - 1) do
   begin
     LDup := fpNFe.Cobr.Dup.Items[I];
     LLeft := (I mod cPorLinha) * cLarguraGrupo;
@@ -1161,7 +1167,7 @@ begin
   end;
 
   rlbFatura.Height := LTopoDup +
-    ((fpNFe.Cobr.Dup.Count + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
+    ((LQtdDup + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.DefinirTotais;

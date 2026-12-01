@@ -45,6 +45,11 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+01/12/2026
+-- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[-] #ACBR-10349 - DANFE RTC: quadro Fatura/Duplicatas passa a respeitar ExibeCampoFatura (dados da fatura) e ExibeCampoDuplicata (duplicatas) de forma independente, como no DANFE clássico.
+  Por: Daniel de Morais InfoCotidiano
+
 27/11/2026
 -- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [-] DANFE RTC: quadro Fatura/Duplicatas passa a imprimir os dados da fatura quando ExibeCampoFatura = True, inclusive sem duplicatas. 

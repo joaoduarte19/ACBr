@@ -205,6 +205,8 @@ type
   TBlocoFaturaRTC = class(TBlocoRTC)
   private
     FLinhas: Integer;
+    FExibeFat: Boolean;
+    FExibeDup: Boolean;
   protected
     procedure OnInit(Args: TFPDFBandInitArgs); override;
     procedure OnDraw(Args: TFPDFBandDrawArgs); override;
@@ -963,30 +965,46 @@ procedure TBlocoFaturaRTC.OnInit(Args: TFPDFBandInitArgs);
 var
   LQuantidade: Integer;
 begin
-  Visible := Report.RTC.ExibeFatura and Report.DANFEClassOwner.ExibeCampoFatura and
-    Report.DANFEClassOwner.ExibeCampoDuplicata;
+  FExibeFat := NaoEstaVazio(NFe.Cobr.Fat.nFat) and Report.DANFEClassOwner.ExibeCampoFatura;
+  FExibeDup := Report.RTC.ExibeFatura and Report.DANFEClassOwner.ExibeCampoDuplicata;
+  Visible := FExibeFat or FExibeDup;
   if not Visible then
     Exit;
 
-  LQuantidade := NFe.Cobr.Dup.Count;
+  LQuantidade := 0;
+  if FExibeDup then
+    LQuantidade := NFe.Cobr.Dup.Count;
   FLinhas := LQuantidade div cDuplicatasPorLinha;
   if (LQuantidade mod cDuplicatasPorLinha) > 0 then
     Inc(FLinhas);
   FLinhas := Min(FLinhas, cMaxLinhasFatura);
 
   Height := 1 + Report.AlturaTitulo + (FLinhas * Report.AlturaLinha);
+  if FExibeFat then
+    Height := Height + Report.AlturaLinha;
 end;
 
 procedure TBlocoFaturaRTC.OnDraw(Args: TFPDFBandDrawArgs);
 var
   LPDF: IFPDF;
   I, LQuantidade: Integer;
-  LX, LY, LWGrupo: Double;
+  LX, LY, LYDup, LWGrupo: Double;
   LDup: TDupCollectionItem;
 begin
   LPDF := Args.PDF;
 
   Titulo(LPDF, 0, 1, Width, 'FATURA / DUPLICATAS');
+
+  LYDup := 1 + Report.AlturaTitulo;
+  if FExibeFat then
+  begin
+    Linha(LPDF, LYDup, Width, [0.25, 0.25, 0.25],
+      ['DADOS DA FATURA - NÚMERO', 'VALOR ORIGINAL', 'VALOR DESCONTO', 'VALOR LÍQUIDO'],
+      [NFe.Cobr.Fat.nFat, Report.RTC.FormatarValor(NFe.Cobr.Fat.vOrig),
+       Report.RTC.FormatarValor(NFe.Cobr.Fat.vDesc), Report.RTC.FormatarValor(NFe.Cobr.Fat.vLiq)],
+      'LRRR');
+    LYDup := LYDup + Report.AlturaLinha;
+  end;
 
   LWGrupo := Width / cDuplicatasPorLinha;
   LQuantidade := Min(NFe.Cobr.Dup.Count, FLinhas * cDuplicatasPorLinha);
@@ -994,7 +1012,7 @@ begin
   begin
     LDup := NFe.Cobr.Dup[I];
     LX := (I mod cDuplicatasPorLinha) * LWGrupo;
-    LY := 1 + Report.AlturaTitulo + ((I div cDuplicatasPorLinha) * Report.AlturaLinha);
+    LY := LYDup + ((I div cDuplicatasPorLinha) * Report.AlturaLinha);
 
     Campo(LPDF, LX, LY, LWGrupo * 0.4, Report.AlturaLinha, 'FATURA/DUPLICATA', LDup.nDup);
     Campo(LPDF, LX + (LWGrupo * 0.4), LY, LWGrupo * 0.3, Report.AlturaLinha, 'VENCIMENTO',
@@ -1778,7 +1796,8 @@ begin
   AddBand(TBlocoDestinatarioRTC.Create(Self));
   AddBand(TBlocoLocalRTC.Create(Self, False));
   AddBand(TBlocoLocalRTC.Create(Self, True));
-  if FRTC.ExibeFatura and FDANFEClassOwner.ExibeCampoFatura and FDANFEClassOwner.ExibeCampoDuplicata then
+  if (NaoEstaVazio(FRTC.NFe.Cobr.Fat.nFat) and FDANFEClassOwner.ExibeCampoFatura) or
+     (FRTC.ExibeFatura and FDANFEClassOwner.ExibeCampoDuplicata) then
     AddBand(TBlocoFaturaRTC.Create(Self));
   AddBand(TBlocoTotalNotaRTC.Create(Self));
   AddBand(TBlocoTotalICMSIPIRTC.Create(Self));
