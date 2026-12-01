@@ -40,6 +40,17 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 
+01/12/2026
+-- ACBrDFe.Conversao --
+[+] Criado o Tipo TGerargIBSCBSEgTribSN que será usado no controle da geração dos grupos:
+    gIBSCBS e gTribSN. Acrescentado o enumerado pisVazio e cofVazio que serão utilizados
+    quando os respectivos tributos forem extintos e a geração no XML não for necessária.
+  Por: Italo Giurizzato Junior/Diego Foliei
+-- ACBrDFe.RTC.XmlWriter --
+[+] Renomeado as propriedades GerarGIBSSNZerado e GerarGCBSSNZerado para GerargIBSSN e GerargCBSSN 
+    respectivamente, elas são utilizadas para controlar a geração dos grupos gTribSN, gIBSSN e
+    gCBSSN e do gTribSN (grupo de totais).
+  Por: Italo Giurizzato Junior/Diego Foliei
 
 27/11/2026
 -- ACBrDFe.RTC.XmlWriter --
@@ -80,7 +91,7 @@ Símbolo : Significado
 18/11/2026
 -- ACBrDFe.RTC.XmlWriter --
 [-] Ajuste visando a correta geração do elemento gTribSN que tem ordem diferente dependendo do DFe no grupo IBSCBSTot.
-   Por: Diego Folieni
+   Por: Diego Foliei
 
 17/11/2026
 -- ACBrDFeXsLibXml2 --

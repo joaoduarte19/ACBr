@@ -58,8 +58,8 @@ type
     FNrOcorrgCBSTot: Integer;
     FNrOcorrgMonoTot: Integer;
     FGerargIBSCBS: Boolean;
-    FGerarGIBSSNZerado: Boolean;
-    FGerarGCBSSNZerado: Boolean;
+    FGerargIBSSN: Boolean;
+    FGerargCBSSN: Boolean;
   protected
     function CreateOptions: TACBrXmlWriterOptions; override;
   public
@@ -161,8 +161,8 @@ type
     property NrOcorrgCBSTot: Integer read FNrOcorrgCBSTot write FNrOcorrgCBSTot;
     property NrOcorrgMonoTot: Integer read FNrOcorrgMonoTot write FNrOcorrgMonoTot;
     property GerargIBSCBS: Boolean read FGerargIBSCBS write FGerargIBSCBS;
-    property GerarGIBSSNZerado: Boolean read FGerarGIBSSNZerado write FGerarGIBSSNZerado;
-    property GerarGCBSSNZerado: Boolean read FGerarGCBSSNZerado write FGerarGCBSSNZerado;
+    property GerargIBSSN: Boolean read FGerargIBSSN write FGerargIBSSN;
+    property GerargCBSSN: Boolean read FGerargCBSSN write FGerargCBSSN;
   end;
 
 implementation
@@ -182,8 +182,8 @@ begin
   FNrOcorrgCBSTot := 0;
   FNrOcorrgMonoTot := 0;
   FGerargIBSCBS := True;
-  FGerarGIBSSNZerado := False;
-  FGerarGCBSSNZerado := False;
+  FGerargIBSSN := False;
+  FGerargCBSSN := False;
 end;
 
 function TDFeRTCXmlWriter.CreateOptions: TACBrXmlWriterOptions;
@@ -495,18 +495,14 @@ function TDFeRTCXmlWriter.Gerar_gTribSN(gTribSN: TTribSN): TACBrXmlNode;
 begin
   Result := nil;
 
-  if GerarGIBSSNZerado or GerarGCBSSNZerado or
-     (gTribSN.gIBSSN.pIBSSN > 0) or (gTribSN.gIBSSN.vIBSSN > 0) or
-     (gTribSN.gCBSSN.pCBSSN > 0) or (gTribSN.gCBSSN.vCBSSN > 0) then
+  if GerargIBSSN or GerargCBSSN then
   begin
     Result := CreateElement('gTribSN');
 
-    if GerarGIBSSNZerado or
-       (gTribSN.gIBSSN.pIBSSN > 0) or (gTribSN.gIBSSN.vIBSSN > 0) then
+    if GerargIBSSN then
       Result.AppendChild(Gerar_gIBSSN(gTribSN.gIBSSN));
 
-    if GerarGCBSSNZerado or
-       (gTribSN.gCBSSN.pCBSSN > 0) or (gTribSN.gCBSSN.vCBSSN > 0) then
+    if GerargCBSSN then
       Result.AppendChild(Gerar_gCBSSN(gTribSN.gCBSSN));
   end;
 end;
@@ -857,8 +853,7 @@ function TDFeRTCXmlWriter.Gerar_gTribSNTot(gTribSN: TgTribSN): TACBrXmlNode;
 begin
   Result := nil;
 
-  if ((GerarGIBSSNZerado or GerarGCBSSNZerado) and FpGerarGrupoIBSCBSTot) or
-     (gTribSN.vIBSSN > 0) or (gTribSN.vCBSSN > 0) then
+  if ((GerargIBSSN or GerargCBSSN) and FpGerarGrupoIBSCBSTot) then
   begin
     Result := CreateElement('gTribSN');
 
