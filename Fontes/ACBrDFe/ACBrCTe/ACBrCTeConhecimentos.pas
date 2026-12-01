@@ -724,6 +724,7 @@ begin
     FCTeW.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
     FCTeW.Opcoes.NormatizarMunicipios  := Configuracoes.Arquivos.NormatizarMunicipios;
     FCTeW.Opcoes.PathArquivoMunicipios := Configuracoes.Arquivos.PathArquivoMunicipios;
+    FCTeW.Opcoes.GerargIBSCBSEgTribSN := Configuracoes.Geral.GerargIBSCBSEgTribSN;
 {$Else}
     FCTeW.Gerador.Opcoes.FormatoAlerta  := Configuracoes.Geral.FormatoAlerta;
     FCTeW.Gerador.Opcoes.RetirarAcentos := Configuracoes.Geral.RetirarAcentos;

@@ -57,6 +57,7 @@ type
     FPathArquivoMunicipios: string;
     FValidarInscricoes: boolean;
     FValidarListaServicos: boolean;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
   public
     property AjustarTagNro: boolean read FAjustarTagNro write FAjustarTagNro;
@@ -66,6 +67,7 @@ type
     property PathArquivoMunicipios: string read FPathArquivoMunicipios write FPathArquivoMunicipios;
     property ValidarInscricoes: boolean read FValidarInscricoes write FValidarInscricoes;
     property ValidarListaServicos: boolean read FValidarListaServicos write FValidarListaServicos;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN;
   end;
 
   TCTeXmlWriter = class(TDFeRTCXmlWriter)
@@ -295,6 +297,7 @@ begin
   Opcoes.GerarTagAssinatura := TACBrTagAssinatura(taSomenteSeAssinada);
   Opcoes.ValidarInscricoes := False;
   Opcoes.ValidarListaServicos := False;
+  Opcoes.FGerargIBSCBSEgTribSN := fggSempre;
 
   FCTe := AOwner;
 end;
@@ -4536,6 +4539,41 @@ begin
   end;
 
   tpNFDebito := ACBrDFe.Conversao.tdNenhum;
+  NrOcorrgIBSTot := 1;
+  NrOcorrgCBSTot := 1;
+
+  case TCTeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
+    fggNunca:
+      begin
+        GerargIBSCBS := False;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
+    fggSempre:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := True;
+        GerargCBSSN := True;
+      end
+  else
+    begin
+      GerargIBSCBS := not ((CTe.Emit.CRT in [crtSimplesNacional]) and
+                           (CTe.Emit.tpRegimeIBSCBS = trNenhum));
+
+      GerargIBSSN :=
+        ((CTe.Emit.CRT = crtSimplesNacional) and
+         (CTe.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((CTe.Emit.CRT = crtRegimeNormal) and
+         (CTe.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
+
+      GerargCBSSN :=
+        ((CTe.Emit.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
+         (CTe.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((CTe.Emit.CRT = crtRegimeNormal) and
+         (CTe.Emit.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
+                                      trNormalPendenteCRT2SemRegimeRegular]));
+    end;
+  end;
 
   ListaDeAlertas.Clear;
 
