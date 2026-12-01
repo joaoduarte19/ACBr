@@ -51,6 +51,7 @@ type
     FModeloDF: TModeloBPe;
     FModeloDFCodigo: integer;
     FVersaoDF: TVersaoBPe;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
     procedure SetVersaoDF(const Value: TVersaoBPe);
     procedure SetModeloDF(const Value: TModeloBPe);
@@ -64,6 +65,7 @@ type
     property ModeloDF: TModeloBPe read FModeloDF write SetModeloDF default moBPe;
     property ModeloDFCodigo: integer read FModeloDFCodigo;
     property VersaoDF: TVersaoBPe read FVersaoDF write SetVersaoDF default ve100;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
   end;
 
   { TArquivosConfBPe }
@@ -179,6 +181,7 @@ begin
   FModeloDF := moBPe;
   FModeloDFCodigo := StrToInt(ModeloBPeToStr(FModeloDF));
   FVersaoDF := ve100;
+  FGerargIBSCBSEgTribSN := fggSempre;
 end;
 
 procedure TGeralConfBPe.Assign(DeGeralConfBPe: TGeralConfBPe);
@@ -187,6 +190,7 @@ begin
 
   ModeloDF := DeGeralConfBPe.ModeloDF;
   VersaoDF := DeGeralConfBPe.VersaoDF;
+  GerargIBSCBSEgTribSN := DeGeralConfBPe.GerargIBSCBSEgTribSN;
 end;
 
 procedure TGeralConfBPe.SetModeloDF(const Value: TModeloBPe);
@@ -206,6 +210,7 @@ begin
 
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'ModeloDF', Integer(ModeloDF));
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'VersaoDF', Integer(VersaoDF));
+  AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN));
 end;
 
 procedure TGeralConfBPe.LerIni(const AIni: TCustomIniFile);
@@ -214,6 +219,7 @@ begin
 
   ModeloDF := TModeloBPe(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'ModeloDF', Integer(ModeloDF)));
   VersaoDF := TVersaoBPe(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'VersaoDF', Integer(VersaoDF)));
+  GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN)));
 end;
 
 { TArquivosConfBPe }

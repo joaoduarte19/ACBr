@@ -586,6 +586,7 @@ begin
     FBPeW.Opcoes.NormatizarMunicipios   := Configuracoes.Arquivos.NormatizarMunicipios;
     FBPeW.Opcoes.PathArquivoMunicipios  := Configuracoes.Arquivos.PathArquivoMunicipios;
     FBPeW.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
+    FBPeW.Opcoes.GerargIBSCBSEgTribSN := Configuracoes.Geral.GerargIBSCBSEgTribSN;
 
     TimeZoneConf.Assign( Configuracoes.WebServices.TimeZoneConf );
 
