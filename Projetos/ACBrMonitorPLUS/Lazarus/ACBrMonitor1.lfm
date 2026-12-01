@@ -28669,6 +28669,36 @@ object FrmACBrMonitor: TFrmACBrMonitor
                       TabOrder = 5
                       Text = '5.00'
                     end
+                    object lblVersaoWSNFeABI: TLabel
+                      Left = 454
+                      Height = 15
+                      Top = 3
+                      Width = 76
+                      Caption = 'Versão NFeABI'
+                      Font.CharSet = ANSI_CHARSET
+                      Font.Color = clBlack
+                      Font.Height = -12
+                      Font.Name = 'Segoe UI Light'
+                      Font.Pitch = fpVariable
+                      Font.Quality = fqDraft
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object cbVersaoWSNFeABI: TComboBox
+                      Left = 456
+                      Height = 25
+                      Top = 21
+                      Width = 68
+                      Font.Height = -13
+                      ItemHeight = 17
+                      ItemIndex = 0
+                      Items.Strings = (
+                        '1.00'
+                      )
+                      ParentFont = False
+                      TabOrder = 6
+                      Text = '1.00'
+                    end
                   end
                 end
                 object tsWSNFCe: TTabSheet
@@ -34135,13 +34165,13 @@ object FrmACBrMonitor: TFrmACBrMonitor
                 AnchorSideRight.Control = gbLogComp
                 AnchorSideRight.Side = asrBottom
                 Left = 8
-                Height = 342
+                Height = 370
                 Top = 82
                 Width = 558
                 Anchors = [akTop, akLeft, akRight]
                 BorderSpacing.Top = 10
                 Caption = 'Arquivo com Endereços dos WebServices'
-                ClientHeight = 320
+                ClientHeight = 348
                 ClientWidth = 554
                 Font.CharSet = ANSI_CHARSET
                 Font.Color = clBlack
@@ -34596,6 +34626,57 @@ object FrmACBrMonitor: TFrmACBrMonitor
                   ImageIndex = 17
                   ParentFont = False
                   OnClick = sbArquivoWebServicesDeREClick
+                end
+                object lblArquivoWebServicesNFeABI: TLabel
+                  Left = 6
+                  Height = 15
+                  Top = 284
+                  Width = 45
+                  Caption = 'NFeABI'
+                  Font.CharSet = ANSI_CHARSET
+                  Font.Color = clBlack
+                  Font.Height = -12
+                  Font.Name = 'Segoe UI Light'
+                  Font.Pitch = fpVariable
+                  Font.Quality = fqDraft
+                  ParentColor = False
+                  ParentFont = False
+                end
+                object edtArquivoWebServicesNFeABI: TEdit
+                  Left = 55
+                  Height = 25
+                  Top = 284
+                  Width = 445
+                  Anchors = [akTop, akLeft, akRight]
+                  Font.Height = -13
+                  ParentFont = False
+                  TabOrder = 9
+                end
+                object sbArquivoWebServicesNFeABI: TSpeedButton
+                  Left = 507
+                  Height = 25
+                  Top = 284
+                  Width = 23
+                  Anchors = [akTop, akRight]
+                  Font.Height = -13
+                  Glyph.Data = {
+                    76010000424D7601000000000000760000002800000020000000100000000100
+                    04000000000000010000130B0000130B00001000000000000000000000000000
+                    800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+                    FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF0033333333B333
+                    333B33FF33337F3333F73BB3777BB7777BB3377FFFF77FFFF77333B000000000
+                    0B3333777777777777333330FFFFFFFF07333337F33333337F333330FFFFFFFF
+                    07333337F3FF3FFF7F333330F00F000F07333337F77377737F333330FFFFFFFF
+                    07333FF7F3FFFF3F7FFFBBB0F0000F0F0BB37777F7777373777F3BB0FFFFFFFF
+                    0BBB3777F3FF3FFF77773330F00F000003333337F773777773333330FFFF0FF0
+                    33333337F3FF7F37F3333330F08F0F0B33333337F7737F77FF333330FFFF003B
+                    B3333337FFFF77377FF333B000000333BB33337777777F3377FF3BB3333BB333
+                    3BB33773333773333773B333333B3333333B7333333733333337
+                  }
+                  Images = ImageList2
+                  ImageIndex = 17
+                  OnClick = sbArquivoWebServicesNFeABIClick
+                  ParentFont = False
                 end
               end
               object gbDFeConfDiversas: TGroupBox
@@ -39358,6 +39439,31 @@ object FrmACBrMonitor: TFrmACBrMonitor
     PosPrinter = ACBrPosPrinter1
     Left = 808
     Top = 446
+  end
+  object ACBrNFeABI1: TACBrNFeABI
+    MAIL = ACBrMail1
+    Configuracoes.Geral.SSLLib = libNone
+    Configuracoes.Geral.SSLCryptLib = cryNone
+    Configuracoes.Geral.SSLHttpLib = httpNone
+    Configuracoes.Geral.SSLXmlSignLib = xsNone
+    Configuracoes.Geral.FormatoAlerta = 'TAG:%TAGNIVEL% ID:%ID%/%TAG%(%DESCRICAO%) - %MSG%.'
+    Configuracoes.Arquivos.OrdenacaoPath = <>
+    Configuracoes.WebServices.UF = 'SP'
+    Configuracoes.WebServices.AguardarConsultaRet = 0
+    Configuracoes.WebServices.QuebradeLinha = '|'
+    Configuracoes.RespTec.IdCSRT = 0
+    DANFEABI = ACBrNFeABIDANFeABIFPDF1
+    Left = 848
+    Top = 560
+  end
+  object ACBrNFeABIDANFeABIFPDF1: TACBrNFeABIDANFeABIFPDF
+    MargemInferior = 0.8
+    MargemSuperior = 0.8
+    MargemEsquerda = 0.6
+    MargemDireita = 0.51
+    ACBrNFeABI = ACBrNFeABI1
+    Left = 808
+    Top = 560
   end
   object ACBrConsultaCPF1: TACBrConsultaCPF
     ProxyPort = '8080'

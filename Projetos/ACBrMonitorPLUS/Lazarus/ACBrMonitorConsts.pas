@@ -63,6 +63,8 @@ ResourceString
 
   SErroBPeCarregar = 'Erro ao carregar BPe';
   SErroBPeAbrir = 'Erro ao abrir o arquivo do Bilhete: %s';
+  SErroNFeABICarregar = 'Erro ao carregar NFeABI';
+  SErroNFeABIAbrir = 'Erro ao abrir o arquivo da NFeABI: %s';
 
   SErroeSocialCarregar = 'Erro ao carregar eSocial';
   SErroeSocialAbrir = 'Erro ao abrir o arquivo do eSocial: %s';
@@ -109,6 +111,7 @@ const
   CACBrReinfServicosIni =              'ACBrReinfServicos.ini';
   CACBrBPeServicosIni =                'ACBrBPeServicos.ini';
   CACBrDeREServicosIni =               'ACBrDeREServicos.ini';
+  CACBrNFeABIServicosIni =             'ACBrNFeABIServicos.ini';
   CACBrNFSeServicosIni =               'ACBrNFSeXServicos.ini';
 
   CMetodoSATAtivar =                   'ativar';
@@ -562,6 +565,20 @@ const
   CMetodoLerBPe =                      'lerbpe';
   CMetodoGetPathBPe =                  'getpathbpe';
   CMetodoGerarINIBPe =                 'gerarinibpe';
+
+  CMetodoValidarNFeABI =               'validarnfeabi';
+  CMetodoAssinarNFeABI =               'assinarnfeabi';
+  CMetodoConsultarNFeABI =             'consultarnfeabi';
+  CMetodoCancelarNFeABI =              'cancelarnfeabi';
+  CMetodoImprimirDANFeABI =            'imprimirdanfeabi';
+  CMetodoImprimirDANFeABIPDF =         'imprimirdanfeabipdf';
+  CMetodoEnviarNFeABI =                'enviarnfeabi';
+  CMetodoCriarNFeABI =                 'criarnfeabi';
+  CMetodoCriarEnviarNFeABI =           'criarenviarnfeabi';
+  CMetodoLerNFeABI =                   'lernfeabi';
+  CMetodoGetPathNFeABI =               'getpathnfeabi';
+  CMetodoGerarININFeABI =              'gerarininfeabi';
+  
   CMetodoDistribuicaoDFeporChaveBPe =  'distribuicaodfeporchavebpe';
 
   CMetodoCriarEventoeSocial =          'criareventoesocial';
@@ -816,6 +833,9 @@ const
   CExtensaoXmlBPe =                 '-bpe.xml';
   CExtensaoXmlBPeEve =              '-eve.xml';
 
+  CExtensaoXmlNFeABI =               '-NFeABI.xml';
+  CExtensaoXmlNFeABIEve =            '-eve.xml';
+
   CExtensaoXmlNFSe =                 '-nfse.xml';
 
   CPathLogs =                        'Logs';
@@ -980,6 +1000,7 @@ const
   CKeyArquivoWebServiceseSocial =     'ArquivoWebServiceseSocial';
   CKeyArquivoWebServicesReinf =       'ArquivoWebServicesReinf';
   CKeyArquivoWebServicesBPe =         'ArquivoWebServicesBPe';
+  CKeyArquivoWebServicesNFeABI =      'ArquivoWebServicesNFeABI';
   CKeyArquivoWebServicesNFSe =        'ArquivoWebServicesNFSe';
   CKeyValidarDigest =                 'ValidarDigest';
   CKeyTimeoutWebService =             'TimeoutWebService';
@@ -1005,6 +1026,7 @@ const
   CKeyVersaoDeRE =                   'VersaoDeRE';
   CKeyVersaoQRCode =                 'VersaoQRCode';
   CKeyVersaoBPe =                    'VersaoBPe';
+  CKeyVersaoNFeABI =                 'VersaoNFeABI';
   CKeyVersaoGNRe =                   'VersaoGNRe';
   CKeyVersaoCIOT =                   'VersaoCIOT';
   CKeyFormaEmissaoCTe =              'FormaEmissaoCTe';
@@ -1065,10 +1087,12 @@ const
   CKeyMensagemCTe =                  'MensagemCTe';
   CKeyMensagemMDFe =                 'MensagemMDFe';
   CKeyMensagemBPe =                  'AssuntoBPe';
+  CKeyMensagemNFeABI =               'MensagemNFeABI';
   CKeyAssuntoNFe =                   'AssuntoNFe';
   CKeyAssuntoCTe =                   'AssuntoCTe';
   CKeyAssuntoMDFe =                  'AssuntoMDFe';
   CKeyAssuntoBPe =                   'AssuntoBPe';
+  CKeyAssuntoNFeABI =                'AssuntoNFeABI';
   CKeyMensagemNFSe =                 'MensagemNFSe';
   CKeyAssuntoNFSe =                  'AssuntoNFSe';
 

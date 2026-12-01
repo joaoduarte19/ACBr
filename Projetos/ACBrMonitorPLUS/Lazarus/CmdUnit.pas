@@ -39,7 +39,7 @@ Uses
 Const
    Objetos = '"ECF","CHQ","GAV","DIS","LCB","ACBR","BAL","ETQ","BOLETO","CEP","IBGE","EMAIL","SEDEX","NCM"' +
              ',"NFE","CTE","MDFE","SAT","ESCPOS","GNRE","ESOCIAL","REINF","BPE","CNPJ","CPF","GTIN","NFSE"' +
-             ',"EXTRATOAPI","CIOT","DERE"';
+             ',"EXTRATOAPI","CIOT","DERE","NFEABI"';
    TIME_EXPIRES = 60;
 type
 
@@ -101,6 +101,7 @@ TACBrEventoRespostaIntegrador = function():String of object;
 TACBrEventoSubstituirVariaveis = function(const ATexto: String): String of object;
 TACBrEventoConfiguraDABPe = procedure(GerarPDF: Boolean; MostrarPreview : String) of  object;
 TACBrEventoConfiguraDANFSe = procedure(GerarPDF: Boolean; MostrarPreview : String) of  object;
+TACBrEventoConfiguraDANFeABI = procedure(GerarPDF: Boolean; MostrarPreview : String) of  object;
 
 { TACBrObjetoDFe }
 
@@ -109,6 +110,7 @@ private
   FOnAntesDeImprimir: TACBrEventoAntesImprimir;
   FOnConfiguraDABPe: TACBrEventoConfiguraDABPe;
   FOnConfiguraDANFSe: TACBrEventoConfiguraDANFSe;
+  FOnConfiguraDANFeABI: TACBrEventoConfiguraDANFeABI;
   FOnDepoisDeImprimir: TACBrEventoDepoisImprimir;
   FOnConfiguraDANFe: TACBrEventoConfiguraDANFe;
   FOnValidarIntegradorNFCe: TACBrEventoValidarIntegradorNFCe;
@@ -127,6 +129,7 @@ public
   function  DoSubstituirVariaveis(const ATexto: String): String;
   procedure DoConfiguraDABPe(GerarPDF: Boolean; MostrarPreview : String);
   procedure DoConfiguraDANFSe(GerarPDF: Boolean; MostrarPreview : String);
+  procedure DoConfiguraDANFeABI(GerarPDF: Boolean; MostrarPreview : String);
 
   property OnAntesDeImprimir: TACBrEventoAntesImprimir read FOnAntesDeImprimir write FOnAntesDeImprimir;
   property OnDepoisDeImprimir: TACBrEventoDepoisImprimir read FOnDepoisDeImprimir write FOnDepoisDeImprimir;
@@ -138,6 +141,7 @@ public
   property OnSubstituirVariaveis: TACBrEventoSubstituirVariaveis read FOnSubstituirVariaveis write FOnSubstituirVariaveis;
   property OnConfiguraDABPe: TACBrEventoConfiguraDABPe read FOnConfiguraDABPe write FOnConfiguraDABPe;
   property OnConfiguraDANFSe: TACBrEventoConfiguraDANFSe read FOnConfiguraDANFSe write FOnConfiguraDANFSe;
+  property OnConfiguraDANFeABI: TACBrEventoConfiguraDANFeABI read FOnConfiguraDANFeABI write FOnConfiguraDANFeABI;
 end;
 
 { TACBrMetodo }
@@ -219,6 +223,12 @@ procedure TACBrObjetoDFe.DoConfiguraDANFSe(GerarPDF: Boolean; MostrarPreview : S
 begin
   if Assigned(FOnConfiguraDANFSe) then
     FOnConfiguraDANFSe(GerarPDF, MostrarPreview);
+end;
+
+procedure TACBrObjetoDFe.DoConfiguraDANFeABI(GerarPDF: Boolean; MostrarPreview : String);
+begin
+  if Assigned(FOnConfiguraDANFeABI) then
+    FOnConfiguraDANFeABI(GerarPDF, MostrarPreview);
 end;
 
 { TACBrObjeto }

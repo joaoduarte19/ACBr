@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+01/12/2026
+--- Diversos ---
+[+] ACBR-10248 - Implementação da NFeABI no Monitor (NFeABI - Nota Fiscal Eletrônica de Alienação de Bens Imóveis).
+   Por: Renato Rubinho
+
 30/11/2026
 -- ACBrMonitor.hnd --
 [*] Adiciona campos vUnComLiq, vProdLiq e vProdLiqTot nos modelos de INI ( NFe.INI (Reforma Tributária) e NFCe.INI (Reforma Tributária) )

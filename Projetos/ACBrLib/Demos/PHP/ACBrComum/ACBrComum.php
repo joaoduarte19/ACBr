@@ -33,6 +33,28 @@
 */
 header('Content-Type: application/json; charset=UTF-8');
 
+function ACBrStr($ptr)
+{
+    $s = FFI::string($ptr);
+    if ($s === "" || preg_match('//u', $s)) {
+        return $s;
+    }
+    if (function_exists('mb_convert_encoding')) {
+        return mb_convert_encoding($s, 'UTF-8', 'Windows-1252');
+    }
+    if (function_exists('iconv')) {
+        $r = iconv('Windows-1252', 'UTF-8//TRANSLIT', $s);
+        if ($r !== false) {
+            return $r;
+        }
+    }
+    // Sem mbstring/iconv: trata como ISO-8859-1 (cada byte vira um caractere)
+    return preg_replace_callback('/[\x80-\xFF]/', function ($m) {
+        $o = ord($m[0]);
+        return chr(0xC0 | ($o >> 6)) . chr(0x80 | ($o & 0x3F));
+    }, $s);
+}
+
 function ValidaFFI()
 {
     if (!extension_loaded('ffi')) {

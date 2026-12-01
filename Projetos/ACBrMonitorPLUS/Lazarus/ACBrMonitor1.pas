@@ -39,6 +39,7 @@ interface
 
 uses
   {$IFDEF MSWINDOWS} windows, {$ENDIF}
+  ACBrNFeABI.Conversao,
   SysUtils, Classes, Forms, CmdUnit, ACBrECF, ACBrDIS, ACBrGAV, ACBrDevice,
   ACBrCHQ, ACBrLCB, ACBrRFD, Dialogs, ExtCtrls, Menus, Buttons, StdCtrls,
   FileUtil, ComCtrls, Controls, Graphics, Spin, MaskEdit, EditBtn, ACBrBAL,
@@ -54,12 +55,14 @@ uses
   ACBrGNReGuiaRLClass, ACBrBlocoX, ACBrMDFe, ACBrMDFeDAMDFeRLClass, ACBrCTe,
   ACBrCTeDACTeRLClass, types, fileinfo, ACBrDFeConfiguracoes, ACBrBPe,
   ACBrBPeDABPeESCPOS, ACBrReinf, ACBreSocial,
+  ACBrNFeABI, ACBrNFeABI.DANFEABIFPDF,
   ACBrMDFe.Conversao, pcesConversaoeSocial, pcnConversaoReinf,
   ACBrMonitorConfig, ACBrMonitorConsts, DOACBrNFeUnit, DoACBrCTeUnit,
   DoACBrMDFeUnit, DoBoletoUnit, DoACBrReinfUnit, DoBALUnit, DoEmailUnit,
   DoCEPUnit, DoCHQUnit, DoGAVUnit, DoIBGEUnit, DoNcmUnit, DoLCBUnit, DoDISUnit,
   DoSedexUnit, DoETQUnit, DoACBrGNReUnit, DoPosPrinterUnit, DoECFUnit,
   DoECFObserver, DoECFBemafi32, DoSATUnit, DoACBreSocialUnit, DoACBrBPeUnit,
+  DoACBrNFeABIUnit,
   ACBrLibResposta, DoACBrUnit, DoCNPJUnit, DoCPFUnit, ACBrBoletoConversao,
   ACBrBoletoFPDF, FormConsultaCNPJ, ACBrMonitorMenu, ACBrDFeReport, ACBrNFSeX,
   ACBrNFSeXDANFSeRLClass, DoACBrNFSeUnit, ACBrGTIN, DoACBrGTINUnit, ACBrPIXBase,
@@ -118,6 +121,8 @@ type
     ACBrBPe1: TACBrBPe;
     ACBrBPeDABPeESCPOS1: TACBrBPeDABPeESCPOS;
     ACBrDeRE1: TACBrDeRE;
+    ACBrNFeABI1: TACBrNFeABI;
+    ACBrNFeABIDANFeABIFPDF1: TACBrNFeABIDANFeABIFPDF;
     ACBrCEP1: TACBrCEP;
     ACBrCIOT1: TACBrCIOT;
     ACBrConsultaCNPJ1: TACBrConsultaCNPJ;
@@ -364,6 +369,7 @@ type
     cbValidarDigest: TCheckBox;
     cbVersaoWS: TComboBox;
     cbVersaoWSBPe: TComboBox;
+    cbVersaoWSNFeABI: TComboBox;
     cbVersaoWSCTe: TComboBox;
     cbVersaoWSeSocial: TComboBox;
     cbVersaoWSGNRE: TComboBox;
@@ -638,6 +644,7 @@ type
     edtAguardar: TEdit;
     edtArquivoPFX: TEdit;
     edtArquivoWebServicesBPe: TEdit;
+    edtArquivoWebServicesNFeABI: TEdit;
     edtArquivoWebServicesCTe: TEdit;
     edtArquivoWebServiceseSocial: TEdit;
     edtArquivoWebServicesGNRe: TEdit;
@@ -1392,6 +1399,7 @@ type
     sbArquivoKEY: TSpeedButton;
     sbArquivoCRT: TSpeedButton;
     sbArquivoWebServicesBPe: TSpeedButton;
+    sbArquivoWebServicesNFeABI: TSpeedButton;
     sbArquivoWebServicesNFSe: TSpeedButton;
     sbArquivoWebServicesCTe: TSpeedButton;
     sbArquivoWebServiceseSocial: TSpeedButton;
@@ -1869,6 +1877,7 @@ type
     procedure sbArquivoWebServicesMDFeClick(Sender: TObject);
     procedure sbArquivoWebServicesNFeClick(Sender: TObject);
     procedure sbArquivoWebServicesBPeClick(Sender: TObject);
+    procedure sbArquivoWebServicesNFeABIClick(Sender: TObject);
     procedure sbArquivoWebServicesNFSeClick(Sender: TObject);
     procedure sbArquivoWebServicesReinfClick(Sender: TObject);
     procedure sbArquivoWebServicesDeREClick(Sender: TObject);
@@ -2088,6 +2097,7 @@ type
     FDoSAT: TACBrObjetoSAT;
     FDoECF: TACBrObjetoECF;
     FDoBPe: TACBrObjetoBPe;
+    FDoNFeABI: TACBrObjetoNFeABI;
     FDoCNPJ: TACBrObjetoConsultaCNPJ;
     FDoCPF: TACBrObjetoConsultaCPF;
     FDoGTIN: TACBrObjetoGTIN;
@@ -2187,6 +2197,7 @@ type
     procedure ConfiguraDANFe(GerarPDF: Boolean; MostrarPreview : String);    //MostrarPreview está sendo Tratado como String, pois pode receber três parâmetros: True, False, Vazio ''
     procedure ConfiguraDACTe(GerarPDF: Boolean; MostrarPreview : String);
     procedure ConfiguraDABPe(GerarPDF: Boolean; MostrarPreview : String);
+    procedure ConfiguraDANFeABI(GerarPDF: Boolean; MostrarPreview : String);
     procedure ConfiguraDANFSe(GerarPDF: Boolean; MostrarPreview : String);
     procedure VerificaDiretorios;
     procedure LimparResp;
@@ -2233,6 +2244,7 @@ uses
   ACBrMDFeConfiguracoes, ACBrGNREConfiguracoes, ACBreSocialConfiguracoes,
   ACBrReinfConfiguracoes, ACBrGTINConfiguracoes, ACBrBPeConfiguracoes,
   ACBrDeREConfiguracoes, ACBrDeRE.Conversao,
+  ACBrNFeABIConfiguracoes,
   ACBrNFSeXConfiguracoes, ACBrCIOTConfiguracoes,
   ACBrDFeDANFeReport, ACBrETQClass, ACBrUtil.Base, ACBrUtil.FilesIO,
   ACBrUtil.Strings, ACBrUtil.DateTime, ACBrUtil.Math;
@@ -2265,6 +2277,7 @@ var
   iGNR: TVersaoGNRE;
   iBPE: TVersaoBPe;
   iDeRE: TVersaoDeRE;
+  iNFeABI: TVersaoNFeABI;
   iMDF: TVersaoMDFe;
   iCTE: TVersaoCTe;
   iNFe: TpcnVersaoDF;
@@ -2395,6 +2408,11 @@ begin
   FDoBPe := TACBrObjetoBPe.Create(MonitorConfig, ACBrBPe1);
   FDoBPe.OnAntesDeImprimir := @AntesDeImprimir;
   FDoBPe.OnDepoisDeImprimir := @DepoisDeImprimir;
+
+  FDoNFeABI := TACBrObjetoNFeABI.Create(MonitorConfig, ACBrNFeABI1);
+  FDoNFeABI.OnAntesDeImprimir := @AntesDeImprimir;
+  FDoNFeABI.OnDepoisDeImprimir := @DepoisDeImprimir;
+  FDoNFeABI.OnConfiguraDANFeABI := @ConfiguraDANFeABI;
 
   FDoGTIN := TACBrObjetoGTIN.Create(MonitorConfig, ACBrGTIN1);
 
@@ -2561,6 +2579,16 @@ begin
   cbVersaoWSDeRE.Items.Clear;
   for iDeRE := Low(TVersaoDeRE) to High(TVersaoDeRE) do
     cbVersaoWSDeRE.Items.Add(VersaoDeREToStr(iDeRE));
+  
+  { Criando lista versões NFeABI disponiveis }
+  cbVersaoWSNFeABI.Items.Clear;
+  iNFeABI := Low(TVersaoNFeABI);
+  while iNFeABI <= High(TVersaoNFeABI) do
+  begin
+    cbVersaoWSNFeABI.Items.Add( FormatFloat('0.00', StrToFloat(copy( GetEnumName(TypeInfo(TVersaoNFeABI), integer(iNFeABI)), 3, 1))
+                              , vFormatSettings ) );
+    Inc(iNFeABI);
+  end;
 
   { Criando lista versões MDFe disponiveis }
   cbVersaoWSMDFe.Items.Clear;
@@ -4708,6 +4736,7 @@ begin
       ACBrReinf1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
       ACBrDeRE1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
       ACBrBPe1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
+      ACBrNFeABI1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
       ACBrGTIN1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
       ACBrCIOT1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
       ACBrNFSeX1.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(cbXmlSignLib.ItemIndex);
@@ -4828,6 +4857,7 @@ begin
   ACBrMDFe1.Configuracoes.Arquivos.SepararPorCNPJ := cbxSepararPorCNPJ.Checked;
   ACBrBPe1.Configuracoes.Arquivos.SepararPorCNPJ := cbxSepararPorCNPJ.Checked;
   ACBrDeRE1.Configuracoes.Arquivos.SepararPorCNPJ := cbxSepararPorCNPJ.Checked;
+  ACBrNFeABI1.Configuracoes.Arquivos.SepararPorCNPJ := cbxSepararPorCNPJ.Checked;
   ACBrNFSeX1.Configuracoes.Arquivos.SepararPorCNPJ := cbxSepararPorCNPJ.Checked;
 end;
 
@@ -4847,6 +4877,7 @@ begin
   ACBrReinf1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
   ACBrDeRE1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
   ACBrBPe1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
+  ACBrNFeABI1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
   ACBrGTIN1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
   ACBrCIOT1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
   ACBrNFSeX1.Configuracoes.WebServices.TimeZoneConf.Assign( ACBrNFe1.Configuracoes.WebServices.TimeZoneConf );
@@ -5359,6 +5390,7 @@ begin
   FDoGNRe.Free;
   FDoPosPrinter.Free;
   FDoBPe.Free;
+  FDoNFeABI.Free;
   FDoGTIN.Free;
   FDoNFSe.Free;
   FDoExtratoAPI.Free;
@@ -6136,6 +6168,7 @@ begin
     edtArquivoWebServicesMDFe.Text     := ValidaArquivo(ArquivoWebServicesMDFe, CACBrMDFeServicosIni);
     edtArquivoWebServicesBPe.Text      := ValidaArquivo(ArquivoWebServicesBPe, CACBrBPeServicosIni);
     edtArquivoWebServicesDeRE.Text     := ValidaArquivo(ArquivoWebServicesDeRE, CACBrDeREServicosIni);
+    edtArquivoWebServicesNFeABI.Text   := ValidaArquivo(ArquivoWebServicesNFeABI, CACBrNFeABIServicosIni);
     edtArquivoWebServicesGNRe.Text     := ValidaArquivo(ArquivoWebServicesGNRe, CACBrGNREServicosIni);
     edtArquivoWebServiceseSocial.Text  := ValidaArquivo(ArquivoWebServiceseSocial, CACBreSocialServicosIni);
     edtArquivoWebServicesReinf.Text    := ValidaArquivo(ArquivoWebServicesReinf, CACBrReinfServicosIni);
@@ -6199,6 +6232,7 @@ begin
         VersaoDeREToStr(StrToVersaoDeREDef(VersaoDeRE, High(TVersaoDeRE))));
       if cbVersaoWSDeRE.ItemIndex < 0 then
         cbVersaoWSDeRE.ItemIndex := cbVersaoWSDeRE.Items.Count - 1;
+      cbVersaoWSNFeABI.ItemIndex       := cbVersaoWSNFeABI.Items.IndexOf(VersaoNFeABI);
       cbVersaoWSGNRE.ItemIndex         := cbVersaoWSGNRE.Items.IndexOf(VersaoGNRe);
       cbVersaoWSCIOT.ItemIndex         := cbVersaoWSCIOT.Items.IndexOf(VersaoCIOT);
       if cbVersaoWSCIOT.ItemIndex < 0 then
@@ -6424,6 +6458,7 @@ begin
     SetComumConfig(ACBrReinf1.Configuracoes);
     SetComumConfig(ACBrBPe1.Configuracoes);
     SetComumConfig(ACBrDeRE1.Configuracoes);
+    SetComumConfig(ACBrNFeABI1.Configuracoes);
     SetComumConfig(ACBrGTIN1.Configuracoes);
     SetComumConfig(ACBrNFSeX1.Configuracoes);
 
@@ -6540,6 +6575,22 @@ begin
     ACBrBPe1.DABPe.MostraStatus      := cbxMostraStatus.Checked;
     ACBrBPe1.DABPe.ExpandeLogoMarca  := cbxExpandirLogo.Checked;
     ACBrBPe1.DABPe.UsaSeparadorPathPDF := cbxUsarSeparadorPathPDF.Checked;
+
+    ACBrNFeABI1.DANFEABI.Logo                := edtLogoMarca.Text;
+    ACBrNFeABI1.DANFEABI.Sistema             := edSH_RazaoSocial.Text;
+    ACBrNFeABI1.DANFEABI.Site                := edtSiteEmpresa.Text;
+    ACBrNFeABI1.DANFEABI.Email               := edtEmailEmpresa.Text;
+    ACBrNFeABI1.DANFEABI.MostraPreview       := cbxMostrarPreview.Checked;
+    ACBrNFeABI1.DANFEABI.Impressora          := cbxImpressora.Text;
+    ACBrNFeABI1.DANFEABI.NumCopias           := edtNumCopia.Value;
+    ACBrNFeABI1.DANFEABI.MargemInferior      := fspeMargemInf.Value;
+    ACBrNFeABI1.DANFEABI.MargemSuperior      := fspeMargemSup.Value;
+    ACBrNFeABI1.DANFEABI.MargemDireita       := fspeMargemDir.Value;
+    ACBrNFeABI1.DANFEABI.MargemEsquerda      := fspeMargemEsq.Value;
+    ACBrNFeABI1.DANFEABI.PathPDF             := edtPathPDF.Text;
+    ACBrNFeABI1.DANFEABI.MostraStatus        := cbxMostraStatus.Checked;
+    ACBrNFeABI1.DANFEABI.ExpandeLogoMarca    := cbxExpandirLogo.Checked;
+    ACBrNFeABI1.DANFEABI.UsaSeparadorPathPDF := cbxUsarSeparadorPathPDF.Checked;
 
     ACBrNFSeX1.DANFSe.TipoDANFSE        := tpGeral; //StrToTpImp(OK,IntToStr(rgTipoDanfe.ItemIndex+1));
     ACBrNFSeX1.DANFSe.Logo              := edtLogoMarcaPrefeitura.Text;
@@ -7553,6 +7604,7 @@ begin
       ArquivoWebServicesMDFe    := edtArquivoWebServicesMDFe.Text;
       ArquivoWebServicesBPe     := edtArquivoWebServicesBPe.Text;
       ArquivoWebServicesDeRE    := edtArquivoWebServicesDeRE.Text;
+      ArquivoWebServicesNFeABI  := edtArquivoWebServicesNFeABI.Text;
       ArquivoWebServicesGNRe    := edtArquivoWebServicesGNRe.Text;
       ArquivoWebServiceseSocial := edtArquivoWebServiceseSocial.Text;
       ArquivoWebServicesReinf   := edtArquivoWebServicesReinf.Text;
@@ -7597,6 +7649,7 @@ begin
         VersaoMDFe               := cbVersaoWSMDFe.Text;
         VersaoBPe                := cbVersaoWSBPe.Text;
         VersaoDeRE               := cbVersaoWSDeRE.Text;
+        VersaoNFeABI             := cbVersaoWSNFeABI.Text;
         VersaoGNRe               := cbVersaoWSGNRE.Text;
         VersaoCIOT               := cbVersaoWSCIOT.Text;
         VersaoeSocial          := cbVersaoWSeSocial.Text;
@@ -8335,6 +8388,7 @@ begin
        (UpperCase(Copy(Objeto, 1, 5)) = 'REINF') or
        (UpperCase(Copy(Objeto, 1, 3)) = 'BPE') or
        (UpperCase(Copy(Objeto, 1, 4)) = 'DERE') or
+       (UpperCase(Copy(Objeto, 1, 6)) = 'NFEABI') or
        (UpperCase(Copy(Objeto, 1, 3)) = 'CTE') or
        (UpperCase(Copy(Objeto, 1, 4)) = 'CNPJ') or
        (UpperCase(Copy(Objeto, 1, 4)) = 'NFSE') or
@@ -8466,6 +8520,8 @@ begin
           FDoBPe.Executar(fsCmd)
         else if fsCmd.Objeto = 'DERE' then
           FDoDeRE.Executar(fsCmd)
+        else if fsCmd.Objeto = 'NFEABI' then
+          FDoNFeABI.Executar(fsCmd)
         else if fsCmd.Objeto = 'ESCPOS' then
           FDoPosPrinter.Executar(fsCmd)
         else if fsCmd.Objeto = 'GTIN' then
@@ -9192,6 +9248,19 @@ begin
   if OpenDialog1.Execute then
   begin
     edtArquivoWebServicesBPe.Text := OpenDialog1.FileName;
+  end;
+end;
+
+procedure TFrmACBrMonitor.sbArquivoWebServicesNFeABIClick(Sender: TObject);
+begin
+  OpenDialog1.Title := 'Selecione o arquivo';
+  OpenDialog1.DefaultExt := '*.ini';
+  OpenDialog1.Filter :=
+    'Arquivos INI (*.ini)|*.ini|Todos os Arquivos (*.*)|*.*';
+  OpenDialog1.InitialDir := ExtractFileDir(application.ExeName);
+  if OpenDialog1.Execute then
+  begin
+    edtArquivoWebServicesNFeABI.Text := OpenDialog1.FileName;
   end;
 end;
 
@@ -10684,6 +10753,7 @@ begin
   AtualizarHomologacaoDFe(ACBrGNRE1.Configuracoes);
   AtualizarHomologacaoDFe(ACBrBPe1.Configuracoes);
   AtualizarHomologacaoDFe(ACBrDeRE1.Configuracoes);
+  AtualizarHomologacaoDFe(ACBrNFeABI1.Configuracoes);
   AtualizarHomologacaoDFe(ACBrBlocoX1.Configuracoes);
   AtualizarHomologacaoDFe(ACBreSocial1.Configuracoes);
   AtualizarHomologacaoDFe(ACBrReinf1.Configuracoes);
@@ -10693,6 +10763,7 @@ begin
   AtualizarImpressaoHomologacaoDFe(ACBrCTe1.DACTE);
   AtualizarImpressaoHomologacaoDFe(ACBrMDFe1.DAMDFE);
   AtualizarImpressaoHomologacaoDFe(ACBrBPe1.DABPE);
+  AtualizarImpressaoHomologacaoDFe(ACBrNFeABI1.DANFEABI);
   AtualizarImpressaoHomologacaoDFe(ACBrSAT1.Extrato);
 
 end;
@@ -10932,6 +11003,7 @@ begin
      or (AfsCmd.Objeto = 'GNRE')
      or (AfsCmd.Objeto = 'BPE')
      or (AfsCmd.Objeto = 'DERE')
+     or (AfsCmd.Objeto = 'NFEABI')
      or (AfsCmd.Objeto = 'NFSE')
      or (AfsCmd.Objeto = 'GTIN') then
        MsgErro :=  VerificarErrosConfiguracaoDFe;
@@ -11903,6 +11975,21 @@ begin
   end
 end;
 
+procedure TFrmACBrMonitor.ConfiguraDANFeABI(GerarPDF: Boolean;
+  MostrarPreview: String);
+begin
+  ACBrNFeABI1.DANFEABI := ACBrNFeABIDANFeABIFPDF1;
+
+  ACBrNFeABI1.DANFEABI.MostraPreview := False;
+  if (not GerarPDF) then
+  begin
+    if EstaVazio(MostrarPreview) then
+      ACBrNFeABI1.DANFEABI.MostraPreview := cbxMostrarPreview.Checked
+    else
+      ACBrNFeABI1.DANFEABI.MostraPreview := StrToBoolDef(MostrarPreview, False);
+  end;
+end;
+
 procedure TFrmACBrMonitor.ConfiguraDANFSe(GerarPDF: Boolean;
   MostrarPreview: String);
 //MostrarPreview está sendo Tratado como String, pois pode receber três parâmetros: True, False, Vazio
@@ -12567,6 +12654,25 @@ begin
     if DirectoryExists(PathSchemaDFe) then
       TConfiguracoesDeRE(Configuracoes).Arquivos.PathSchemas := PathSchemaDFe;
   end
+  else if Configuracoes is TConfiguracoesNFeABI then
+  begin
+
+    TConfiguracoesNFeABI(Configuracoes).Geral.VersaoDF := StrToVersaoNFeABI(cbVersaoWSNFeABI.Text);
+
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.IniServicos := edtArquivoWebServicesNFeABI.Text;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.EmissaoPathNFeABI := cbxEmissaoPathNFe.Checked;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.SalvarEvento := cbxSalvaPathEvento.Checked;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.PathNFeABI := edtPathNFe.Text;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.PathEvento := edtPathEvento.Text;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.DownloadDFe.PathDownload := edtPathDownload.Text;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.DownloadDFe.SepararPorNome := cbxSepararPorNome.Checked;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.SalvarApenasNFeABIProcessados := cbxSalvarNFesProcessadas.Checked;
+    TConfiguracoesNFeABI(Configuracoes).Arquivos.NormatizarMunicipios := cbxNormatizarMunicipios.Checked;
+
+    PathSchemaDFe := edtPathSchemasDFe.Text + PathDelim + 'NFeABI';
+    if DirectoryExists(PathSchemaDFe) then
+      TConfiguracoesNFeABI(Configuracoes).Arquivos.PathSchemas:= PathSchemaDFe ;
+  end
   else if Configuracoes is TConfiguracoesNFSe then
   begin
     // Italo
@@ -13027,6 +13133,7 @@ begin
       ACBrReinf1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
       ACBrDeRE1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
       ACBrBPe1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
+      ACBrNFeABI1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
       ACBrGTIN1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
       ACBrCIOT1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
       ACBrNFSeX1.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(cbCryptLib.ItemIndex);
@@ -13050,6 +13157,7 @@ begin
       ACBrReinf1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
       ACBrDeRE1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
       ACBrBPe1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
+      ACBrNFeABI1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
       ACBrGTIN1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
       ACBrCIOT1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
       ACBrNFSeX1.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(cbHttpLib.ItemIndex);
@@ -13165,6 +13273,7 @@ begin
       ACBrReinf1.Configuracoes.Geral.SSLLib  := TSSLLib(cbSSLLib.ItemIndex);
       ACBrDeRE1.Configuracoes.Geral.SSLLib  := TSSLLib(cbSSLLib.ItemIndex);
       ACBrBPe1.Configuracoes.Geral.SSLLib    := TSSLLib(cbSSLLib.ItemIndex);
+      ACBrNFeABI1.Configuracoes.Geral.SSLLib    := TSSLLib(cbSSLLib.ItemIndex);
       ACBrGTIN1.Configuracoes.Geral.SSLLib   := TSSLLib(cbSSLLib.ItemIndex);
       ACBrCIOT1.Configuracoes.Geral.SSLLib   := TSSLLib(cbSSLLib.ItemIndex);
       ACBrNFSeX1.Configuracoes.Geral.SSLLib  := TSSLLib(cbSSLLib.ItemIndex);
@@ -13539,8 +13648,9 @@ begin
   ACBrBlocoX1.SSL.SSLType := TSSLType( cbSSLType.ItemIndex );
   ACBreSocial1.SSL.SSLType:= TSSLType( cbSSLType.ItemIndex );
   ACBrReinf1.SSL.SSLType  := TSSLType( cbSSLType.ItemIndex );
-  ACBrDeRE1.SSL.SSLType  := TSSLType( cbSSLType.ItemIndex );
+  ACBrDeRE1.SSL.SSLType   := TSSLType( cbSSLType.ItemIndex );
   ACBrBPe1.SSL.SSLType    := TSSLType( cbSSLType.ItemIndex );
+  ACBrNFeABI1.SSL.SSLType := TSSLType( cbSSLType.ItemIndex );
   ACBrGTIN1.SSL.SSLType   := TSSLType( cbSSLType.ItemIndex );
   ACBrCIOT1.SSL.SSLType   := TSSLType( cbSSLType.ItemIndex );
   ACBrNFSeX1.SSL.SSLType  := TSSLType( cbSSLType.ItemIndex );
