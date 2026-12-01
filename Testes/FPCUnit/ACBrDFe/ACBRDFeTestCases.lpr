@@ -6,7 +6,8 @@ uses
   Interfaces, Forms, GuiTestRunner, fpcunittestrunner, ACBrDFeUtilTest,
   LibXml2TestCases, ACBrTests.Util, ACBrLibXml2TestClass,
   ACBrLibXml2TestAnsiConsts, ACBrLibXml2TestUTF8Consts,
-  ACBrLibXml2UTF8TestClass, ACBrLibXml2ANSITestClass;
+  ACBrLibXml2UTF8TestClass, ACBrLibXml2ANSITestClass,
+  ACBrDFe.RTC.XmlWriterTest, ACBrDFe.RTC.GerargIBSCBSEgTribSNTest;
 
 {$R *.res}
 

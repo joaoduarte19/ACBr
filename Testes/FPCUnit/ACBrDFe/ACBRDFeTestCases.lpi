@@ -57,22 +57,31 @@
         <Mode0 Name="default"/>
       </Modes>
     </RunParams>
-    <RequiredPackages Count="5">
+    <RequiredPackages Count="8">
       <Item1>
-        <PackageName Value="ACBr_NFe"/>
+        <PackageName Value="ACBr_CTe"/>
       </Item1>
       <Item2>
-        <PackageName Value="fpcunittestrunner"/>
+        <PackageName Value="ACBr_BPe"/>
       </Item2>
       <Item3>
-        <PackageName Value="ACBrDFeComum"/>
+        <PackageName Value="ACBr_NFCom"/>
       </Item3>
       <Item4>
-        <PackageName Value="LCL"/>
+        <PackageName Value="ACBr_NFe"/>
       </Item4>
       <Item5>
-        <PackageName Value="FCL"/>
+        <PackageName Value="fpcunittestrunner"/>
       </Item5>
+      <Item6>
+        <PackageName Value="ACBrDFeComum"/>
+      </Item6>
+      <Item7>
+        <PackageName Value="LCL"/>
+      </Item7>
+      <Item8>
+        <PackageName Value="FCL"/>
+      </Item8>
     </RequiredPackages>
     <Units Count="9">
       <Unit0>
