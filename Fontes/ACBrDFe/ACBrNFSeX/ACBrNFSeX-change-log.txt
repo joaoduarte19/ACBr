@@ -43,6 +43,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 01/12/2026
+-- ACBrNFSeXLerXml_ABRASFv2/ACBrNFSeXProviderABRASFv2 --
+[*] ACBR-10199 - Correção na grafia da tag para que ocorra corretamente a sua leitura,
+    a grafia correta é ChaveAcessoNacional (a primeira letra de cada palavra em maiúsculo).
+   Por: Cleverton Martins
 -- Centi.GravarXml.pas --
 [*] ACBR-10200 - Alteração visando gerar a tag CodigoMunicipioObra.
    Por: Diego Reckziegel

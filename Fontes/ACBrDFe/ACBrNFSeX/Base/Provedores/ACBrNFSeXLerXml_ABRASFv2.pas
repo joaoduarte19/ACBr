@@ -687,7 +687,7 @@ begin
         NFSe.ChaveAcesso := ObterConteudo(AuxNode.Childrens.FindAnyNs('ChaveADN'), tcStr);
 
     if (NFSe.ChaveAcesso = '') then
-        NFSe.ChaveAcesso := ObterConteudo(AuxNode.Childrens.FindAnyNs('chaveAcessoNacional'), tcStr);
+        NFSe.ChaveAcesso := ObterConteudo(AuxNode.Childrens.FindAnyNs('ChaveAcessoNacional'), tcStr);
 
     if NFSe.ChaveAcesso = '' then
       NFSe.ChaveAcesso := NFSe.infNFSe.ID;

@@ -1159,7 +1159,7 @@ begin
         begin
           NumeroNota := NumNFSe;
           CodigoVerificacao := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('CodigoVerificacao'), tcStr);
-          ChaveAcessoNacional := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('chaveAcessoNacional'), tcStr);
+          ChaveAcessoNacional := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('ChaveAcessoNacional'), tcStr);
           Data := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('DataEmissao'), FpFormatoDataEmissao);
         end;
 
