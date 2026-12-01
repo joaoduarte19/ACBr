@@ -42,6 +42,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+01/12/2026
+-- ACBrNFComConfiguracoes/ACBrNFComNotasFiscais/ACBrNFComXmlWriter --
+[*] Acrescentado nas propriedades de configuração Geral a propriedade GerarGIBSCBSEgTribSN e 
+    o seu uso para definir se os grupos gIBSCBS e gTribSN vão ser sempre gerados ou não ou
+    se deve ser aplicado as Regras da NT 2026/005.
+  Por: Italo Giurizzato Junior/Diego Foliei
+
 27/11/2026
 -- ACBrNFComXmlWriter --
 [*] ACBr 10312 - Alteração visando alimentar as propriedades: GerarGIBSSNZerado, 

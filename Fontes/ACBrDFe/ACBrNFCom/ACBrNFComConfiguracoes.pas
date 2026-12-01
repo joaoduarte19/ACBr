@@ -52,6 +52,7 @@ type
     FIdCSC: string;
     FCSC: string;
     FVersaoQRCode: TVersaoQrCode;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
     procedure SetVersaoDF(const Value: TVersaoNFCom);
     procedure SetIdCSC(const AValue: string);
@@ -67,6 +68,7 @@ type
     property IdCSC: string read FIdCSC write SetIdCSC;
     property CSC: string read FCSC write SetCSC;
     property VersaoQRCode: TVersaoQrCode read FVersaoQRCode write FVersaoQRCode default veqr100;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
   end;
 
   { TArquivosConfNFCom }
@@ -177,6 +179,7 @@ begin
   FIdCSC := '';
   FCSC := '';
   FVersaoQRCode := veqr000;
+  FGerargIBSCBSEgTribSN := fggSempre;
 end;
 
 procedure TGeralConfNFCom.Assign(DeGeralConfNFCom: TGeralConfNFCom);
@@ -187,6 +190,7 @@ begin
   IdCSC := DeGeralConfNFCom.IdCSC;
   CSC := DeGeralConfNFCom.CSC;
   VersaoQRCode := DeGeralConfNFCom.VersaoQRCode;
+  GerargIBSCBSEgTribSN := DeGeralConfNFCom.GerargIBSCBSEgTribSN;
 end;
 
 procedure TGeralConfNFCom.GravarIni(const AIni: TCustomIniFile);
@@ -197,6 +201,7 @@ begin
   AIni.WriteString(fpConfiguracoes.SessaoIni, 'CSC', CSC);
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'VersaoDF', Integer(VersaoDF));
   AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'VersaoQRCode', Integer(VersaoQRCode));
+  AIni.WriteInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN));
 end;
 
 procedure TGeralConfNFCom.LerIni(const AIni: TCustomIniFile);
@@ -207,6 +212,7 @@ begin
   CSC := AIni.ReadString(fpConfiguracoes.SessaoIni, 'CSC', CSC);
   VersaoDF := TVersaoNFCom(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'VersaoDF', Integer(VersaoDF)));
   VersaoQRCode := TVersaoQrCode(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'VersaoQRCode', Integer(VersaoQRCode)));
+  GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(AIni.ReadInteger(fpConfiguracoes.SessaoIni, 'GerargIBSCBSEgTribSN', Integer(GerargIBSCBSEgTribSN)));
 end;
 
 procedure TGeralConfNFCom.SetIdCSC(const AValue: string);

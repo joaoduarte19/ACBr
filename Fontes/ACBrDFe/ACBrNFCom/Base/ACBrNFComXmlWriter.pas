@@ -57,6 +57,7 @@ type
     FValidarInscricoes: boolean;
     FValidarListaServicos: boolean;
     FCamposFatObrigatorios: boolean;
+    FGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
 
   public
     property AjustarTagNro: boolean read FAjustarTagNro write FAjustarTagNro;
@@ -67,6 +68,7 @@ type
     property ValidarInscricoes: boolean read FValidarInscricoes write FValidarInscricoes;
     property ValidarListaServicos: boolean read FValidarListaServicos write FValidarListaServicos;
     property CamposFatObrigatorios: boolean read FCamposFatObrigatorios write FCamposFatObrigatorios;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN;
   end;
 
   TNFComXmlWriter = class(TDFeRTCXmlWriter)
@@ -185,6 +187,7 @@ begin
   TNFComXmlWriterOptions(Opcoes).ValidarInscricoes := False;
   TNFComXmlWriterOptions(Opcoes).ValidarListaServicos := False;
   TNFComXmlWriterOptions(Opcoes).CamposFatObrigatorios := True;
+  TNFComXmlWriterOptions(Opcoes).FGerargIBSCBSEgTribSN := fggSempre;
 
   FNFCom := AOwner;
 end;
@@ -243,22 +246,38 @@ begin
   NrOcorrgIBSTot := 1;
   NrOcorrgCBSTot := 1;
 
-  // Remover a condição tpAmb = taHomologacao quando estiver implantado em produção
-  GerargIBSCBS := not ((NFCom.Ide.tpAmb = taHomologacao) and
-    (NFCom.Emit.CRT in [crtSimplesNacional]) and
-    (NFCom.Emit.tpRegimeIBSCBS = trNenhum));
+  case TNFComXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
+    fggNunca:
+      begin
+        GerargIBSCBS := False;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
+    fggSempre:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := True;
+        GerargCBSSN := True;
+      end
+  else
+    begin
+      GerargIBSCBS := not ((NFCom.Emit.CRT in [crtSimplesNacional]) and
+                           (NFCom.Emit.tpRegimeIBSCBS = trNenhum));
 
-  // NT 2026.005: gTribSN obrigatorio conforme CRT e tpRegimeIBSCBS
-  GerarGIBSSNZerado :=
-    ((NFCom.Emit.CRT = crtSimplesNacional) and
-     (NFCom.Emit.tpRegimeIBSCBS = trNenhum)) or
-    ((NFCom.Emit.CRT = crtRegimeNormal) and
-     (NFCom.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
-  GerarGCBSSNZerado := GerarGIBSSNZerado or
-    ((NFCom.Emit.CRT = crtSimplesExcessoReceita) and
-     (NFCom.Emit.tpRegimeIBSCBS = trNenhum)) or
-    ((NFCom.Emit.CRT = crtRegimeNormal) and
-     (NFCom.Emit.tpRegimeIBSCBS = trNormalPendenteCRT2SemRegimeRegular));
+      GerargIBSSN :=
+        ((NFCom.Emit.CRT = crtSimplesNacional) and
+         (NFCom.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((NFCom.Emit.CRT = crtRegimeNormal) and
+         (NFCom.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
+
+      GerargCBSSN :=
+        ((NFCom.Emit.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
+         (NFCom.Emit.tpRegimeIBSCBS = trNenhum)) or
+        ((NFCom.Emit.CRT = crtRegimeNormal) and
+         (NFCom.Emit.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
+                                      trNormalPendenteCRT2SemRegimeRegular]));
+    end;
+  end;
 
   ListaDeAlertas.Clear;
 

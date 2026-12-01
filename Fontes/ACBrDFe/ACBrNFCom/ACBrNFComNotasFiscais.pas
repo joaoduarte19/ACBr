@@ -570,6 +570,7 @@ begin
     FNFComW.Opcoes.IdentarXML := Configuracoes.Geral.IdentarXML;
     FNFComW.Opcoes.NormatizarMunicipios  := Configuracoes.Arquivos.NormatizarMunicipios;
     FNFComW.Opcoes.PathArquivoMunicipios := Configuracoes.Arquivos.PathArquivoMunicipios;
+    FNFComW.Opcoes.GerargIBSCBSEgTribSN := Configuracoes.Geral.GerargIBSCBSEgTribSN;
 
     TimeZoneConf.Assign(Configuracoes.WebServices.TimeZoneConf);
 
