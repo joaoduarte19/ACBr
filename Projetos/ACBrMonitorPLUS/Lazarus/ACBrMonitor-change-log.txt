@@ -44,6 +44,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/11/2026
+-- ACBrMonitor.hnd --
+[*] Adiciona campos vUnComLiq, vProdLiq e vProdLiqTot nos modelos de INI ( NFe.INI (Reforma Tributária) e NFCe.INI (Reforma Tributária) )
+	Por: Larissa Santos
+[*] ACBR-7014 - Corrige chave chNFeRef nos modelos de INI para cancelamento por substituição do ACBrMonitor e ACBrLib
+	Por: Larissa Santos
+[*] ACBR-7001 - Remoção dos métodos NFE.CriarEnviarNFeSefaz, NFE.CriarNFeSefaz, NFE.AdicionarNFeSefaz e NFE.NFeToTXT da documentação.
+	Por: Larissa Santos
+	
 27/11/2026
 -- ACBrMonitorConsts, DoACBrNFSeUnit --
 [+] ACBR-10178 - Adiciona novo método para consultar os DFes por CNPJCPF e NSU junto ao ambiente nacional.
