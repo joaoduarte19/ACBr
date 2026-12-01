@@ -26,6 +26,8 @@ Testes/Dunit/ACBrNFe/Testes NFe atualizados/
   ACBrNFeAtualizadosTestCases.dpr        projeto Delphi (usa as mesmas units)
 Testes/Recursos/NFe/TestesAtualizados/
   cert_teste.pfx              certificado autoassinado de teste (senha 1234)
+  nfeProc_correto.xml         nfeProc assinado com cert_teste.pfx (dados fictícios)
+  nfeProc_corrompido.xml      idem, com natOp/xProd em dupla codificação após assinar
 ```
 
 | Suíte original (DUnitX)              | Unit nova                       |
@@ -107,7 +109,10 @@ original, e não apareceu dependência de estado entre testes.
   (TypInfo) não enxerga.
   - `Configuracoes_GravarIni_LerIni` usa TypInfo em todos os compiladores e
     só cobre propriedades `published` (65 no FPC). Na suíte original, a RTTI
-    estendida cobria também as `public`.
+    estendida cobria também as `public`. Por isso a perda de
+    `WebServices.ResourceName` (`public`) no `GravarIni`, registrada no
+    ROTEIRO.md §6, não é detectada: o teste passa aqui e falha na suíte
+    original.
   - `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` só existem no Delphi 2010+.
   - `NFref_PorTipo` usa RTTI estendida no Delphi 2010+ e, nos demais
     compiladores, uma lista explícita dos campos de `TNFrefCollectionItem`
@@ -129,10 +134,13 @@ original, e não apareceu dependência de estado entre testes.
 ## Falhas esperadas
 
 **Defeitos do ACBr já documentados no ROTEIRO.md (§6).** Falham até a correção:
-`GravarStream_Evento`, `Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`,
+`GravarStream_Evento`,
 `DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120/150`, os 4 testes de
 fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`)
 e `M10`/`M11` (INI perde `Retirada.xNome`).
+
+`Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`, também listado no ROTEIRO.md,
+já passa: a correção "ACBr 10300" incluiu o cStat 120 em `ACBrNFe.RetConsSit.pas`.
 
 **Cobertura RTTI dos dados da NF-e (somente Delphi 2010+).** Os 5 testes
 `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` falham pelas propriedades perdidas que
@@ -150,23 +158,19 @@ positivo e não dependem do compilador:
 converte XML ISO-8859-1 no FPC, e o libxml2 recebe bytes CP1252 ("Input is not
 proper UTF-8").
 
-**Dados ausentes (também na suíte original).** `nfeProc_correto.xml` e
-`nfeProc_corrompido.xml` nunca foram versionados. Sem eles falham os 21 testes
-de `NFeFluxoTests`, `F07_XMLsAnexados_CorretoECorrompido` e
-`NFe_ImprimirPDF_XMLAnexadoCorreto`. Para rodá-los, coloque os arquivos em
-`Testes/Recursos/NFe/TestesAtualizados/`.
-
 ## Validação
 
 | Compilador                          | Testes | Falhas | Erros |
 |-------------------------------------|-------:|-------:|------:|
-| Lazarus 4.4 e 4.6 (FPC 3.2.2, i386) | 290    | 13     | 25    |
-| Delphi 12 Athens (DUnit, Win32)     | 295    | 18     | 23    |
-| Delphi 10.3 Rio (DUnit, Win32)      | 295    | 18     | 23    |
+| Lazarus 4.4 e 4.6 (FPC 3.2.2, i386) | 290    | 12     | 1     |
+| Delphi 12 Athens (DUnit, Win32)     | 295    | 17     | 0     |
+| Delphi 10.3 Rio (DUnit, Win32)      | 295    | 17     | 0     |
 
 Todas as falhas e erros são os listados acima. A lista é idêntica entre os dois
-Lazarus e entre os dois Delphi. O Delphi 7 e o modo `DUNITX` ainda não foram
-compilados.
+Lazarus e entre os dois Delphi. Na mesma base, a suíte DUnitX original dá 15
+falhas no Delphi 12 e 10.3. Em relação à convertida, ela tem a falha de
+`Configuracoes_GravarIni_LerIni` (`ResourceName`) e não tem as 3 do NFref (falso
+positivo). O Delphi 7 e o modo `DUNITX` ainda não foram compilados.
 
 Para compilar o `.dpr` por linha de comando, os caminhos de unit precisam
 incluir as pastas de `Fontes` usadas pela NF-e (ACBrDFe, ACBrNFe, DANFE,
