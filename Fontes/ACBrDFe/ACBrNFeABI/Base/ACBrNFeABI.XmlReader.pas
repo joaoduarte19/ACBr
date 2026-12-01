@@ -337,7 +337,9 @@ begin
   LInd := ObterConteudo(ANode.Childrens.FindAnyNs('indIPTU'), tcStr);
 
   if LInd <> '' then
-    Cadastro.indIPTU := StrToTIndicador(LInd);
+    Cadastro.indIPTU := StrToTIndicador(LInd)
+  else
+    Cadastro.indIPTU := tiNao;
 
   Cadastro.nIptu := ObterConteudo(ANode.Childrens.FindAnyNs('nIPTU'), tcStr);
   if Cadastro.nIptu = '' then
@@ -347,7 +349,9 @@ begin
     LInd := ObterConteudo(ANode.Childrens.FindAnyNs('indIncra'), tcStr);
 
   if LInd <> '' then
-    Cadastro.indIncra := StrToTIndicador(LInd);
+    Cadastro.indIncra := StrToTIndicador(LInd)
+  else
+    Cadastro.indIncra := tiNao;
   Cadastro.nIncra := ObterConteudo(ANode.Childrens.FindAnyNs('nINCRA'), tcStr);
   if Cadastro.nIncra = '' then
     Cadastro.nIncra := ObterConteudo(ANode.Childrens.FindAnyNs('nIncra'), tcStr);
@@ -390,7 +394,9 @@ begin
   LInd := ObterConteudo(ANode.Childrens.FindAnyNs('indTorna'), tcStr);
 
   if LInd <> '' then
-    infOper.indTorna := StrToTIndicador(LInd);
+    infOper.indTorna := StrToTIndicador(LInd)
+  else
+    infOper.indTorna := tiNao;
 
   Ler_gTorna(ANode.Childrens.Find('gTorna'), infOper.gTorna);
   Ler_gIncorpLote(ANode.Childrens.Find('gIncorpLote'), infOper.gIncorpLote);
@@ -399,7 +405,9 @@ begin
   LInd := ObterConteudo(ANode.Childrens.FindAnyNs('indRedSocial'), tcStr);
 
   if LInd <> '' then
-    infOper.indRedSocial := StrToTIndicador(LInd);
+    infOper.indRedSocial := StrToTIndicador(LInd)
+  else
+    infOper.indRedSocial := tiNao;
   infOper.vRedSocial := ObterConteudo(ANode.Childrens.FindAnyNs('vRedSocial'), tcDe2);
 
   Ler_instrumento(ANode.Childrens.Find('instrumento'), infOper.instrumento);
@@ -407,7 +415,9 @@ begin
   LInd := ObterConteudo(ANode.Childrens.FindAnyNs('indIntermedCorret'), tcStr);
 
   if LInd <> '' then
-    infOper.indIntermedCorret := StrToTIndicador(LInd);
+    infOper.indIntermedCorret := StrToTIndicador(LInd)
+  else
+    infOper.indIntermedCorret := tiNao;
 
   ANodes := ANode.Childrens.FindAll('gIntermedCorret');
   for i := 0 to Length(ANodes) - 1 do

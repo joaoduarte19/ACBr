@@ -268,6 +268,9 @@ begin
       mdfNFe, mdfNFCe:
         Gerar_IBSCBSNFe(AINIRec, IBSCBS, Idx1, Idx2);
 
+      mdfNFeABI:
+        Gerar_IBSCBSNFeABI(AINIRec, IBSCBS, Idx1, Idx2);
+
       mdfNFGas:
         Gerar_IBSCBSNFGas(AINIRec, IBSCBS, Idx1, Idx2);
     end;

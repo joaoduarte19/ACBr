@@ -273,6 +273,8 @@ begin
     SSL.ValidarCNPJCertificado(NFeABI.Emit.CNPJCPF);
   end;
 
+  NFeABI.procNFeABI.nProt := '';
+
   // Gera novamente, para processar propriedades que podem ter sido modificadas
   XMLStr := GerarXML;
 
@@ -655,7 +657,7 @@ end;
 function TNotaFiscal.LerArqIni(const AIniString: String): Boolean;
 begin
   FNFeABIIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FNFeABIIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FNFeABIIniR.Ambiente := StrToInt(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente));
   FNFeABIIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FNFeABIIniR.LerIni(AIniString);

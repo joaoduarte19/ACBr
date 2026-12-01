@@ -45,6 +45,7 @@ uses
   {$ELSEIF DEFINED(DELPHICOMPILER16_UP)}
    System.Contnrs,
   {$IFEND}
+  ACBrUtil.Strings,
   ACBrBase,
   ACBrXmlBase,
   ACBrDFe.Conversao,
@@ -328,8 +329,8 @@ begin
   case fTpEvento of
     teCancelamento: Result := 'Cancelamento';
     tePagamentoOperacao: Result := 'Pagamento de Parcela';
-    teApropCredIndNFeABI: Result := 'Apropriação de créditos individuais';
-    teDesfazAlienacNFeABI: Result := 'Evento de Desfazimento da Alienação';
+    teApropCredIndNFeABI: Result := ACBrStr('Apropriação de créditos individuais');
+    teDesfazAlienacNFeABI: Result := ACBrStr('Evento de Desfazimento da Alienação');
   else
     Result := '';
   end;
@@ -358,10 +359,10 @@ begin
   case TipoEvento of
     teCancelamento: Result := 'CANCELAMENTO DE DC-e';
     tePagamentoOperacao: Result := 'PAGAMENTO DE PARCELA';
-    teApropCredIndNFeABI: Result := 'APROPRIAÇÃO DE CRÉDITOS INDIVIDUAIS';
-    teDesfazAlienacNFeABI: Result := 'DESFAZIMENTO DA ALIENAÇÃO';
+    teApropCredIndNFeABI: Result := ACBrStr('APROPRIAÇÃO DE CRÉDITOS INDIVIDUAIS');
+    teDesfazAlienacNFeABI: Result := ACBrStr('DESFAZIMENTO DA ALIENAÇÃO');
   else
-    Result := 'Não Definido';
+    Result := ACBrStr('Não Definido');
   end;
 end;
 

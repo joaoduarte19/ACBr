@@ -268,6 +268,8 @@ type
     FindRIP: TIndicadorEx;
     FnRIP: string;
   public
+    constructor Create;
+
     property cCIB: string read FcCIB write FcCIB;
     property indIPTU: TIndicador read FindIPTU write FindIPTU;
     property nIptu: string read FnIptu write FnIptu;
@@ -1024,11 +1026,26 @@ begin
   Self.Add(Result);
 end;
 
+{ Tcadastro }
+
+constructor Tcadastro.Create;
+begin
+  inherited Create;
+
+  // TIndicador = (tiSim, tiNao): sem inicializar, o padrao seria tiSim
+  FindIPTU := tiNao;
+  FindIncra := tiNao;
+end;
+
 { TinfOper }
 
 constructor TinfOper.Create;
 begin
   inherited Create;
+
+  FindTorna := tiNao;
+  FindRedSocial := tiNao;
+  FindIntermedCorret := tiNao;
 
   FgTorna := TgTorna.Create;
   FgIncorpLote := TgIncorpLote.Create;

@@ -148,15 +148,29 @@ procedure TNFeABIIniReader.Ler_Identificacao(AINIRec: TMemIniFile; Ide: TIde);
 begin
   sSecao := 'ide';
   Ide.tpAmb := StrToTipoAmbiente(AINIRec.ReadString(sSecao, 'tpAmb', IntToStr(Ambiente)));
+  Ide.cUF := AINIRec.ReadInteger(sSecao, 'cUF', 0);
   Ide.modelo := AINIRec.ReadInteger(sSecao, 'Modelo', 77);
   Ide.serie := AINIRec.ReadInteger(sSecao, 'Serie', 1);
   Ide.nNF := AINIRec.ReadInteger(sSecao, 'nNF', 0);
   Ide.cNF := AINIRec.ReadInteger(sSecao, 'cNF', 0);
   Ide.dhEmi := StringToDateTime(AINIRec.ReadString(sSecao, 'dhEmi', '0'));
+  Ide.tpNF := ACBrNFeABI.Conversao.StrTotpNF(AINIRec.ReadString(sSecao, 'tpNF', '0'));
+  Ide.tpImp := ACBrNFeABI.Conversao.StrTotpImp(AINIRec.ReadString(sSecao, 'tpImp', '0'));
+  Ide.finNFe := ACBrNFeABI.Conversao.StrTofinNFe(AINIRec.ReadString(sSecao, 'finNFe', '1'));
+  Ide.procEmi := StrToprocEmi(AINIRec.ReadString(sSecao, 'procEmi', '0'));
   Ide.tpEmis := StrToTipoEmissao(AINIRec.ReadString(sSecao, 'tpEmis', IntToStr(tpEmis)));
   Ide.nSiteAutoriz := StrToSiteAutorizator(AINIRec.ReadString(sSecao, 'nSiteAutoriz', '0'));
   Ide.tpPagAnt := StrTotpPagAntABI(AINIRec.ReadString(sSecao, 'tpPagAnt', ''));
-  Ide.verProc := AINIRec.ReadString(sSecao, 'verProc', 'ACBrNFCom');
+  Ide.verProc := AINIRec.ReadString(sSecao, 'verProc', 'ACBrNFeABI');
+
+  sSecao := 'gModNat';
+  Ide.gModNat.modOper := AINIRec.ReadInteger(sSecao, 'modOper', 0);
+  Ide.gModNat.natOper := AINIRec.ReadInteger(sSecao, 'natOper', 0);
+  Ide.gModNat.detOper := AINIRec.ReadInteger(sSecao, 'detOper', 0);
+
+  sSecao := 'gCont';
+  Ide.gCont.dhCont := StringToDateTime(AINIRec.ReadString(sSecao, 'dhCont', '0'));
+  Ide.gCont.xJust := AINIRec.ReadString(sSecao, 'xJust', '');
 end;
 
 procedure TNFeABIIniReader.Ler_NFref(AINIRec: TMemIniFile;
@@ -297,6 +311,9 @@ end;
 procedure TNFeABIIniReader.Ler_Imovel(AINIRec: TMemIniFile; Imovel: Timovel);
 begin
   sSecao := 'imovel';
+  if not AINIRec.SectionExists(sSecao) then
+    Exit;
+
   Imovel.tipo := StrToTipo(AINIRec.ReadString(sSecao, 'tipo', ''));
   Imovel.espImovel := AINIRec.ReadString(sSecao, 'espImovel', '');
   Imovel.xOutrosEspecies := AINIRec.ReadString(sSecao, 'xOutrosEspecies', '');
@@ -648,6 +665,9 @@ procedure TNFeABIIniReader.Ler_ProtNFeABI(AINIRec: TMemIniFile;
   procNFeABI: TProcDFe);
 begin
   sSecao := 'procNFeABI';
+  if not AINIRec.SectionExists(sSecao) then
+    Exit;
+
   procNFeABI.tpAmb := StrToTipoAmbiente(AINIRec.ReadString(sSecao, 'tpAmb', ''));
   procNFeABI.verAplic := AINIRec.ReadString(sSecao, 'verAplic', '');
   procNFeABI.chDFe := AINIRec.ReadString(sSecao, 'chNFe', '');

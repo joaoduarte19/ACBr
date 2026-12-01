@@ -1143,6 +1143,7 @@ begin
 
     62, // NFCom
     66, // NF3-e
+    77, // NFeABI
     99: Result := StrToIntDef(Copy(VChave, 37, 7), 0); // DC-e
   else
     Result := StrToIntDef(Copy(VChave, 36, 8), 0); // Demais DF-e

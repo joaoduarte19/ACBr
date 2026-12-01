@@ -244,7 +244,7 @@ begin
     ACodigo := 0;
 
   if ACodigo = 0 then
-    ACodigo := GerarCodigoDFe(ANumero);
+    ACodigo := GerarCodigoDFe(ANumero, 7);
 
   // Se o usuario informar um código inferior ou igual a -2 a chave será gerada
   // com o código igual a zero, mas poderá não ser autorizada pela SEFAZ.
@@ -669,6 +669,8 @@ begin
   for i := 0 to autXML.Count - 1 do
   begin
     Result[i] := FDocument.CreateElement('autXML');
+    // GA01a: numero sequencial da autorizacao (atributo obrigatorio, 1-1, tam. 1-2)
+    Result[i].SetAttribute('nAutXML', IntToStr(i + 1));
     Result[i].AppendChild(AddNodeCNPJCPF('F02', 'F03', autXML[i].CNPJCPF));
   end;
 
@@ -1330,6 +1332,9 @@ begin
       NFeABI.ide.cNF, NFeABI.Ide.modelo);
 
   NFeABI.infNFeABI.ID := 'NFeABI' + FpChave;
+  // cNF (7 digitos, posicao 37 da chave) deve ser o mesmo da chave, inclusive quando
+  // foi gerado automaticamente (cNF=0); assim as geracoes seguintes mantem o mesmo valor
+  NFeABI.ide.cNF := StrToIntDef(Copy(FpChave, 37, 7), 0);
   NFeABI.ide.cDV := ExtrairDigitoChaveAcesso(NFeABI.infNFeABI.ID);
 
   FDocument.Clear();
