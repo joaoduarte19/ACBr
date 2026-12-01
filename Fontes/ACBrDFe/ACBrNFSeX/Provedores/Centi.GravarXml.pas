@@ -191,6 +191,9 @@ begin
 
   Result.AppendChild(AddNode(tcStr, '#1', 'ComplementoObra', 1, 60, 0,
     NFSe.ConstrucaoCivil.Endereco.Complemento, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'CodigoMunicipioObra', 1, 7, 1,
+    NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio, ''));
 end;
 
 function TNFSeW_Centi202.GerarInfDeclaracaoPrestacaoServico: TACBrXmlNode;
