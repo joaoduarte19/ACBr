@@ -43,6 +43,14 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 01/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10347 - O município de Sorriso/MT aderiu ao Padrão Nacional
+	Por: Baltazar
+[*] ACBR-10106 - O município de Caxias do Sul/RS aderiu ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/95525-acbr-10106-caxias-do-sulrs-ades%C3%A3o-ao-padr%C3%A3o-nacional-de-nfs-e-p-simples-nacional/
+	Por: Gabriel Bonzanini/Desenv. AT Info Sistemas
+[*] ACBR-9822 - O município de Fortaleza/CE aderiu ao Padrão Nacional
+	Por: Larissa Santos	
 -- ACBrNFSeXLerXml_ABRASFv2/ACBrNFSeXProviderABRASFv2 --
 [*] ACBR-10199 - Correção na grafia da tag para que ocorra corretamente a sua leitura,
     a grafia correta é ChaveAcessoNacional (a primeira letra de cada palavra em maiúsculo).
