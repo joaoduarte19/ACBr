@@ -164,7 +164,7 @@
 			<xsd:documentation>Número do CNPJ</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
-			<xsd:pattern value="[0-9]{14}" />
+			<xsd:pattern value="[0-9A-Z]{14}" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
@@ -173,7 +173,7 @@
 			<xsd:documentation>Número do CPF ou CNPJ</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
-			<xsd:pattern value="[0-9]{11}|[0-9]{14}" />
+			<xsd:pattern value="[0-9]{11}|[0-9A-Z]{14}" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
@@ -561,7 +561,7 @@
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
 			<xsd:minLength value="1" />
-			<xsd:maxLength value="1024" />
+			<xsd:maxLength value="2000" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
@@ -808,6 +808,33 @@
 		</xsd:restriction>
 	</xsd:simpleType>
 
+	<!-- Regime Especial de Tributacao do prestador na nota -->
+	<xsd:simpleType name="tsRegEspTrib">
+		<xsd:annotation>
+			<xsd:documentation>
+				Regime Especial de Tributação do prestador nesta nota (regEspTrib da NFS-e nacional):
+				0 - Nenhum
+				1 - Ato Cooperado (Cooperativa)
+				2 - Estimativa
+				3 - Microempresa Municipal
+				4 - Notário ou Registrador
+				5 - Profissional Autônomo
+				6 - Sociedade de Profissionais
+				9 - Outros
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:int">
+			<xsd:enumeration value="0" />
+			<xsd:enumeration value="1" />
+			<xsd:enumeration value="2" />
+			<xsd:enumeration value="3" />
+			<xsd:enumeration value="4" />
+			<xsd:enumeration value="5" />
+			<xsd:enumeration value="6" />
+			<xsd:enumeration value="9" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
 	<!-- Indicador de operação para consumo final -->
 	<xsd:simpleType name="tsIndFinal">
 		<xsd:annotation>
@@ -912,7 +939,7 @@
 	<xsd:simpleType name="tsMdPrestacaoComExt">
 		<xsd:annotation>
 			<xsd:documentation>
-				mdPrestacao (Modo de Prestação) – valores 0..4.
+				mdPrestacao (Modo de Prestação) – valores 0..5.
 				0 =
 				Desconhecido (somente no compartilhamento Município -> ADN)
 				1 =
@@ -921,11 +948,13 @@
 				3 = Movimento Temporário de
 				Pessoas Físicas
 				4 = Consumo no Exterior
+				5 = Consumo concomitante no território nacional e
+				exterior
 			</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:unsignedByte">
 			<xsd:minInclusive value="0" />
-			<xsd:maxInclusive value="4" />
+			<xsd:maxInclusive value="5" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
@@ -1041,9 +1070,9 @@
 				0 = Desconhecido (somente no compartilhamento Município
 				-> ADN)
 				1 = Não
-				2 = Vinculada - Declaração de Importação (DI)
+				2 = Vinculada - Declaração Única de Importação (DUIMP)
 				3 =
-				Vinculada - Declaração de Exportação (RE)
+				Vinculada - Declaração Única de Exportação (DU-E)
 			</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:unsignedByte">
@@ -1055,27 +1084,52 @@
 	<xsd:simpleType name="tsNDI">
 		<xsd:annotation>
 			<xsd:documentation>
-				nDI – Número da Declaração de Importação (quando
-				aplicável).
-				Tamanho mínimo 1 e máximo 12 caracteres.
+				nDI – Número da Declaração Única de Importação (DUIMP),
+				quando aplicável.
+				Exatamente 15 caracteres.
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:length value="15" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="tsNFaturaComExt">
+		<xsd:annotation>
+			<xsd:documentation>
+				nFatura – Número da fatura da operação de comércio exterior.
+				De 1 a 20 caracteres.
 			</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
 			<xsd:minLength value="1" />
-			<xsd:maxLength value="12" />
+			<xsd:maxLength value="20" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="tsNContCambioComExt">
+		<xsd:annotation>
+			<xsd:documentation>
+				nContCambio – Número do contrato de câmbio da operação de comércio exterior.
+				De 1 a 20 caracteres.
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:minLength value="1" />
+			<xsd:maxLength value="20" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
 	<xsd:simpleType name="tsNRE">
 		<xsd:annotation>
 			<xsd:documentation>
-				nRE – Número do Registro de Exportação (quando
-				aplicável).
-				Deve conter exatamente 12 caracteres.
+				nRE – Número da Declaração Única de Exportação (DU-E),
+				quando aplicável.
+				Exatamente 14 caracteres.
 			</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
-			<xsd:length value="12" />
+			<xsd:length value="14" />
 		</xsd:restriction>
 	</xsd:simpleType>
 
@@ -1428,6 +1482,7 @@
 			<xsd:element name="cidadeTomador" type="xsd:string" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ufTomador" type="xsd:string" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="servicos" type="tipos:ArrayServicos_tcLivroFiscalNotaServico" minOccurs="0" />
+			<xsd:element name="tpDocumentoFiscal" type="xsd:int" minOccurs="0" maxOccurs="1" />
 		</xsd:sequence>
 	</xsd:complexType>
 
@@ -1672,6 +1727,11 @@
 			</xsd:element>
 			<xsd:element name="vlBaseCalculo" type="tipos:tsValor" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="vlIssServico" type="tipos:tsValor" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="isTomadorNaoAssociado" type="tipos:tsSimNao" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Só para regEspTrib = 1 (Ato Cooperado): 1 - Sim informa que o tomador não é associado da cooperativa; a nota sai sem regime especial (0 - Nenhum) e o ISSQN é devido e calculado nela. 2 - Não ou ausente: ato cooperado com associado. Ignorado nos demais regimes. Para saber se o serviço é ato cooperado, confira a natureza do serviço prestado ou consulte a fiscalização do município.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:element name="dsDiscriminacaoServico" type="tipos:tsDsDiscriminacaoServico" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="beneficioMunicipal" type="tipos:tcBeneficioMunicipal" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
@@ -1835,7 +1895,11 @@
 					<xsd:documentation>NFS-e substituída por este RPS. Obrigatório quando stRps = 4 e proibido nos demais casos.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="tpTributacao" type="tipos:tsTpTributacao" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="tpTributacao" type="tipos:tsTpTributacao" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Tipo da tributação. Obrigatório na NFS-e regular (finNFSe = 0). Na NFS-e de crédito ou débito é ignorado: a nota é gravada como nota de ajuste.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:element name="tpImunidade" type="tipos:tsTpImunidade" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
 					<xsd:documentation>Tipo de imunidade. Obrigatório quando tpTributacao = 3. Nos demais casos o tipo informado é ignorado.</xsd:documentation>
@@ -1846,11 +1910,20 @@
 					<xsd:documentation>Código IBGE da cidade do local da prestação, quando diferente da cidade do prestador.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="isIssRetido" type="tipos:tsSimNao" minOccurs="1" maxOccurs="1" />
-			<xsd:element name="tomador" type="tipos:tcTomador" minOccurs="0" maxOccurs="1" />
-			<xsd:element name="listaServicos" minOccurs="1" maxOccurs="1">
+			<xsd:element name="isIssRetido" type="tipos:tsSimNao" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
-					<xsd:documentation>Serviço do RPS. No leiaute 2, cada RPS tem exatamente um serviço.</xsd:documentation>
+					<xsd:documentation>Indica se o ISSQN é retido pelo tomador. Obrigatório na NFS-e regular (finNFSe = 0). Na NFS-e de crédito ou débito é ignorado: o ISSQN nunca é retido.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="regEspTrib" type="tipos:tsRegEspTrib" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Regime Especial de Tributação do prestador nesta nota, enviado à NFS-e nacional (regEspTrib). Não é lido do cadastro: vale o que for informado aqui e a conferência é da NFS-e nacional. Sem a tag, a nota segue sem regime especial (0 - Nenhum). Se tiver dúvida sobre o seu regime, consulte a fiscalização do município.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="tomador" type="tipos:tcTomador" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="listaServicos" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Serviço do RPS. No leiaute 2, cada RPS tem exatamente um serviço. Obrigatório na NFS-e regular e nos tipos de ajuste com serviço (débito 04 e 06, crédito 01); nos demais tipos de ajuste é ignorado.</xsd:documentation>
 				</xsd:annotation>
 				<xsd:complexType>
 					<xsd:sequence>
@@ -1869,7 +1942,7 @@
 			<xsd:element name="vlDesconto" type="tipos:tsVlDesconto" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ibsCbs" type="tipos:tcIbsCbs" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
-					<xsd:documentation>Informações de IBS e CBS. Obrigatório conforme o escalonamento de vigência do IBS/CBS (veja RN_RPS).</xsd:documentation>
+					<xsd:documentation>Informações de IBS e CBS. Obrigatório quando a data de competência for igual ou posterior a 01/10/2026 (E0855; veja RN_RPS).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -1883,20 +1956,61 @@
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="finNFSe" type="tipos:tsFinNfse" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="tpNFSeDebito" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Tipo da NFS-e de débito: 01 = Transferência de créditos para Cooperativas; 02 = Anulação de Crédito por Saídas Imunes/Isentas; 03 = Débitos de notas fiscais não processadas na apuração; 04 = Multa e juros; 05 = Transferência de crédito na sucessão; 06 = Pagamento Antecipado. Obrigatório quando finNFSe = 2 e proibido nos demais casos.</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:enumeration value="01" />
+						<xsd:enumeration value="02" />
+						<xsd:enumeration value="03" />
+						<xsd:enumeration value="04" />
+						<xsd:enumeration value="05" />
+						<xsd:enumeration value="06" />
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
+			<xsd:element name="tpNFSeCredito" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Tipo da NFS-e de crédito: 01 = Multa e juros; 05 = Transferência de crédito na sucessão. Obrigatório quando finNFSe = 1 e proibido nos demais casos.</xsd:documentation>
+				</xsd:annotation>
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:string">
+						<xsd:enumeration value="01" />
+						<xsd:enumeration value="05" />
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:element>
 			<xsd:element name="indFinal" type="tipos:tsIndFinal" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="tpOper" type="tipos:tsTpOper" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="tpEnteGov" type="tipos:tsTpEnteGov" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="indDest" type="tipos:tsIndDest" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="cClassTrib" type="tipos:tsCClassTrib" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="indOp" type="tipos:tsIndOp" minOccurs="0" maxOccurs="1" />
-			<xsd:element name="imovel" type="tipos:tcImovel" minOccurs="0" maxOccurs="1">
+			<xsd:element name="imovel" type="tipos:tcImovel" minOccurs="0" maxOccurs="99">
 				<xsd:annotation>
 					<xsd:documentation>Imóvel objeto do serviço. Obrigatório quando o serviço e o indOp exigirem; não informar junto com o grupo obra do serviço.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="listaNfseReferenciada" type="tipos:tcListaNfseReferenciada" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
-					<xsd:documentation>NFS-e referenciadas por esta nota. Obrigatório quando o tpOper exigir.</xsd:documentation>
+					<xsd:documentation>NFS-e referenciadas por esta nota. Obrigatório quando o tpOper exigir e nas NFS-e de débito 03 e 04 e de crédito 01 (nas duas últimas, exatamente uma chave).</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="vIBSAjuste" type="tipos:tsValor" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Valor do IBS da NFS-e de crédito ou débito. Obrigatório nos tipos sem serviço (débito 01, 02, 03 e 05, crédito 05) e recusado nos demais tipos de ajuste; na NFS-e regular é ignorado.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="vCBSAjuste" type="tipos:tsValor" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Valor da CBS da NFS-e de crédito ou débito. Obrigatório nos tipos sem serviço (débito 01, 02, 03 e 05, crédito 05) e recusado nos demais tipos de ajuste; na NFS-e regular é ignorado.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="listaPagAntecipado" type="tipos:tcListaNfseReferenciada" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Chaves das NFS-e de débito de pagamento antecipado (tipo 06) abatidas por esta nota. Só na NFS-e regular (finNFSe = 0).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -2003,6 +2117,12 @@
 				</xsd:annotation>
 			</xsd:element>
 
+			<xsd:element name="nrCidadeIbge" type="tipos:tsNrCidadeIbge" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Código IBGE do município do evento. Informe só nos subitens 12.13 e 17.10, quando o evento ocorrer em município diferente do local da prestação. Use um código da tabela de municípios do IBGE: código que o sistema não encontrar é desconsiderado.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+
 			<xsd:choice minOccurs="1" maxOccurs="1">
 				<xsd:annotation>
 					<xsd:documentation>Grupo de escolha: IDENTIFICAÇÃO DO EVENTO. Regra: informe exatamente uma das opções: A (código da atividade do evento) ou B (endereço do evento).</xsd:documentation>
@@ -2063,6 +2183,13 @@
 				</xsd:annotation>
 			</xsd:element>
 
+			<xsd:element name="nFatura" type="tipos:tsNFaturaComExt" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Número da fatura da operação, quando houver.
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+
 			<xsd:element name="vServMoeda" type="tipos:tsValor15v2" minOccurs="1" maxOccurs="1">
 				<xsd:annotation>
 					<xsd:documentation>Valor do serviço informado na moeda indicada em
@@ -2097,16 +2224,16 @@
 
 			<xsd:element name="nDI" type="tipos:tsNDI" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
-					<xsd:documentation>Número da Declaração de Importação (DI), quando
-						aplicável.
+					<xsd:documentation>Número da Declaração Única de Importação (DUIMP),
+						quando aplicável.
 					</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 
 			<xsd:element name="nRE" type="tipos:tsNRE" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
-					<xsd:documentation>Número do Registro de Exportação (RE), quando
-						aplicável.
+					<xsd:documentation>Número da Declaração Única de Exportação (DU-E),
+						quando aplicável.
 					</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
@@ -2115,6 +2242,13 @@
 				<xsd:annotation>
 					<xsd:documentation>Indicador/flag MDIC no contexto de comércio
 						exterior (conforme tabela/enum).
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+
+			<xsd:element name="nContCambio" type="tipos:tsNContCambioComExt" minOccurs="0" maxOccurs="1">
+				<xsd:annotation>
+					<xsd:documentation>Número do contrato de câmbio da operação, quando houver.
 					</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
@@ -2206,7 +2340,7 @@
 					<xsd:documentation>Número do endereço do imóvel.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="nmBairro" type="tipos:tsNmBairro" minOccurs="1" maxOccurs="1">
+			<xsd:element name="nmBairro" type="tipos:tsNmBairro" minOccurs="0" maxOccurs="1">
 				<xsd:annotation>
 					<xsd:documentation>Bairro do endereço do imóvel.</xsd:documentation>
 				</xsd:annotation>
