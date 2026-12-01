@@ -1,0 +1,173 @@
+# Testes NFe atualizados (padrão ACBrTests)
+
+Porte da suíte DUnitX `Testes/Dunit/ACBrNFe/Testes Gerais NFe` (commit 1bdef4033,
+296 testes do `TACBrNFe`) para o padrão `ACBrTests.Util` / `ACBrTests.Runner`.
+O mesmo código compila em:
+
+- **Delphi 7** e Delphi moderno, com DUnit ou DUnitX (define `DUNITX`)
+- **FPC/Lazarus**, com FPCUnit
+
+A suíte original continua intacta. O roteiro detalhado de cada caso de teste
+continua em `Testes/Dunit/ACBrNFe/Testes Gerais NFe/ROTEIRO.md`.
+
+## Estrutura
+
+```
+Testes/FPCUnit/ACBrNFe/Testes NFe atualizados/
+  ACBrNFeAtualizadosTestCases.lpi/.lpr   projeto Lazarus
+  Base/
+    NFeXmlTesteHelpers.pas    classificação de bytes UTF-8/CP1252, log, pastas, DLLs
+    NFeSefazMock.pas          SEFAZ simulada (OnTransmit)
+    NFeTesteBase.pas          TNFeTestCase, fábrica do componente, cenários, PreencherNFe
+    NFeCoberturaTypInfo.pas   cobertura de propriedades published (todos os compiladores)
+    NFeCoberturaRTTI.pas      cobertura via RTTI estendida (somente Delphi 2010+)
+  Testes/                     uma unit por fixture da suíte original
+Testes/Dunit/ACBrNFe/Testes NFe atualizados/
+  ACBrNFeAtualizadosTestCases.dpr        projeto Delphi (usa as mesmas units)
+Testes/Recursos/NFe/TestesAtualizados/
+  cert_teste.pfx              certificado autoassinado de teste (senha 1234)
+```
+
+| Suíte original (DUnitX)              | Unit nova                       |
+|--------------------------------------|---------------------------------|
+| uTestNFe01Componente                 | NFeComponenteTests              |
+| uTestNFe02GeracaoXML                 | NFeGeracaoXMLTests              |
+| uTestNFe03ManipulacaoXML             | NFeManipulacaoXMLTests          |
+| uTestNFe04WebServices                | NFeWebServicesTests             |
+| uTestNFe05Impressao                  | NFeImpressaoTests               |
+| uTestNFe06ProtocoloMensagem          | NFeProtocoloMensagemTests       |
+| uTestNFe07CoberturaPropriedades      | NFeCoberturaPropriedadesTests   |
+| uTestNFe08FusoHorario                | NFeFusoHorarioTests             |
+| uTestConversoes                      | NFeConversoesTests              |
+| uTestXmlDocument                     | NFeXmlDocumentTests             |
+| uTestFluxoNFe                        | NFeFluxoTests                   |
+
+## Como executar
+
+**Lazarus:** abra `ACBrNFeAtualizadosTestCases.lpi`. Pacotes requeridos:
+`ACBrComum`, `ACBrDFeComum`, `ACBr_NFe`, `ACBr_NFe_DanfeFPDF`,
+`ACBr_NFe_DanfeESCPOS` e `FPCUnitTestRunner`.
+
+- Modo `Debug` (padrão): runner gráfico.
+- Modo `ConsoleRelease`: define `NOGUI` e `CI`, para linha de comando.
+
+```
+lazbuild --bm=ConsoleRelease ACBrNFeAtualizadosTestCases.lpi
+ACBrNFeAtualizadosTestCases.exe --all --format=plain
+ACBrNFeAtualizadosTestCases.exe --suite=TTestNFeGeracaoXML --format=plain
+```
+
+**Delphi:** abra `Testes/Dunit/ACBrNFe/Testes NFe atualizados/ACBrNFeAtualizadosTestCases.dpr`.
+Os fontes do ACBr precisam estar no Library Path. Os defines `NOGUI`, `CI`,
+`DUNITX` e `TESTINSIGHT` funcionam como nos demais projetos ACBrTests (veja
+`Testes/ACBrTests.Runner.pas`). O `.res` é versionado (mínimo, exigido pelo
+`{$R *.RES}` no build por linha de comando). O `.dproj` é gerado pela IDE ao
+abrir o projeto.
+
+**Pastas e DLLs:**
+
+- A raiz do ACBr vem da variável de ambiente `ACBR_DIR`. Sem ela, os testes
+  sobem a partir da pasta do executável até encontrar `Fontes\ACBrComum\ACBr.inc`.
+- O OpenSSL 3.1.3 e a LibXml2 do próprio ACBr (`DLLs\OpenSSL\3.1.3\<arq>` e
+  `DLLs\LibXml2\<arq>`) são colocados no `PATH` do processo na inicialização,
+  na arquitetura do executável (x86/x64). Nada é copiado.
+- As saídas vão para `saida\` e `rastreio_etapas.log`, ao lado do executável.
+
+## Conversão DUnitX → ACBrTests
+
+| DUnitX                                      | Aqui                                                                 |
+|---------------------------------------------|----------------------------------------------------------------------|
+| `[TestFixture]` + `[Test]` em `public`      | `class(TTestCase)` com testes em `published` + `_RegisterTest`      |
+| `[Setup]` / `[TearDown]`                    | `SetUp` / `TearDown` com `override`                                  |
+| `[TestCase('nome', 'p1,p2')]`               | um método published por caso (`Metodo_p1_p2`), chamando o método parametrizado (protected) |
+| `Assert.AreEqual/IsTrue/IsFalse/AreNotEqual`| `CheckEquals/CheckTrue/CheckFalse/CheckNotEquals`                   |
+| `Assert.WillRaiseAny(procedure ...)`        | `VerificarExcecao(MetodoSemParametros)` (`TNFeTestCase`)            |
+| `Assert.WillRaiseWithMessage(...)`          | `VerificarExcecao(Metodo, TrechoDaMensagem)`; verifica que a mensagem **contém** o trecho |
+| `[Ignore]` (impressora do Windows)          | `{$IFDEF TESTE_IMPRESSORA}`                                          |
+| `TEncoding`, `RawByteString`, `TBytes`      | bytes em `AnsiString` + conversões CP1252/UTF-8 próprias (`NFeXmlTesteHelpers`) |
+| Literais acentuados (fonte UTF-8)           | fonte em CP1252 + `ACBrStr(...)`, como no restante do ACBr          |
+
+Na DUnitX, uma instância da fixture serve todos os testes. Em DUnit e FPCUnit,
+cada método tem a própria instância. No FPC os resultados batem com os da suíte
+original, e não apareceu dependência de estado entre testes.
+
+## Diferenças por compilador
+
+**Quantidade de testes:**
+
+| Compilador            | Testes | Fora da contagem                                              |
+|-----------------------|-------:|---------------------------------------------------------------|
+| Delphi 2010+          | 295    | 1: impressora (`TESTE_IMPRESSORA`)                            |
+| Delphi 2009           | 290    | + 5: cobertura RTTI da NF-e (exige RTTI estendida)            |
+| FPC/Lazarus           | 290    | idem Delphi 2009                                              |
+| Delphi 7              | 289    | + 1: grupo 15 (texto fora do CP1252)                          |
+
+- **Cobertura de propriedades (fixture 07).** As classes de dados da NF-e
+  (`TNFe`, `TIde`...) só têm propriedades `public`, que a RTTI clássica
+  (TypInfo) não enxerga.
+  - `Configuracoes_GravarIni_LerIni` usa TypInfo em todos os compiladores e
+    só cobre propriedades `published` (65 no FPC). Na suíte original, a RTTI
+    estendida cobria também as `public`.
+  - `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` só existem no Delphi 2010+.
+  - `NFref_PorTipo` usa RTTI estendida no Delphi 2010+ e, nos demais
+    compiladores, uma lista explícita dos campos de `TNFrefCollectionItem`
+    (atualize `ListarNFref` se a classe ganhar campos).
+  - Correção em relação à suíte original: o filtro RTTI do `NFref_PorTipo`
+    também ignorava o caminho pai `NFe.Ide`. A varredura não chegava ao NFref,
+    a lista esperada saía vazia e o teste passava sem comparar nada. Agora o
+    filtro deixa `NFe.Ide` passar, e o teste falha se a lista vier vazia.
+- **FPC (`USE_UTF8`):** a string nativa já é UTF-8, então algumas limitações do
+  Delphi não existem e o resultado esperado muda:
+  - `NativeStringToUTF8` aplicado duas vezes não gera dupla codificação.
+  - `ConverteXMLtoUTF8` com UTF-8 sem declaração não corrompe o texto.
+  - `ConverteXMLtoNativeString` mantém a declaração XML
+    (`{$IfNDef FPC}` em `ACBrUtil.XMLHTML`).
+  - O anti-padrão "memo Unicode" (E7) não duplica a codificação.
+  - O grupo 15 (texto fora do CP1252) é preservado no XML.
+- **Delphi 7:** o grupo 15 não é compilado, porque a string nativa é CP1252.
+
+## Falhas esperadas
+
+**Defeitos do ACBr já documentados no ROTEIRO.md (§6).** Falham até a correção:
+`GravarStream_Evento`, `Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`,
+`DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120/150`, os 4 testes de
+fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`)
+e `M10`/`M11` (INI perde `Retirada.xNome`).
+
+**Cobertura RTTI dos dados da NF-e (somente Delphi 2010+).** Os 5 testes
+`NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` falham pelas propriedades perdidas que
+o ROTEIRO.md §6 já lista.
+
+**Defeitos do ACBr no NFref.** Ficaram visíveis depois da correção do falso
+positivo e não dependem do compilador:
+
+- `NFref_PorTipo_*_RefNFP`: `ACBrNFe.XmlReader` lê `RefNFP.modelo` (string)
+  como inteiro, e `'04'` vira `'4'`.
+- `NFref_PorTipo_INI_RefECF`: `ACBrNFe.IniWriter` grava `modelo`, mas o
+  `IniReader` lê `mod`/`ModECF`.
+
+**Achado só no FPC:** `F03_ArquivoISO88591`. `ConverteXMLtoNativeString` não
+converte XML ISO-8859-1 no FPC, e o libxml2 recebe bytes CP1252 ("Input is not
+proper UTF-8").
+
+**Dados ausentes (também na suíte original).** `nfeProc_correto.xml` e
+`nfeProc_corrompido.xml` nunca foram versionados. Sem eles falham os 21 testes
+de `NFeFluxoTests`, `F07_XMLsAnexados_CorretoECorrompido` e
+`NFe_ImprimirPDF_XMLAnexadoCorreto`. Para rodá-los, coloque os arquivos em
+`Testes/Recursos/NFe/TestesAtualizados/`.
+
+## Validação
+
+| Compilador                          | Testes | Falhas | Erros |
+|-------------------------------------|-------:|-------:|------:|
+| Lazarus 4.4 e 4.6 (FPC 3.2.2, i386) | 290    | 13     | 25    |
+| Delphi 12 Athens (DUnit, Win32)     | 295    | 18     | 23    |
+| Delphi 10.3 Rio (DUnit, Win32)      | 295    | 18     | 23    |
+
+Todas as falhas e erros são os listados acima. A lista é idêntica entre os dois
+Lazarus e entre os dois Delphi. O Delphi 7 e o modo `DUNITX` ainda não foram
+compilados.
+
+Para compilar o `.dpr` por linha de comando, os caminhos de unit precisam
+incluir as pastas de `Fontes` usadas pela NF-e (ACBrDFe, ACBrNFe, DANFE,
+OpenSSL, LibXml2, PosPrinter...).
