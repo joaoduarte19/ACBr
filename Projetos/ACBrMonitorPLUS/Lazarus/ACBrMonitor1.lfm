@@ -29120,11 +29120,11 @@ object FrmACBrMonitor: TFrmACBrMonitor
                   ClientWidth = 1105
                   object GroupBox9: TGroupBox
                     Left = 296
-                    Height = 170
+                    Height = 222
                     Top = 48
                     Width = 331
                     Caption = 'Regras Gerar XML NFe'
-                    ClientHeight = 148
+                    ClientHeight = 200
                     ClientWidth = 327
                     Font.CharSet = ANSI_CHARSET
                     Font.Color = clBlack
@@ -29202,6 +29202,38 @@ object FrmACBrMonitor: TFrmACBrMonitor
                       ParentFont = False
                       TabOrder = 1
                       Text = 'fgtNunca'
+                    end
+                    object Label297: TLabel
+                      Left = 13
+                      Height = 15
+                      Top = 108
+                      Width = 238
+                      Caption = 'Gerar gIBSCBS e gTribSN (Simples Nacional):'
+                      Font.CharSet = ANSI_CHARSET
+                      Font.Color = clBlack
+                      Font.Height = -12
+                      Font.Name = 'Segoe UI Light'
+                      Font.Pitch = fpVariable
+                      Font.Quality = fqDraft
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object cbGerargIBSCBSEgTribSN: TComboBox
+                      Left = 13
+                      Height = 23
+                      Top = 127
+                      Width = 191
+                      Font.Height = -12
+                      ItemHeight = 15
+                      ItemIndex = 2
+                      Items.Strings = (
+                        'fggNunca'
+                        'fggSempre'
+                        'fggPelasRegrasNT'
+                      )
+                      ParentFont = False
+                      TabOrder = 2
+                      Text = 'fggPelasRegrasNT'
                     end
                   end
                   object cbModoEmissao: TCheckBox

@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+02/12/2026
+-- ACBrMonitorConsts, ACBrMonitorConfig, ACBrMonitor1 --
+[+] ACBR-10362 - Disponibilizada a configuração "GerargIBSCBSEgTribSN" (Regras Gerais > Regras Gerar XML NFe / [WebService] GerargIBSCBSEgTribSN: 0=fggNunca, 1=fggSempre, 2=fggPelasRegrasNT) para NFe/NFCe. Padrão 2 (fggPelasRegrasNT).
+   Por: Daniel de Morais InfoCotidiano
+   Veja: https://www.projetoacbr.com.br/forum/topic/96283-tgs-do-simples-nacional/
+
 01/12/2026
 --- Diversos ---
 [+] ACBR-10248 - Implementação da NFeABI no Monitor (NFeABI - Nota Fiscal Eletrônica de Alienação de Bens Imóveis).

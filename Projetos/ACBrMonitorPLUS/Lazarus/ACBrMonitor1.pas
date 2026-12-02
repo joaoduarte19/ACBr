@@ -357,6 +357,7 @@ type
     cbOperacaoBoleto: TComboBox;
     cbSSLTypeEmail: TComboBox;
     cbTagRejeicao938: TComboBox;
+    cbGerargIBSCBSEgTribSN: TComboBox;
     cbTipoContribuinte: TComboBox;
     cbTipoEmpregador: TComboBox;
     cbTipoResposta: TComboBox;
@@ -953,6 +954,7 @@ type
     Label294: TLabel;
     Label295: TLabel;
     Label296: TLabel;
+    Label297: TLabel;
     lblCNPJEmitenteCIOT: TLabel;
     lblHashIntegradorCIOT: TLabel;
     lblIntegradoraCIOT: TLabel;
@@ -2308,6 +2310,7 @@ var
   IFormaEmissaoNFe, IFormaEmissaoCTe, IFormaEmissaoGNRe,
   IFormaEmissaoMDFe, IFormaEmissaoBPe: TACBrTipoEmissao;
   IForcarTagICMSSubs: TForcarGeracaoTag;
+  IGerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN;
   IpcnImprimeDescAcrescItem: TpcnImprimeDescAcrescItem;
   IACBrLibRespostaTipo: TACBrLibRespostaTipo;
   IInformacoesDePagamento : TpcnInformacoesDePagamento;
@@ -2875,6 +2878,11 @@ begin
   for IForcarTagICMSSubs := Low(TForcarGeracaoTag) to High(TForcarGeracaoTag) do
     cbTagRejeicao938.Items.Add(GetEnumName(TypeInfo(TForcarGeracaoTag), integer(IForcarTagICMSSubs)));
   cbTagRejeicao938.ItemIndex := 0;
+
+  cbGerargIBSCBSEgTribSN.Items.Clear;
+  for IGerargIBSCBSEgTribSN := Low(TGerargIBSCBSEgTribSN) to High(TGerargIBSCBSEgTribSN) do
+    cbGerargIBSCBSEgTribSN.Items.Add(GetEnumName(TypeInfo(TGerargIBSCBSEgTribSN), integer(IGerargIBSCBSEgTribSN)));
+  cbGerargIBSCBSEgTribSN.ItemIndex := 2;
 
   rgImprimeDescAcrescItemNFe.Items.Clear;
   for IpcnImprimeDescAcrescItem := Low(TpcnImprimeDescAcrescItem) to High(TpcnImprimeDescAcrescItem) do
@@ -6244,6 +6252,7 @@ begin
       cbVersaoWSQRCode.ItemIndex       := cbVersaoWSQRCode.Items.IndexOf(VersaoQRCode);
       ckCamposFatObrigatorio.Checked   := CamposFatObrig;
       cbTagRejeicao938.ItemIndex       := TagRejeicao938;
+      cbGerargIBSCBSEgTribSN.ItemIndex := GerargIBSCBSEgTribSN;
 
     end;
 
@@ -7668,6 +7677,7 @@ begin
         FormaEmissaoGNRe         := cbFormaEmissaoGNRe.ItemIndex;
         CamposFatObrig           := ckCamposFatObrigatorio.Checked;
         TagRejeicao938           := cbTagRejeicao938.ItemIndex;
+        GerargIBSCBSEgTribSN     := cbGerargIBSCBSEgTribSN.ItemIndex;
       end;
 
       with ESocial do
@@ -12567,6 +12577,7 @@ begin
     //TConfiguracoesNFe(Configuracoes).Arquivos.PathArquivoMunicipios := PathMunIBGE;
     TConfiguracoesNFe(Configuracoes).Geral.CamposFatObrigatorios    := ckCamposFatObrigatorio.Checked;
     TConfiguracoesNFe(Configuracoes).Geral.ForcarGerarTagRejeicao938 := TForcarGeracaoTag(cbTagRejeicao938.ItemIndex);
+    TConfiguracoesNFe(Configuracoes).Geral.GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(cbGerargIBSCBSEgTribSN.ItemIndex);
 
     PathSchemaDFe := edtPathSchemasDFe.Text + PathDelim + 'NFe';
     if DirectoryExists(PathSchemaDFe) then

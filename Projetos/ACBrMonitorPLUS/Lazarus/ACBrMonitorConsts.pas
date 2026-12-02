@@ -1044,6 +1044,7 @@ const
   CKeyTimeZoneStr =                  'TimeZoneStr';
   CKeyCamposFatObrig =               'CamposFatObrig';
   CKeyTagRejeicao938 =               'ForcarGerarTagRejeicao938';
+  CKeyGerargIBSCBSEgTribSN =         'GerargIBSCBSEgTribSN';
   CKeyTagQRCodeCTe =                 'TagQRCodeCTe';
 
   CKeyIdEmpregador =                 'IdEmpregador';

@@ -304,6 +304,7 @@ type
     TimeZoneMode      : Integer;
     TimeZoneStr       : String;
     TagRejeicao938    : Integer;
+    GerargIBSCBSEgTribSN : Integer;
     Proxy             : TProxy;
     NFCe              : TNFCeWebService;
     NFe               : TNFe;
@@ -1213,6 +1214,7 @@ begin
       Ini.WriteString( CSecWebService, CKeyTimeZoneStr, TimeZoneStr );
       Ini.WriteBool( CSecWebService, CKeyCamposFatObrig, CamposFatObrig );
       Ini.WriteInteger( CSecWebService, CKeyTagRejeicao938, TagRejeicao938 );
+      Ini.WriteInteger( CSecWebService, CKeyGerargIBSCBSEgTribSN, GerargIBSCBSEgTribSN );
     end;
 
     with DFe.RespTecnico do
@@ -2077,6 +2079,7 @@ begin
       TimeZoneStr               := Ini.ReadString( CSecWebService, CKeyTimeZoneStr, TimeZoneStr);
       CamposFatObrig            := Ini.ReadBool( CSecWebService, CKeyCamposFatObrig, True);
       TagRejeicao938            := Ini.ReadInteger( CSecWebService, CKeyTagRejeicao938, TagRejeicao938 );
+      GerargIBSCBSEgTribSN      := Ini.ReadInteger( CSecWebService, CKeyGerargIBSCBSEgTribSN, GerargIBSCBSEgTribSN );
     end;
 
     with DFe.WebService.Proxy do
@@ -2918,6 +2921,7 @@ begin
     TimeZoneStr               := '';
     CamposFatObrig            := True;
     TagRejeicao938            := 0;
+    GerargIBSCBSEgTribSN      := 2;  // fggPelasRegrasNT
   end;
 
   with DFe.WebService.Proxy do
