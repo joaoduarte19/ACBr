@@ -574,6 +574,15 @@ const
     '04', '05', '06', '07', '08');
 
 type
+  TtpNFCredito = (tcNenhum, tcMultaJuros, tcApropriacaoCreditoPresumido, tcRetorno,
+                  tcReducaoValores, tcTransferenciaCreditoSucessao,
+                  tcRetornoRecusaParcial);
+
+const
+  TtpNFCreditoArrayStrings: array[TtpNFCredito] of string = ('', '01', '02', '03',
+    '04', '05', '06');
+
+type
   TtpEnteGov = (tcgNenhum, tcgUniao, tcgEstados, tcgDistritoFederal,
                 tcgMunicipios, tcgConsorcioPublico, tcgComiteGestorIBS);
 
@@ -830,6 +839,9 @@ function CodigoMPToDescricao(const t: TCodigoMP): string;
 // Reforma Tributária
 function tpNFDebitoToStr(const t: TtpNFDebito): string;
 function StrTotpNFDebito(const s: string): TtpNFDebito;
+
+function tpNFCreditoToStr(const t: TtpNFCredito): string;
+function StrTotpNFCredito(const s: string): TtpNFCredito;
 
 function tpEnteGovToStr(const t: TtpEnteGov): string;
 function TryStrTotpEnteGov(const s: string; out Value: TtpEnteGov): Boolean;
@@ -1889,6 +1901,26 @@ begin
     end;
   end;
   raise EACBrException.CreateFmt('Valor string inválido para TtpNFDebito: %s', [s]);
+end;
+
+function tpNFCreditoToStr(const t: TtpNFCredito): string;
+begin
+  Result := TtpNFCreditoArrayStrings[t];
+end;
+
+function StrTotpNFCredito(const s: string): TtpNFCredito;
+var
+  idx: TtpNFCredito;
+begin
+  for idx:= Low(TtpNFCreditoArrayStrings) to High(TtpNFCreditoArrayStrings) do
+  begin
+    if(TtpNFCreditoArrayStrings[idx] = s)then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TtpNFCredito: %s', [s]);
 end;
 
 function tpEnteGovToStr(const t: TtpEnteGov): string;

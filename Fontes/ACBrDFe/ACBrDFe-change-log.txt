@@ -40,6 +40,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 
+02/12/2026
+-- ACBrDFe.Conversao --
+[+] Os tipos: TtpNFCredito e TtpNFCreditoArrayStrings e as funções: tpNFCreditoToStr e
+    StrTotpNFCredito foram movidas pois na NFSe também vai utilizar os tipos de Crédito e
+    Débito, assim tudo fica definido em uma única unit.
+  Por: Italo Giurizzato Junior
+
 01/12/2026
 -- ACBrDFe.Conversao --
 [+] Criado o Tipo TGerargIBSCBSEgTribSN que será usado no controle da geração dos grupos:
