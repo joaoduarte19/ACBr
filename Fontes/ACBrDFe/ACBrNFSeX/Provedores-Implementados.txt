@@ -3,7 +3,7 @@ Layout   Provedor             Quantidade de cidades
 PN       ABase                 38 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 Actcon                 8 cidades
 ABRASFv2 Adm                   11 cidades
-Próprio  Agili                 23 cidades - Pronto para a RTC (Permite uma lista de itens)
+Próprio  Agili                 22 cidades - Pronto para a RTC (Permite uma lista de itens)
 Próprio  Aspec                 28 cidades                     (Permite uma lista de itens)
 Próprio  AssessorPublico        4 cidades                     (Permite uma lista de itens)
 Próprio  Bauhaus                8 cidades                     (Permite uma lista de itens)
@@ -42,12 +42,11 @@ ABRASFv2 Giss (GissOnline)     31 cidades - Pronto para a RTC
 ABRASFv2 GovDigital            23 cidades - Pronto para a RTC
 ABRASFv1 Horus                  2 cidades
 ABRASFv2 iiBrasil               1 cidade 
-PN       infisc                 9 cidades - Pronto para a RTC (Padrão Nacional)
+PN       infisc                 8 cidades - Pronto para a RTC (Padrão Nacional)
 Próprio  IPM                  143 cidades - Pronto para a RTC (Permite uma lista de itens - Layout Próprio)
 Próprio  ISSBarueri             1 cidade  - Pronto para a RTC (Permite uma lista de itens)
 ABRASFv2 ISSCamacari            1 cidade
 PN       ISSDigital (Quasar)    3 cidades - Pronto para a RTC (Padrão Nacional)
-ABRASFv1 ISSFortaleza           1 cidade  - Pronto para a RTC
 ABRASFv1 ISSIntel              15 cidades
 ABRASFv2 ISSLegal               9 cidades
 Próprio  ISSMap                 9 cidades                     (Permite uma lista de itens na leitura????)
@@ -61,7 +60,7 @@ PN       ModernizacaoPublica    6 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 NEAInformatica         2 cidades
 ABRASFv2 NFOnline               2 cidade  - Pronto para a RTC
 ABRASFv1 NFSeBrasil (Memory)   23 cidades  
-         PadraoNacional      2452 cidades - Pronto para a RTC
+         PadraoNacional      2456 cidades - Pronto para a RTC
 Próprio  Prescon                1 cidade
 Próprio  PriMax                 5 cidades - Pronto para a RTC
 ABRASFv2 Prodata                7 cidades
@@ -84,7 +83,7 @@ PN       SpeedGov              36 cidades - Pronto para a RTC
 ABRASFv2 SSInformatica          1 cidade
 ABRASFv2 Sudoeste               7 cidades
 ABRASFv2 SysISS                 5 cidades
-ABRASFv2 Tecnos                33 cidades - Pronto para a RTC
+ABRASFv2 Tecnos                32 cidades - Pronto para a RTC
 ABRASFv2 Tinus                 39 cidades - Pronto para a RTC
 PN       Tiplan                 7 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 Tributus              72 cidades
@@ -93,9 +92,9 @@ Próprio  WebFisco               2 cidades - Pronto para a RTC (Permite uma list
 ABRASFv2 WebISS                80 cidades - Pronto para a RTC
 Próprio  XTRTecnologia          6 cidades                     (Permite uma lista de itens)
 
-Total de provedores ativos: 92 
-Total de provedores inativos: 50
-Total de cidades cujos prestadores estão gerando o XML no Padrão Nacional: 3540 (63,54%)
+Total de provedores ativos: 91 
+Total de provedores inativos: 51
+Total de cidades cujos prestadores estão gerando o XML no Padrão Nacional: 3543 (63,54%)
 
 Provedor            Quantidade de cidades
 --------            ---------------------
@@ -118,6 +117,7 @@ ISSCampinas         zero cidades
 ISSCuritiba         zero cidades
 ISSDSF              zero cidades
 ISSe                zero cidades
+ISSFortaleza        zero cidades
 ISSGoiania          zero cidades
 ISSJoinville        zero cidades
 ISSLencois          zero cidades

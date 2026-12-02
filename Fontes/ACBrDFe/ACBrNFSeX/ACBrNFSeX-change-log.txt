@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+02/12/2026
+-- ACBrNFSeXServicos --
+[*] Cidades que aderiram o Emissor Nacional.
+  Por: Italo Giurizzato Junior
+
 01/12/2026
 -- ACBrNFSeXServicos --
 [*] ACBR-10347 - O município de Sorriso/MT aderiu ao Padrão Nacional
