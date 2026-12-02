@@ -66,7 +66,7 @@ type
     property ModeloDF: TModeloCTe read FModeloDF write SetModeloDF default moCTe;
     property ModeloDFCodigo: integer read FModeloDFCodigo;
     property VersaoDF: TVersaoCTe read FVersaoDF write SetVersaoDF default ve400;
-    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggPelasRegrasNT;
   end;
 
   { TArquivosConfCTe }
@@ -186,7 +186,7 @@ begin
   FModeloDF := moCTe;
   FModeloDFCodigo := StrToInt(ModeloCTeToStr(FModeloDF));
   FVersaoDF := ve400;
-  FGerargIBSCBSEgTribSN := fggSempre;
+  FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 end;
 
 procedure TGeralConfCTe.GravarIni(const AIni: TCustomIniFile);

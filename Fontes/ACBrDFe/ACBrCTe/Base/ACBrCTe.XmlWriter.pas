@@ -297,7 +297,7 @@ begin
   Opcoes.GerarTagAssinatura := TACBrTagAssinatura(taSomenteSeAssinada);
   Opcoes.ValidarInscricoes := False;
   Opcoes.ValidarListaServicos := False;
-  Opcoes.FGerargIBSCBSEgTribSN := fggSempre;
+  Opcoes.FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 
   FCTe := AOwner;
 end;
