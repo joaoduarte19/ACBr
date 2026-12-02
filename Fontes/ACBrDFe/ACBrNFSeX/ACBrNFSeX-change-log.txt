@@ -44,6 +44,8 @@ Símbolo : Significado
 
 02/12/2026
 -- ACBrNFSeXServicos --
+[*] Correção da URL de homologação das cidades: Mateus Leme/MG e Pará de Minas/MG.
+  Por: Italo Giurizzato Junior
 [*] Cidades que aderiram o Emissor Nacional.
   Por: Italo Giurizzato Junior
 
