@@ -410,15 +410,6 @@ const
 
 // Reforma Tributária
 type
-  TtpNFCredito = (tcNenhum, tcMultaJuros, tcApropriacaoCreditoPresumido, tcRetorno,
-                  tcReducaoValores, tcTransferenciaCreditoSucessao,
-                  tcRetornoRecusaParcial);
-
-const
-  TtpNFCreditoArrayStrings: array[TtpNFCredito] of string = ('', '01', '02', '03',
-    '04', '05', '06');
-
-type
   TcAtivSN = (caNenhum, caRevendaMercadorias, caOperacoesSemIncidenciaICMS,
               caVendaMercadorias, caOperacoesIndustrializacaoZFM,
               caOperacoesNaoTributaveis);
@@ -509,9 +500,6 @@ function TtpGuiaToStr(const t: TtpGuia): string;
 function StrToTtpGuia(const s: string): TtpGuia;
 
 // Reforma Tributária
-function tpNFCreditoToStr(const t: TtpNFCredito): string;
-function StrTotpNFCredito(const s: string): TtpNFCredito;
-
 function cAtivSNToStr(const t: TcAtivSN): string;
 function StrTocAtivSN(const s: string): TcAtivSN;
 
@@ -1651,26 +1639,6 @@ begin
 end;
 
 // Reforma Tributária
-function tpNFCreditoToStr(const t: TtpNFCredito): string;
-begin
-  Result := TtpNFCreditoArrayStrings[t];
-end;
-
-function StrTotpNFCredito(const s: string): TtpNFCredito;
-var
-  idx: TtpNFCredito;
-begin
-  for idx:= Low(TtpNFCreditoArrayStrings) to High(TtpNFCreditoArrayStrings) do
-  begin
-    if(TtpNFCreditoArrayStrings[idx] = s)then
-    begin
-      Result := idx;
-      exit;
-    end;
-  end;
-  raise EACBrException.CreateFmt('Valor string inválido para TtpNFCredito: %s', [s]);
-end;
-
 function cAtivSNToStr(const t: TcAtivSN): string;
 begin
   Result := cAtivSNArrayStrings[t];

@@ -45,6 +45,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 02/12/2026
+-- ACBrNFe.Conversao/pcnConversaoNFe --
+[*] Removido os tipos: TtpNFCredito e TtpNFCreditoArrayStrings e as funções: tpNFCreditoToStr e
+    StrTotpNFCredito, por ter sido movidas para na unit ACBrDFe.Conversao
+  Por: Italo Giurizzato Junior
 -- ACBrNFeConfiguracoes/ACBrNFe.XmlWriter --
 [*] Alterado o valor padrão da propriedade GerargIBSCBSEgTribSN de fggSempre para
     fggPelasRegrasNT.
