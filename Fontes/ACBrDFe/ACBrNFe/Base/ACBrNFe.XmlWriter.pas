@@ -226,7 +226,7 @@ begin
   Opcoes.CamposFatObrigatorios := True;
   Opcoes.FForcarGerarTagRejeicao938 := fgtNunca;
   Opcoes.FForcarGerarTagRejeicao906 := fgtNunca;
-  Opcoes.FGerargIBSCBSEgTribSN := fggSempre;
+  Opcoes.FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 
   FNFe := AOwner;
 end;

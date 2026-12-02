@@ -84,7 +84,7 @@ type
       read FCamposFatObrigatorios write FCamposFatObrigatorios default True;
     property ForcarGerarTagRejeicao938: TForcarGeracaoTag read FForcarGerarTagRejeicao938 write FForcarGerarTagRejeicao938 default fgtNunca;
     property ForcarGerarTagRejeicao906: TForcarGeracaoTag read FForcarGerarTagRejeicao906 write FForcarGerarTagRejeicao906 default fgtNunca;
-    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggPelasRegrasNT;
   end;
 
   { TArquivosConfNFe }
@@ -208,7 +208,7 @@ begin
   FCamposFatObrigatorios     := True;
   FForcarGerarTagRejeicao938 := fgtNunca;
   FForcarGerarTagRejeicao906 := fgtNunca;
-  FGerargIBSCBSEgTribSN := fggSempre;
+  FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 end;
 
 procedure TGeralConfNFe.Assign(DeGeralConfNFe: TGeralConfNFe);
