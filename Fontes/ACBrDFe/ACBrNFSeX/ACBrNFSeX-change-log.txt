@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 02/12/2026
+-- ACBrNFSeXClass/Equiplano.GravarXml --
+[*] ACBR-10334 - Alterações visando adequar a NT 009 e ao RPS 2.1
+  Por: Italo Giurizzato Junior
 -- ACBrNFSeXServicos --
 [*] Correção da URL de homologação das cidades: Mateus Leme/MG e Pará de Minas/MG.
   Por: Italo Giurizzato Junior

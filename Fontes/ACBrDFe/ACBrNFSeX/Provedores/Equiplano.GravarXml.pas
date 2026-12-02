@@ -56,6 +56,16 @@ type
     function GerarDeducao: TACBrXmlNode;
     function GerarRetencoes: TACBrXmlNode;
     function GerarIBSCBS: TACBrXmlNode;
+    function GerarBeneficioMunicipal: TACBrXmlNode;
+    function GerarObra: TACBrXmlNode;
+    function GerarEnderecoObra: TACBrXmlNode;
+    function GerarEvento: TACBrXmlNode;
+    function GerarEnderecoEvento: TACBrXmlNode;
+    function GerarComercioExterior: TACBrXmlNode;
+    function GerarImovel(Imovel: TDadosimovel): TACBrXmlNode;
+    function GerarEnderecoNacionalImovel(ender: TenderImovel): TACBrXmlNode;
+
+
   public
     function GerarXml: Boolean; override;
 
@@ -105,9 +115,11 @@ begin
 
   NFSeNode.AppendChild(AddNode(tcStr, '#1', 'stRps', 1, 1, 1, '1', ''));
 
+  // Falta implementar substituicao
   NFSeNode.AppendChild(AddNode(tcStr, '#1', 'tpTributacao', 1, 1, 1,
                              NaturezaOperacaoToStr(NFSe.NaturezaOperacao), ''));
 
+  // Falta implementar tpImunidade
   NFSeNode.AppendChild(AddNode(tcStr, '#1', 'nrCidadeIbgeServico', 0, 7, 0,
                                              NFSe.Servico.CodigoMunicipio, ''));
 
@@ -255,6 +267,14 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'finNFSe', 1, 1, 1,
                                         finNFSeToStr(NFSe.IBSCBS.finNFSe), ''));
 
+    if NFSe.IBSCBS.finNFSe = fnfsDebito then
+      Result.AppendChild(AddNode(tcStr, '#1', 'tpNFSeDebito', 02, 02, 0,
+                                         tpNFDebitoToStr(NFSe.tpNFDebito), ''));
+
+    if NFSe.IBSCBS.finNFSe = fnfsCredito then
+      Result.AppendChild(AddNode(tcStr, '#1', 'tpNFSeCredito', 02, 02, 0,
+                                       tpNFCreditoToStr(NFSe.tpNFCredito), ''));
+
   Result.AppendChild(AddNode(tcStr, '#1', 'indFinal', 1, 1, 1,
                                       indFinalToStr(NFSe.IBSCBS.indFinal), ''));
 
@@ -272,6 +292,18 @@ begin
 
   Result.AppendChild(AddNode(tcStr, '#1', 'indOp', 6, 6, 1,
                                                        NFSe.IBSCBS.cIndOp, ''));
+
+  if ((NFSe.IBSCBS.imovel.cCIB <> '') or (NFSe.IBSCBS.imovel.ender.xLgr <> '')) then
+    Result.AppendChild(GerarImovel(NFSe.IBSCBS.imovel));
+
+//    Falta: listaNfseReferenciada
+  Result.AppendChild(AddNode(tcDe2, '#1', 'vIBSAjuste', 6, 6, 1,
+                              NFSe.IBSCBS.valores.trib.gIBSCBSAjuste.vIBS, ''));
+
+  Result.AppendChild(AddNode(tcDe2, '#1', 'vCBSAjuste', 6, 6, 1,
+                              NFSe.IBSCBS.valores.trib.gIBSCBSAjuste.vCBS, ''));
+
+//    Falta: listaPagAntecipado
 end;
 
 function TNFSeW_Equiplano.GerarServico(Indice, Item,
@@ -340,6 +372,11 @@ begin
     StringReplace(NFSe.Servico.Discriminacao, Opcoes.QuebraLinha,
                           FpAOwner.ConfigGeral.QuebradeLinha, [rfReplaceAll])));
   end;
+
+  Result.AppendChild(GerarBeneficioMunicipal);
+  Result.AppendChild(GerarObra);
+  Result.AppendChild(GerarEvento);
+  Result.AppendChild(GerarComercioExterior);
 end;
 
 function TNFSeW_Equiplano.GerarDeducao: TACBrXmlNode;
@@ -388,20 +425,263 @@ begin
     Result.AppendChild(AddNode(tcStr, '#1', 'nmBairro', 1, 50, 1,
                                              NFSe.Tomador.Endereco.Bairro, ''));
 
-    Result.AppendChild(AddNode(tcStr, '#1', 'nrCidadeIbge', 0, 7, 1,
+    if NFSe.Tomador.Endereco.CodigoMunicipio <> '' then
+    begin
+      Result.AppendChild(AddNode(tcStr, '#1', 'nrCidadeIbge', 0, 7, 1,
                                     NFSe.Tomador.Endereco.CodigoMunicipio, ''));
 
-    Result.AppendChild(AddNode(tcStr, '#1', 'nmUf', 1, 2, 1,
+      Result.AppendChild(AddNode(tcStr, '#1', 'nmUf', 1, 2, 1,
                                                  NFSe.Tomador.Endereco.UF, ''));
 
-//    Result.AppendChild(AddNode(tcStr, '#1', 'nmPais', 0, 40, 1,
-//                                              NFSe.Tomador.Endereco.xPais, ''));
-
-    Result.AppendChild(AddNode(tcStr, '#1', 'nrCep', 0, 15, 1,
+      Result.AppendChild(AddNode(tcStr, '#1', 'nrCep', 0, 15, 1,
                                     OnlyNumber(NFSe.Tomador.Endereco.CEP), ''));
+    end
+    else
+    begin
+      Result.AppendChild(AddNode(tcStr, '#1', 'cdPais', 2, 2, 1,
+                 CodIBGEPaisToSiglaISO2(NFSe.Tomador.Endereco.CodigoPais), ''));
+
+      Result.AppendChild(AddNode(tcStr, '#1', 'cdEndPost', 1, 11, 1,
+                                                NFSe.Tomador.Endereco.CEP, ''));
+
+      Result.AppendChild(AddNode(tcStr, '#1', 'nmCidadeExt', 1, 60, 1,
+                                         NFSe.Tomador.Endereco.xMunicipio, ''));
+
+      Result.AppendChild(AddNode(tcStr, '#1', 'nmEstProvRegExt', 1, 60, 1,
+                                                 NFSe.Tomador.Endereco.UF, ''));
+    end;
 
     Result.AppendChild(AddNode(tcStr, '#1', 'nrTelefone', 1, 20, 0,
                                             NFSe.Tomador.Contato.Telefone, ''));
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarBeneficioMunicipal: TACBrXmlNode;
+begin
+  Result := nil;
+
+  if NFSe.Servico.Valores.tribMun.nBM <> '' then
+  begin
+    Result := CreateElement('beneficioMunicipal');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'cdBeneficio', 14, 14, 1,
+                                         NFSe.Servico.Valores.tribMun.nBM, ''));
+
+    Result.AppendChild(AddNode(tcDe2, '#1', 'vlInformado', 1, 15, 1,
+                                    NFSe.Servico.Valores.tribMun.vRedBCBM, ''));
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarObra: TACBrXmlNode;
+begin
+  Result := nil;
+
+  if NFSe.Servico.Valores.tribMun.nBM <> '' then
+  begin
+  Result := CreateElement('obra');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'inscImobFisc', 1, 30, 0,
+                                        NFSe.ConstrucaoCivil.inscImobFisc, ''));
+
+    if NFSe.ConstrucaoCivil.CodigoObra <> '' then
+      Result.AppendChild(AddNode(tcStr, '#1', 'codObra', 1, 30, 1,
+                                           NFSe.ConstrucaoCivil.CodigoObra, ''))
+
+    else if NFSe.ConstrucaoCivil.Cib > 0 then
+      Result.AppendChild(AddNode(tcStr, '#1', 'cdCib', 1, 8, 1,
+                                       Poem_Zeros(NFSe.ConstrucaoCivil.Cib, 8)))
+    else
+      Result.AppendChild(GerarEnderecoObra);
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarEnderecoObra: TACBrXmlNode;
+begin
+  Result := CreateElement('endereco');
+
+  if (NFSe.ConstrucaoCivil.Endereco.CodigoPais = 0) or
+     (NFSe.ConstrucaoCivil.Endereco.CodigoPais = 1058) then
+    Result.AppendChild(AddNode(tcStr, '#1', 'cep', 8, 8, 1,
+                                         NFSe.ConstrucaoCivil.Endereco.CEP, ''))
+  else
+  begin
+    Result.AppendChild(AddNode(tcStr, '#1', 'cdEndPost', 1, 11, 1,
+                                        NFSe.ConstrucaoCivil.Endereco.CEP, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmCidadeExt', 1, 60, 1,
+                                 NFSe.ConstrucaoCivil.Endereco.xMunicipio, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmEstProvRegExt', 1, 60, 1,
+                                         NFSe.ConstrucaoCivil.Endereco.UF, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'cdPais', 2, 2, 1,
+         CodIBGEPaisToSiglaISO2(NFSe.ConstrucaoCivil.Endereco.CodigoPais), ''));
+  end;
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'dsEndereco', 1, 255, 1,
+                                   NFSe.ConstrucaoCivil.Endereco.Endereco, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'nrEndereco', 1, 60, 1,
+                                     NFSe.ConstrucaoCivil.Endereco.Numero, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'dsComplemento', 1, 156, 0,
+                                NFSe.ConstrucaoCivil.Endereco.Complemento, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'nmBairro', 1, 60, 1,
+                                     NFSe.ConstrucaoCivil.Endereco.Bairro, ''));
+end;
+
+function TNFSeW_Equiplano.GerarEvento: TACBrXmlNode;
+begin
+  Result := nil;
+
+  if NFSe.Servico.Evento.xNome <> '' then
+  begin
+    Result := CreateElement('evento');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmEvento', 1, 255, 1,
+                                                NFSe.Servico.Evento.xNome, ''));
+
+    Result.AppendChild(AddNode(tcDat, '#1', 'dtInicio', 10, 10, 1,
+                                                NFSe.Servico.Evento.dtIni, ''));
+
+    Result.AppendChild(AddNode(tcDat, '#1', 'dtFim', 10, 10, 1,
+                                                NFSe.Servico.Evento.dtFim, ''));
+
+    Result.AppendChild(AddNode(tcInt, '#1', 'nrCidadeIbge', 7, 7, 0,
+                                                 NFSe.Servico.Evento.cMun, ''));
+
+    if NFSe.Servico.Evento.idAtvEvt <> '' then
+      Result.AppendChild(AddNode(tcStr, '#1', 'codAtvEv', 1, 30, 1,
+                                              NFSe.Servico.Evento.idAtvEvt, ''))
+    else
+      Result.AppendChild(GerarEnderecoEvento);
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarEnderecoEvento: TACBrXmlNode;
+begin
+  Result := CreateElement('endereco');
+
+  if (NFSe.Servico.Evento.Endereco.UF = '') then
+    Result.AppendChild(AddNode(tcStr, '#1', 'cep', 8, 8, 1,
+                                          NFSe.Servico.Evento.Endereco.CEP, ''))
+  else
+  begin
+    Result.AppendChild(AddNode(tcStr, '#1', 'cdEndPost', 1, 11, 1,
+                                         NFSe.Servico.Evento.Endereco.CEP, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmCidadeExt', 1, 60, 1,
+                                  NFSe.Servico.Evento.Endereco.xMunicipio, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmEstProvRegExt', 1, 60, 1,
+                                          NFSe.Servico.Evento.Endereco.UF, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'cdPais', 2, 2, 1,
+          CodIBGEPaisToSiglaISO2(NFSe.Servico.Evento.Endereco.CodigoPais), ''));
+  end;
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'dsEndereco', 1, 255, 1,
+                                    NFSe.Servico.Evento.Endereco.Endereco, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'nrEndereco', 1, 60, 1,
+                                      NFSe.Servico.Evento.Endereco.Numero, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'dsComplemento', 1, 156, 0,
+                                 NFSe.Servico.Evento.Endereco.Complemento, ''));
+
+  Result.AppendChild(AddNode(tcStr, '#1', 'nmBairro', 1, 60, 1,
+                                      NFSe.Servico.Evento.Endereco.Bairro, ''));
+end;
+
+function TNFSeW_Equiplano.GerarComercioExterior: TACBrXmlNode;
+begin
+  Result := nil;
+
+  if NFSe.Servico.comExt.tpMoeda > 0 then
+  begin
+    Result := CreateElement('comercioExterior');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'mdPrestacao', 1, 1, 1,
+                        mdPrestacaoToStr(NFSe.Servico.comExt.mdPrestacao), ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'vincPrest', 1, 1, 1,
+                            vincPrestToStr(NFSe.Servico.comExt.vincPrest), ''));
+
+    Result.AppendChild(AddNode(tcInt, '#1', 'tpMoeda', 3, 3, 1,
+                                              NFSe.Servico.comExt.tpMoeda, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nFatura', 1, 20, 0,
+                                              NFSe.Servico.comExt.nFatura, ''));
+
+    Result.AppendChild(AddNode(tcDe2, '#1', 'vServMoeda', 1, 15, 1,
+                                           NFSe.Servico.comExt.vServMoeda, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'mecAFComexP', 2, 2, 1,
+                        mecAFComexPToStr(NFSe.Servico.comExt.mecAFComexP), ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'mecAFComexT', 2, 2, 1,
+                        mecAFComexTToStr(NFSe.Servico.comExt.mecAFComexT), ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'movTempBens', 1, 1, 1,
+                        movTempBensToStr(NFSe.Servico.comExt.movTempBens), ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nDI', 1, 12, 0,
+                                                  NFSe.Servico.comExt.nDI, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nRE', 1, 12, 0,
+                                                  NFSe.Servico.comExt.nRE, ''));
+
+    Result.AppendChild(AddNode(tcInt, '#1', 'mdic', 1, 1, 1,
+                                                 NFSe.Servico.comExt.mdic, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nContCambio', 1, 20, 0,
+                                          NFSe.Servico.comExt.nContCambio, ''));
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarImovel(Imovel: TDadosimovel): TACBrXmlNode;
+begin
+  Result := nil;
+
+  if (Imovel.cCIB <> '') or (Imovel.ender.CEP <> '') or
+     (Imovel.ender.endExt.cEndPost <> '') then
+  begin
+    Result := CreateElement('imovel');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'inscImobFisc', 1, 30, 0,
+                                                      Imovel.inscImobFisc, ''));
+
+    if (Imovel.cCIB <> '') then
+      Result.AppendChild(AddNode(tcStr, '#1', 'cdCib', 1, 8, 1,
+                                                               Imovel.cCIB, ''))
+    else
+      Result.AppendChild(GerarEnderecoNacionalImovel(Imovel.ender));
+  end;
+end;
+
+function TNFSeW_Equiplano.GerarEnderecoNacionalImovel(
+  ender: TenderImovel): TACBrXmlNode;
+begin
+  Result := nil;
+
+  if (ender.CEP <> '') or (ender.endExt.cEndPost <> '') then
+  begin
+    Result := CreateElement('endereco');
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'cep', 8, 8, 1, ender.CEP, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'dsEndereco', 1, 255, 1,
+                                                               ender.xLgr, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nrEndereco', 1, 60, 1,
+                                                                ender.nro, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'nmBairro', 1, 60, 1,
+                                                            ender.xBairro, ''));
+
+    Result.AppendChild(AddNode(tcStr, '#1', 'dsComplemento', 1, 156, 0,
+                                                               ender.xCpl, ''));
   end;
 end;
 

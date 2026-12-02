@@ -2200,16 +2200,29 @@ type
     property documentos: TdocumentosCollection read Fdocumentos write Setdocumentos;
   end;
 
+  { TgIBSCBSAjuste }
+  // PadraoNacional
+  TgIBSCBSAjuste = class(TObject)
+  private
+    FvIBS: Double;
+    FvCBS: Double;
+  public
+    property vIBS: Double read FvIBS write FvIBS;
+    property vCBS: Double read FvCBS write FvCBS;
+  end;
+
   { Ttrib }
   // PadraoNacional
   Ttrib = class(TObject)
   private
     FgIBSCBS: TgIBSCBS;
+    FgIBSCBSAjuste: TgIBSCBSAjuste;
   public
     constructor Create;
     destructor Destroy; override;
 
     property gIBSCBS: TgIBSCBS read FgIBSCBS write FgIBSCBS;
+    property gIBSCBSAjuste: TgIBSCBSAjuste read FgIBSCBSAjuste write FgIBSCBSAjuste;
   end;
 
   { Tvalorestrib }
@@ -2735,6 +2748,8 @@ type
     FQtdReg50: Integer;
     FValReg30: Double;
     FchNFSeRej: string;
+    FtpNFCredito: TtpNFCredito;
+    FtpNFDebito: TtpNFDebito;
 
     procedure Setemail(const Value: TemailCollection);
     procedure SetInformacoesComplementares(const Value: string);
@@ -2873,6 +2888,8 @@ type
     property cMotivoEmisTI: TcMotivoEmisTI read FcMotivoEmisTI write FcMotivoEmisTI;
     property cLocEmi: string read FcLocEmi write FcLocEmi;
     property chNFSeRej: string read FchNFSeRej write FchNFSeRej;
+    property tpNFDebito: TtpNFDebito read FtpNFDebito write FtpNFDebito;
+    property tpNFCredito: TtpNFCredito read FtpNFCredito write FtpNFCredito;
 
     // Reforma Tributaria
     property IBSCBS: TIBSCBSDPS read FIBSCBS write FIBSCBS;
@@ -3933,11 +3950,13 @@ begin
   inherited Create;
 
   FgIBSCBS := TgIBSCBS.Create;
+  FgIBSCBSAjuste := TgIBSCBSAjuste.Create;
 end;
 
 destructor Ttrib.Destroy;
 begin
   FgIBSCBS.Free;
+  FgIBSCBSAjuste.Free;
 
   inherited Destroy;
 end;
