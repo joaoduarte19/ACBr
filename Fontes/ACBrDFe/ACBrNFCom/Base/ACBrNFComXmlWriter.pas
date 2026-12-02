@@ -187,7 +187,7 @@ begin
   TNFComXmlWriterOptions(Opcoes).ValidarInscricoes := False;
   TNFComXmlWriterOptions(Opcoes).ValidarListaServicos := False;
   TNFComXmlWriterOptions(Opcoes).CamposFatObrigatorios := True;
-  TNFComXmlWriterOptions(Opcoes).FGerargIBSCBSEgTribSN := fggSempre;
+  TNFComXmlWriterOptions(Opcoes).FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 
   FNFCom := AOwner;
 end;
