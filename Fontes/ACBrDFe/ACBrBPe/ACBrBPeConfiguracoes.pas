@@ -65,7 +65,7 @@ type
     property ModeloDF: TModeloBPe read FModeloDF write SetModeloDF default moBPe;
     property ModeloDFCodigo: integer read FModeloDFCodigo;
     property VersaoDF: TVersaoBPe read FVersaoDF write SetVersaoDF default ve100;
-    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSempre;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggPelasRegrasNT;
   end;
 
   { TArquivosConfBPe }
@@ -181,7 +181,7 @@ begin
   FModeloDF := moBPe;
   FModeloDFCodigo := StrToInt(ModeloBPeToStr(FModeloDF));
   FVersaoDF := ve100;
-  FGerargIBSCBSEgTribSN := fggSempre;
+  FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
 end;
 
 procedure TGeralConfBPe.Assign(DeGeralConfBPe: TGeralConfBPe);

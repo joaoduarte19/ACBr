@@ -182,7 +182,7 @@ begin
   TBPeXmlWriterOptions(Opcoes).ValidarInscricoes := False;
   TBPeXmlWriterOptions(Opcoes).ValidarListaServicos := False;
   TBPeXmlWriterOptions(Opcoes).CamposFatObrigatorios := True;
-  TBPeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN := fggSempre;
+  TBPeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN := fggPelasRegrasNT;
 
   FBPe := AOwner;
 end;
