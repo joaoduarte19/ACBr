@@ -68,7 +68,7 @@ type
     property IdCSC: string read FIdCSC write SetIdCSC;
     property CSC: string read FCSC write SetCSC;
     property VersaoQRCode: TVersaoQrCode read FVersaoQRCode write FVersaoQRCode default veqr100;
-    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggPelasRegrasNT;
+    property GerargIBSCBSEgTribSN: TGerargIBSCBSEgTribSN read FGerargIBSCBSEgTribSN write FGerargIBSCBSEgTribSN default fggSomentegIBSCBS;
   end;
 
   { TArquivosConfNFCom }
@@ -179,7 +179,7 @@ begin
   FIdCSC := '';
   FCSC := '';
   FVersaoQRCode := veqr000;
-  FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
+  FGerargIBSCBSEgTribSN := fggSomentegIBSCBS;
 end;
 
 procedure TGeralConfNFCom.Assign(DeGeralConfNFCom: TGeralConfNFCom);

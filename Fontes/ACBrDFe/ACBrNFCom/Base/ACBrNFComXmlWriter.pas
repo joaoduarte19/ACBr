@@ -187,7 +187,7 @@ begin
   TNFComXmlWriterOptions(Opcoes).ValidarInscricoes := False;
   TNFComXmlWriterOptions(Opcoes).ValidarListaServicos := False;
   TNFComXmlWriterOptions(Opcoes).CamposFatObrigatorios := True;
-  TNFComXmlWriterOptions(Opcoes).FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
+  TNFComXmlWriterOptions(Opcoes).FGerargIBSCBSEgTribSN := fggSomentegIBSCBS;
 
   FNFCom := AOwner;
 end;
@@ -258,7 +258,13 @@ begin
         GerargIBSCBS := True;
         GerargIBSSN := True;
         GerargCBSSN := True;
-      end
+      end;
+    fggSomentegIBSCBS:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
   else
     begin
       GerargIBSCBS := not ((NFCom.Emit.CRT in [crtSimplesNacional]) and
@@ -280,6 +286,8 @@ begin
   end;
 
   ListaDeAlertas.Clear;
+  if (TNFComXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre])then
+    ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
 
   {
     Os campos abaixo tem que ser os mesmos da configuração
