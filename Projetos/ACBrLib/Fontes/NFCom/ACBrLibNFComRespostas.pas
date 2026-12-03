@@ -403,11 +403,11 @@ begin
   with ACBrNFCom.WebServices.EnvEvento.EventoRetorno do
   begin
     Arquivo    := RetInfEvento.NomeArquivo;
-    Versao     := RetInfEvento.verAplic;
-    tpAmb      := TACBrTipoAmbiente(RetInfEvento.tpAmb);
-    VerAplic   := RetInfEvento.verAplic;
-    CStat      := RetInfevento.cStat;
-    XMotivo    := RetInfEvento.xMotivo;
+    Self.Versao   := versao;
+    Self.tpAmb    := TACBrTipoAmbiente(RetInfEvento.tpAmb);
+    Self.VerAplic := RetInfEvento.verAplic;
+    Self.CStat    := RetInfevento.cStat;
+    Self.XMotivo  := RetInfEvento.xMotivo;
     CUF        := RetInfEvento.cOrgao;
     chNFCom    := RetInfEvento.chNFCom;
     DhRecbto   := RetInfEvento.dhRegEvento;

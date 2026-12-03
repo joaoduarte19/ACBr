@@ -41,6 +41,13 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
+03/12/2026
+-- ACBrLibNFComRespostas --
+[-] ACBR-10069 - Corrigido retorno do NFCom_Cancelar com CStat, XMotivo, VerAplic, tpAmb e Versao em branco no JSON
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/95159-acbr-10069problemas-para-cancelar-uma-nfcom/
+
 22/06/2026
 -- ACBrLibNFComBase --
 [*] Ajuste das chaves chaves e cnpj alfanumérico.

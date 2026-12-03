@@ -232,7 +232,6 @@ var
 begin
   if not Assigned(ANode) then Exit;
 
-  versao := ObterConteudoTag(ANode.Attributes.Items['versao']);
   idLote := ObterConteudoTag(ANode.Childrens.FindAnyNs('idLote'), tcInt64);
 
   aValor := ObterConteudoTag(ANode.Childrens.FindAnyNs('tpAmb'), tcStr);
