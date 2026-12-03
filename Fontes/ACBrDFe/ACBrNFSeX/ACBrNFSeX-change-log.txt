@@ -43,6 +43,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 03/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10088 - Alterações nas URLs da cidade Rio Grande/RS.
+   Por: Marcelo Toller
+-- SigCorp.Provider --
+[+] ACBR-10088 - Implementado o método EnviarEvento e diversos ajustes.
+   Por: Marcelo Toller
 -- Giss.LerXml --
 [+] ACBR-10119 - Incluído o método LerXMLIBSCBSValores visando a leitura dos campos:
     cLocalidadeIncid, pRedutor e vBC .
