@@ -63,7 +63,7 @@ type
   TACBrTipoImpressao = (tiSemGeracao, tiRetrato, tiPaisagem, tiSimplificado,
                         tiNFCe, tiMsgEletronica, tiSimplificadoTipo2);
 
-  TGerargIBSCBSEgTribSN = (fggNunca, fggSempre, fggPelasRegrasNT);
+  TGerargIBSCBSEgTribSN = (fggNunca, fggSempre, fggPelasRegrasNT, fggSomentegIBSCBS);
 
 const
   TACBrTipoImpressaoArrayStrings: array[TACBrTipoImpressao] of string = ('0', '1',

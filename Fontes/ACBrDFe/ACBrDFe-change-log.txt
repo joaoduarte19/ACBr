@@ -39,6 +39,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+03/12/2026
+-- ACBrDFe.Conversao --
+[+] Adiciona novo valor fggSomentegIBSCBS para o tipo TGerargIBSCBSEgTribSN.
+   Por: Alex Heinen
+   Veja: https://www.projetoacbr.com.br/forum/topic/96380-gerargibscbsegtribsn-fggsempre-padr%C3%A3o-gera-gtribsn-e-quebra-a-valida%C3%A7%C3%A3o-ap%C3%B3s-a-prorroga%C3%A7%C3%A3o-da-nt-2026005/ 
 
 02/12/2026
 -- ACBrDFe.Conversao --
