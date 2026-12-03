@@ -22,6 +22,8 @@ type
     procedure ConverteCaracteresEscape;
     procedure LoadFromXMLTagsComAcento;
     procedure LoadFromFileTagsComAcento;
+    procedure LoadFromXMLTagsCaracteresEscapados;
+    procedure LoadFromFileTagsCaracteresEscapados;
     procedure LoadFromXMLConteudoComAcento;
     procedure LoadFromFileConteudoComAcento;
     procedure LoadFromXMLConteudoCaracteresEscapados;
@@ -122,6 +124,51 @@ begin
   end;
 end;
 
+procedure ACBrLibXml2UTF8Test.LoadFromXMLTagsCaracteresEscapados;
+var
+  XmlDoc: TACBrXmlDocument;
+begin
+  XmlDoc := TACBrXmlDocument.Create;
+  try
+    try
+      XmlDoc.Clear;
+      XmlDoc.LoadFromXml(UTF8_TAGS_ESCAPADOS);
+
+      Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
+      Check(XmlDoc.Root.Content = 'teste', 'TACBrXMLDocument.Root.Content diferente do esperado');
+      Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
+
+    except
+      on E:Exception do
+         Fail('Falhei ao ler o XML UTF8:' + E.Message);
+    end;
+  finally
+    XmlDoc.Free;
+  end;
+end;
+
+procedure ACBrLibXml2UTF8Test.LoadFromFileTagsCaracteresEscapados;
+var
+  XmlDoc: TACBrXmlDocument;
+begin
+  XmlDoc := TACBrXmlDocument.Create;
+  try
+    try
+      XmlDoc.LoadFromFile(cArquivoXmlUTF8_TagCaracteresEscapados);
+
+      Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
+      Check(XmlDoc.Root.Content = 'teste', 'TACBrXMLDocument.Root.Content diferente do esperado');
+      Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
+
+    except
+      on E:Exception do
+         Fail('Falhei ao ler o arquivo: '+ cArquivoXmlUTF8_TagCaracteresEscapados + ' |Erro: ' + E.Message);
+    end;
+  finally
+    XmlDoc.Free;
+  end;
+end;
+
 procedure ACBrLibXml2UTF8Test.LoadFromXMLConteudoComAcento;
 var
   XmlDoc: TACBrXmlDocument;
@@ -203,7 +250,8 @@ begin
 
       Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
       Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
-      Check(XmlDoc.Root.Content = UTF8_CDATA_CONTENT, 'Esperava:'+UTF8_CDATA_CONTENT+'|Encontrei:'+XmlDoc.Root.Content);
+      Check(XmlDoc.Root.Childrens.Count <> 0, 'TACBrXmlDocument.Root.Childrens permaneceu vazio');
+      Check(Assigned(XmlDoc.Root.Childrens.FindAnyNs('secao')), 'Não encontrei o conteúdo dentro de CDATA');
 
     except
       on E:Exception do
@@ -225,7 +273,8 @@ begin
 
       Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
       Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
-      Check(XmlDoc.Root.Content = UTF8_CDATA_CONTENT, 'Esperava:'+UTF8_CDATA_CONTENT+'|Encontrei:'+XmlDoc.Root.Content);
+      Check(XmlDoc.Root.Childrens.Count <> 0, 'TACBrXmlDocument.Root.Childrens permaneceu vazio');
+      Check(Assigned(XmlDoc.Root.Childrens.FindAnyNs('seção')), 'Não encontrou a tag de dentro do CDATA');
 
     except
       on E:Exception do

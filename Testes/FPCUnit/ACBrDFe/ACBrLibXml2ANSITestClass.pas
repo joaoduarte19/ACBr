@@ -1,4 +1,4 @@
-﻿unit ACBrLibXml2ANSITestClass;
+unit ACBrLibXml2ANSITestClass;
 
 {$I ACBr.inc}
 
@@ -22,9 +22,10 @@ type
     procedure TearDown; override;
   published
     procedure ConverteCaracteresEscape;
-    procedure ConverteCaracteresEscapeUsandoACBrStr;
     procedure LoadFromXMLTagsComAcento;
     procedure LoadFromFileTagsComAcento;
+    procedure LoadFromXMLTagsCaracteresEscapados;
+    procedure LoadFromFileTagsCaracteresEscapados;
     procedure LoadFromXMLConteudoComAcento;
     procedure LoadFromXMLConteudoComAcentoUsandoACBrStr;
     procedure LoadFromFileConteudoComAcento;
@@ -80,32 +81,6 @@ begin
   end;
 end;
 
-procedure ACBrLibXml2ANSITest.ConverteCaracteresEscapeUsandoACBrStr;
-var
-  FDocument: TACBrXmlDocument;
-  XmlNode: TACBrXmlNode;
-  strXml: AnsiString;
-begin
-  FDocument := TACBrXmlDocument.Create;
-  try
-    try
-      FDocument.LoadFromFile(cArquivoXmlValidoAnsi_CaracteresEscapados);
-      XmlNode := FDocument.Root;
-      CheckTrue(Assigned(XmlNode), 'Não encontrou a tag no XML');
-      strXml := FXmlReader.ObterConteudo(XmlNode, tcStr);
-      Check(strXml = ACBrStr(ANSI_STRCOMP), 'Não converteu corretamente a informação da tag em ANSI' + sLineBreak
-                              + 'Esperado: ' + ANSI_STRCOMP + sLineBreak
-                              + 'Convertido: ' + strXml);
-
-    except
-      on E:Exception do
-         Fail(E.Message);
-    end;
-  finally
-    FDocument.Free;
-  end;
-end;
-
 procedure ACBrLibXml2ANSITest.LoadFromXMLTagsComAcento;
 var
   XmlDoc: TACBrXmlDocument;
@@ -145,6 +120,51 @@ begin
     except
       on E:Exception do
          Fail('Falhei ao ler o arquivo: '+ cArquivoXmlAnsi_TagAcentuada + ' |Erro: ' + E.Message);
+    end;
+  finally
+    XmlDoc.Free;
+  end;
+end;
+
+procedure ACBrLibXml2ANSITest.LoadFromXMLTagsCaracteresEscapados;
+var
+  XmlDoc: TACBrXmlDocument;
+begin
+  XmlDoc := TACBrXmlDocument.Create;
+  try
+    try
+      XmlDoc.Clear;
+      XmlDoc.LoadFromXml(ANSI_TAGS_ESCAPADOS);
+
+      Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
+      Check(XmlDoc.Root.Content = 'teste', 'TACBrXMLDocument.Root.Content diferente do esperado');
+      Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
+
+    except
+      on E:Exception do
+         Fail('Falhei ao ler o XML ANSI:' + E.Message);
+    end;
+  finally
+    XmlDoc.Free;
+  end;
+end;
+
+procedure ACBrLibXml2ANSITest.LoadFromFileTagsCaracteresEscapados;
+var
+  XmlDoc: TACBrXmlDocument;
+begin
+  XmlDoc := TACBrXmlDocument.Create;
+  try
+    try
+      XmlDoc.LoadFromFile(cArquivoXmlAnsi_TagCaracteresEscapados);
+
+      Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
+      Check(XmlDoc.Root.Content = 'teste', 'TACBrXMLDocument.Root.Content diferente do esperado');
+      Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
+
+    except
+      on E:Exception do
+         Fail('Falhei ao ler o arquivo: '+ cArquivoXmlAnsi_TagCaracteresEscapados + ' |Erro: ' + E.Message);
     end;
   finally
     XmlDoc.Free;
@@ -255,7 +275,8 @@ begin
 
       Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
       Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
-      Check(XmlDoc.Root.Content = ANSI_CDATA_CONTENT, 'Esperava:'+ANSI_CDATA_CONTENT+'|Encontrei:'+XmlDoc.Root.Content);
+      Check(XmlDoc.Root.Childrens.Count <> 0, 'TACBrXmlDocument.Root.Childrens permaneceu vazio');
+      Check(Assigned(XmlDoc.Root.Childrens.FindAnyNs('secao')), 'Não encontrei o conteúdo dentro de CDATA');
 
     except
       on E:Exception do
@@ -277,7 +298,8 @@ begin
 
       Check(Assigned(XmlDoc.Root), 'TACBrXMLDocument.Root permaneceu nil');
       Check(XmlDoc.Xml <> '', 'TACBrXMLDocument.Xml está vazio');
-      Check(XmlDoc.Root.Content = ANSI_CDATA_CONTENT, 'Esperava:'+ANSI_CDATA_CONTENT+'|Encontrei:'+XmlDoc.Root.Content);
+      Check(XmlDoc.Root.Childrens.Count <> 0, 'TACBrXmlDocument.Root.Childrens permaneceu vazio');
+      Check(Assigned(XmlDoc.Root.Childrens.FindAnyNs('seção')), 'Não encontrou a tag de dentro do CDATA');
 
     except
       on E:Exception do

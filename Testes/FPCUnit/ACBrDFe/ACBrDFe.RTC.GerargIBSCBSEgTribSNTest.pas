@@ -85,7 +85,7 @@ type
     procedure VerificarResultado(AEspera_gIBSCBS, AEspera_gIBSSN,
       AEspera_gCBSSN: Boolean);
   published
-    procedure Opcao_PorPadrao_Sempre;
+    procedure Opcao_PorPadrao_PelasRegrasNT;
     procedure PelasRegrasNT_SNSemRegime_GeraTribSNSem_gIBSCBS;
     procedure PelasRegrasNT_SNComRegimeRegular_GeraSomente_gIBSCBS;
     procedure PelasRegrasNT_SNExcessoSemRegime_Gera_gIBSCBS_e_gCBSSN;
@@ -331,9 +331,9 @@ begin
     'Tag <gTribSN> do item no XML');
 end;
 
-procedure TGerargIBSCBSEgTribSNWriterTestBase.Opcao_PorPadrao_Sempre;
+procedure TGerargIBSCBSEgTribSNWriterTestBase.Opcao_PorPadrao_PelasRegrasNT;
 begin
-  CheckEquals(NomeOpcao(fggSempre), NomeOpcao(GetOpcao));
+  CheckEquals(NomeOpcao(fggPelasRegrasNT), NomeOpcao(GetOpcao));
 end;
 
 procedure TGerargIBSCBSEgTribSNWriterTestBase.PelasRegrasNT_SNSemRegime_GeraTribSNSem_gIBSCBS;

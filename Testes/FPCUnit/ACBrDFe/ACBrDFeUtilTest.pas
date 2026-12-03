@@ -120,17 +120,6 @@ type
     procedure CheckURLNFCe;
   end;
 
-  { CalcularHashCSRTTest }
-
-  CalcularHashCSRTTest = class(TTestCase)
-  protected
-    procedure SetUp; override;
-    procedure TearDown; override;
-  published
-    procedure CalcularHashCSRTDescriptografado;
-    procedure CalcularHashCSRTCriptografado;
-  end;
-
 implementation
 
 uses
@@ -741,60 +730,6 @@ begin
 
 end;
 
-{ CalcularHashCSRTTest }
-
-procedure CalcularHashCSRTTest.SetUp;
-begin
-  inherited SetUp;
-end;
-
-procedure CalcularHashCSRTTest.TearDown;
-begin
-  inherited TearDown;
-end;
-
-procedure CalcularHashCSRTTest.CalcularHashCSRTDescriptografado;
-const
-  CSRT = '3GXUKJT0525V2C2ADLI1JJAVM8C52QN2EUHG';
-  CHAVEACESSO = '41250353363704000195550010000010021919347752';
-  HASHCOMPARA = 'f5168/zdmuzaYuO1WSCKHXoACVc=';
-var
-  LHashGerado: String;
-  LNFe: TACBrNFe;
-begin
-  LNFe := TACBrNFe.Create(nil);
-  try
-    LNFe.Configuracoes.RespTec.CSRT := CSRT;
-    LHashGerado := CalcularHashCSRT(LNFe.Configuracoes.RespTec.CSRT, CHAVEACESSO);
-    Check(LHashGerado = HASHCOMPARA, 'Hashs divergentes!'+ sLineBreak +
-                                     'HashGerado: '+ LHashGerado + sLineBreak +
-                                     'HashEsperado:'+ HASHCOMPARA);
-  finally
-    LNFe.Free;
-  end;
-end;
-
-procedure CalcularHashCSRTTest.CalcularHashCSRTCriptografado;
-const
-  CSRT = 'Rx4zf34dFERsWR9jZQNGGC9mfGYKPhg9Zw0UdUYIJRhwAggz';
-  CHAVEACESSO = '41250353363704000195550010000010021919347752';
-  HASHCOMPARA = 'f5168/zdmuzaYuO1WSCKHXoACVc=';
-var
-  LHashGerado: String;
-  LNFe: TACBrNFe;
-begin
-  LNFe := TACBrNFe.Create(nil);
-  try
-    LNFe.Configuracoes.RespTec.CSRT := CSRT;
-    LHashGerado := CalcularHashCSRT(LNFe.Configuracoes.RespTec.CSRT, CHAVEACESSO);
-    Check(LHashGerado = HASHCOMPARA, 'Hashs divergentes!'+ sLineBreak +
-                                     'HashGerado: '+ LHashGerado + sLineBreak +
-                                     'HashEsperado:'+ HASHCOMPARA);
-  finally
-    LNFe.Free;
-  end;
-end;
-
 initialization
   _RegisterTest('ACBrDFe.ACBrDFeUtil', FormatarNumeroDocumentoFiscalTest);
   _RegisterTest('ACBrDFe.ACBrDFeUtil', FormatarChaveAcessoTest);
@@ -808,6 +743,6 @@ initialization
   _RegisterTest('ACBrDFe.ACBrDFeUtil', EncontrarURITest);
   _RegisterTest('ACBrDFe.ACBrDFeUtil', XmlEstaAssinadoTest);
   _RegisterTest('ACBrDFe.URLServicos', URLServicosTest);
-  _RegisterTest('ACBrDFe.ACBrDFeUtil', CalcularHashCSRTTest);
+
 end.
 

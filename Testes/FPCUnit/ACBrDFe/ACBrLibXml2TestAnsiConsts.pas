@@ -9,7 +9,6 @@ const
   ANSI_CONTEUDO_ESCAPADO = '<teste>se&#xE7;&#xE3;o</teste>';
   ANSI_STRCOMP = 'Dif.Parcial do valor da operação conforme Livro III, Título I, Capítulo I, Seção II, Art.1º';
   ANSI_CDATA = '<root><![CDATA[<secao>seção</secao>]]></root>';
-  ANSI_CDATA_CONTENT = '<secao>seção</secao>';
 
 implementation
 

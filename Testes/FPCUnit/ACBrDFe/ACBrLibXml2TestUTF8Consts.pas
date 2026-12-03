@@ -9,7 +9,6 @@ const
   UTF8_CONTEUDO_ESCAPADO = '<teste>se&#xE7;&#xE3;o</teste>';
   UTF8_STRCOMP = 'Dif.Parcial do valor da operação conforme Livro III, Título I, Capítulo I, Seção II, Art.1º';
   UTF8_CDATA = '<root><![CDATA[<secao>seção</secao>]]></root>';
-  UTF8_CDATA_CONTENT = '<secao>seção</secao>';
 
 implementation
 
