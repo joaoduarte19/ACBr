@@ -297,7 +297,7 @@ begin
   Opcoes.GerarTagAssinatura := TACBrTagAssinatura(taSomenteSeAssinada);
   Opcoes.ValidarInscricoes := False;
   Opcoes.ValidarListaServicos := False;
-  Opcoes.FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
+  Opcoes.FGerargIBSCBSEgTribSN := fggSomentegIBSCBS;
 
   FCTe := AOwner;
 end;
@@ -4554,7 +4554,13 @@ begin
         GerargIBSCBS := True;
         GerargIBSSN := True;
         GerargCBSSN := True;
-      end
+      end;
+    fggSomentegIBSCBS:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
   else
     begin
       GerargIBSCBS := not ((CTe.Emit.CRT in [crtSimplesNacional]) and
@@ -4576,6 +4582,8 @@ begin
   end;
 
   ListaDeAlertas.Clear;
+  if (TCTeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre])then
+    ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
 
   {
     Os campos abaixo tem que ser os mesmos da configuração
