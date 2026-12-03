@@ -144,7 +144,7 @@ type
                    proISSJoinville, proISSLegal, proISSLencois, proISSMap, proISSNatal,
                    proISSNet, proISSPortoVelho, proISSRecife, proISSRio,
                    proISSSalvador, proISSSaoPaulo, proISSSJP, proISSVitoria,
-                   proKalana, proLexsom, proLibre, proLink3, proMegaSoft,
+                   proKalana, proKeep, proLexsom, proLibre, proLink3, proMegaSoft,
                    proMetropolisWeb, proMitra, proModernizacaoPublica,
                    proNEAInformatica, proNFEletronica, proNFOnline, proNFSeBrasil,
                    proNotaInteligente, proPrescon, proPriMax, proProdata,

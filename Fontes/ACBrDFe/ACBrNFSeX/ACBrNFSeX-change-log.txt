@@ -44,6 +44,13 @@ Símbolo : Significado
 
 03/12/2026
 -- ACBrNFSeXServicos --
+[+] ACBR-10094 - Incluída a cidade Mortugaba/BA o provedor é Keep.
+   Por: João Antônio
+-- ACBrNFSeXConversao/ACBrNFSeXProviderManager --
+-- Keep.GravarJson/Keep.LerJson/Keep.Provider.pas
+[+] ACBR-10094 - Implementado o provedor Keep que trabalha com Json.
+   Por: João Antônio
+-- ACBrNFSeXServicos --
 [*] ACBR-10088 - Alterações nas URLs da cidade Rio Grande/RS.
    Por: Marcelo Toller
 -- SigCorp.Provider --
