@@ -44,6 +44,13 @@ Símbolo : Significado
 
 03/12/2026
 -- ACBrNFSeXServicos --
+[+] ACBR-10038 - Incluída a cidade Almenara/MG provedor EL.
+   Por: joaopedrogv
+-- EL.Provider --
+[+] ACBR-10038 - Incluído os métodos: PrepararConsultaNFSeporRps e TratarRetornoConsultaNFSeporRps,
+    alteração no método TratarXmlRetornado por conta do encoding do XML de retorno.
+   Por: joaopedrogv
+-- ACBrNFSeXServicos --
 [*] ACBR-10030 - Inclusão do Params: FormatarItemServicoNaoSeAplica para cidade Terra de Areia/RS.
    Por: dsky
 -- Tecnos.GravarXml --

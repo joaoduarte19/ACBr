@@ -175,6 +175,9 @@ type
     function CriarLeitorXml(const ANFSe: TNFSe): TNFSeRClass; override;
     function CriarServiceClient(const AMetodo: TMetodo): TACBrNFSeXWebservice; override;
 
+    procedure PrepararConsultaNFSeporRps(Response: TNFSeConsultaNFSeporRpsResponse); override;
+    procedure TratarRetornoConsultaNFSeporRps(Response: TNFSeConsultaNFSeporRpsResponse); override;
+
     procedure TratarRetornoEnviarEvento(Response: TNFSeEnviarEventoResponse); override;
   end;
 
@@ -192,6 +195,8 @@ uses
   ACBrNFSeXConfiguracoes,
   ACBrNFSeXConsts,
   ACBrNFSeXNotasFiscais,
+  ACBrCompress,
+  synacode,
   EL.GravarXml,
   EL.LerXml;
 
@@ -1767,6 +1772,117 @@ begin
   end;
 end;
 
+procedure TACBrNFSeProviderELAPIPropria.PrepararConsultaNFSeporRps(Response: TNFSeConsultaNFSeporRpsResponse);
+var
+  AErro: TNFSeEventoCollectionItem;
+begin
+  if EstaVazio(Response.idRps) then
+  begin
+    AErro := Response.Erros.New;
+    AErro.Codigo := Cod126;
+    AErro.Descricao := ACBrStr(Desc126);
+    Exit;
+  end;
+
+  Path := '/nfseDps/' + Response.idRps;
+  Response.ArquivoEnvio := Path;
+  Method := 'GET';
+end;
+
+procedure TACBrNFSeProviderELAPIPropria.TratarRetornoConsultaNFSeporRps(Response: TNFSeConsultaNFSeporRpsResponse);
+var
+  Document: TACBrJSONObject;
+  AErro: TNFSeEventoCollectionItem;
+  NFSeXml: string;
+  DocumentXml: TACBrXmlDocument;
+  ANode: TACBrXmlNode;
+  NumNFSe, NumDps: string;
+  ANota: TNotaFiscal;
+begin
+  if Response.ArquivoRetorno = '' then
+  begin
+    AErro := Response.Erros.New;
+    AErro.Codigo := Cod201;
+    AErro.Descricao := ACBrStr(Desc201);
+    Exit
+  end;
+
+  if Response.InfConsultaNFSe.tpRetorno = trXml then
+  begin
+    Document := TACBrJsonObject.Parse(Response.ArquivoRetorno);
+
+    try
+      try
+        ProcessarMensagemDeErros(Document, Response);
+        Response.Sucesso := (Response.Erros.Count = 0);
+
+        Response.Data := Document.AsISODateTime['dataHoraProcessamento'];
+        Response.idNota := Document.AsString['chaveAcesso'];
+
+        if Trim(Response.idNota) = '' then
+          Exit;
+
+        NFSeXml := Document.AsString['nfseXmlGZipB64'];
+
+        if (NFSeXml <> '') and (Pos('<', NFSeXml) = 0) then
+          NFSeXml := DeCompress(DecodeBase64(NFSeXml));
+
+        NFSeXml := TrocaEscapeporConchete(NFSeXml);
+
+        DocumentXml := TACBrXmlDocument.Create;
+
+        try
+          try
+            if NFSeXml = '' then
+            begin
+              AErro := Response.Erros.New;
+              AErro.Codigo := Cod203;
+              AErro.Descricao := ACBrStr(Desc203);
+              Exit
+            end;
+
+            DocumentXml.LoadFromXml(NFSeXml);
+            Response.XmlRetorno := NFSeXml;
+            ANode := DocumentXml.Root.Childrens.FindAnyNs('infNFSe');
+
+            NumNFSe := ObterConteudoTag(ANode.Childrens.FindAnyNs('nNFSe'), tcStr);
+            ANode := ANode.Childrens.FindAnyNs('DPS');
+            ANode := ANode.Childrens.FindAnyNs('infDPS');
+            NumDps := ObterConteudoTag(ANode.Childrens.FindAnyNs('nDPS'), tcStr);
+
+            ANota := TACBrNFSeX(FAOwner).NotasFiscais.FindByRps(NumDps);
+
+            ANota := CarregarXmlNfse(ANota, DocumentXml.Root.OuterXml);
+            SalvarXmlNfse(ANota);
+          except
+            on E:Exception do
+            begin
+              AErro := Response.Erros.New;
+              AErro.Codigo := Cod999;
+              AErro.Descricao := ACBrStr(Desc999 + E.Message);
+            end;
+          end;
+        finally
+          FreeAndNil(DocumentXml);
+        end;
+      except
+        on E:Exception do
+        begin
+          AErro := Response.Erros.New;
+          AErro.Codigo := Cod999;
+          AErro.Descricao := ACBrStr(Desc999 + E.Message);
+        end;
+      end;
+    finally
+      FreeAndNil(Document);
+    end;
+  end
+  else
+  begin
+    SalvarPDFNfse(Response.InfConsultaNFSe.ChaveNFSe, Response.ArquivoRetorno);
+  end;
+end;
+
 procedure TACBrNFSeProviderELAPIPropria.TratarRetornoEnviarEvento(
   Response: TNFSeEnviarEventoResponse);
 var
@@ -1816,12 +1932,12 @@ var
   lJSON, lErroJSON: TACBrJSONObject;
   lJSONArray: TACBrJSONArray;
 begin
-  Result := GetSoapBody(aXML);
+  Result := GetSoapBody(Utf8ToAnsi(aXML));
 
   if not StringIsPDF(Result) then
   begin
     Result := RemoverCaracteresDesnecessarios(Result);
-    Result := ParseText(AnsiString(Result));
+    //Result := ParseText(AnsiString(Result));
     Result := RemoverIdentacao(Result);
     Result := RemoverDeclaracaoXML(Result);
 
