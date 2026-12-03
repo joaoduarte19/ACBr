@@ -45,6 +45,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 03/12/2026
+-- ACBrNFe.EventoClass --
+[*] ACBr 10197 - Inclusão dos enumerados teVinculoPgto e teCancVinculoPgto no case das funções: 
+    getDescEvento e DescricaoTipoEvento.
+  Por: marcelo_idealizesistemas
 -- ACBrNFeXmlWriter, ACBrNFeConfiguracoes --
 [+] Ajuste configuração para considerar o novo valor fggSomentegIBSCBS para a propriedade GerargIBSCBSEgTribSN.
   Por: Diego Folieni

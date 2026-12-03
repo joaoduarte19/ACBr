@@ -773,6 +773,8 @@ begin
     teCancConcFinanceira       : Result := ACBrStr('Cancelamento Conciliação Financeira');
     // Reforma Tributária
     teCancGenerico             : Result := 'Cancelamento de Evento';
+    teVinculoPgto              : Result := 'Vinculacao Pagamento';
+    teCancVinculoPgto          : Result := 'Cancelamento Vinculacao Pagamento';
     tePagIntegLibCredPresAdq   : Result := ACBrStr('Informação de efetivo pagamento integral para liberar crédito presumido do adquirente');
     teImporALCZFM              : Result := ACBrStr('Importação em ALC/ZFM não convertida em isenção');
     tePerecPerdaRouboFurtoTranspContratFornec : Result := ACBrStr('Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor');
@@ -787,7 +789,6 @@ begin
     teManifPedTransfCredIBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de IBS em Operação de Sucessão');
     teManifPedTransfCredCBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão');
     teAtualizacaoDataPrevisaoEntrega : Result := ACBrStr('Atualização da Data de Previsão de Entrega');
-    teVinculoPgto : Result := ACBrStr('Vinculação Pagamento');
   else
     Result := '';
   end;
@@ -850,6 +851,8 @@ begin
 
     // Reforma Tributária
     teCancGenerico             : Result := 'Evento de Cancelamento';
+    teVinculoPgto              : Result := 'Vinculacao Pagamento';
+    teCancVinculoPgto          : Result := 'Cancelamento Vinculacao Pagamento';
     tePagIntegLibCredPresAdq   : Result := 'Informação de efetivo pagamento integral para liberar crédito presumido do adquirente';
     teImporALCZFM              : Result := 'Importação em ALC/ZFM não convertida em isenção';
     tePerecPerdaRouboFurtoTranspContratFornec : Result := 'Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor';
