@@ -39,6 +39,7 @@ interface
 uses
   SysUtils, Classes, StrUtils, IniFiles,
   ACBrXmlDocument,
+  ACBrNFSeXClass,
   ACBrNFSeXLerXml_ABRASFv2;
 
 type
@@ -59,7 +60,8 @@ type
     procedure LerXMLTotalTributos(const ANode: TACBrXmlNode);
     procedure LerXMLValorTotalTributos(const ANode: TACBrXmlNode);
     procedure LerXMLPercentualTotalTributos(const ANode: TACBrXmlNode);
-
+    procedure LerXMLIBSCBSValores(const ANode: TACBrXmlNode;
+      valores: Tvalorestrib); override;
     procedure LerINISecaoValores(const AINIRec: TMemIniFile); override;
     procedure LerINIValoresTribFederal(AINIRec: TMemIniFile);
     procedure LerINIValoresTotalTrib(AINIRec: TMemIniFile);
@@ -244,6 +246,19 @@ begin
       nProcesso := ObterConteudo(AuxNode.Childrens.FindAnyNs('nProcesso'), tcStr);
     end;
   end;
+end;
+
+procedure TNFSeR_Giss204.LerXMLIBSCBSValores(const ANode: TACBrXmlNode;
+  valores: Tvalorestrib);
+begin
+  inherited LerXMLIBSCBSValores(ANode, valores);
+
+  if not Assigned(ANode) then Exit;
+
+  // espelho de TNFSeW_Giss204.GerarXMLIBSCBSTribValores
+  NFSe.infNFSe.IBSCBS.cLocalidadeIncid := ObterConteudo(ANode.Childrens.FindAnyNs('cLocalidadeIncid'), tcInt);
+  NFSe.infNFSe.IBSCBS.pRedutor := ObterConteudo(ANode.Childrens.FindAnyNs('pRedutor'), tcDe2);
+  NFSe.infNFSe.IBSCBS.valores.vBC := ObterConteudo(ANode.Childrens.FindAnyNs('vBC'), tcDe2);
 end;
 
 function TNFSeR_Giss204.LerXmlNfse(const ANode: TACBrXmlNode): Boolean;

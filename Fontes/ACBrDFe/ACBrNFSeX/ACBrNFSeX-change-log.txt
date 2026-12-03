@@ -43,6 +43,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 03/12/2026
+-- Giss.LerXml --
+[+] ACBR-10119 - Incluído o método LerXMLIBSCBSValores visando a leitura dos campos:
+    cLocalidadeIncid, pRedutor e vBC .
+   Por: windsoft
 -- ACBrNFSeXServicos --
 [+] ACBR-10028 - Incluído o Params=* para a cidade Sapiranga/RS
    Por: dsky
