@@ -1416,7 +1416,7 @@ begin
   if sCNPJ <> '' then
     aHeaderReq.AddHeader('X-NFSe-Prestador-CNPJ', sCNPJ);
 
-   if (FNumeroNFSe = '') and (TACBrNFSeX(FPDFeOwner).NotasFiscais.count > 0)  then
+   if (FNumeroNFSe = '') and Assigned(FPDFeOwner) and (TACBrNFSeX(FPDFeOwner).NotasFiscais.count > 0)  then
     FNumeroNFSe := TACBrNFSeX(FPDFeOwner).NotasFiscais.Items[0].NFSe.Numero;
 
  if FNumeroNFSe <> '' then
@@ -1572,7 +1572,7 @@ begin
   else
     URL := GetWebServiceURL(AMetodo);
 
-  if AMetodo in [tmRecepcionar, tmRecepcionarSincrono] then
+  if AMetodo in [tmRecepcionar, tmGerar, tmRecepcionarSincrono] then
   begin
     ConfigGeral.FormatoArqEnvio := tfaXml;
     AMimeType := 'application/xml';
@@ -1583,15 +1583,6 @@ begin
     ConfigGeral.FormatoArqEnvio := tfaJson;
     AMimeType := 'application/json';
     Method := 'GET';
-    if Path <> '' then
-      URL := URL + Path;
-  end
-  else if AMetodo in [tmGerar, tmEnviarEvento] then
-  begin
-    ConfigGeral.FormatoArqEnvio := tfaXml;
-    AMimeType := 'application/xml';
-    Method := 'POST';
-
     if Path <> '' then
       URL := URL + Path;
   end
@@ -1808,13 +1799,13 @@ end;
 
 function TACBrNFSeProviderSigCorpAPIPropria.PrepararArquivoEnvio(const aXml: string; aMetodo: TMetodo): string;
 begin
-  Result := aXml;
-  Method := 'POST';
-
-  case aMetodo of
-    tmGerar         : Path := '/recepcao';
-    tmEnviarEvento  : Path := '/evento';
-  end;
+  if aMetodo in [tmGerar, tmRecepcionar, tmRecepcionarSincrono] then
+  begin
+    Result := aXml;
+    Method := 'POST';
+  end
+  else
+    Result := inherited PrepararArquivoEnvio(aXml, aMetodo);
 end;
 
 procedure TACBrNFSeProviderSigCorpAPIPropria.PrepararConsultaNFSeporRps(
@@ -1867,7 +1858,7 @@ begin
     Exit;
   end;
 
-  Path := '/consulta/' + Trim(Response.Protocolo);
+  Path := '/' + Trim(Response.Protocolo);
   Response.ArquivoEnvio := Path;
   Method := 'GET';
 end;
@@ -1919,7 +1910,7 @@ begin
         end;
 
         if ItemObj <> nil then
-          Status := ItemObj.AsString['status']
+          Status := LowerCase(Trim(ItemObj.AsString['status']))
         else
         begin
           try
@@ -2117,72 +2108,72 @@ procedure TACBrNFSeProviderSigCorpAPIPropria.PrepararEnviarEvento(Response: TNFS
 var
   AErro: TNFSeEventoCollectionItem;
   xEvento, xUF, xAutorEvento, IdAttr, xCamposEvento, nomeArq, CnpjCpf: string;
+  Pedido: TpedRegEvento;
 begin
-  with Response.InfEvento.pedRegEvento do
+  Pedido := Response.InfEvento.pedRegEvento;
+
+  if Pedido.chNFSe = '' then
   begin
-    if chNFSe = '' then
-    begin
-      AErro := Response.Erros.New;
-      AErro.Codigo := Cod004;
-      AErro.Descricao := ACBrStr(Desc004);
-    end;
-
-    if Response.Erros.Count > 0 then Exit;
-
-    xUF := TACBrNFSeX(FAOwner).Configuracoes.WebServices.UF;
-
-    CnpjCpf := OnlyAlphaNum(TACBrNFSeX(FAOwner).Configuracoes.Geral.Emitente.CNPJ);
-    if Length(CnpjCpf) < 14 then
-    begin
-      xAutorEvento := '<CPFAutor>' +
-                        CnpjCpf +
-                      '</CPFAutor>';
-    end
-    else
-    begin
-      xAutorEvento := '<CNPJAutor>' +
-                        CnpjCpf +
-                      '</CNPJAutor>';
-    end;
-
-    ID := chNFSe + OnlyNumber(ACBrNFSeXConversao.tpEventoToStr(tpEvento));
-
-    IdAttr := 'Id="' + 'PRE' + ID + '"';
-
-    case tpEvento of
-      ACBrNFSeXConversao.teCancelamento:
-        xCamposEvento := '<cMotivo>' + IntToStr(cMotivo) + '</cMotivo>'+'<xMotivo>' + xMotivo + '</xMotivo>';
-    else
-      xCamposEvento := '';
-    end;
-
-    xEvento := '<pedRegEvento xmlns="' + ConfigMsgDados.EnviarEvento.xmlns +
-                           '" versao="' + ConfigWebServices.VersaoAtrib + '">' +
-                 '<infPedReg ' + IdAttr + '>' +
-                   '<tpAmb>' + IntToStr(tpAmb) + '</tpAmb>' +
-                   '<verAplic>' + verAplic + '</verAplic>' +
-                   '<dhEvento>' +
-                     FormatDateTime('yyyy-mm-dd"T"hh:nn:ss', dhEvento) +
-                     GetUTC(xUF, dhEvento) +
-                   '</dhEvento>' +
-                   xAutorEvento +
-                   '<chNFSe>' + chNFSe + '</chNFSe>' +
-                   '<' + ACBrNFSeXConversao.tpEventoToStr(tpEvento) + '>' +
-                     '<xDesc>' + tpEventoToDesc(tpEvento) + '</xDesc>' +
-                     xCamposEvento +
-                   '</' + ACBrNFSeXConversao.tpEventoToStr(tpEvento) + '>' +
-                 '</infPedReg>' +
-               '</pedRegEvento>';
-
-    //xEvento := ConverteXMLtoUTF8(xEvento);
-    xEvento := ChangeLineBreak(xEvento, '');
-
-    Response.ArquivoEnvio := xEvento;
-
-    nomeArq := '';
-    SalvarXmlEvento(ID + '-pedRegEvento', Response.ArquivoEnvio, nomeArq);
-    Response.PathNome := nomeArq;
+    AErro := Response.Erros.New;
+    AErro.Codigo := Cod004;
+    AErro.Descricao := ACBrStr(Desc004);
   end;
+
+  if Response.Erros.Count > 0 then Exit;
+
+  xUF := TACBrNFSeX(FAOwner).Configuracoes.WebServices.UF;
+
+  CnpjCpf := OnlyAlphaNum(TACBrNFSeX(FAOwner).Configuracoes.Geral.Emitente.CNPJ);
+  if Length(CnpjCpf) < 14 then
+  begin
+    xAutorEvento := '<CPFAutor>' +
+                      CnpjCpf +
+                    '</CPFAutor>';
+  end
+  else
+  begin
+    xAutorEvento := '<CNPJAutor>' +
+                      CnpjCpf +
+                    '</CNPJAutor>';
+  end;
+
+  Pedido.ID := Pedido.chNFSe + OnlyNumber(ACBrNFSeXConversao.tpEventoToStr(Pedido.tpEvento));
+
+  IdAttr := 'Id="' + 'PRE' + Pedido.ID + '"';
+
+  case Pedido.tpEvento of
+    ACBrNFSeXConversao.teCancelamento:
+      xCamposEvento := '<cMotivo>' + IntToStr(Pedido.cMotivo) + '</cMotivo>' +
+                       '<xMotivo>' + Pedido.xMotivo + '</xMotivo>';
+  else
+    xCamposEvento := '';
+  end;
+
+  xEvento := '<pedRegEvento xmlns="' + ConfigMsgDados.EnviarEvento.xmlns +
+                         '" versao="' + ConfigWebServices.VersaoAtrib + '">' +
+               '<infPedReg ' + IdAttr + '>' +
+                 '<tpAmb>' + IntToStr(Pedido.tpAmb) + '</tpAmb>' +
+                 '<verAplic>' + Pedido.verAplic + '</verAplic>' +
+                 '<dhEvento>' +
+                   FormatDateTime('yyyy-mm-dd"T"hh:nn:ss', Pedido.dhEvento) +
+                   GetUTC(xUF, Pedido.dhEvento) +
+                 '</dhEvento>' +
+                 xAutorEvento +
+                 '<chNFSe>' + Pedido.chNFSe + '</chNFSe>' +
+                 '<' + ACBrNFSeXConversao.tpEventoToStr(Pedido.tpEvento) + '>' +
+                   '<xDesc>' + tpEventoToDesc(Pedido.tpEvento) + '</xDesc>' +
+                   xCamposEvento +
+                 '</' + ACBrNFSeXConversao.tpEventoToStr(Pedido.tpEvento) + '>' +
+               '</infPedReg>' +
+             '</pedRegEvento>';
+
+  xEvento := ChangeLineBreak(xEvento, '');
+
+  Response.ArquivoEnvio := xEvento;
+
+  nomeArq := '';
+  SalvarXmlEvento(Pedido.ID + '-pedRegEvento', Response.ArquivoEnvio, nomeArq);
+  Response.PathNome := nomeArq;
 end;
 
 procedure TACBrNFSeProviderSigCorpAPIPropria.TratarRetornoEnviarEvento(Response: TNFSeEnviarEventoResponse);
@@ -2201,21 +2192,33 @@ begin
     Exit;
   end;
 
-  Document := TACBrJsonObject.Parse(Response.ArquivoRetorno);
-
-  if Document <> nil then
-  begin
+  try
+    Document := TACBrJsonObject.Parse(Response.ArquivoRetorno);
     try
-      Status := Trim(Document.AsString['status']);
-    except
-      Status := '';
-    end;
+      if Document <> nil then
+      begin
+        try
+          Status := Trim(Document.AsString['status']);
+        except
+          Status := '';
+        end;
 
-    if Status <> '' then
+        if Status <> '' then
+        begin
+          Response.Situacao := Status;
+          Response.Sucesso := True;
+        end
+      end;
+    finally
+      Document.Free;
+    end;
+  except
+    on E: Exception do
     begin
-      Response.Situacao := Status;
-      Response.Sucesso := True;
-    end
+      AErro := Response.Erros.New;
+      AErro.Codigo := Cod999;
+      AErro.Descricao := ACBrStr(Desc999 + E.Message);
+    end;
   end;
 end;
 

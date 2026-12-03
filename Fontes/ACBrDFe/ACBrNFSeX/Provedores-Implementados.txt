@@ -8,12 +8,12 @@ Próprio  Aspec                 28 cidades                     (Permite uma list
 Próprio  AssessorPublico        4 cidades                     (Permite uma lista de itens)
 Próprio  Bauhaus                8 cidades                     (Permite uma lista de itens)
 Próprio  Balker                 1 cidade
-PN       Betha                223 cidades - Pronto para a RTC (Padrão Nacional)
+PN       Betha                222 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 Centi                 45 cidades
 ABRASFv1 CIGA                   1 cidade
 PN       Citta                 23 cidades - Pronto para a RTC (Padrão Nacional)
 Próprio  Conam                 13 cidades - Pronto para a RTC
-PN       Coplan                33 cidades - Pronto para a RTC (Padrão Nacional)
+PN       Coplan                32 cidades - Pronto para a RTC (Padrão Nacional)
 Próprio  CTA                    1 cidade                      (Permite uma lista de itens)
 Próprio  CTAConsult             5 cidades                     (Permite uma lista de itens)
 ABRASFv2 DataSmart              7 cidades
@@ -30,8 +30,8 @@ ABRASFv2 eReceita               4 cidades
 Próprio  Facundo                1 cidade  - Pronto para a RTC
 Próprio  FGMaiss                1 cidade  - Pronto para a RTC
 ABRASFv2 fintelISS              3 cidades - Pronto para a RTC (Permite uma lista de itens)
-PN       Fiorilli             378 cidades - Pronto para a RTC (Padrão Nacional)
-ABRASFv2 Fisco                 47 cidades
+PN       Fiorilli             377 cidades - Pronto para a RTC (Padrão Nacional)
+ABRASFv2 Fisco                 46 cidades
 ABRASFv1 FISSLex                2 cidades
 ABRASFv2 Futurize             111 cidades
 Próprio  GeisWeb                5 cidades - Pronto para a RTC
@@ -54,13 +54,14 @@ PN       ISSNet (NotalControl) 18 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv1 ISSSalvador            1 cidade
 Próprio  ISSSaoPaulo            1 cidade  - Pronto para a RTC
 ABRASFv1 Kalana                 3 cidades
+Próprio  Keep                   1 cidade
 ABRASFv2 MegaSoft             117 cidades
 ABRASFv1 MetropolisWeb          1 cidade 
 PN       ModernizacaoPublica    6 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 NEAInformatica         2 cidades
 ABRASFv2 NFOnline               2 cidade  - Pronto para a RTC
 ABRASFv1 NFSeBrasil (Memory)   23 cidades  
-         PadraoNacional      2456 cidades - Pronto para a RTC
+         PadraoNacional      2527 cidades - Pronto para a RTC
 Próprio  Prescon                1 cidade
 Próprio  PriMax                 5 cidades - Pronto para a RTC
 ABRASFv2 Prodata                7 cidades
@@ -92,9 +93,9 @@ Próprio  WebFisco               2 cidades - Pronto para a RTC (Permite uma list
 ABRASFv2 WebISS                80 cidades - Pronto para a RTC
 Próprio  XTRTecnologia          6 cidades                     (Permite uma lista de itens)
 
-Total de provedores ativos: 91 
+Total de provedores ativos: 92 
 Total de provedores inativos: 51
-Total de cidades cujos prestadores estão gerando o XML no Padrão Nacional: 3543 (63,54%)
+Total de cidades cujos prestadores estão gerando o XML no Padrão Nacional: 3611 (64,82%)
 
 Provedor            Quantidade de cidades
 --------            ---------------------
