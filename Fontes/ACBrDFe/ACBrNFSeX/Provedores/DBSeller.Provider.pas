@@ -118,9 +118,6 @@ type
                                      const AListTag: string = 'ListaMensagemRetorno';
                                      const AMessageTag: string = 'MensagemRetorno'); override;
 
-    procedure GerarMsgDadosConsultaporRps(Response: TNFSeConsultaNFSeporRpsResponse;
-      Params: TNFSeParamsResponse); override;
-
     procedure GerarMsgDadosConsultaLoteRps(Response: TNFSeConsultaLoteRpsResponse;
       Params: TNFSeParamsResponse); override;
 
@@ -629,37 +626,6 @@ begin
       raise EACBrDFeException.Create(ERR_SEM_URL_PRO)
     else
       raise EACBrDFeException.Create(ERR_SEM_URL_HOM);
-  end;
-end;
-
-procedure TACBrNFSeProviderDBSeller204.GerarMsgDadosConsultaporRps(
-  Response: TNFSeConsultaNFSeporRpsResponse; Params: TNFSeParamsResponse);
-var
-  Emitente: TEmitenteConfNFSe;
-begin
-  Emitente := TACBrNFSeX(FAOwner).Configuracoes.Geral.Emitente;
-
-  with Params do
-  begin
-    Response.ArquivoEnvio := '<' + Prefixo + TagEnvio + '>' +
-                           '<' + Prefixo + 'IdentificacaoRps>' +
-                             '<' + Prefixo2 + 'Numero>' +
-                               Response.NumeroRps +
-                             '</' + Prefixo2 + 'Numero>' +
-                             '<' + Prefixo2 + 'Serie>' +
-                               Response.SerieRps +
-                             '</' + Prefixo2 + 'Serie>' +
-                             '<' + Prefixo2 + 'Tipo>' +
-                               Response.TipoRps +
-                             '</' + Prefixo2 + 'Tipo>' +
-                           '</' + Prefixo + 'IdentificacaoRps>' +
-                           '<' + Prefixo + 'Prestador>' +
-                             '<' + Prefixo2 + 'Cnpj>' +
-                               OnlyCPFCNPJAlphaNum(Emitente.CNPJ) +
-                             '</' + Prefixo2 + 'Cnpj>' +
-                             GetInscMunic(Emitente.InscMun, Prefixo2) +
-                           '</' + Prefixo + 'Prestador>' +
-                         '</' + Prefixo + TagEnvio + '>';
   end;
 end;
 

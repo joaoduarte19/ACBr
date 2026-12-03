@@ -44,6 +44,13 @@ Símbolo : Significado
 
 03/12/2026
 -- ACBrNFSeXServicos --
+[+] ACBR-10028 - Incluído o Params=* para a cidade Sapiranga/RS
+   Por: dsky
+-- DBSeller.Provider --
+[*] ACBR-10028 - removido os métodos: GerarMsgDadosConsultaporRps para voltar a usar o 
+    gerador herdado de TACBrNFSeProviderABRASFv2.
+   Por: dsky
+-- ACBrNFSeXServicos --
 [+] ACBR-10038 - Incluída a cidade Almenara/MG provedor EL.
    Por: joaopedrogv
 -- EL.Provider --
