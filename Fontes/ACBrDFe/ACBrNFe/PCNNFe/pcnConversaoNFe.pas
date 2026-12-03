@@ -556,13 +556,13 @@ const
 
 // Reforma Tributária
   // Enumerados do TtpNFCredito
-  tcNenhum = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcNenhum deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcMultaJuros = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcMultaJuros deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcApropriacaoCreditoPresumido = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcApropriacaoCreditoPresumido deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcRetorno = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcRetorno deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcReducaoValores = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcReducaoValores deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcTransferenciaCreditoSucessao = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcTransferenciaCreditoSucessao deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
-  tcRetornoRecusaParcial = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcRetornoRecusaParcial deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrNFe.Conversao.pas' {$ENDIF};
+  tcNenhum = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcNenhum deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcMultaJuros = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcMultaJuros deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcApropriacaoCreditoPresumido = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcApropriacaoCreditoPresumido deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcRetorno = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcRetorno deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcReducaoValores = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcReducaoValores deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcTransferenciaCreditoSucessao = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcTransferenciaCreditoSucessao deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+  tcRetornoRecusaParcial = {$IFDEF SUPPORTS_SCOPEDENUMS}TtpNFCredito.{$ENDIF}tcRetornoRecusaParcial deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TtpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
 
   // Enumerados do TcAtivSN
   caNenhum = {$IFDEF SUPPORTS_SCOPEDENUMS}TcAtivSN.{$ENDIF}caNenhum deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TcAtivSN da Unit ACBrNFe.Conversao.pas' {$ENDIF};
@@ -821,6 +821,9 @@ function TtpGuiaToStr(const t: TtpGuia): string; deprecated {$IfDef SUPPORTS_DEP
 function StrToTtpGuia(const s: String): TtpGuia; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o método StrToTtpGuia da Unit ACBrNFe.Conversao.pas' {$ENDIF};
 
 // Reforma Tributária
+function tpNFCreditoToStr(const t: TtpNFCredito): string; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o método tpNFCreditoToStr da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+function StrTotpNFCredito(const s: string): TtpNFCredito; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o método StrTotpNFCredito da Unit ACBrDFe.Conversao.pas' {$ENDIF};
+
 function cAtivSNToStr(const t: TcAtivSN): string; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o método cAtivSNToStr da Unit ACBrNFe.Conversao.pas' {$ENDIF};
 function StrTocAtivSN(const s: string): TcAtivSN; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o método StrTocAtivSN da Unit ACBrNFe.Conversao.pas' {$ENDIF};
 
@@ -2035,6 +2038,26 @@ begin
 end;
 
 // Reforma Tributária
+function tpNFCreditoToStr(const t: TtpNFCredito): string;
+begin
+  Result := TtpNFCreditoArrayStrings[t];
+end;
+
+function StrTotpNFCredito(const s: string): TtpNFCredito;
+var
+  idx: TtpNFCredito;
+begin
+  for idx:= Low(TtpNFCreditoArrayStrings) to High(TtpNFCreditoArrayStrings)do
+  begin
+    if(TtpNFCreditoArrayStrings[idx] = s)then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TtpNFCredito: %s', [s]);
+end;
+
 function cAtivSNToStr(const t: TcAtivSN): string;
 begin
   Result := cAtivSNArrayStrings[t];
