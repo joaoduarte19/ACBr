@@ -44,6 +44,12 @@ Símbolo : Significado
 
 03/12/2026
 -- ACBrNFSeXServicos --
+[*] ACBR-10030 - Inclusão do Params: FormatarItemServicoNaoSeAplica para cidade Terra de Areia/RS.
+   Por: dsky
+-- Tecnos.GravarXml --
+[*] ACBR-10030 - Incluída a regra para preservar o código informado quando o parâmetro estiver configurado.
+   Por: dsky
+-- ACBrNFSeXServicos --
 [*] ACBR-10360 - O município de Pedro Gomes/MS aderiu ao Padrão Nacional
 	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
 	Por: Bob - Eliseu/Larissa Santos

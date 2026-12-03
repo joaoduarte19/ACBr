@@ -103,7 +103,8 @@ begin
 
   FormatoEmissao := tcDatHor;
   FormatoCompetencia := tcDatHor;
-  FormatoItemListaServico := filsSemFormatacaoSemZeroEsquerda;
+  if not FpAOwner.ConfigGeral.Params.TemParametro('FormatarItemServicoNaoSeAplica') then
+    FormatoItemListaServico := filsSemFormatacaoSemZeroEsquerda;
 
   FormatoAliq := tcDe2;
 
