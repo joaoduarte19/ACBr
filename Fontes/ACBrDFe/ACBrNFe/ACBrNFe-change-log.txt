@@ -43,6 +43,10 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+03/12/2026
+-- ACBrNFeDANFeFPDFRTC --
+[-] ACBR-10373 - DANFE da Reforma Tributária (FPDF): a orientação retrato/paisagem passa a seguir o mesmo comportamento do DANFE clássico (FPDF).
+   Por: Daniel de Morais InfoCotidiano
 
 03/12/2026
 -- ACBrNFe.EventoClass --

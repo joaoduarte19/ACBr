@@ -1681,7 +1681,7 @@ begin
   FNFeUtils := TNFeUtilsFPDF.Create(ANFe, ADANFEClassOwner);
   FLogo := TMemoryStream.Create;
 
-  FPaisagem := (ADANFEClassOwner.TipoDANFE = tiPaisagem);
+  FPaisagem := (ANFe.Ide.tpImp = tiPaisagem);
   //FPaisagem := (ANFe.Ide.tpImp = tiPaisagem);
   if FPaisagem then
   begin
