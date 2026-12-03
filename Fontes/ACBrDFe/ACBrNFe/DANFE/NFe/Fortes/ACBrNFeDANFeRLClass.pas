@@ -235,7 +235,7 @@ end;
 
 function TACBrNFeDANFeRL.UsaLeiauteRTC: Boolean;
 begin
-  Result := (LeiauteDANFE = ldReformaTributaria) and (TipoDANFE in [tiRetrato, tiPaisagem]) and not Etiqueta;
+  Result := (LeiauteDANFE = ldReformaTributaria) and (TipoDANFE in [tiSemGeracao, tiRetrato, tiPaisagem]) and not Etiqueta;
 end;
 
 function TACBrNFeDANFeRL.ManterCodigoEANXProd(const scEAN, scProd, sXProd: String): String;

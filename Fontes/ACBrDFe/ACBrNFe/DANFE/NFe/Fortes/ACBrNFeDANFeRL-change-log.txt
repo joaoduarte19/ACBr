@@ -45,6 +45,12 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+03/12/2026
+-- ACBrNFeDANFeRLClass --
+[-] ACBr-10373 Ajustado TipoDANFE do DANFE RTC para manter a compatibilidade do DANFE clássico (TipoDANFE = tiSemGeracao imprime o retrato RTC).
+  Por: Daniel de Morais InfoCotidiano
+  Veja: https://www.projetoacbr.com.br/forum/topic/96358-danfe-rtc-n%C3%A3o-esta-imprimindo-na-acbrlib
+
 01/12/2026
 -- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [-] #ACBR-10349 - DANFE RTC: quadro Fatura/Duplicatas passa a respeitar ExibeCampoFatura (dados da fatura) e ExibeCampoDuplicata (duplicatas) de forma independente, como no DANFE clássico.
