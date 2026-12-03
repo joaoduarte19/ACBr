@@ -45,6 +45,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 03/12/2026
+-- ACBrMonitor1 --
+[*] Alteração para que GerargIBSCBSegTribSN seja aplicado também para o CTe e o BPe.
+   Por: Diego Folieni
 -- ACBrMonitorConsts, DoACBrNFeUnit --
 [+] ACBR-10372 - Novo método NFe.SetGerargIBSCBSEgTribSN(nTipo) (0 = fggNunca, 1 = fggSempre, 2 = fggPelasRegrasNT) para alterar a configuração GerargIBSCBSEgTribSN.
    Por: Daniel de Morais InfoCotidiano

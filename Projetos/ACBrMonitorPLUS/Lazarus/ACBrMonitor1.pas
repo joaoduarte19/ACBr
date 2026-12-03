@@ -2882,7 +2882,7 @@ begin
   cbGerargIBSCBSEgTribSN.Items.Clear;
   for IGerargIBSCBSEgTribSN := Low(TGerargIBSCBSEgTribSN) to High(TGerargIBSCBSEgTribSN) do
     cbGerargIBSCBSEgTribSN.Items.Add(GetEnumName(TypeInfo(TGerargIBSCBSEgTribSN), integer(IGerargIBSCBSEgTribSN)));
-  cbGerargIBSCBSEgTribSN.ItemIndex := 2;
+  cbGerargIBSCBSEgTribSN.ItemIndex := 3;
 
   rgImprimeDescAcrescItemNFe.Items.Clear;
   for IpcnImprimeDescAcrescItem := Low(TpcnImprimeDescAcrescItem) to High(TpcnImprimeDescAcrescItem) do
@@ -12588,6 +12588,7 @@ begin
   begin
     TConfiguracoesCTe(Configuracoes).Geral.FormaEmissao := StrToTipoEmissao(IntToStr(cbFormaEmissaoCTe.ItemIndex + 1));
     TConfiguracoesCTe(Configuracoes).Geral.VersaoDF     := StrToVersaoCTe(Ok, cbVersaoWSCTe.Text);
+    TConfiguracoesCTe(Configuracoes).Geral.GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(cbGerargIBSCBSEgTribSN.ItemIndex);
 
     TConfiguracoesCTe(Configuracoes).Arquivos.IniServicos    := edtArquivoWebServicesCTe.Text;
     TConfiguracoesCTe(Configuracoes).Arquivos.EmissaoPathCTe := cbxEmissaoPathNFe.Checked;
@@ -12631,6 +12632,7 @@ begin
   begin
     TConfiguracoesBPe(Configuracoes).Geral.FormaEmissao := StrToTipoEmissao(IntToStr(cbFormaEmissaoBPe.ItemIndex + 1));
     TConfiguracoesBPe(Configuracoes).Geral.VersaoDF     := StrToVersaoBPe(OK, cbVersaoWSBPe.Text);
+    TConfiguracoesBPe(Configuracoes).Geral.GerargIBSCBSEgTribSN := TGerargIBSCBSEgTribSN(cbGerargIBSCBSEgTribSN.ItemIndex);
 
     TConfiguracoesBPe(Configuracoes).Arquivos.IniServicos    := edtArquivoWebServicesBPe.Text;
     TConfiguracoesBPe(Configuracoes).Arquivos.EmissaoPathBPe := cbxEmissaoPathNFe.Checked;
