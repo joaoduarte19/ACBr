@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+03/12/2026
+-- ACBrNFeXmlWriter, ACBrNFeConfiguracoes --
+[+] Ajuste configuração para considerar o novo valor fggSomentegIBSCBS para a propriedade GerargIBSCBSEgTribSN.
+  Por: Diego Folieni
+
 02/12/2026
 -- ACBrNFe.Conversao/pcnConversaoNFe --
 [*] Removido os tipos: TtpNFCredito e TtpNFCreditoArrayStrings e as funções: tpNFCreditoToStr e

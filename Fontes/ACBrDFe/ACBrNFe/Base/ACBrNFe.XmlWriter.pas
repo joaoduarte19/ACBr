@@ -226,7 +226,7 @@ begin
   Opcoes.CamposFatObrigatorios := True;
   Opcoes.FForcarGerarTagRejeicao938 := fgtNunca;
   Opcoes.FForcarGerarTagRejeicao906 := fgtNunca;
-  Opcoes.FGerargIBSCBSEgTribSN := fggPelasRegrasNT;
+  Opcoes.FGerargIBSCBSEgTribSN := fggSomentegIBSCBS;
 
   FNFe := AOwner;
 end;
@@ -324,6 +324,12 @@ begin
         GerargIBSCBS := True;
         GerargIBSSN := True;
         GerargCBSSN := True;
+      end;
+    fggSomentegIBSCBS:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
       end
   else
     begin
@@ -346,6 +352,9 @@ begin
   end;
 
   ListaDeAlertas.Clear;
+
+  if (TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre])then
+    ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
 
   FpUsar_tcDe4 := (NFe.infNFe.Versao >= 3.10);
 
