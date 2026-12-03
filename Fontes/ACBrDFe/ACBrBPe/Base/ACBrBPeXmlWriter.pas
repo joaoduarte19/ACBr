@@ -182,7 +182,7 @@ begin
   TBPeXmlWriterOptions(Opcoes).ValidarInscricoes := False;
   TBPeXmlWriterOptions(Opcoes).ValidarListaServicos := False;
   TBPeXmlWriterOptions(Opcoes).CamposFatObrigatorios := True;
-  TBPeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN := fggPelasRegrasNT;
+  TBPeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN := fggSomentegIBSCBS;
 
   FBPe := AOwner;
 end;
@@ -264,7 +264,13 @@ begin
         GerargIBSCBS := True;
         GerargIBSSN := True;
         GerargCBSSN := True;
-      end
+      end;
+    fggSomentegIBSCBS:
+      begin
+        GerargIBSCBS := True;
+        GerargIBSSN := False;
+        GerargCBSSN := False;
+      end;
   else
     begin
       GerargIBSCBS := not ((BPe.Emit.CRT in [crtSimplesNacional]) and
@@ -286,6 +292,8 @@ begin
   end;
 
   ListaDeAlertas.Clear;
+  if (TBPeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre])then
+    ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
 
   {
     Os campos abaixo tem que ser os mesmos da configuração
