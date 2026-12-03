@@ -42,6 +42,26 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+03/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10360 - O município de Pedro Gomes/MS aderiu ao Padrão Nacional
+	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
+	Por: Bob - Eliseu/Larissa Santos
+[*] ACBR-10358 - O município de Sinop/MT aderiu ao Padrão Nacional
+	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
+	Por: Bob - Eliseu/Larissa Santos	
+[*] ACBR-10356 - O município de Pouso Redondo/SC aderiu ao Padrão Nacional
+	Por: Bob - Eliseu/Kaci/Dalmark Systems		
+[*] ACBR-10355 - O município de Conceição do Jacuípe/BA aderiu ao Padrão Nacional
+	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
+	Por: Bob - Eliseu/Larissa Santos	
+[*] ACBR-10354 - O município de Conceição do Jacuípe/BA aderiu ao Padrão Nacional
+	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
+	Por: Bob - Eliseu/Larissa Santos		
+[*] ACBR-10353 - O município de Caucaia/CE aderiu ao Padrão Nacional
+	Veja: https://discord.com/channels/798697718800318484/801796941813907456/1577379378487361658
+	Por: Bob - Eliseu/Larissa Santos	
+	
 02/12/2026
 -- ACBrNFSeXClass/Equiplano.GravarXml --
 [*] ACBR-10334 - Alterações visando adequar a NT 009 e ao RPS 2.1
