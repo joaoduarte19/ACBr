@@ -86,6 +86,7 @@ ResourceString
   SErroVersaoInvalida = 'Versão Inválida.';
   SErroTipoContribuinteInvalido = 'Tipo de Contribuinte Inválido.';
   SErroLeiauteDANFEInvalido = 'Leiaute DANFE Inválido. Informe 0-Padrão ou 1-Reforma Tributária.';
+  SErroGerargIBSCBSEgTribSNInvalido = 'GerargIBSCBSEgTribSN Inválido. Informe 0-Nunca, 1-Sempre ou 2-Pelas Regras da NT.';
 
 const
   CMonitorIni = 'ACBrMonitor.ini';
@@ -397,6 +398,7 @@ const
   CMetodoObterListaChaves =            'obterlistachaves';
   CMetodoObterDownloadXml =            'obterdownloadxml';
   CMetodoSetLeiauteDANFE =             'setleiautedanfe';
+  CMetodoSetGerargIBSCBSEgTribSN =     'setgerargibscbsegtribsn';
   CMetodoSetPathArquivoWebServices =   'SetPathArquivoWebServices';
 
   CMetodoSetversaodf =                 'setversaodf';

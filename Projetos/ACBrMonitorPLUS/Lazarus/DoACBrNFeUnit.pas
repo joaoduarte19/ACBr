@@ -461,6 +461,12 @@ public
   procedure Executar; override;
 end;
 
+{ TMetodoSetGerargIBSCBSEgTribSN}
+TMetodoSetGerargIBSCBSEgTribSN = class(TACBrMetodo)
+public
+  procedure Executar; override;
+end;
+
 implementation
 
 uses
@@ -540,6 +546,7 @@ begin
   ListaDeMetodos.Add(CMetodoObterListaChaves);
   ListaDeMetodos.Add(CMetodoObterDownloadXml);
   ListaDeMetodos.Add(CMetodoSetLeiauteDANFE);
+  ListaDeMetodos.Add(CMetodoSetGerargIBSCBSEgTribSN);
 
   // DoACBrUnit
   ListaDeMetodos.Add(CMetodoSavetofile);
@@ -635,6 +642,7 @@ begin
     59 : AMetodoClass := TMetodoObterListaChaves;
     60 : AMetodoClass := TMetodoObterDownloadXml;
     61 : AMetodoClass := TMetodoSetLeiauteDANFE;
+    62 : AMetodoClass := TMetodoSetGerargIBSCBSEgTribSN;
 
     else
       begin
@@ -3676,6 +3684,26 @@ begin
   begin
     with MonitorConfig.DFE.Impressao.DANFE do
       LeiauteDANFE := Leiaute;
+    MonitorConfig.SalvarArquivo;
+  end;
+end;
+
+{ TMetodoSetGerargIBSCBSEgTribSN }
+
+{ Params: 0 - Tipo: informar 0-fggNunca 1-fggSempre 2-fggPelasRegrasNT
+}
+procedure TMetodoSetGerargIBSCBSEgTribSN.Executar;
+var
+  TipoGerar: Integer;
+begin
+  TipoGerar := StrToIntDef(fpCmd.Params(0), -1);
+  if not (TipoGerar in [0..2]) then
+    raise Exception.Create(sLineBreak + SErroGerargIBSCBSEgTribSNInvalido);
+
+  with TACBrObjetoNFe(fpObjetoDono) do
+  begin
+    with MonitorConfig.DFE.WebService do
+      GerargIBSCBSEgTribSN := TipoGerar;
     MonitorConfig.SalvarArquivo;
   end;
 end;

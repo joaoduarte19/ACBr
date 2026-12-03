@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+03/12/2026
+-- ACBrMonitorConsts, DoACBrNFeUnit --
+[+] ACBR-10372 - Novo método NFe.SetGerargIBSCBSEgTribSN(nTipo) (0 = fggNunca, 1 = fggSempre, 2 = fggPelasRegrasNT) para alterar a configuração GerargIBSCBSEgTribSN.
+   Por: Daniel de Morais InfoCotidiano
+
 02/12/2026
 -- ACBrMonitorConsts, ACBrMonitorConfig, ACBrMonitor1 --
 [+] ACBR-10362 - Disponibilizada a configuração "GerargIBSCBSEgTribSN" (Regras Gerais > Regras Gerar XML NFe / [WebService] GerargIBSCBSEgTribSN: 0=fggNunca, 1=fggSempre, 2=fggPelasRegrasNT) para NFe/NFCe. Padrão 2 (fggPelasRegrasNT).
