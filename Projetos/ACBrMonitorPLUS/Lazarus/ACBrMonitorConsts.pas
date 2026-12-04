@@ -86,7 +86,7 @@ ResourceString
   SErroVersaoInvalida = 'Versão Inválida.';
   SErroTipoContribuinteInvalido = 'Tipo de Contribuinte Inválido.';
   SErroLeiauteDANFEInvalido = 'Leiaute DANFE Inválido. Informe 0-Padrão ou 1-Reforma Tributária.';
-  SErroGerargIBSCBSEgTribSNInvalido = 'GerargIBSCBSEgTribSN Inválido. Informe 0-Nunca, 1-Sempre ou 2-Pelas Regras da NT.';
+  SErroGerargIBSCBSEgTribSNInvalido = 'GerargIBSCBSEgTribSN Inválido. Informe 0-Nunca, 1-Sempre, 2-Pelas Regras da NT ou 3-Somente gIBSCBS.';
 
 const
   CMonitorIni = 'ACBrMonitor.ini';

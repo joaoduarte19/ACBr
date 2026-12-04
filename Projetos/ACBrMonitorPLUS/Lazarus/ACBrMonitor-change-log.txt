@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+04/12/2026
+-- ACBrMonitorConsts, DoACBrNFeUnit --
+[-] ACBR-10395 - NFe.SetGerargIBSCBSEgTribSN passa a aceitar o valor 3 = fggSomentegIBSCBS.
+   Por: Daniel de Morais InfoCotidiano
+
 03/12/2026
 -- ACBrMonitor1 --
 [*] Alteração para que GerargIBSCBSegTribSN seja aplicado também para o CTe e o BPe.

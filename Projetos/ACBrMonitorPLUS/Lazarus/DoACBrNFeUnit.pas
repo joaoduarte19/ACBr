@@ -3690,14 +3690,14 @@ end;
 
 { TMetodoSetGerargIBSCBSEgTribSN }
 
-{ Params: 0 - Tipo: informar 0-fggNunca 1-fggSempre 2-fggPelasRegrasNT
+{ Params: 0 - Tipo: informar 0-fggNunca 1-fggSempre 2-fggPelasRegrasNT 3-fggSomentegIBSCBS
 }
 procedure TMetodoSetGerargIBSCBSEgTribSN.Executar;
 var
   TipoGerar: Integer;
 begin
   TipoGerar := StrToIntDef(fpCmd.Params(0), -1);
-  if not (TipoGerar in [0..2]) then
+  if not (TipoGerar in [0..3]) then
     raise Exception.Create(sLineBreak + SErroGerargIBSCBSEgTribSNInvalido);
 
   with TACBrObjetoNFe(fpObjetoDono) do
