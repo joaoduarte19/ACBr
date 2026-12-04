@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, SysUtils, ACBrTests.Util, pcnConversaoNFe,
+  Classes, SysUtils, ACBrTests.Util, ACBrNFe.Conversao,
   ACBrNFe.AdmCSC; // Unit nova
 
 type

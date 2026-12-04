@@ -18,7 +18,9 @@ uses
   ACBrNFeRetConsSitTests,
   ACBrNFeRetEnvEventoTests,
   ACBrNFeRetInutTests,
-  ACBrNFeJSONTests;
+  ACBrNFeJSONTests,
+  ACBrNFeINITests,
+  ACBrNFeXmlWriterTests;
 
 
 

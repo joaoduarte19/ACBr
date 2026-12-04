@@ -71,7 +71,7 @@ begin
   CheckEquals('35100804550110000188550010000000101204117493', FRetConsSitNFe.chNFe, 'chNFe valor incorreto');
 
   // Leitura do grupo <infProt> que esta dentro do grupo <protNFe>
-  CheckEquals('2', TipoAmbienteToStr(FRetConsSitNFe.protNFe.tpAmb), 'tpAmb valor incorreto');
+  CheckEquals('2', tpAmbToStr(FRetConsSitNFe.protNFe.tpAmb), 'tpAmb valor incorreto');
   CheckEquals('SP_NFE_PL_006e', FRetConsSitNFe.protNFe.verAplic, 'verAplic valor incorreto');
   CheckEquals('35100804550110000188550010000000101204117493', FRetConsSitNFe.protNFe.chDFe, 'chNFe valor incorreto');
   CheckEquals(EncodeDataHora('2010-08-31T19:20:22'), FRetConsSitNFe.protNFe.dhRecbto, 'dhRecbto valor incorreto');

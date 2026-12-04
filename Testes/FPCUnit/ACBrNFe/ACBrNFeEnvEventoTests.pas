@@ -52,7 +52,7 @@ uses
   ACBrNFeConstantesTests,
   //pcnEventoNFe,
   ACBrNFe.EventoClass,
-  pcnConversaoNFe;
+  ACBrNFe.Conversao;
 
 { ACBrNFeEnvEventoTests }
 
