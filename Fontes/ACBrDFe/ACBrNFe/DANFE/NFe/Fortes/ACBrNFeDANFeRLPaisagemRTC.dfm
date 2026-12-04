@@ -1824,9 +1824,38 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
         Borders.DrawBottom = True
       end
     end
-    object rlbTotalNota: TRLBand
+    object rlbPagamento: TRLBand
       Left = 26
       Top = 410
+      Width = 998
+      Height = 14
+      BandType = btTitle
+      object rllSecPagamento: TRLLabel
+        Left = 0
+        Top = 0
+        Width = 998
+        Height = 14
+        AutoSize = False
+        Caption = ' PAGAMENTO'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -9
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Color = 14540253
+        Transparent = False
+        Layout = tlCenter
+        Borders.Sides = sdCustom
+        Borders.DrawLeft = True
+        Borders.DrawTop = False
+        Borders.DrawRight = True
+        Borders.DrawBottom = True
+      end
+    end
+    object rlbTotalNota: TRLBand
+      Left = 26
+      Top = 424
       Width = 998
       Height = 54
       BandType = btTitle
@@ -2059,7 +2088,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbTotalICMSIPI: TRLBand
       Left = 26
-      Top = 464
+      Top = 478
       Width = 998
       Height = 34
       BandType = btTitle
@@ -2258,7 +2287,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbICMSFCPDifal: TRLBand
       Left = 26
-      Top = 498
+      Top = 512
       Width = 998
       Height = 21
       BandType = btTitle
@@ -2433,7 +2462,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbICMSMonofasico: TRLBand
       Left = 26
-      Top = 519
+      Top = 533
       Width = 998
       Height = 21
       BandType = btTitle
@@ -2608,7 +2637,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbTotalIBSCBSIS: TRLBand
       Left = 26
-      Top = 540
+      Top = 554
       Width = 998
       Height = 34
       BandType = btTitle
@@ -2773,7 +2802,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbIBSCBSMonofasico: TRLBand
       Left = 26
-      Top = 574
+      Top = 588
       Width = 998
       Height = 21
       BandType = btTitle
@@ -2948,7 +2977,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbISSQN: TRLBand
       Left = 26
-      Top = 595
+      Top = 609
       Width = 998
       Height = 34
       BandType = btTitle
@@ -3113,7 +3142,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbTransportador: TRLBand
       Left = 26
-      Top = 629
+      Top = 643
       Width = 998
       Height = 74
       BandType = btTitle
@@ -3683,7 +3712,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbCanceladaDenegada: TRLBand
       Left = 26
-      Top = 703
+      Top = 717
       Width = 998
       Height = 24
       BandType = btColumnHeader
@@ -3707,7 +3736,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbAvisoContingencia: TRLBand
       Left = 26
-      Top = 727
+      Top = 741
       Width = 998
       Height = 37
       BandType = btColumnHeader
@@ -3745,7 +3774,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbCabecalhoItens: TRLBand
       Left = 26
-      Top = 764
+      Top = 778
       Width = 998
       Height = 33
       BandType = btColumnHeader
@@ -3951,7 +3980,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object subItens: TRLSubDetail
       Left = 26
-      Top = 797
+      Top = 811
       Width = 998
       Height = 40
       Borders.Sides = sdCustom
@@ -4688,7 +4717,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbDadosAdicionais: TRLBand
       Left = 26
-      Top = 837
+      Top = 851
       Width = 998
       Height = 102
       BandType = btFooter
@@ -4850,7 +4879,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbRodape: TRLBand
       Left = 26
-      Top = 939
+      Top = 953
       Width = 998
       Height = 12
       BandType = btFooter
@@ -4884,7 +4913,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
     end
     object rlbContinuacao: TRLBand
       Left = 26
-      Top = 951
+      Top = 965
       Width = 998
       Height = 36
       BandType = btSummary

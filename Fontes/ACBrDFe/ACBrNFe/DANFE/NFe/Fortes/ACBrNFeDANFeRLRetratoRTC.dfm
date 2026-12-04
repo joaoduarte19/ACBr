@@ -1795,6 +1795,31 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         Borders.Sides = sdAll
       end
     end
+    object rlbPagamento: TRLBand
+      Left = 26
+      Top = 550
+      Width = 742
+      Height = 39
+      BandType = btTitle
+      object rllSecPagamento: TRLLabel
+        Left = 0
+        Top = 2
+        Width = 742
+        Height = 14
+        AutoSize = False
+        Caption = ' PAGAMENTO'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -9
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Color = 14540253
+        Transparent = False
+        Layout = tlCenter
+        Borders.Sides = sdAll
+      end
+    end
     object rlbTotalNota: TRLBand
       Left = 26
       Top = 589

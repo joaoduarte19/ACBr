@@ -217,6 +217,8 @@ type
     rllEntregaUF: TRLLabel;
     rlbFatura: TRLBand;
     rllSecFatura: TRLLabel;
+    rlbPagamento: TRLBand;
+    rllSecPagamento: TRLLabel;
     rlbTotalNota: TRLBand;
     rllSecTotalNota: TRLLabel;
     rlpTotProdutos: TRLPanel;
@@ -505,6 +507,7 @@ type
     procedure DefinirRetirada;
     procedure DefinirEntrega;
     procedure DefinirFatura;
+    procedure DefinirPagamento;
     procedure DefinirTotais;
     procedure DefinirISSQN;
     procedure DefinirTransporte;
@@ -538,6 +541,7 @@ uses
   ACBrDFe.Conversao,
   ACBrNFe,
   ACBrNFe.Classes,
+  ACBrNFe.Conversao,
   pcnConversaoNFe;
 
 {$IfNDef FPC}
@@ -703,6 +707,7 @@ begin
   DefinirRetirada;
   DefinirEntrega;
   DefinirFatura;
+  DefinirPagamento;
   DefinirTotais;
   DefinirISSQN;
   DefinirTransporte;
@@ -1116,6 +1121,43 @@ begin
 
   rlbFatura.Height := LTopoDup +
     ((LQtdDup + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
+end;
+
+procedure TfrlDANFeRLRetratoRTC.DefinirPagamento;
+const
+  cPorLinha = 3;
+  cLarguraGrupo = 246;
+var
+  I, LLeft, LTop: Integer;
+  LPag: TpagCollectionItem;
+begin
+  // segue a propriedade ExibeCampoDePagamento, mesma regra do DANFE clássico
+  // (rlbPagamentoReal): impresso somente com eipQuadro e quando houver pagamentos.
+  // Com eipAdicionais os pagamentos continuam nos Dados Adicionais.
+  // As células são criadas em tempo de execução (CriarCelula), como em
+  // DefinirFatura: 3 por linha, mesma grade das duplicatas, sem limite de quantidade.
+  rlbPagamento.Visible := (fpDANFe.ExibeCampoDePagamento = ACBrNFe.Conversao.eipQuadro) and
+    (fpNFe.pag.Count > 0);
+
+  if not rlbPagamento.Visible then
+    Exit;
+
+  for I := 0 to (fpNFe.pag.Count - 1) do
+  begin
+    LPag := fpNFe.pag.Items[I];
+    LLeft := (I mod cPorLinha) * cLarguraGrupo;
+    LTop := cTopoCelulas + (I div cPorLinha) * (cAlturaCelula - 1);
+
+    CriarCelula(rlbPagamento, LLeft, LTop, 167, 'FORMA DE PAGAMENTO',
+      ACBrStr(ACBrNFe.Conversao.FormaPagamentoToDescricao(LPag.tPag, LPag.xPag)));
+    if ((I mod cPorLinha) = (cPorLinha - 1)) then
+      CriarCelula(rlbPagamento, LLeft + 166, LTop, (rllSecPagamento.Left + rllSecPagamento.Width) - (LLeft + 166), 'VALOR', fpRTC.FormatarValor(LPag.vPag))
+    else
+      CriarCelula(rlbPagamento, LLeft + 166, LTop, 81, 'VALOR', fpRTC.FormatarValor(LPag.vPag));
+  end;
+
+  rlbPagamento.Height := cTopoCelulas +
+    ((fpNFe.pag.Count + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.DefinirTotais;

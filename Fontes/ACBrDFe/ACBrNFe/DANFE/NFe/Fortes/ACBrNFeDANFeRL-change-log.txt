@@ -46,6 +46,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 03/12/2026
+-- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[+] #ACBR-10351 - DANFE RTC: ExibeCampoDePagamento = eipQuadro passa a imprimir o quadro de pagamentos, após o quadro Fatura/Duplicatas, como no DANFE clássico. 
+  Por: Daniel de Morais InfoCotidiano
+  Veja: https://www.projetoacbr.com.br/forum/topic/96315-quadro-de-pagamentos-do-danfe-da-reforma-tribut%C3%A1ria-n%C3%A3o-%C3%A9-mais-exibido/
+
 -- ACBrNFeDANFeRLClass --
 [-] ACBr-10373 Ajustado TipoDANFE do DANFE RTC para manter a compatibilidade do DANFE clássico (TipoDANFE = tiSemGeracao imprime o retrato RTC).
   Por: Daniel de Morais InfoCotidiano
