@@ -94,6 +94,7 @@ type
     FtpEmis: TACBrTipoEmissao;
     FpGerarGrupoIBSCBSTot: Boolean;
     FpGerarGrupoICMS: Boolean;
+    FpGerarGrupoICMSUFDest: Boolean;
     FpGerarGrupoPIS: Boolean;
     FpGerarGrupoCOFINS: Boolean;
 
@@ -297,6 +298,7 @@ begin
   // Propriedades criadas para definir se os grupos ICMS, PIS e COFINS devem
   // ou não ser gerados.
   FpGerarGrupoICMS := True;
+  FpGerarGrupoICMSUFDest := True;
   FpGerarGrupoPIS := True;
   FpGerarGrupoCOFINS := True;
 
@@ -307,8 +309,18 @@ begin
 
   // O grupo ICMS não deve ser gerado quando o Contribuinte for Exclusivo do IBS/CBS
   // neste caso ele não tem Inscrição Estadual
-  if Trim(NFe.Emit.IE) = '' then
-    FpGerarGrupoICMS := False;
+  if ModeloDF = moNFe then
+  begin
+    if (Trim(OnlyNumber(NFe.Emit.IE)) = '') and
+       (Trim(NFe.Emit.IE) <> 'ISENTO') and
+       (NFe.Ide.finNFe <> fnDevolucao) and
+       (NFe.Ide.tpNFCredito <> tcRetorno) then
+    begin
+      FpGerarGrupoICMS := False;
+      FpGerarGrupoICMSUFDest := False;
+    end;
+  end;
+
 
   tpNFDebito := NFe.Ide.tpNFDebito;
 
@@ -330,7 +342,7 @@ begin
         GerargIBSCBS := True;
         GerargIBSSN := False;
         GerargCBSSN := False;
-      end
+      end;
   else
     begin
       GerargIBSCBS := not ((NFe.Emit.CRT in [crtSimplesNacional]) and
@@ -1931,17 +1943,26 @@ begin
   Result.AppendChild(AddNode(tcDe2, 'M02', 'vTotTrib', 01, 15, 0,
     NFe.Det[i].Imposto.vTotTrib, DSC_VTOTTRIB));
 
-  { NT 2025.002 v1.40 - Validação B25-80 / Rejeição 1001:
+  { NT 2025.002 - Validação B25-80 / Rejeição 1001:
     "NF-e com finalidade de débito ou crédito somente para IBS/CBS"
 
     Regra: se finNFe = crédito/débito OU tpOperGov = 2-Recebimento do
     pagamento, NÃO informar ICMS/ISSQN/IPI/II/PIS/PISST/COFINS/COFINSST/
-    ICMSUFDest/impostoDevol no item - EXCETO quando:
+    ICMSUFDest/impostoDevol no item.
+
+    Exceção 1: a regra não se aplica para
       tpNFCredito = 03-Retorno por Recusa Total/Não Localização do Destinatário
       tpNFCredito = 04-Redução de valores
       tpNFCredito = 06-Retorno por recusa parcial na entrega
-      tpNFDebito  = 06-Pagamento Antecipado - Incluido pela versão 1.51 da NT.
       tpNFDebito  = 07-Perda em estoque
+    Exceções para tpNFDebito = 06-Pagamento Antecipado (incluídas pela
+    versão 1.51 da NT), tratadas no ramo "else if" abaixo:
+      Exceção 2: permite PIS, PISST, COFINS e COFINSST em NF-e com data de
+                 emissão em 2026 (o ano de emissão ainda não é verificado);
+      Exceção 3: permite IPI;
+      Exceção 4: permite somente o grupo ICMS/ICMSPrevistoPagtoAntecip, por
+                 isso o ICMS só é gerado quando CST = cstICMSPrevisto.
+
     A versão anterior desta condição só tratava tpNFCredito=03 (tcRetorno)
     e não considerava tpNFDebito nenhuma exceção, causando XML inconsistente
     (ICMSTot mantém os totais, mas o item perde o detalhamento de ICMS/PIS/
@@ -1970,10 +1991,10 @@ begin
         Result.AppendChild(GerarDetImpostoII(i));
       end;
     end
-    else if ((nfe.Ide.finNFe = fnDebito) and (nfe.Ide.tpNFDebito = tdPagamentoAntecipado)) or
-      (nfe.Ide.gCompraGov.tpOperGov = togRecebimentoPagFornecPosterior) then
+    else if (nfe.Ide.finNFe = fnDebito) and (nfe.Ide.tpNFDebito = tdPagamentoAntecipado) then
     begin
-      Result.AppendChild(GerarDetImpostoICMS(i));
+      if NFe.Det[i].Imposto.ICMS.CST = cstICMSPrevisto then
+        Result.AppendChild(GerarDetImpostoICMS(i));
       Result.AppendChild(GerarDetImpostoIPI(i));
     end;
 
@@ -3593,46 +3614,49 @@ end;
 
 function TNFeXmlWriter.GerarDetImpostoICMSUFDest(const i: integer): TACBrXmlNode;
 begin
-  Result := FDocument.CreateElement('ICMSUFDest');
-  Result.AppendChild(AddNode(tcDe2, 'NA03', 'vBCUFDest', 01, 15, 1,
-    NFe.Det[i].Imposto.ICMSUFDest.vBCUFDest, DSC_VBCUFDEST));
-  if (NFe.infNFe.Versao >= 4) then
+  if FpGerarGrupoICMSUFDest then
   begin
-    // tags marcadas novamente como obrigatórias por algumas SEFAZ ainda não terem implantado os schemas da NT 2016.002 v. 1.50
-    // Result.AppendChild(AddNode(tcDe2, 'NA04', 'vBCFCPUFDest', 01, 15, 0, NFe.Det[i].Imposto.ICMSUFDest.vBCFCPUFDest, DSC_VBCUFDEST));
-    // Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05', 'pFCPUFDest', 01, IIf(FpUsar_tcDe4,07,05), 0, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest, DSC_PFCPUFDEST));
-    Result.AppendChild(AddNode(tcDe2, 'NA04', 'vBCFCPUFDest', 01, 15,
-      1, NFe.Det[i].Imposto.ICMSUFDest.vBCFCPUFDest, DSC_VBCUFDEST));
-    Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05',
-      'pFCPUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest,
-      DSC_PFCPUFDEST));
-  end
-  else
-    Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05',
-      'pFCPUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest,
-      DSC_PFCPUFDEST));
-  Result.AppendChild(AddNode(FormatoValor4ou2, 'NA07',
-    'pICMSUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pICMSUFDest,
-    DSC_PICMSUFDEST));
-  // Alterado para ficar em conformidade com o novo Schema
-  Result.AppendChild(AddNode(tcDe2, 'NA09', 'pICMSInter', 01, 05,
-    1, NFe.Det[i].Imposto.ICMSUFDest.pICMSInter, DSC_PICMSINTER));
-  Result.AppendChild(AddNode(FormatoValor4ou2, 'NA11',
-    'pICMSInterPart', 01, IfThen(FpUsar_tcDe4, 07, 05), 1,
-    NFe.Det[i].Imposto.ICMSUFDest.pICMSInterPart, DSC_PICMSINTERPART));
-  if (NFe.infNFe.Versao >= 4) then
-    // tag marcada novamente como obrigatória por algumas SEFAZ ainda não terem implantado os schemas da NT 2016.002 v. 1.50
-    // Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15, 0, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST))
-    Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15,
-      1, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST))
-  else
-    Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15,
-      1, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST));
-  Result.AppendChild(AddNode(tcDe2, 'NA15', 'vICMSUFDest', 01, 15,
-    1, NFe.Det[i].Imposto.ICMSUFDest.vICMSUFDest, DSC_VICMSUFDEST));
-  Result.AppendChild(AddNode(tcDe2, 'NA17', 'vICMSUFRemet', 01, 15,
-    1, NFe.Det[i].Imposto.ICMSUFDest.vICMSUFRemet, DSC_VICMSUFREMET));
-
+    Result := FDocument.CreateElement('ICMSUFDest');
+    Result.AppendChild(AddNode(tcDe2, 'NA03', 'vBCUFDest', 01, 15, 1,
+      NFe.Det[i].Imposto.ICMSUFDest.vBCUFDest, DSC_VBCUFDEST));
+    if (NFe.infNFe.Versao >= 4) then
+    begin
+      // tags marcadas novamente como obrigatórias por algumas SEFAZ ainda não terem implantado os schemas da NT 2016.002 v. 1.50
+      // Result.AppendChild(AddNode(tcDe2, 'NA04', 'vBCFCPUFDest', 01, 15, 0, NFe.Det[i].Imposto.ICMSUFDest.vBCFCPUFDest, DSC_VBCUFDEST));
+      // Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05', 'pFCPUFDest', 01, IIf(FpUsar_tcDe4,07,05), 0, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest, DSC_PFCPUFDEST));
+      Result.AppendChild(AddNode(tcDe2, 'NA04', 'vBCFCPUFDest', 01, 15,
+        1, NFe.Det[i].Imposto.ICMSUFDest.vBCFCPUFDest, DSC_VBCUFDEST));
+      Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05',
+        'pFCPUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest,
+        DSC_PFCPUFDEST));
+    end
+    else
+      Result.AppendChild(AddNode(FormatoValor4ou2, 'NA05',
+        'pFCPUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pFCPUFDest,
+        DSC_PFCPUFDEST));
+    Result.AppendChild(AddNode(FormatoValor4ou2, 'NA07',
+      'pICMSUFDest', 01, IfThen(FpUsar_tcDe4, 07, 05), 1, NFe.Det[i].Imposto.ICMSUFDest.pICMSUFDest,
+      DSC_PICMSUFDEST));
+    // Alterado para ficar em conformidade com o novo Schema
+    Result.AppendChild(AddNode(tcDe2, 'NA09', 'pICMSInter', 01, 05,
+      1, NFe.Det[i].Imposto.ICMSUFDest.pICMSInter, DSC_PICMSINTER));
+    Result.AppendChild(AddNode(FormatoValor4ou2, 'NA11',
+      'pICMSInterPart', 01, IfThen(FpUsar_tcDe4, 07, 05), 1,
+      NFe.Det[i].Imposto.ICMSUFDest.pICMSInterPart, DSC_PICMSINTERPART));
+    if (NFe.infNFe.Versao >= 4) then
+      // tag marcada novamente como obrigatória por algumas SEFAZ ainda não terem implantado os schemas da NT 2016.002 v. 1.50
+      // Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15, 0, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST))
+      Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15,
+        1, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST))
+    else
+      Result.AppendChild(AddNode(tcDe2, 'NA13', 'vFCPUFDest', 01, 15,
+        1, NFe.Det[i].Imposto.ICMSUFDest.vFCPUFDest, DSC_VFCPUFDEST));
+    Result.AppendChild(AddNode(tcDe2, 'NA15', 'vICMSUFDest', 01, 15,
+      1, NFe.Det[i].Imposto.ICMSUFDest.vICMSUFDest, DSC_VICMSUFDEST));
+    Result.AppendChild(AddNode(tcDe2, 'NA17', 'vICMSUFRemet', 01, 15,
+      1, NFe.Det[i].Imposto.ICMSUFDest.vICMSUFRemet, DSC_VICMSUFREMET));
+  end else
+    Result := nil;
 end;
 
 function TNFeXmlWriter.GerarTotal: TACBrXmlNode;

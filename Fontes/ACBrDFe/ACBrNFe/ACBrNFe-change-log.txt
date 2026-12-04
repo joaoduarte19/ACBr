@@ -43,6 +43,18 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
+04/12/2026
+-- ACBrNFe.XmlWriter.pas --
+[-] ACBR-10225 - Regra N01-10 (Rejeição 161 - emitente sem IE, contribuinte exclusivo do IBS/CBS): o grupo ICMS passa a ser gerado nas exceções da regra, finNFe=4 (Devolução) e tpNFCredito=03 (Retorno por Recusa Total na Entrega ou Não Localização do Destinatário).
+[-] ACBR-10225 - Regra N01-10: a supressão do grupo ICMS passa a valer somente para a NF-e (modelo 55), sem afetar a NFC-e.
+[-] ACBR-10225 - Regra N01-10: a IE do emitente sem dígitos (ex.: só pontuação) passa a ser tratada como não informada, igual à geração da tag emit/IE. A IE "ISENTO" continua sendo tratada como informada.
+[-] ACBR-10225 - Regra N01-10: o grupo ICMSUFDest também deixa de ser gerado quando o emitente não tem IE.
+[-] ACBR-10225 - Regra B25-80 (Rejeição 1001): na NF-e de débito por Pagamento Antecipado (tpNFDebito=06), o grupo ICMS passa a ser gerado somente com o ICMSPrevistoPagtoAntecip (Exceção 4).
+[*] ACBR-10225 - Removido do tratamento do Pagamento Antecipado o teste de tpOperGov=4, que não alterava o resultado: a NF-e com tpOperGov=4 já gera o grupo ICMS pelo fluxo normal.
+  Por: Diego Folieni
+Veja: https://www.projetoacbr.com.br/forum/topic/95946-acbr-10225-altera%C3%A7%C3%A3o-na-fun%C3%A7%C3%A3o-tnfexmlwritergerardetimposto/
+
 03/12/2026
 -- ACBrNFeDANFeFPDFRTC --
 [-] ACBR-10373 - DANFE da Reforma Tributária (FPDF): a orientação retrato/paisagem passa a seguir o mesmo comportamento do DANFE clássico (FPDF).
