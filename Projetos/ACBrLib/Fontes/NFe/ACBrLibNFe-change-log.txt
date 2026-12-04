@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+04/12/2026
+-- ACBrLibNFeConfig --
+[-] ACBR-10351 - A chave [DANFENFe] ExibeCampoDePagamento passa a ser aplicada também ao DANFE FPDF.
+   Por: Daniel de Morais InfoCotidiano
+
 30/11/2026
 -- ACBrLib.hnd --
 [*] Adiciona campos vUnComLiq, vProdLiq e vProdLiqTot nos modelos de INI ( NFe.INI (Reforma Tributária) e NFCe.INI (Reforma Tributária) )

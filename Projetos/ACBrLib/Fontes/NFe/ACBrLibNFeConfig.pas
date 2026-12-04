@@ -849,7 +849,10 @@ begin
   {$EndIf}
 
   if DFeReport is TACBrNFeDANFeFPDF then
+  begin
     TACBrNFeDANFeFPDF(DFeReport).ExibeEAN := NFe.ExibeEAN;
+    TACBrNFeDANFeFPDF(DFeReport).ExibeCampoDePagamento := NFe.ExibeCampoDePagamento;
+  end;
 
   if DFeReport is TACBrNFeDANFCEClass then
     NFCe.Apply(TACBrNFeDANFCEClass(DFeReport));

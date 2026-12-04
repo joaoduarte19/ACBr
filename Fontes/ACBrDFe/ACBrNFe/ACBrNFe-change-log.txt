@@ -45,6 +45,11 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 04/12/2026
+-- ACBrNFeDANFeFPDFRTC --
+[+] ACBR-10351 - DANFE da Reforma Tributária (FPDF): ExibeCampoDePagamento = eipQuadro passa a imprimir o quadro de pagamentos, como no DANFE clássico.
+   Por: Daniel de Morais InfoCotidiano
+
+04/12/2026
 -- ACBrNFe.XmlWriter.pas --
 [-] ACBR-10225 - Regra N01-10 (Rejeição 161 - emitente sem IE, contribuinte exclusivo do IBS/CBS): o grupo ICMS passa a ser gerado nas exceções da regra, finNFe=4 (Devolução) e tpNFCredito=03 (Retorno por Recusa Total na Entrega ou Não Localização do Destinatário).
 [-] ACBR-10225 - Regra N01-10: a supressão do grupo ICMS passa a valer somente para a NF-e (modelo 55), sem afetar a NFC-e.
