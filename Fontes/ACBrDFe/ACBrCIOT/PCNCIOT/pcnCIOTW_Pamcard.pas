@@ -744,28 +744,297 @@ begin
 end;
 
 procedure TCIOTW_Pamcard.GerarAlterarContratoFrete;
+
+  {procedure PessoaFiscal( id, Tipo: Integer; Pessoa: TPessoa );
+  var
+    p : Integer;
+  begin
+    if( Trim( Pessoa.CpfOuCnpj ) = '' )then
+      Exit;
+
+    Inc( FIndicePessoaFiscal );
+    p := FIndicePessoaFiscal;
+
+    AddFieldNoXml( tcInt, '', Format('viagem.documento%d.pessoafiscal%d.tipo', [id+1, p] ), 01, 1, 1, Tipo ); //1-Remetente, 2-Destinatario, 3-Consignatario
+    AddFieldNoXml( tcInt, '', Format('viagem.documento%d.pessoafiscal%d.codigo', [id+1, p] ), 01, 10, 0, Pessoa.CodigoNaIntegradora );
+
+    if( Pessoa.CodigoNaIntegradora = 0 )then
+    begin
+      AddFieldNoXml( tcInt, '', Format('viagem.documento%d.pessoafiscal%d.documento.tipo', [id+1, p] ), 01, 2, 1, IfThen( Length( OnlyCPFCNPJAlphaNum( Pessoa.CpfOuCnpj ) ) = 11, 2, 1 ) ); //1-CNPJ 2-CPF
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.documento.numero', [id+1, p] ), 01, 20, 1, OnlyCPFCNPJAlphaNum( Pessoa.CpfOuCnpj ) );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.nome', [id+1, p] ), 01, 40, 1, Pessoa.NomeOuRazaoSocial );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.endereco.logradouro', [id+1, p]), 01, 40, 1, Pessoa.Endereco.Rua );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.endereco.numero', [id+1, p] ), 01, 5, 1, Pessoa.Endereco.Numero );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.endereco.complemento', [id+1, p] ), 01, 15, 0, Pessoa.Endereco.Complemento );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.endereco.bairro', [id+1, p] ), 01, 30, 1, Pessoa.Endereco.Bairro );
+      AddFieldNoXml( tcInt, '', Format('viagem.documento%d.pessoafiscal%d.endereco.cidade.ibge', [id+1, p] ), 01, 7, 1, Pessoa.Endereco.CodigoMunicipio );
+      AddFieldNoXml( tcStr, '', Format('viagem.documento%d.pessoafiscal%d.endereco.cep', [id+1, p] ), 01, 8, 1, OnlyNumber( Pessoa.Endereco.CEP ) );
+    end;
+  end;}
+
+{var
+  I : Integer;
+  Favorecidos : array of TFavorecido;
+  PessoaFiscalQtd : Integer;}
 begin
-	//verificar e remover
+{  Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'UpdateFreightContract' );
+
+  if Trim( CIOT.AdicionarOperacao.Contratado.CpfOuCnpj ) <> '' then
+  begin
+    SetLength( Favorecidos, Length( Favorecidos ) + 1);
+    Favorecidos[High( Favorecidos )].Tipo := 1;
+    Favorecidos[High( Favorecidos )].Pessoa := CIOT.AdicionarOperacao.Contratado;
+  end;
+
+  if Trim( CIOT.AdicionarOperacao.Subcontratante.CpfOuCnpj ) <> '' then
+  begin
+    SetLength( Favorecidos, Length( Favorecidos ) + 1);
+    Favorecidos[High( Favorecidos )].Tipo := 2;
+    Favorecidos[High( Favorecidos )].Pessoa := CIOT.AdicionarOperacao.Subcontratante;
+  end;
+
+  if Trim( CIOT.AdicionarOperacao.Motorista.CpfOuCnpj ) <> '' then
+  begin
+    SetLength( Favorecidos, Length( Favorecidos ) + 1 );
+    Favorecidos[High( Favorecidos )].Tipo := 3;
+    Favorecidos[High( Favorecidos )].Pessoa := CIOT.AdicionarOperacao.Motorista;
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.qtde', 01, 1, 1, Length( Favorecidos ) );
+
+  for i := 0 to High(Favorecidos) do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.favorecido%d.tipo', [i+1] ), 01, 1, 0, Favorecidos[I].Tipo );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.favorecido%d.cartao.numero', [i+1] ), 01, 16, 0, OnlyNumber( Favorecidos[I].Pessoa.InformacoesBancarias.CartaoNumero ) );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 18, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.antt.ciot.numero', 01, 12, 1, CIOT.AdicionarOperacao.CIOTNumero );
+  AddFieldNoXml( tcDatVcto, '', 'viagem.data.termino', 01, 10, 1, CIOT.AdicionarOperacao.DataFimViagem );
+  AddFieldNoXml( tcInt, '', 'viagem.carga.natureza', 01, 4, 1, CIOT.AdicionarOperacao.CodigoNCMNaturezaCarga );
+  AddFieldNoXml( tcInt, '', 'viagem.carga.tipo', 01, 2, 1, TipoCargaToStr( CIOT.AdicionarOperacao.CodigoTipoCarga ) );
+  AddFieldNoXml( tcDe2, '', 'viagem.carga.peso', 01, 5, 1, CIOT.AdicionarOperacao.PesoCarga );
+  AddFieldNoXml( tcStr, '', 'viagem.veiculo.categoria', 01, 3, 0, CIOT.AdicionarOperacao.VeiculoCategoria );
+  AddFieldNoXml( tcInt, '', 'viagem.veiculo.qtde', 01, 1, 1, CIOT.AdicionarOperacao.Veiculos.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Veiculos.Count - 1 do
+  begin
+    AddFieldNoXml( tcStr, '', Format( 'viagem.veiculo%d.placa', [i+1] ), 01, 7, 1, CIOT.AdicionarOperacao.Veiculos.Items[i].Placa );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.veiculo%d.rntrc', [i+1] ), 01, 8, 0, CIOT.AdicionarOperacao.Veiculos.Items[i].RNTRC );
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.roteirizar', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Pedagio.Roteirizar, 'S', 'N' ) );
+  AddFieldNoXml( tcInt, '', 'viagem.documento.qtde', 01, 10, 1, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Viagens[0].NotasFiscais.Count -1 do
+  begin
+    FIndicePessoaFiscal := 0;
+    PessoaFiscalQtd := 0;
+
+    if( Trim( CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Remetente.CpfOuCnpj ) <> '' )then
+      Inc( PessoaFiscalQtd );
+
+    if( Trim( CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Destinatario.CpfOuCnpj ) <> '' )then
+      Inc( PessoaFiscalQtd );
+
+    if( Trim( CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Consignatario.CpfOuCnpj ) <> '' )then
+      Inc( PessoaFiscalQtd );
+
+    AddFieldNoXml( tcInt, '', Format( 'viagem.documento%d.tipo', [i+1] ), 01, 2, 1, TipoDocumentoPamcardToStr( CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].TipoDocumentoPamcard ) );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.documento%d.numero', [i+1] ), 01, 30, 01, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Numero );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.documento%d.serie', [i+1] ), 01, 5, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Serie );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.documento%d.quantidade', [i+1] ), 01, 7, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].QuantidadeDaMercadoriaNoEmbarque );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.documento%d.especie', [i+1] ), 01, 15, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Especie );
+    AddFieldNoXml( tcDe3, '', Format( 'viagem.documento%d.cubagem', [i+1] ), 01, 8, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Cubagem );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.documento%d.natureza', [i+1] ), 01, 4, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].CodigoNCMNaturezaCarga );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.documento%d.peso', [i+1] ), 01, 5, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Peso );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.documento%d.mercadoria.valor', [i+1] ), 01, 17, 0, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].ValorTotal );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.documento%d.pessoafiscal.qtde', [i+1] ), 01, 02, 1, PessoaFiscalQtd );
+
+    PessoaFiscal( i, 1, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Remetente );
+    PessoaFiscal( i, 2, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Destinatario );
+    PessoaFiscal( i, 3, CIOT.AdicionarOperacao.Viagens[0].NotasFiscais[i].Consignatario );
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.documento.complementar.qtde', 01, 2, 0, 0 );
+  AddFieldNoXml( tcStr, '', Format('viagem.documento.complementar%d.tipo', [1] ), 01, 2, 0, 0 );//Implementar lista futuramente se necessario
+
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.cartao.numero', 01, 16, 0, CIOT.AdicionarOperacao.Pedagio.CartaoNumero );
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.idavolta', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Pedagio.IdaVolta, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.obter.praca', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Pedagio.ObterPraca, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.roteirizar', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Pedagio.Roteirizar, 'S', 'N' ) );
+  AddFieldNoXml( tcInt, '', 'viagem.pedagio.solucao.id', 01, 1, 0, CIOT.AdicionarOperacao.Pedagio.SolucaoId );
+  AddFieldNoXml( tcInt, '', 'viagem.pedagio.status.id', 01, 2, 0, CIOT.AdicionarOperacao.Pedagio.StatusId );
+  AddFieldNoXml( tcDe2, '', 'viagem.pedagio.valor', 01, 9, 0, CIOT.AdicionarOperacao.Pedagio.Valor );
+  AddFieldNoXml( tcInt, '', 'viagem.pedagio.praca.qtde', 01, 3, 0, CIOT.AdicionarOperacao.Pedagio.Pracas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Pedagio.Pracas.Count - 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.pedagio.praca%d.id', [i+1] ), 01, 5, 0, CIOT.AdicionarOperacao.Pedagio.Pracas.Items[i].Id );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.pedagio.praca%d.valor', [i+1] ), 01, 9, 0, CIOT.AdicionarOperacao.Pedagio.Pracas.Items[i].Valor );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.rota.id', 01, 10, 0, CIOT.AdicionarOperacao.Rota.Id );
+  AddFieldNoXml( tcStr, '', 'viagem.rota.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.Nome );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.pais.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.OrigemPaisNome );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.estado.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.OrigemEstadoNome );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.cidade.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.OrigemCidadeNome );
+  AddFieldNoXml( tcInt, '', 'viagem.origem.cidade.ibge', 01, 7, 0, CIOT.AdicionarOperacao.Rota.OrigemCidadeIbge );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.cidade.latitude', 01, 10, 0, CIOT.AdicionarOperacao.Rota.OrigemCidadeLatitude );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.cidade.longitude', 01, 10, 0, CIOT.AdicionarOperacao.Rota.OrigemCidadeLongitude );
+  AddFieldNoXml( tcStr, '', 'viagem.origem.cidade.cep', 01, 8, 0, OnlyNumber( CIOT.AdicionarOperacao.Rota.OrigemCidadeCep ) );
+  AddFieldNoXml( tcInt, '', 'viagem.destino.cidade.ibge', 01, 7, 0, CIOT.AdicionarOperacao.Rota.DestinoCidadeIbge );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.pais.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.DestinoPaisNome );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.estado.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.DestinoEstadoNome );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.cidade.nome', 01, 50, 0, CIOT.AdicionarOperacao.Rota.DestinoCidadeNome );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.cidade.latitude', 01, 10, 0, CIOT.AdicionarOperacao.Rota.DestinoCidadeLatitude );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.cidade.longitude', 01, 10, 0, CIOT.AdicionarOperacao.Rota.DestinoCidadeLongitude );
+  AddFieldNoXml( tcStr, '', 'viagem.destino.cidade.cep', 01, 8, 0, CIOT.AdicionarOperacao.Rota.DestinoCidadeCep );
+  AddFieldNoXml( tcInt, '', 'viagem.ponto.qtde', 01, 10, 0, CIOT.AdicionarOperacao.Rota.Pontos.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Rota.Pontos.Count - 1 do
+  begin
+    AddFieldNoXml( tcStr, '', Format( 'viagem.ponto%d.pais.nome', [i+1] ), 01, 50, 0, CIOT.AdicionarOperacao.Rota.Pontos.Items[I].PaisNome );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.ponto%d.estado.nome', [i+1] ), 01, 50, 0, CIOT.AdicionarOperacao.Rota.Pontos.Items[I].EstadoNome );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.ponto%d.cidade.nome', [i+1] ), 01, 50, 0, CIOT.AdicionarOperacao.Rota.Pontos.Items[I].CidadeNome );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.ponto%d.cidade.ibge', [i+1] ), 01, 50, 0, CIOT.AdicionarOperacao.Rota.Pontos.Items[I].CidadeIbge );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.posto.qtde', 01, 02, 0, CIOT.AdicionarOperacao.Postos.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Postos.Count - 1 do
+    AddFieldNoXml( tcStr, '', Format('viagem.posto%d.documento.numero', [i+1] ), 01, 20, 0, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.Postos.Items[i].CNPJ ) );
+
+  AddFieldNoXml( tcStr, '', 'viagem.quitacao.indicador', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Quitacao.Indicador, 'S', 'N' ) );
+  AddFieldNoXml( tcInt, '', 'viagem.carga.perfil.id', 01, 1, 0, CIOT.AdicionarOperacao.CargaPerfilId );
+  AddFieldNoXml( tcInt, '', 'viagem.quitacao.origem.pagamento', 01, 2, 0,  CIOT.AdicionarOperacao.Quitacao.OrigemPagamento );
+  AddFieldNoXml( tcInt, '', 'viagem.quitacao.prazo', 01, 2, 0, CIOT.AdicionarOperacao.Quitacao.Prazo );
+  AddFieldNoXml( tcStr, '', 'viagem.quitacao.entrega.ressalva', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.Quitacao.EntregaRessalva, 'S', 'N' ) );
+  AddFieldNoXml( tcInt, '', 'viagem.quitacao.desconto.tipo', 01, 1, 0, CIOT.AdicionarOperacao.Quitacao.DescontoTipo );
+  AddFieldNoXml( tcDe2, '', 'viagem.carga.valorunitario', 01, 9, 0, CIOT.AdicionarOperacao.CargaValorUnitario );
+  AddFieldNoXml( tcDe2, '', 'viagem.quitacao.desconto.tolerancia', 01, 3, 0,  CIOT.AdicionarOperacao.Quitacao.DescontoTolerancia );
+  AddFieldNoXml( tcInt, '', 'viagem.quitacao.desconto.faixa.qtde', 01, 9, 0, CIOT.AdicionarOperacao.Quitacao.DescontoFaixas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Quitacao.DescontoFaixas.Count - 1 do
+  begin
+    AddFieldNoXml( tcDe3, '', Format( 'viagem.quitacao.desconto.faixa%d.ate', [i+1] ), 01, 9, 1, CIOT.AdicionarOperacao.Quitacao.DescontoFaixas.Items[i].Ate );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.quitacao.desconto.faixa%d.percentual', [i+1] ), 01, 3, 1, CIOT.AdicionarOperacao.Quitacao.DescontoFaixas.Items[i].Percentual );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.diferencafrete.credito', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.DiferencaFreteCredito, 1, 0 ) );
+  AddFieldNoXml( tcInt, '', 'viagem.diferencafrete.debito', 01, 1, 0, IfThen( CIOT.AdicionarOperacao.DiferencaFreteDebito, 1, 0 ) );
+  AddFieldNoXml( tcDe2, '', 'viagem.diferencafrete.tarifamotorista', 01, 9, 0, CIOT.AdicionarOperacao.DiferencaFreteTarifaMotorista );
+  AddFieldNoXml( tcStr, '', 'viagem.comprovacao.observacao', 01, 4000, 0, CIOT.AdicionarOperacao.ComprovacaoObservacao );
+  }
 end;
 
 procedure TCIOTW_Pamcard.GerarAlterarStatusParcela;
+{var
+  I : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'UpdateParcelStatus' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 18, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.antt.ciot.numero', 01, 12, 1, CIOT.AdicionarOperacao.CIOTNumero );
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.qtde', 01, 10, 0, CIOT.AdicionarOperacao.Parcelas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Parcelas.Count - 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Numero );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.status.id', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].StatusId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero.cliente', [i+1] ), 01, 18, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].NumeroCliente );
+  end;}
 end;
 
 procedure TCIOTW_Pamcard.GerarAlterarStatusPedagio;
+{var
+  I : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'UpdateParcelStatus' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyNumber( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyNumber( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 18, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.antt.ciot.numero', 01, 12, 1, CIOT.AdicionarOperacao.CIOTNumero );
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.qtde', 01, 10, 0, CIOT.AdicionarOperacao.Parcelas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Parcelas.Count - 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Numero );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.status.id', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].StatusId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero.cliente', [i+1] ), 01, 18, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].NumeroCliente );
+  end;}
 end;
 
 procedure TCIOTW_Pamcard.GerarAlterarValoresContratoFrete;
+{var
+  I : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'UpdateValuesFreightContract' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 10, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.antt.ciot.numero', 01, 12, 1, CIOT.AdicionarOperacao.CIOTNumero );
+  AddFieldNoXml( tcDe2, '', 'viagem.frete.valor.bruto', 01, 9, 1, CIOT.AdicionarOperacao.Frete.ValorBruto );
+  AddFieldNoXml( tcInt, '', 'viagem.frete.item.qtde', 01, 2, 1, CIOT.AdicionarOperacao.Frete.Itens.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Frete.Itens.Count - 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.frete.item%d.tipo', [i+1] ), 01, 3, 1, CIOT.AdicionarOperacao.Frete.Itens[I].Tipo );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.frete.item%d.tarifa.quantidade', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Frete.Itens[I].TarifaQuantidade );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.frete.item%d.valor', [i+1] ), 01, 17, 1, CIOT.AdicionarOperacao.Frete.Itens[I].Valor );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.qtde', 01, 10, 0, CIOT.AdicionarOperacao.Parcelas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Parcelas.Count - 1 do
+  begin
+    AddFieldNoXml( tcDatVcto, '', Format( 'viagem.parcela%d.data', [i+1] ), 01, 10, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Data );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.efetivacao.tipo', [i+1] ), 01, 02, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].EfetivacaoTipo );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.favorecido.tipo.id', [i+1] ), 01, 02, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].FavorecidoTipoId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero.cliente', [i+1] ), 01, 18, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].NumeroCliente );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.status.id', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].StatusId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.tipo', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Tipo );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.parcela%d.valor', [i+1] ), 01, 9, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Valor );
+  end;}
 end;
 
 procedure TCIOTW_Pamcard.GerarAlterarValoresViagem;
+{var
+  I : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'UpdateValuesTrip' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 10, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.qtde', 01, 10, 0, CIOT.AdicionarOperacao.Parcelas.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Parcelas.Count - 1 do
+  begin
+    AddFieldNoXml( tcDatVcto, '', Format( 'viagem.parcela%d.data', [i+1] ), 01, 10, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Data );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.efetivacao.tipo', [i+1] ), 01, 02, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].EfetivacaoTipo );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.favorecido.tipo.id', [i+1] ), 01, 02, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].FavorecidoTipoId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.numero.cliente', [i+1] ), 01, 18, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].NumeroCliente );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.status.id', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].StatusId );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.parcela%d.tipo', [i+1] ), 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Tipo );
+    AddFieldNoXml( tcDe2, '', Format( 'viagem.parcela%d.valor', [i+1] ), 01, 9, 1, CIOT.AdicionarOperacao.Parcelas.Items[i].Valor );
+  end;}
 end;
 
 procedure TCIOTW_Pamcard.GerarCancelaViagem;
@@ -820,42 +1089,150 @@ end;
 
 procedure TCIOTW_Pamcard.GerarConsultarCartao;
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindCard' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.cartao.numero', 01, 16, 1, CIOT.AdicionarOperacao.Cartao.Numero );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarConta(Favorecido: TPessoa);
+var
+  i : Integer;
 begin
-	//verificar e remover
+  Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindFavoredAccount' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.tipo', 01, 1, 1, IfThen( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11, 2, 1) );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.conta.banco', 01, 4, 1, Favorecido.InformacoesBancarias.InstituicaoBancaria );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.agencia', 01, 10, 1, Favorecido.InformacoesBancarias.Agencia );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.agencia.digito', 01, 1, 1, Favorecido.InformacoesBancarias.DigitoAgencia );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.numero', 01, 20, 1, Favorecido.InformacoesBancarias.Conta );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.conta.tipo', 01, 2, 1, TipoContaToIndex( Favorecido.InformacoesBancarias.TipoConta ) );
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarFavorecido(Favorecido: TPessoa);
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindFavored' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) );
+
+  if( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11 )then
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.tipo', 01, 1, 1, 2 )
+  else
+  begin
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.tipo', 01, 1, 1, 1 );
+
+    if( CIOT.AdicionarOperacao.ObterCartao )then
+    begin
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido2.documento.numero', 01, 20, 1, OnlyNumber( Favorecido.CPF ) );
+      AddFieldNoXml( tcInt, '', 'viagem.favorecido2.documento.tipo', 01, 2, 1, 2 );
+    end;
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.obter.cartao', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.ObterCartao, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.obter.conta', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.ObterConta, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.obter.rntrc.complemento', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.ObterRNTRCComplemento, 'S', 'N' ) );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarFrota(Favorecido: TPessoa);
+{var
+  i : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindFleet' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.qtde', 01, 1, 1, 2 );
+
+  for i := 0 to 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.favorecido.documento%d.tipo', [i+1] ), 01, 2, 0, IfThen( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11, IfThen( i = 0, 2, 5 ), IfThen( i = 0, 1, 6 ) ) );
+    AddFieldNoXml( tcStr, '', Format( 'viagem.favorecido.documento%d.numero', [i+1] ), 01, 20, 0, IfThen( i = 0, OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ), OnlyNumber( Favorecido.RNTRC ) ) );
+  end;
+
+  AddFieldNoXml( tcInt, '', 'viagem.veiculo.qtde', 01, 1, 1, CIOT.AdicionarOperacao.Veiculos.Count );
+
+  for i := 0 to CIOT.AdicionarOperacao.Veiculos.Count - 1 do
+  begin
+    AddFieldNoXml( tcStr, '', Format( 'viagem.veiculo%d.placa', [i + 1] ), 01, 07, 1, CIOT.AdicionarOperacao.Veiculos.Items[i].Placa );
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.obter.rntrc', 01, 1, 1, IfThen( Favorecido.ObterRNTRC, 'S', 'N' ) );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarRNTRC(Favorecido: TPessoa);
+{var
+  i : Integer;}
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindRNTRC' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.qtde', 01, 1, 1, 2 );
+
+  for i := 0 to 1 do
+  begin
+    AddFieldNoXml( tcInt, '', Format( 'viagem.favorecido.documento%d.tipo', [i+1] ), 01, 2, 0, IfThen( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11, IfThen( i = 0, 2, 5 ), IfThen( i = 0, 1, 6 ) ) );
+    AddFieldNoXml( tcInt, '', Format( 'viagem.favorecido.documento%d.numero', [i+1] ), 01, 20, 0, IfThen( i = 0, OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ), OnlyNumber( Favorecido.RNTRC ) ) );
+  end;
+
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.obter.rntrc', 01, 1, 1, IfThen( Favorecido.ObterRNTRC, 'S', 'N' ) );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarTAG(Favorecido : TPessoa);
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindTag' );
+
+  AddFieldNoXml( tcStr, '', 'tag.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  //AddFieldNoXml( tcStr, '', 'tag.placa', 01, 7, 1, OnlyNumber( CIOT.AdicionarOperacao. ) );   Campos so precisa ser preenchido em caso de nao haver favorecido ou numero
+  //AddFieldNoXml( tcStr, '', 'tag.numero', 01, 13, 1, OnlyNumber( CIOT.AdicionarOperacao. ) );  Campos so precisa ser preenchido em caso de nao haver favorecido ou placa
+  AddFieldNoXml( tcInt, '', 'favorecido.documento.tipo', 01, 2, 1, IfThen( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11, 2, 1) );
+  AddFieldNoXml( tcStr, '', 'favorecido.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ));
+  AddFieldNoXml( tcInt, '', 'tag.emissor.id', 01, 4, 1, CIOT.AdicionarOperacao.Pedagio.TagEmissorId );
+  AddFieldNoXml( tcInt, '', 'viagem.pedagio.tag.emissor.tipo', 01, 02, 0, Pedagio.TagEmissorTipo );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultarViagem;
 begin
-  //verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindTrip' );
+
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 18, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.documento.qtde', 01, 2, 1, 1 );
+  AddFieldNoXml( tcInt, '', 'viagem.documento.tipo', 01, 2, 1, TipoDocumentoPamcardToStr( CIOT.AdicionarOperacao.TipoDocumentoPamCard ) );
+  AddFieldNoXml( tcStr, '', 'viagem.documento.numero', 01, 30, 1, CIOT.AdicionarOperacao.NumeroDocumentoPamCard );
+  AddFieldNoXml( tcInt, '', 'viagem.cartao.numero', 01, 16, 1, CIOT.AdicionarOperacao.Cartao.Numero );
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.obter.praca', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.Pedagio.ObterPraca, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.pedagio.obter.rota', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.Pedagio.ObterRota, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.obter.uf', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.ObterUf, 'S', 'N' ) );
+  AddFieldNoXml( tcStr, '', 'viagem.obter.posto', 01, 1, 1, IfThen( CIOT.AdicionarOperacao.ObterPostos, 'S', 'N' ) );}
 end;
 
 procedure TCIOTW_Pamcard.GerarConsultaStatusParcela;
 begin
-	//verificar e remover
+  {Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'FindParcelStatus' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.id', 01, 10, 1, CIOT.AdicionarOperacao.Id );
+  AddFieldNoXml( tcInt, '', 'viagem.id.cliente', 01, 18, 1, CIOT.AdicionarOperacao.IdOperacaoCliente );
+  AddFieldNoXml( tcInt, '', 'viagem.antt.ciot.numero', 01, 12, 1, CIOT.AdicionarOperacao.CIOTNumero );
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.numero', 01, 2, 1, CIOT.AdicionarOperacao.Parcelas.Items[0].Numero );
+  AddFieldNoXml( tcInt, '', 'viagem.parcela.numero.cliente', 01, 18, 1, CIOT.AdicionarOperacao.Parcelas.Items[0].NumeroCliente );}
 end;
 
 procedure TCIOTW_Pamcard.GerarEncerrarContratoFrete;
@@ -926,7 +1303,18 @@ end;
 
 procedure TCIOTW_Pamcard.GerarConta(Favorecido : TPessoa);
 begin
-	//sem implementação verificar remover
+  Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'InsertFavoredAccount' );
+
+  AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.MatrizCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+  AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.FilialCNPJ ) );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.tipo', 01, 2, 1, IfThen( Length( OnlyCPFCNPJAlphaNum( Favorecido.CpfOuCnpj ) ) = 11, 2, 1 ) );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento.numero', 01, 20, 1, Favorecido.CpfOuCnpj );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.conta.banco', 01, 4, 1, Favorecido.InformacoesBancarias.InstituicaoBancaria );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.agencia', 01, 10, 1, Favorecido.InformacoesBancarias.Agencia );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.agencia.digito', 01, 1, 1, Favorecido.InformacoesBancarias.DigitoAgencia );
+  AddFieldNoXml( tcStr, '', 'viagem.favorecido.conta.numero', 01, 20, 1, Favorecido.InformacoesBancarias.Conta );
+  AddFieldNoXml( tcInt, '', 'viagem.favorecido.conta.tipo', 01, 2, 1, Favorecido.InformacoesBancarias.TipoConta );
 end;
 
 procedure TCIOTW_Pamcard.GerarPagamentoParcela;
@@ -1151,8 +1539,69 @@ begin
 end;
 
 procedure TCIOTW_Pamcard.GerarFavorecido;
+{var
+  PessoaFisica : Boolean;}
 begin
-	//sem implementação verificar remover
+  {PessoaFisica := Length( OnlyCPFCNPJAlphaNum( CIOT.AdicionarOperacao.Favorecido.CpfOuCnpj ) ) = 11;
+
+  Gerador.wCampo( tcStr, '', 'context', 01, 99, 1, 'InsertFavored' );
+
+  with CIOT do
+  begin
+    AddFieldNoXml( tcStr, '', 'viagem.contratante.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( AdicionarOperacao.MatrizCNPJ ) );
+    AddFieldNoXml( tcInt, '', 'viagem.unidade.documento.tipo', 01, 2, 1, 1 );
+    AddFieldNoXml( tcStr, '', 'viagem.unidade.documento.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( AdicionarOperacao.FilialCNPJ ) );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento.qtde', 01, 1, 1, 1 );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.documento1.tipo', 01, 01, 2, IfThen( PessoaFisica, 2, 1) );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento1.numero', 01, 20, 1, OnlyCPFCNPJAlphaNum( AdicionarOperacao.Favorecido.CpfOuCnpj ) );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento1.uf', 01, 2, 1, AdicionarOperacao.Favorecido.UF );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento1.emissor.id', 01, 2, 1, 'Não informado' );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.documento1.emissao.data', 01, 10, 1, 'Não informado' );
+
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.nome', 01, 60, 1, AdicionarOperacao.Favorecido.NomeOuRazaoSocial );
+
+    if( PessoaFisica )then
+      AddFieldNoXml( tcDatVcto, '', 'viagem.favorecido.data.nascimento', 01, 10, 1, AdicionarOperacao.Favorecido.DataNascimento )
+    else
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.data.nascimento', 01, 10, 1, 'Não informado' );
+
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.nacionalidade.id', 01, 1, 1, 0 ); //N Obrigatorio
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.naturalidade.ibge', 01, 9, 1, 0 ); //N Obrigatorio
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.sexo', 01, 1, 1, AdicionarOperacao.Favorecido.Sexo );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.logradouro', 01, 40, 1, AdicionarOperacao.Favorecido.Endereco.Rua );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.endereco.numero', 01, 5, 1, AdicionarOperacao.Favorecido.Endereco.Numero );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.complemento', 01, 15, 0, AdicionarOperacao.Favorecido.Endereco.Complemento ); //N Obrigatorio
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.bairro', 01, 30, 1, AdicionarOperacao.Favorecido.Endereco.Bairro );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.endereco.cidade.ibge', 01, 8, 1, AdicionarOperacao.Favorecido.Endereco.CodigoMunicipio );
+
+    if( AdicionarOperacao.Favorecido.Endereco.CodigoMunicipio > 0 )then
+    begin
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.cidade', 01, 30, 1, 'Não informado' );
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.uf', 01, 2, 1, 'Não informado' );
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.pais', 01, 30, 1, 'Não informado' );
+    end
+    else
+    begin
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.cidade', 01, 30, 1, AdicionarOperacao.Favorecido.Endereco.Cidade );
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.uf', 01, 2, 1, AdicionarOperacao.Favorecido.Endereco.CodigoMunicipio );
+      AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.pais', 01, 30, 1, AdicionarOperacao.Favorecido.Endereco.CodigoMunicipio );
+    end;
+
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.endereco.cep', 01, 8, 1, AdicionarOperacao.Favorecido.Endereco.CEP );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.endereco.propriedade.tipo.id', 01, 2, 1, 1 ); //N Obrigatorio
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.endereco.reside.desde', 01, 7, 1, 'Não informado' );  //mm/yyyy
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.telefone.ddd', 01, 3, 1, AdicionarOperacao.Favorecido.Telefones.Fixo.DDD );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.telefone.numero', 01, 8, 1, AdicionarOperacao.Favorecido.Telefones.Fixo.Numero );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.celular.operadora.id', 01, 2, 1, AdicionarOperacao.Favorecido.Telefones.Celular.OperadoraId );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.celular.ddd', 01, 3, 1, AdicionarOperacao.Favorecido.Telefones.Celular.DDD );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.celular.numero', 01, 8, 1, AdicionarOperacao.Favorecido.Telefones.Celular.Numero );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido.email', 01, 40, 1, AdicionarOperacao.Favorecido.Email );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido1.escolaridade', 01, 2, 1, 'Não informado' );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido1.qualificacao', 01, 2, 1, 'Não informado' );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido1.estado.civil', 01, 2, 1, 'Não informado' );
+    AddFieldNoXml( tcStr, '', 'viagem.favorecido1.nome.mae', 01, 60, 1, 'Não informado' );
+    AddFieldNoXml( tcInt, '', 'viagem.favorecido.numDependentes', 01, 2, 1, 0 );
+  end; }
 end;
 
 end.
