@@ -36,6 +36,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+05/12/2026
+-- ACBrSocket --
+[*] TACBrHTTP.HTTPMethod modificado para não adicionar Header 'Accept-Charset:'
+    por padrão, pois hoje é obsoleto.
+[+] Adicionada a propriedade AcceptCharset: String default ''
+    Permite informar o Header 'Accept-Charset:' quando for necessário
+    https://http.dev/accept-charset
+    http://www.projetoacbr.com.br/forum/index.php?showtopic=96401
+    (por: DSA)
+
 25/11/2026
 -- ACBrShoppingPrecos/ACBrShoppingPrecosConfiguracoes/ACBrShoppingPrecosModelos/ACBrShoppingPrecosModelosAPI/ACBrShoppingPrecosReg --
 [+] Novo componente TACBrShoppingPrecos (paleta ACBrTCP), cliente da API do Shopping de Preços: produtos, estoque, preços, pedidos, etiquetas (PDF/ZPL) e XML de notas.

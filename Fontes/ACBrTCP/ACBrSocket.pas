@@ -287,6 +287,7 @@ end;
   TACBrHTTP = class(TACBrComponent)
   private
     fArqLOG: String;
+    fAcceptCharset: String;
     fArquivoCertificado: String;
     fArquivoChavePrivada: String;
     fArquivoPFX: String;
@@ -294,7 +295,6 @@ end;
     fChavePrivada: AnsiString;
     fHTTPResultCode: Integer;
     fNivelLog: Byte;
-    FIsUTF8: Boolean;
     fPFX: AnsiString;
     FTimeOut: Integer;
     fHTTPSend: THTTPSend;
@@ -361,14 +361,15 @@ end;
 
     property URLPathParams: TStringList read fURLPathParams;
     property URLQueryParams: TACBrHTTPQueryParams read fURLQueryParams;
+    property RespIsUTF8: Boolean read GetRespIsUTF8;
   published
     property ProxyHost: String read GetProxyHost write SetProxyHost;
     property ProxyPort: String read GetProxyPort write SetProxyPort;
     property ProxyUser: String read GetProxyUser write SetProxyUser;
     property ProxyPass: String read GetProxyPass write SetProxyPass;
-    property RespIsUTF8: Boolean read GetRespIsUTF8;
     property TimeOut: Integer read FTimeOut write FTimeOut default 90000;
     property ContentsEncodingCompress: THttpContentsEncodingCompress read fContenstEncodingCompress write fContenstEncodingCompress;
+    property AcceptCharset: String read fAcceptCharset write fAcceptCharset;
 
     property ArquivoCertificado: String read fArquivoCertificado write SetArquivoCertificado;
     property ArquivoChavePrivada: String read fArquivoChavePrivada write SetArquivoChavePrivada;
@@ -1145,10 +1146,10 @@ begin
   fOnAntesAbrirHTTP := Nil;
   fHTTPResultCode := 0;
   fURL := EmptyStr;
-  FIsUTF8 := False;
   FTimeOut := cHTTPTimeOutDef;
   fContenstEncodingCompress := [];
 
+  fAcceptCharset := EmptyStr;
   fArquivoCertificado := EmptyStr;
   fArquivoChavePrivada := EmptyStr;
   fChavePrivada := EmptyStr;
@@ -1211,7 +1212,6 @@ var
    HeadersOld, qp, Location, wCEC, wErro: String;
    i, ContaRedirecionamentos: Integer;
    ce: THttpContentEncodingCompress;
-   AddUTF8InHeader: Boolean;
    wCertLog, wBody: AnsiString;
 begin
   {$IFDEF UPDATE_SCREEN_CURSOR}
@@ -1222,12 +1222,6 @@ begin
   try
     fHTTPResponse := EmptyStr;
     fURL := AURL;
-
-    {$IfDef UNICODE}
-     AddUTF8InHeader := True;
-    {$Else}
-     AddUTF8InHeader := FIsUTF8;
-    {$EndIf}
 
     wCEC := EmptyStr;
     for ce := Low(THttpContentEncodingCompress) to High(THttpContentEncodingCompress) do
@@ -1250,8 +1244,8 @@ begin
     if NaoEstaVazio(qp) then
       fURL := fURL + '?' + qp;
 
-    if AddUTF8InHeader then
-      HTTPSend.Headers.Add('Accept-Charset: utf-8;q=*;q=0.7');
+    if NaoEstaVazio(fAcceptCharset) then
+      HTTPSend.Headers.Add('Accept-Charset: '+fAcceptCharset); //'utf-8, *;q=0.5';  https://http.dev/accept-charset
 
     if Assigned(OnAntesAbrirHTTP) then
       OnAntesAbrirHTTP(fURL);
