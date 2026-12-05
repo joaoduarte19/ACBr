@@ -38,6 +38,18 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+04/12/2026
+-- ACBrCIOTWebServices --
+[-] eFrete: declarado o namespace obj2 (pef/objects) no envelope SOAP de
+    AdicionarViagem e AdicionarPagamento.
+[*] Removida a unit pcnGerador, que não era utilizada.
+-- pcnCIOTW_eFrete --
+[-] eFrete: prefixo obj2 em Valores, TipoPagamento, Categoria e
+    InformacoesBancarias de AdicionarViagem e AdicionarPagamento.
+[-] eFrete: AdicionarPagamentoRequest gerado com o prefixo adic.
+[+] eFrete: campo DistanciaPercorrida na viagem de AdicionarViagem.
+  Por: Juliomar
+
 26/11/2026
 -- ACBrCIOTIniReader --
 [*] ACBr 9563 - Trocado o ReadFloat por StringToFloatDef ao ler do INI um campo do tipo Float.

@@ -1200,7 +1200,7 @@ begin
       Gerador.wCampo(tcDe6, 'AP17', 'LatitudeDestino',        01, 01, 0, LatitudeDestino);
       Gerador.wCampo(tcDe6, 'AP17', 'LongitudeDestino',       01, 01, 0, LongitudeDestino);
 
-      Gerador.Prefixo := 'obj:';
+      Gerador.Prefixo := 'obj2:';
 
       if Valores.TotalOperacao > 0 then
       begin
@@ -1275,6 +1275,7 @@ begin
     end;
 
     Gerador.Prefixo := 'adic:';
+    Gerador.wCampo(tcInt, 'AP18', 'DistanciaPercorrida', 01, 05, 1, CIOT.AdicionarViagem.Viagens.Items[I].DistanciaPercorrida);
     Gerador.wGrupo('/Viagem');
   end;
 
@@ -1309,7 +1310,7 @@ begin
       Gerador.wCampo(tcDatHor, 'AP70', 'DataDeLiberacao   ', 01, 01, 1, DataDeLiberacao, 'Data em que o pagamento será liberado para saque.');
       Gerador.wCampo(tcDe2, 'AP71', 'Valor             ', 01, 01, 1, Valor, 'Valor do pagamento.');
 
-      Gerador.Prefixo := 'obj:';
+      Gerador.Prefixo := 'obj2:';
       Gerador.wCampo(tcStr, 'AP72', 'TipoPagamento', 01, 01, 1, TpPagamentoToStr(TipoPagamento), 'Tipo de pagamento que será usado pelo contratante. Restrito aos itens da enum: -TransferenciaBancaria -eFRETE');
       Gerador.wCampo(tcStr, 'AP73', 'Categoria    ', 01, 01, 1, TpCatPagToStr(Categoria), 'Categoria relacionada ao pagamento realizado. Restrita aos membros da ENUM: -Adiantamento, -Estadia, -Quitacao, -SemCategoria, -Frota ');
 
@@ -1326,7 +1327,7 @@ begin
         if (InformacoesBancarias.InstituicaoBancaria <> '') or
            (InformacoesBancarias.Agencia <> '') or (InformacoesBancarias.Conta <> '') then
         begin
-          Gerador.Prefixo := 'obj:';
+          Gerador.Prefixo := 'obj2:';
           Gerador.wGrupo('InformacoesBancarias', 'AP75');
 
           Gerador.wCampo(tcStr, 'AP76', 'InstituicaoBancaria', 01, 01, 0, InformacoesBancarias.InstituicaoBancaria, 'Código de compensação da instituição bancária que será realizado o pagamento. ');
@@ -1381,7 +1382,7 @@ begin
       Gerador.wCampo(tcDatHor, 'AP70', 'DataDeLiberacao   ', 01, 01, 1, DataDeLiberacao, 'Data em que o pagamento será liberado para saque.');
       Gerador.wCampo(tcDe2, 'AP71', 'Valor             ', 01, 01, 1, Valor, 'Valor do pagamento.');
 
-      Gerador.Prefixo := 'obj:';
+      Gerador.Prefixo := 'obj2:';
       Gerador.wCampo(tcStr, 'AP72', 'TipoPagamento', 01, 01, 1, TpPagamentoToStr(TipoPagamento), 'Tipo de pagamento que será usado pelo contratante. Restrito aos itens da enum: -TransferenciaBancaria -eFRETE');
       Gerador.wCampo(tcStr, 'AP73', 'Categoria    ', 01, 01, 1, TpCatPagToStr(Categoria), 'Categoria relacionada ao pagamento realizado. Restrita aos membros da ENUM: -Adiantamento, -Estadia, -Quitacao, -SemCategoria, -Frota ');
 
@@ -1396,7 +1397,7 @@ begin
       if (InformacoesBancarias.InstituicaoBancaria <> '') or
          (InformacoesBancarias.Agencia <> '') or (InformacoesBancarias.Conta <> '') then
       begin
-        Gerador.Prefixo := 'obj:';
+        Gerador.Prefixo := 'obj2:';
         Gerador.wGrupo('InformacoesBancarias', 'AP75');
 
         Gerador.wCampo(tcStr, 'AP76', 'InstituicaoBancaria', 01, 01, 0, InformacoesBancarias.InstituicaoBancaria, 'Código de compensação da instituição bancária que será realizado o pagamento. ');
@@ -1998,8 +1999,8 @@ begin
     opAdicionarPagamento:
       begin
         Gerador.wGrupo('AdicionarPagamento');
-
-        Gerador.Prefixo := 'obj:';
+     
+        Gerador.Prefixo := 'adic:';
         Gerador.wGrupo('AdicionarPagamentoRequest');
 
         GerarIdentificacao(3);

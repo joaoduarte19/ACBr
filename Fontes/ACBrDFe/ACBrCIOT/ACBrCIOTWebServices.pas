@@ -158,7 +158,6 @@ uses
   ACBrUtil.FilesIO,
   ACBrUtil.XMLHTML,
   ACBrCIOT,
-  pcnGerador,
   pcnLeitor;
 
 { TCIOTWebService }
@@ -817,7 +816,8 @@ begin
           Acao      := 'AdicionarViagem';
 
           FPSoapEnvelopeAtributtes := FPSoapEnvelopeAtributtes +
-                ' xmlns:adic="http://schemas.ipc.adm.br/efrete/pefV2/' + Acao + '"';
+                ' xmlns:adic="http://schemas.ipc.adm.br/efrete/pefV2/' + Acao + '"' +
+                ' xmlns:obj2="http://schemas.ipc.adm.br/efrete/pef/objects"';
         end;
 
       opAdicionarPagamento:
@@ -827,7 +827,8 @@ begin
           Acao      := 'AdicionarPagamento';
 
           FPSoapEnvelopeAtributtes := FPSoapEnvelopeAtributtes +
-                ' xmlns:adic="http://schemas.ipc.adm.br/efrete/pefV2/' + Acao + '"';
+                ' xmlns:adic="http://schemas.ipc.adm.br/efrete/pefV2/' + Acao + '"' +
+                ' xmlns:obj2="http://schemas.ipc.adm.br/efrete/pef/objects"';
         end;
 
       opCancelarPagamento:
