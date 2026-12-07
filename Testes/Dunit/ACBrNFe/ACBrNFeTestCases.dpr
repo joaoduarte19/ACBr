@@ -44,7 +44,8 @@ uses
   ACBrNFeRetAdmCSCTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeRetAdmCSCTests.pas',
   ACBrNFeRetConsSitTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeRetConsSitTests.pas',
   ACBrNFeRetInutTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeRetInutTests.pas',
-  ACBrNFeRetEnvEventoTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeRetEnvEventoTests.pas';
+  ACBrNFeRetEnvEventoTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeRetEnvEventoTests.pas',
+  ACBrNFeConsCadTests in '..\..\FPCUnit\ACBrNFe\ACBrNFeConsCadTests.pas';
 
 begin
   ACBrRunTests;

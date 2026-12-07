@@ -33,7 +33,8 @@ uses
   ACBrUtil.FilesIO,
   ACBrUtil.DateTime,
   ACBrNFeConstantesTests,
-  pcnConversao;
+  ACBrDFe.Conversao,
+  ACBrNFe.Conversao;
 
 { ACBrNFeRetConsSitTest }
 
