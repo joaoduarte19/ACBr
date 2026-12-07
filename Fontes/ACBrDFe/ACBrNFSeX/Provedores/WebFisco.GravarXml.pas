@@ -632,7 +632,7 @@ begin
                           NFSe.ConstrucaoCivil.inscImobFisc, '', True, xAtrib));
 
   NFSeNode.AppendChild(AddNode(tcStr, '#', 'ccib', 1, 8, 1,
-          FormatFloat('00000000', NFSe.ConstrucaoCivil.Cib), '', True, xAtrib));
+                                   NFSe.ConstrucaoCivil.Cib, '', True, xAtrib));
 
   NFSeNode.AppendChild(AddNode(tcStr, '#', 'infobrascep', 1, 8, 1,
                        OnlyNumber(NFSe.ConstrucaoCivil.Endereco.CEP), '', True, xAtrib));
@@ -1246,7 +1246,7 @@ begin
 
   if NFSe.ConstrucaoCivil.infobrasopcao > 0 then
     NFSeNode.AppendChild(AddNode(tcStr, '#', 'ccib', 1, 8, 1,
-            FormatFloat('00000000', NFSe.ConstrucaoCivil.Cib), '', True, xAtrib))
+                                    NFSe.ConstrucaoCivil.Cib, '', True, xAtrib))
   else
     NFSeNode.AppendChild(AddNode(tcStr, '#', 'ccib', 1, 8, 1,
                                                            '', '', True, xAtrib));

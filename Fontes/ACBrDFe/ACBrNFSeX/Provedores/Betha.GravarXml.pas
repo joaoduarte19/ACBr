@@ -453,9 +453,9 @@ begin
     Result.AppendChild(AddNode(tcStr, '#1', 'cObra', 1, 30, 1,
                                            NFSe.ConstrucaoCivil.CodigoObra, ''))
 
-  else if NFSe.ConstrucaoCivil.Cib > 0 then
+  else if NFSe.ConstrucaoCivil.Cib <> '' then
     Result.AppendChild(AddNode(tcStr, '#1', 'cCIB', 1, 8, 1,
-                                      Poem_Zeros(NFSe.ConstrucaoCivil.Cib, 8)));
+                                                 NFSe.ConstrucaoCivil.Cib, ''));
 
   Result.AppendChild(GerarXMLEnderecoObra);
 end;
@@ -553,7 +553,7 @@ end;
 function TNFSeW_BethaAPIPropria.DevoGerarXMLObra: Boolean;
 begin
   Result := (NFSe.ConstrucaoCivil.CodigoObra <> '') or
-            (NFSE.ConstrucaoCivil.Cib > 0) or
+            (NFSE.ConstrucaoCivil.Cib <> '') or
             (NFSe.ConstrucaoCivil.Endereco.CEP <> '');
 end;
 *)

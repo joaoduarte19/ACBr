@@ -341,8 +341,8 @@ begin
   begin
     AJson.AddPair('obra_codigo', CodigoObra, False);
 
-    if Cib > 0 then
-      AJson.AddPair('obra_cib', Poem_Zeros(Cib, 8));
+    if Cib <> '' then
+      AJson.AddPair('obra_cib', Cib);
   end;
 
   with NFSe.Servico.Evento do
@@ -361,7 +361,7 @@ begin
   if (NFSe.Servico.Evento.xNome <> '') and (NFSe.Servico.Evento.idAtvEvt = '') then
     GerarEnderecoServico(AJson, NFSe.Servico.Evento.Endereco)
   else
-  if (NFSe.ConstrucaoCivil.CodigoObra = '') and (NFSe.ConstrucaoCivil.Cib = 0) and
+  if (NFSe.ConstrucaoCivil.CodigoObra = '') and (NFSe.ConstrucaoCivil.Cib <> '') and
      (NFSe.ConstrucaoCivil.Endereco.Endereco <> '') then
     GerarEnderecoServico(AJson, NFSe.ConstrucaoCivil.Endereco);
 end;

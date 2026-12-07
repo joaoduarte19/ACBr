@@ -1420,7 +1420,7 @@ type
     FTipo: Integer;
     FReformaCivil: TnfseSimNao;
     FLocalConstrucao: string;
-    FCib: Integer;
+    FCib: string;
     FDataInicio: TDateTime;
     Finfobrasopcao: Integer;
   public
@@ -1446,7 +1446,7 @@ type
     property ReformaCivil: TnfseSimNao read FReformaCivil write FReformaCivil;
     { LocalConstrucao ser trocado por Endereco da classe TEndereco}
     property LocalConstrucao: string read FLocalConstrucao write FLocalConstrucao;
-    property Cib: Integer read FCib write FCib;
+    property Cib: string read FCib write FCib;
 
     // Provedor Conam
     property DataInicio: TDateTime read FDataInicio write FDataInicio;

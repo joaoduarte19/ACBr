@@ -233,8 +233,8 @@ begin
     Result.AppendChild(AddNode(tcStr, '#54', 'IdObra', 1, 15, NrOcorrCodigoObra,
                                    NFSe.ConstrucaoCivil.CodigoObra, DSC_COBRA));
 
-    Result.AppendChild(AddNode(tcInt, '#54', 'CCIB', 8, 8, 0,
-                                   NFSe.ConstrucaoCivil.Cib, ''));
+    Result.AppendChild(AddNode(tcStr, '#54', 'CCIB', 8, 8, 0,
+                                                 NFSe.ConstrucaoCivil.Cib, ''));
 
     Result.AppendChild(GerarEnderecoObra);
   end;

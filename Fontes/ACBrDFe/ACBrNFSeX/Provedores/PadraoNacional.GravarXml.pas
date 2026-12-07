@@ -225,7 +225,7 @@ end;
 function TNFSeW_PadraoNacional.DevoGerarXMLObra: Boolean;
 begin
   Result := (NFSe.ConstrucaoCivil.CodigoObra <> '') or
-            (NFSE.ConstrucaoCivil.Cib > 0) or
+            (NFSE.ConstrucaoCivil.Cib <> '') or
             (NFSe.ConstrucaoCivil.Endereco.CEP <> '');
 end;
 
@@ -1514,9 +1514,9 @@ begin
     Result.AppendChild(AddNode(tcStr, '#1', 'cObra', 1, 30, 1,
                                           NFSe.ConstrucaoCivil.CodigoObra, ''))
 
-  else if NFSe.ConstrucaoCivil.Cib > 0 then
+  else if NFSe.ConstrucaoCivil.Cib <> '' then
     Result.AppendChild(AddNode(tcStr, '#1', 'cCIB', 1, 8, 1,
-                                          Poem_Zeros(NFSe.ConstrucaoCivil.Cib, 8)))
+                                                  NFSe.ConstrucaoCivil.Cib, ''))
   else
     Result.AppendChild(GerarXMLEnderecoObra);
 end;
@@ -2777,7 +2777,7 @@ begin
 
   AINIRec.WriteString(LSecao, 'CodigoObra', NFSe.ConstrucaoCivil.CodigoObra);
   AINIRec.WriteString(LSecao, 'inscImobFisc', NFSe.ConstrucaoCivil.inscImobFisc);
-  AINIRec.WriteInteger(LSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
+  AINIRec.WriteString(LSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
 
   AINIRec.WriteString(LSecao, 'CEP', NFSe.ConstrucaoCivil.Endereco.CEP);
   AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.ConstrucaoCivil.Endereco.xMunicipio);

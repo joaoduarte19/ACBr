@@ -197,7 +197,7 @@ begin
     OutrasInformacoes := Servico.infoCompl.xInfComp;
 
     ConstrucaoCivil.CodigoObra := aJson.AsString['obra_codigo'];
-    ConstrucaoCivil.Cib := StrToIntDef(aJson.AsString['obra_cib'], 0);
+    ConstrucaoCivil.Cib := aJson.AsString['obra_cib'];
 
     Servico.Evento.xNome := aJson.AsString['evento_nome'];
     Servico.Evento.dtIni := aJson.AsISODate['evento_data_inicio'];

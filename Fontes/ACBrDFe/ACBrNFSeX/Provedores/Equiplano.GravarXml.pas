@@ -472,7 +472,7 @@ function TNFSeW_Equiplano.GerarObra: TACBrXmlNode;
 begin
   Result := nil;
 
-  if (NFSe.ConstrucaoCivil.CodigoObra <> '') or (NFSE.ConstrucaoCivil.Cib > 0) or
+  if (NFSe.ConstrucaoCivil.CodigoObra <> '') or (NFSE.ConstrucaoCivil.Cib <> '') or
      (NFSe.ConstrucaoCivil.Endereco.CEP <> '') then
   begin
   Result := CreateElement('obra');
@@ -484,9 +484,9 @@ begin
       Result.AppendChild(AddNode(tcStr, '#1', 'codObra', 1, 30, 1,
                                            NFSe.ConstrucaoCivil.CodigoObra, ''))
 
-    else if NFSe.ConstrucaoCivil.Cib > 0 then
+    else if NFSe.ConstrucaoCivil.Cib <> '' then
       Result.AppendChild(AddNode(tcStr, '#1', 'cdCib', 8, 8, 1,
-                                       Poem_Zeros(NFSe.ConstrucaoCivil.Cib, 8)))
+                                                  NFSe.ConstrucaoCivil.Cib, ''))
     else
       Result.AppendChild(GerarEnderecoObra);
   end;

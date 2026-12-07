@@ -1118,7 +1118,7 @@ begin
       ConstrucaoCivil.nProj := AINIRec.ReadString(sSecao, 'nProj', '');
       ConstrucaoCivil.nMatri := AINIRec.ReadString(sSecao, 'nMatri', '');
       ConstrucaoCivil.nNumeroEncapsulamento := AINIRec.ReadString(sSecao, 'nNumeroEncapsulamento', '');
-      ConstrucaoCivil.Cib := AINIRec.ReadInteger(sSecao, 'Cib', 0);
+      ConstrucaoCivil.Cib := AINIRec.ReadString(sSecao, 'Cib', '');
       ConstrucaoCivil.infobrasopcao := AINIRec.ReadInteger(sSecao, 'ObrasOpcao', 0);
 
       ConstrucaoCivil.Endereco.CEP := AINIRec.ReadString(sSecao, 'CEP', '');

@@ -244,7 +244,7 @@ end;
 function TNFSeW_SigCorpAPIPropria.DevoGerarXMLObraSigCorp: Boolean;
 begin
   Result := (NFSe.ConstrucaoCivil.CodigoObra <> '') or
-            (NFSE.ConstrucaoCivil.Cib > 0) or
+            (NFSe.ConstrucaoCivil.Cib <> '') or
             (NFSe.ConstrucaoCivil.Endereco.CEP <> '');
 end;
 

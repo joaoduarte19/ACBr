@@ -1202,8 +1202,8 @@ begin
           INIRec.WriteString(sSecao, 'nNumeroEncapsulamento', ConstrucaoCivil.nNumeroEncapsulamento);
           //Padrão Nacional
           INIRec.WriteString(sSecao, 'inscImobFisc', ConstrucaoCivil.inscImobFisc);
-          if ConstrucaoCivil.Cib > 0 then
-            INIRec.WriteInteger(sSecao, 'Cib', ConstrucaoCivil.Cib);
+          if ConstrucaoCivil.Cib > '' then
+            INIRec.WriteString(sSecao, 'Cib', ConstrucaoCivil.Cib);
           if ConstrucaoCivil.infobrasopcao > 0 then
             INIRec.WriteInteger(sSecao, 'ObrasOpcao', ConstrucaoCivil.infobrasopcao);
         end;

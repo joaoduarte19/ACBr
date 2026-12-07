@@ -88,7 +88,7 @@ begin
     NFSe.ConstrucaoCivil.CodigoObra := ObterConteudo(lAuxNode.Childrens.FindAnyNs('CodigoObra'), tcStr);
     NFSe.ConstrucaoCivil.Art := ObterConteudo(lAuxNode.Childrens.FindAnyNs('Art'), tcStr);
     NFSe.ConstrucaoCivil.ReformaCivil := FpAOwner.StrToSimNao(Ok, ObterConteudo(lAuxNode.Childrens.FindAnyNs('ReformaCivil'), tcStr));
-    NFSe.ConstrucaoCivil.Cib := ObterConteudo(lAuxNode.Childrens.FindAnyNs('Cib'), tcInt);
+    NFSe.ConstrucaoCivil.Cib := ObterConteudo(lAuxNode.Childrens.FindAnyNs('Cib'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.UF := ObterConteudo(lAuxNode.Childrens.FindAnyNs('EstadoObra'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio := ObterConteudo(lAuxNode.Childrens.FindAnyNs('CidadeObra'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.Endereco := ObterConteudo(lAuxNode.Childrens.FindAnyNs('EnderecoObra'), tcStr);
@@ -133,7 +133,7 @@ begin
     NFSe.ConstrucaoCivil.CodigoObra := AINIRec.ReadString(LSecao, 'CodigoObra', EmptyStr);
     NFSe.ConstrucaoCivil.Art := AINIRec.ReadString(LSecao, 'Art', EmptyStr);
     NFSE.ConstrucaoCivil.ReformaCivil := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(lSecao, 'ReformaCivil', EmptyStr));
-    NFSE.ConstrucaoCivil.Cib := AINIRec.ReadInteger(lSecao, 'Cib', 0);
+    NFSE.ConstrucaoCivil.Cib := AINIRec.ReadString(lSecao, 'Cib', '');
     NFSe.ConstrucaoCivil.Endereco.UF := AINIRec.ReadString(lSecao, 'UF', EmptyStr);
     NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio := AINIRec.ReadString(lSecao, 'CodigoMunicipio', EmptyStr);
     NFSe.ConstrucaoCivil.Endereco.Endereco := AINIRec.ReadString(lSecao, 'Logradouro', EmptyStr);

@@ -306,7 +306,7 @@ begin
     NFSe.ConstrucaoCivil.infobrasopcao := ObterConteudo(ANode.Childrens.FindAnyNs('infobrasopcao'), tcInt);
     NFSe.ConstrucaoCivil.CodigoObra := ObterConteudo(ANode.Childrens.FindAnyNs('infobrascodobra'), tcStr);
     NFSe.ConstrucaoCivil.inscImobFisc := ObterConteudo(ANode.Childrens.FindAnyNs('infobrasim'), tcStr);
-    NFSe.ConstrucaoCivil.CIB := ObterConteudo(ANode.Childrens.FindAnyNs('ccib'), tcInt);
+    NFSe.ConstrucaoCivil.CIB := ObterConteudo(ANode.Childrens.FindAnyNs('ccib'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.CEP := ObterConteudo(ANode.Childrens.FindAnyNs('infobrascep'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio := ObterConteudo(ANode.Childrens.FindAnyNs('infobrasmunicipio'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.UF := ObterConteudo(ANode.Childrens.FindAnyNs('infobrasufproviciaregiao'), tcStr);

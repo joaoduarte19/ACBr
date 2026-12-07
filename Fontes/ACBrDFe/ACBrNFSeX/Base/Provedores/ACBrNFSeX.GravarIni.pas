@@ -930,7 +930,7 @@ begin
     AINIRec.WriteString(LSecao, 'nMatri', NFSe.ConstrucaoCivil.nMatri);
     AINIRec.WriteString(LSecao, 'nNumeroEncapsulamento', NFSe.ConstrucaoCivil.nNumeroEncapsulamento);
     AINIRec.WriteString(LSecao, 'inscImobFisc', NFSe.ConstrucaoCivil.inscImobFisc);
-    AINIRec.WriteInteger(LSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
+    AINIRec.WriteString(LSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
     AINIRec.WriteInteger(LSecao, 'ObrasOpcao', NFSe.ConstrucaoCivil.infobrasopcao);
 
     if (NFSe.ConstrucaoCivil.Endereco.Endereco <> '') or
