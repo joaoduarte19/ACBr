@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 07/12/2026
+-- ISSNet.Provider --
+[*] ACBr-10006 - Alteração visando emitir tanto na versão 1.00 quanto na 1.01
+   Por: Italo Giurizzato Junior
 -- Tecnos.GravarXml --
 [*] Os valores do IBS e CBS devem ser gerados com 4 casas decimais.
     https://www.projetoacbr.com.br/forum/topic/95722-acbr-10187-tecnos-preservar-quatro-casas-decimais-nos-valores-de-ibs-e-cbs/

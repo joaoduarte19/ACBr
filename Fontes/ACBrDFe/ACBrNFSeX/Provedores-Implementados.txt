@@ -55,7 +55,7 @@ ABRASFv1 ISSSalvador            1 cidade
 Próprio  ISSSaoPaulo            1 cidade  - Pronto para a RTC
 ABRASFv1 Kalana                 3 cidades
 Próprio  Keep                   1 cidade
-ABRASFv2 MegaSoft             117 cidades
+ABRASFv2 MegaSoft             117 cidades - Pronto para a RTC
 ABRASFv1 MetropolisWeb          1 cidade 
 PN       ModernizacaoPublica    6 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 NEAInformatica         2 cidades

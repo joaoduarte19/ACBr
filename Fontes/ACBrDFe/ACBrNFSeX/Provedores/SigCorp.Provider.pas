@@ -2043,6 +2043,7 @@ begin
                 end
                 else
                 begin
+                  AErro := Response.Erros.New;
                   AErro.Codigo := Cod201;
                   try
                     AErro.Descricao := Document.AsJSONArray['message'].Items[I];

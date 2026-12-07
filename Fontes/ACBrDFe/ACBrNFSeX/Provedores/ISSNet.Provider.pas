@@ -1950,8 +1950,11 @@ end;
 function TACBrNFSeProviderISSNetAPIPropria.PrepararRpsParaLote(
   const aXml: string): string;
 begin
-//  Result := aXml;
-  Result := '<DPS versao="1.01">' + SeparaDados(aXml, 'DPS') + '</DPS>';
+  // Versao do DPS conforme o Versao do ACBrNFSeXServicos.ini (ConfigWebServices.VersaoDados
+  // recebe VersaoNFSeToStr(Configuracoes.Geral.Versao) em Configuracao). Brasilia aceita a
+  // DPS 1.00 sem o grupo IBSCBS para optantes do Simples Nacional - ajuste local 2026-10-07
+  Result := '<DPS versao="' + ConfigWebServices.VersaoDados + '">' +
+            SeparaDados(aXml, 'DPS') + '</DPS>';
 end;
 
 procedure TACBrNFSeProviderISSNetAPIPropria.PrepararEmitir(
