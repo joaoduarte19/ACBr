@@ -765,6 +765,8 @@ begin
             sdFiscalCompl:           strCOD_SIT := '06';
             sdExtempCompl:           strCOD_SIT := '07';
             sdRegimeEspecNEsp:       strCOD_SIT := '08';
+            sdReducaoValores:        strCOD_SIT := '09';
+            sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
           booConsiderarComoValorNulo := (strCOD_SIT = '02') or {Cancelado}
                                         (strCOD_SIT = '03') or {Cancelado extemporâneo}
@@ -1256,6 +1258,7 @@ end;
 procedure TBloco_D.WriteRegistroD197(RegD195: TRegistroD195);
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned(RegD195.RegistroD197 ) then
   begin
@@ -1263,14 +1266,27 @@ begin
      begin
         with RegD195.RegistroD197.Items[intFor] do
         begin
-          Add( LFill('D197') +
-               LFill( COD_AJ ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( COD_ITEM ) +
-               LFill( VL_BC_ICMS,0,2 ) +
-               LFill( ALIQ_ICMS,6,2 ) +
-               LFill( VL_ICMS,0,2 ) +
-               LFill( VL_OUTROS,0,2 ) ) ;
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('D197') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )+
+                 LFill( strINDBENEF ) ) ;
+          end else begin
+            Add( LFill('D197') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )) ;
+          end;
         end;
         RegistroD990.QTD_LIN_D := RegistroD990.QTD_LIN_D + 1;
      end;
@@ -1541,6 +1557,8 @@ begin
             sdFiscalCompl:           strCOD_SIT := '06';
             sdExtempCompl:           strCOD_SIT := '07';
             sdRegimeEspecNEsp:       strCOD_SIT := '08';
+            sdReducaoValores:        strCOD_SIT := '09';
+            sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
 
           Add( LFill('D400') +
@@ -1673,6 +1691,8 @@ begin
             sdFiscalCompl:           strCOD_SIT := '06';
             sdExtempCompl:           strCOD_SIT := '07';
             sdRegimeEspecNEsp:       strCOD_SIT := '08';
+            sdReducaoValores:        strCOD_SIT := '09';
+            sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
           case TP_ASSINANTE of
             assComercialIndustrial: intTP_ASSINANTE := 1;
@@ -2219,20 +2239,35 @@ end;
 procedure TBloco_D.WriteRegistroD737(RegD735: TRegistroD735);
 var
   intFor: Integer;
+  strINDBENEF: String;
 begin
   if Assigned(RegD735.RegistroD737) then
   begin
      for intFor := 0 to RegD735.RegistroD737.Count - 1 do
      begin
-        with RegD735.RegistroD737.Items[intFor] do
-          Add(LFill('D737') +
-            LFill(COD_AJ) +
-            LFill(DESCR_COMPL_AJ) +
-            LFill(COD_ITEM) +
-            LFill(VL_BC_ICMS, 0, 2) +
-            LFill(ALIQ_ICMS, 6, 2) +
-            LFill(VL_ICMS, 0, 2) +
-            LFill(VL_OUTROS, 0, 2));
+        with RegD735.RegistroD737.Items[intFor] do begin
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add(LFill('D737') +
+              LFill(COD_AJ) +
+              LFill(DESCR_COMPL_AJ) +
+              LFill(COD_ITEM) +
+              LFill(VL_BC_ICMS, 0, 2) +
+              LFill(ALIQ_ICMS, 6, 2) +
+              LFill(VL_ICMS, 0, 2) +
+              LFill(VL_OUTROS, 0, 2)+
+              LFill(strINDBENEF));
+          end else begin
+            Add(LFill('D737') +
+              LFill(COD_AJ) +
+              LFill(DESCR_COMPL_AJ) +
+              LFill(COD_ITEM) +
+              LFill(VL_BC_ICMS, 0, 2) +
+              LFill(ALIQ_ICMS, 6, 2) +
+              LFill(VL_ICMS, 0, 2) +
+              LFill(VL_OUTROS, 0, 2));
+          end;
+        end;
 
         RegistroD990.QTD_LIN_D := RegistroD990.QTD_LIN_D + 1;
      end;

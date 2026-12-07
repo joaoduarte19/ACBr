@@ -83,12 +83,13 @@ type
                                   vlVersao116,  // Código 017 - Versão 116 Ato COTEPE 01/01/2023
                                   vlVersao117,  // Código 018 - Versão 117 Ato COTEPE 01/01/2024
                                   vlVersao118,  // Código 019 - Versão 118 Ato COTEPE 01/01/2025
-                                  vlVersao119   // Código 020 - Versão 119 Ato COTEPE 01/01/2026
+                                  vlVersao119,  // Código 020 - Versão 119 Ato COTEPE 01/01/2026
+                                  vlVersao120   // Código 021 - Versão 120 Ato COTEPE 01/01/2027
                                  );
   const
   TACBrVersaoLeiauteSPEDFiscalArrayofstrings: array[TACBrVersaoLeiauteSPEDFiscal] of string =
     ('001', '002', '003', '004', '005', '006', '007', '008', '009', '010', '011', '012', '013', '014',
-     '015', '016', '017', '018', '019', '020');
+     '015', '016', '017', '018', '019', '020', '021');
 
 type
   TACBrVersaoLeiaute = TACBrVersaoLeiauteSPEDFiscal {$IfDef DELPHI2009_UP} deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Esse tipo é obsoleto: Use o tipo TACBrVersaoLeiauteSPEDFiscal'{$EndIf}{$EndIf};
@@ -262,7 +263,9 @@ type
                  sdDoctoNumInutilizada,     // 05 - NF-e ou CT-e - Numeração inutilizada
                  sdFiscalCompl,             // 06 - Documento Fiscal Complementar
                  sdExtempCompl,             // 07 - Escrituração extemporânea de documento complementar
-                 sdRegimeEspecNEsp          // 08 - Documento Fiscal emitido com base em Regime Especial ou Norma Específica
+                 sdRegimeEspecNEsp,         // 08 - Documento Fiscal emitido com base em Regime Especial ou Norma Específica
+                 sdReducaoValores,          // 09 - Documento fiscal emitido com redução de valores ou quantidades
+                 sdExtempReducaoValores     // 10 - Escrituração extemporânea de documento fiscal emitido com redução de valores ou quantidades
                  );
   TACBrSituacaoDocto = TACBrCodSit;
 
@@ -752,6 +755,15 @@ type
                       trWDG,          // 03 – WDG
                       trDDGWDG        // 04 - DDG + WDG
                       );
+
+   TACBrIndBeneficio = (ibNenhum,            // Vazio
+                        ibNaoCompoe,         // 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos);
+                        ibCompoePrevAlineaA, // 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025;
+                        ibCompoePrevAlineaB, // 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025;
+                        ibCompoePrevAlineaC, // 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;
+                        ibCompoeNaoPrev      // 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;
+                        );
+
   const
   TACBrTipoResiduoArrayStrings: array[TACBrTipoResiduo] of string = ('01','02','03','04');
 
@@ -887,6 +899,9 @@ type
   function StrToTpResido(const aValue: string): TACBrTipoResiduo;
   function IndTipoOperacaoStToStr(const aValue: TACBrIndTipoOperacaoST): String;
   function StrToIndTipoOperacaoSt(const aValue: string): TACBrIndTipoOperacaoST;
+
+  function StrToIndBeneficio(const aValue: string): TACBrIndBeneficio;
+  function IndBeneficioToStr(const aValue: TACBrIndBeneficio): String;
 
 implementation
 
@@ -2149,6 +2164,38 @@ begin
   raise EACBrSPEDFiscalException.CreateFmt('Valor string inválido para TACBrIndTipoOperacaoST: %s', [aValue]);
 end;
 
+function StrToIndBeneficio(const aValue: string): TACBrIndBeneficio;
+begin
+  if (aValue = EmptyStr) then
+    Result := ibNenhum
+  else if (aValue = '0') then
+    Result := ibNaoCompoe
+  else if (aValue = '1') then
+    Result := ibCompoePrevAlineaA
+  else if (aValue = '2') then
+    Result := ibCompoePrevAlineaB
+  else if (aValue = '3') then
+    Result := ibCompoePrevAlineaC
+  else if (aValue = '9') then
+    Result := ibCompoeNaoPrev
+  else
+    raise EACBrSPEDFiscalException.CreateFmt('Valor "%s" não é válido para TACBrIndBeneficio.', [aValue]);
+end;
+
+function IndBeneficioToStr(const aValue: TACBrIndBeneficio): String;
+begin
+  case (aValue) of
+    ibNenhum: Result := '';
+    ibNaoCompoe: Result := '0';
+    ibCompoePrevAlineaA: Result := '1';
+    ibCompoePrevAlineaB: Result := '2';
+    ibCompoePrevAlineaC: Result := '3';
+    ibCompoeNaoPrev: Result := '9';
+  else
+    raise EACBrSPEDFiscalException.Create('TACBrIndBeneficio com valor inválido');
+  end;
+
+end;
 
 
 end.

@@ -525,6 +525,7 @@ begin
     ALIQ_ICMS := ValorF;      /// Alíquota do ICMS
     VL_ICMS := ValorF;        /// Valor do ICMS ou do ICMS ST
     VL_OUTROS := ValorF;      /// Outros valores
+    IND_BENEFICIO := StrToIndBeneficio(Valor); /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS
   end;
 end;
 

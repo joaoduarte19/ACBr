@@ -56,7 +56,7 @@ type
   TRegistroD180List = class;
   TRegistroD190List = class; 
   TRegistroD195List = class; 
-  TRegistroD197List = class; 
+  TRegistroD197List = class;
   TRegistroD300List = class;
   TRegistroD301List = class;
   TRegistroD310List = class;
@@ -697,6 +697,7 @@ type
     fALIQ_ICMS: currency;      /// Alíquota do ICMS
     fVL_ICMS: currency;        /// Valor do ICMS ou do ICMS ST
     fVL_OUTROS: currency;      /// Outros valores
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
   public
     property COD_AJ: String read FCOD_AJ write FCOD_AJ;
     property DESCR_COMPL_AJ: String read FDESCR_COMPL_AJ write FDESCR_COMPL_AJ;
@@ -705,6 +706,7 @@ type
     property ALIQ_ICMS: currency read FALIQ_ICMS write FALIQ_ICMS;
     property VL_ICMS: currency read FVL_ICMS write FVL_ICMS;
     property VL_OUTROS: currency read FVL_OUTROS write FVL_OUTROS;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
   end;
 
   /// Registro C197 - Lista
@@ -1788,6 +1790,7 @@ type
     fVL_BC_ICMS: Currency;    // Base de cálculo do ICMS
     fVL_ICMS: Currency;       // Valor do ICMS
     fVL_OUTROS: Currency;     // Outros valores
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
   public
     property COD_AJ: String read fCOD_AJ write fCOD_AJ;
     property DESCR_COMPL_AJ: String read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
@@ -1796,6 +1799,7 @@ type
     property ALIQ_ICMS: Currency read fALIQ_ICMS write fALIQ_ICMS;
     property VL_ICMS: Currency read fVL_ICMS write fVL_ICMS;
     property VL_OUTROS: Currency read fVL_OUTROS write fVL_OUTROS;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
   end;
 
   { TRegistroD737List }

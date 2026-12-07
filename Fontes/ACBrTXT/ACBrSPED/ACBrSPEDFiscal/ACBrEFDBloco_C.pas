@@ -1136,7 +1136,7 @@ type
 
   TRegistroC180 = class
   private
-   fCOD_RESP_RET: String;               /// Código que indica o responsável pela retenção do ICMS-ST: 1-Remetente Direto / 2-Remetente Indireto / 3-Próprio declarante.
+   fCOD_RESP_RET: String;            /// Código que indica o responsável pela retenção do ICMS-ST: 1-Remetente Direto / 2-Remetente Indireto / 3-Próprio declarante.
    fQUANT_CONV: Double;              /// Quantidade do item convertida na unidade de controle de estoque informada no registro 0200 ou a unidade de comercialização, a critério de cada UF.
    fUNID: String;                    /// Unidade adotada para informar o campo QUANT_CONV.
    fVL_UNIT_CONV: Double;            /// Valor unitário da mercadoria, considerando a unidade utilizada para informar o campo “QUANT_CONV”.
@@ -1144,8 +1144,9 @@ type
    fVL_UNIT_BC_ICMS_ST_CONV: Double; /// Valor unitário da base de cálculo do imposto pago ou retido anteriormente por substituição, considerando a unidade utilizada para informar o campo “QUANT_CONV”, aplicando-se redução, se houver.
    fVL_UNIT_ICMS_ST_CONV: Double;    /// Valor unitário do imposto pago ou retido anteriormente por substituição, inclusive FCP se devido, considerando a unidade utilizada para informar o campo “QUANT_CONV”.
    fVL_UNIT_FCP_ST_CONV: Double;     /// Valor unitário do FCP_ST agregado ao valor informado no campo “VL_UNIT_ICMS_ST_CONV”.
-   fCOD_DA: String;                    /// Código do modelo do documento de arrecadação: 0 – Documento estadual de arrecadação / 1 – GNRE.
-   fNUM_DA: String;                    /// Número do documento de arrecadação estadual, se houver.
+   fCOD_DA: String;                  /// Código do modelo do documento de arrecadação: 0 – Documento estadual de arrecadação / 1 – GNRE.
+   fNUM_DA: String;                  /// Número do documento de arrecadação estadual, se houver.
+   fCOD_PROD: String;                /// Código do produto indicado no campo cProd da NF-e
   public
     property COD_RESP_RET: String read fCOD_RESP_RET write fCOD_RESP_RET;
     property QUANT_CONV: Double read fQUANT_CONV write fQUANT_CONV;
@@ -1157,6 +1158,7 @@ type
     property VL_UNIT_FCP_ST_CONV: Double read fVL_UNIT_FCP_ST_CONV write fVL_UNIT_FCP_ST_CONV;
     property COD_DA: String read fCOD_DA write fCOD_DA;
     property NUM_DA: String read fNUM_DA write fNUM_DA;
+    property COD_PROD: String read fCOD_PROD write fCOD_PROD;
   end;
     /// Registro C180 - Lista
 
@@ -1437,21 +1439,23 @@ type
 
   TRegistroC197 = class
   private
-    fCOD_AJ: String;           /// Código do ajustes/benefício/incentivo, conforme tabela indicada no item 5.3.
-    fDESCR_COMPL_AJ: String;   /// Descrição complementar do ajuste da apuração, nos casos em que o código da tabela for “9999”
-    fCOD_ITEM: String;         /// Código do item (campo 02 do Registro 0200)
-    fVL_BC_ICMS: currency;     /// Base de cálculo do ICMS ou do ICMS ST
-    fALIQ_ICMS: currency;      /// Alíquota do ICMS
-    fVL_ICMS: currency;        /// Valor do ICMS ou do ICMS ST
-    fVL_OUTROS: currency;      /// Outros valores
+    fCOD_AJ: String;                   /// Código do ajustes/benefício/incentivo, conforme tabela indicada no item 5.3.
+    fDESCR_COMPL_AJ: String;           /// Descrição complementar do ajuste da apuração, nos casos em que o código da tabela for “9999”
+    fCOD_ITEM: String;                 /// Código do item (campo 02 do Registro 0200)
+    fVL_BC_ICMS: currency;             /// Base de cálculo do ICMS ou do ICMS ST
+    fALIQ_ICMS: currency;              /// Alíquota do ICMS
+    fVL_ICMS: currency;                /// Valor do ICMS ou do ICMS ST
+    fVL_OUTROS: currency;              /// Outros valores
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
   public
-    property COD_AJ: String read FCOD_AJ write FCOD_AJ;
-    property DESCR_COMPL_AJ: String read FDESCR_COMPL_AJ write FDESCR_COMPL_AJ;
-    property COD_ITEM: String read FCOD_ITEM write FCOD_ITEM;
-    property VL_BC_ICMS: currency read FVL_BC_ICMS write FVL_BC_ICMS;
-    property ALIQ_ICMS: currency read FALIQ_ICMS write FALIQ_ICMS;
-    property VL_ICMS: currency read FVL_ICMS write FVL_ICMS;
-    property VL_OUTROS: currency read FVL_OUTROS write FVL_OUTROS;
+    property COD_AJ: String read fCOD_AJ write fCOD_AJ;
+    property DESCR_COMPL_AJ: String read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
+    property COD_ITEM: String read fCOD_ITEM write fCOD_ITEM;
+    property VL_BC_ICMS: currency read fVL_BC_ICMS write fVL_BC_ICMS;
+    property ALIQ_ICMS: currency read fALIQ_ICMS write fALIQ_ICMS;
+    property VL_ICMS: currency read fVL_ICMS write fVL_ICMS;
+    property VL_OUTROS: currency read fVL_OUTROS write fVL_OUTROS;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
   end;
 
   /// Registro C197 - Lista
@@ -2543,6 +2547,7 @@ type
    fALIQ_ICMS: Currency; /// Alíquota do ICMS.
    fVL_ICMS: Currency; /// Valor do ICMS ou do ICMS.
    fVL_OUTROS: Currency; /// Outros valores.
+   fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
   public
    property COD_AJ: string read fCOD_AJ write fCOD_AJ;
    property DESCR_COMPL_AJ: string read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
@@ -2551,6 +2556,7 @@ type
    property ALIQ_ICMS: Currency read fALIQ_ICMS write fALIQ_ICMS;
    property VL_ICMS: Currency read fVL_ICMS write fVL_ICMS;
    property VL_OUTROS: Currency read fVL_OUTROS write fVL_OUTROS;
+  property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
   end;
 
    /// Registro C597 - Lista

@@ -163,6 +163,7 @@ type
     fCOD_AJ_APUR: String;     /// Código do ajuste da apuração e dedução, conforme a Tabela indicada no item 5.1.1.
     fDESCR_COMPL_AJ: String;  /// Descrição complementar do ajuste da apuração.
     fVL_AJ_APUR: currency;        /// Valor do ajuste da apuração
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
 
     FRegistroE112: TRegistroE112List;
     FRegistroE113: TRegistroE113List;
@@ -173,6 +174,7 @@ type
     property COD_AJ_APUR: String read fCOD_AJ_APUR write fCOD_AJ_APUR;
     property DESCR_COMPL_AJ: String read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
     property VL_AJ_APUR: currency read fVL_AJ_APUR write fVL_AJ_APUR;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
 
     property RegistroE112: TRegistroE112List read FRegistroE112 write FRegistroE112;
     property RegistroE113: TRegistroE113List read FRegistroE113 write FRegistroE113;
@@ -412,7 +414,8 @@ type
     fCOD_AJ_APUR: String;     /// Código do ajuste da apuração e dedução, conforme a Tabela indicada no item 5.1.1
     fDESCR_COMPL_AJ: String;  /// Descrição complementar do ajuste da apuração
     fVL_AJ_APUR: currency;        /// Valor do ajuste da apuração
-
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
+    ///
     FRegistroE230: TRegistroE230List;
     FRegistroE240: TRegistroE240List;
   public
@@ -422,6 +425,7 @@ type
     property COD_AJ_APUR: String read fCOD_AJ_APUR write fCOD_AJ_APUR;
     property DESCR_COMPL_AJ: String read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
     property VL_AJ_APUR: currency read fVL_AJ_APUR write fVL_AJ_APUR;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
 
     property RegistroE230: TRegistroE230List read FRegistroE230 write FRegistroE230;
     property RegistroE240: TRegistroE240List read FRegistroE240 write FRegistroE240;

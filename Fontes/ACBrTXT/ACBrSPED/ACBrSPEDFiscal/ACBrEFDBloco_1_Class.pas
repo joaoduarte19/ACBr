@@ -1158,6 +1158,8 @@ begin
            sdFiscalCompl:           strCOD_SIT := '06';
            sdExtempCompl:           strCOD_SIT := '07';
            sdRegimeEspecNEsp:       strCOD_SIT := '08';
+           sdReducaoValores:        strCOD_SIT := '09';
+           sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
           case COD_GRUPO_TENSAO of
            gtA1:           strCOD_GRUPO_TENSAO := '01';
@@ -1632,6 +1634,7 @@ end;
 procedure TBloco_1.WriteRegistro1921(Reg1920: TRegistro1920);
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned( Reg1920.Registro1921 ) then
   begin
@@ -1639,10 +1642,19 @@ begin
      begin
         with Reg1920.Registro1921.Items[intFor] do
         begin
-          Add( LFill('1921') +
-               LFill( COD_AJ_APUR ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( VL_AJ_APUR, 0, 2 ) );
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('1921') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR, 0, 2 )+
+                 LFill( strINDBENEF ) );
+          end else begin
+            Add( LFill('1921') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR, 0, 2 ));
+          end;
         end;
         WriteRegistro1922(Reg1920.Registro1921.Items[intFor]);
         WriteRegistro1923(Reg1920.Registro1921.Items[intFor]);

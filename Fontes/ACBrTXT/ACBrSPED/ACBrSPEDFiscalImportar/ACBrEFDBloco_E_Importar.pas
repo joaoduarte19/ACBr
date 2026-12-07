@@ -155,6 +155,7 @@ begin
     COD_AJ_APUR := Valor;
     DESCR_COMPL_AJ := Valor;
     VL_AJ_APUR := ValorF;
+    IND_BENEFICIO := StrToIndBeneficio(Valor);
   end;
 end;
 
@@ -250,6 +251,7 @@ begin
     COD_AJ_APUR := Valor;
     DESCR_COMPL_AJ := Valor;
     VL_AJ_APUR := ValorF;
+    IND_BENEFICIO := StrToIndBeneficio(Valor);
   end;
 end;
 

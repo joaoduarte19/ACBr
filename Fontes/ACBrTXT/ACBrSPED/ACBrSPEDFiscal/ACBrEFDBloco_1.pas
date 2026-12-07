@@ -1166,6 +1166,7 @@ type
     fCOD_AJ_APUR: String;
     fDESCR_COMPL_AJ: String;
     fVL_AJ_APUR: Currency;
+    fIND_BENEFICIO: TACBrIndBeneficio; /// Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025
     FRegistro1922: TRegistro1922List;
     FRegistro1923: TRegistro1923List;
   public
@@ -1174,6 +1175,7 @@ type
     property COD_AJ_APUR    : String   read fCOD_AJ_APUR    write fCOD_AJ_APUR;
     property DESCR_COMPL_AJ : String   read fDESCR_COMPL_AJ write fDESCR_COMPL_AJ;
     property VL_AJ_APUR     : Currency read fVL_AJ_APUR     write fVL_AJ_APUR;
+    property IND_BENEFICIO: TACBrIndBeneficio read fIND_BENEFICIO write fIND_BENEFICIO;
 
     property Registro1922: TRegistro1922List read FRegistro1922 write FRegistro1922;
     property Registro1923: TRegistro1923List read FRegistro1923 write FRegistro1923;

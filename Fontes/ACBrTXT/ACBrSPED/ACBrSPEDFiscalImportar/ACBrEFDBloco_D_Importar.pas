@@ -171,6 +171,7 @@ begin
     ALIQ_ICMS  := ValorF;
     VL_ICMS    := ValorF;
     VL_OUTROS  := ValorF;
+    IND_BENEFICIO := StrToIndBeneficio(Valor);
   end;
 end;
 

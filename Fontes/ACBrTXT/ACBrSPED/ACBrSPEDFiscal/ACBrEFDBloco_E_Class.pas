@@ -634,6 +634,7 @@ end;
 procedure TBloco_E.WriteRegistroE111(RegE110: TRegistroE110) ;
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned( RegE110.RegistroE111 ) then
   begin
@@ -641,10 +642,21 @@ begin
      begin
         with RegE110.RegistroE111.Items[intFor] do
         begin
-          Add( LFill('E111') +
-               LFill( COD_AJ_APUR ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( VL_AJ_APUR,0 ) ) ;
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('E111') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR,0 )+
+                 LFill( strINDBENEF )
+                  ) ;
+          end else begin
+            Add( LFill('E111') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR,0 )
+                  ) ;
+          end;
         end;
         WriteRegistroE112(RegE110.RegistroE111.Items[intFor]) ;
         WriteRegistroE113(RegE110.RegistroE111.Items[intFor]) ;
@@ -877,6 +889,7 @@ end;
 procedure TBloco_E.WriteRegistroE220(RegE210: TRegistroE210) ;
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned( RegE210.RegistroE220 ) then
   begin
@@ -884,10 +897,19 @@ begin
      begin
         with RegE210.RegistroE220.Items[intFor] do
         begin
-          Add( LFill('E220') +
-               LFill( COD_AJ_APUR ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( VL_AJ_APUR,0 )) ;
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('E220') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR,0 ) +
+                 LFill( strINDBENEF ) ) ;
+          end else begin
+            Add( LFill('E220') +
+                 LFill( COD_AJ_APUR ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( VL_AJ_APUR,0 )) ;
+          end;
         end;
         /// Registros FILHOS
         WriteRegistroE230(RegE210.RegistroE220.Items[intFor]) ;

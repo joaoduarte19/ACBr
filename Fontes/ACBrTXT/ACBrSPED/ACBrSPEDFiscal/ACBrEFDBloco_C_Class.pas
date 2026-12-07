@@ -1285,6 +1285,8 @@ begin
             sdFiscalCompl:           strCOD_SIT := '06';
             sdExtempCompl:           strCOD_SIT := '07';
             sdRegimeEspecNEsp:       strCOD_SIT := '08';
+            sdReducaoValores:        strCOD_SIT := '09';
+            sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
 
           /// Tratamento NFs canceladas 02/03, denegada 04 ou inutilizada 05
@@ -2297,17 +2299,32 @@ begin
      begin
         with RegC170.RegistroC180.Items[intFor] do
         begin
-          Add( LFill('C180') +
-               LFill( COD_RESP_RET ) +
-               DFill( QUANT_CONV,6 ) +
-               LFill( UNID) +
-               DFill( VL_UNIT_CONV,6 ) +
-               DFill( VL_UNIT_ICMS_OP_CONV,6 ) +
-               DFill( VL_UNIT_BC_ICMS_ST_CONV,6 ) +
-               DFill( VL_UNIT_ICMS_ST_CONV,6 ) +
-               DFill( VL_UNIT_FCP_ST_CONV,6 ) +
-               LFill( COD_DA ) +
-               LFill( NUM_DA ));
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            Add( LFill('C180') +
+                 LFill( COD_RESP_RET ) +
+                 DFill( QUANT_CONV,6 ) +
+                 LFill( UNID) +
+                 DFill( VL_UNIT_CONV,6 ) +
+                 DFill( VL_UNIT_ICMS_OP_CONV,6 ) +
+                 DFill( VL_UNIT_BC_ICMS_ST_CONV,6 ) +
+                 DFill( VL_UNIT_ICMS_ST_CONV,6 ) +
+                 DFill( VL_UNIT_FCP_ST_CONV,6 ) +
+                 LFill( COD_DA ) +
+                 LFill( NUM_DA ) +
+                 LFill( COD_PROD ));
+          end else begin
+            Add( LFill('C180') +
+                 LFill( COD_RESP_RET ) +
+                 DFill( QUANT_CONV,6 ) +
+                 LFill( UNID) +
+                 DFill( VL_UNIT_CONV,6 ) +
+                 DFill( VL_UNIT_ICMS_OP_CONV,6 ) +
+                 DFill( VL_UNIT_BC_ICMS_ST_CONV,6 ) +
+                 DFill( VL_UNIT_ICMS_ST_CONV,6 ) +
+                 DFill( VL_UNIT_FCP_ST_CONV,6 ) +
+                 LFill( COD_DA ) +
+                 LFill( NUM_DA ));
+          end;
         end;
         RegistroC990.QTD_LIN_C := RegistroC990.QTD_LIN_C + 1;
      end;
@@ -2517,6 +2534,7 @@ end;
 procedure TBloco_C.WriteRegistroC197(RegC195: TRegistroC195);
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned(RegC195.RegistroC197 ) then
   begin
@@ -2524,14 +2542,27 @@ begin
      begin
         with RegC195.RegistroC197.Items[intFor] do
         begin
-          Add( LFill('C197') +
-               LFill( COD_AJ ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( COD_ITEM ) +
-               LFill( VL_BC_ICMS,0,2 ) +
-               LFill( ALIQ_ICMS,6,2 ) +
-               LFill( VL_ICMS,0,2 ) +
-               LFill( VL_OUTROS,0,2 ) ) ;
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('C197') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )+
+                 LFill( strINDBENEF ) ) ;
+          end else begin
+            Add( LFill('C197') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )) ;
+          end;
         end;
         RegistroC990.QTD_LIN_C := RegistroC990.QTD_LIN_C + 1;
      end;
@@ -3047,6 +3078,8 @@ begin
            sdFiscalCompl:           strCOD_SIT := '06';
            sdExtempCompl:           strCOD_SIT := '07';
            sdRegimeEspecNEsp:       strCOD_SIT := '08';
+           sdReducaoValores:        strCOD_SIT := '09';
+           sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
 
           strLinha := LFill('C460') +
@@ -3300,8 +3333,8 @@ begin
     begin
       UmRegC500 := RegC001.RegistroC500.Items[intFor];
       // COD_MOD
-      Check(MatchText(UmRegC500.COD_MOD, ['06', '28', '29', '66']), 'Registro C500 : O código do modelo "%s" não está na lista de valores válidos "%s" !',
-                                                   [UmRegC500.COD_MOD, '[06, 28, 29, 66]']);
+      Check(MatchText(UmRegC500.COD_MOD, ['06', '28', '29', '66', '76']), 'Registro C500 : O código do modelo "%s" não está na lista de valores válidos "%s" !',
+                                                   [UmRegC500.COD_MOD, '[06, 28, 29, 66, 76]']);
       // COD_CONS
       Check(funChecaCOD_CONS(UmRegC500.COD_MOD, UmRegC500.COD_CONS), 'Registro C500 : Se o modelo for 06 (energia elétrica) ou 28 (gás canalizado), ' +
                                                 'os valores válidos são "%s". Se o modelo for 29 (água canalizada), o valor deve ' +
@@ -3314,7 +3347,7 @@ begin
 
       intTP_LIGACAO := TipoLigacaoToInt(UmRegC500.TP_LIGACAO);
 
-      if UmRegC500.COD_MOD = '66' then
+      if MatchText(UmRegC500.COD_MOD, ['66', '76']) then
       begin
        vFin_DOCe := FinalidadeEmissaoDocEletToStr(UmRegC500.FIN_DOCe);
       end
@@ -3602,6 +3635,7 @@ end;
 procedure TBloco_C.WriteRegistroC597(RegC595: TRegistroC595);
 var
   intFor: integer;
+  strINDBENEF: String;
 begin
   if Assigned(RegC595.RegistroC597 ) then
   begin
@@ -3609,14 +3643,27 @@ begin
      begin
         with RegC595.RegistroC597.Items[intFor] do
         begin
-          Add( LFill('C597') +
-               LFill( COD_AJ ) +
-               LFill( DESCR_COMPL_AJ ) +
-               LFill( COD_ITEM ) +
-               LFill( VL_BC_ICMS,0,2 ) +
-               LFill( ALIQ_ICMS,6,2 ) +
-               LFill( VL_ICMS,0,2 ) +
-               LFill( VL_OUTROS,0,2 ) ) ;
+          if FBloco_0.Registro0000.COD_VER >= vlVersao120 then begin
+            strINDBENEF := IndBeneficioToStr(IND_BENEFICIO);
+            Add( LFill('C597') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )+
+                 LFill( strINDBENEF ) ) ;
+          end else begin
+            Add( LFill('C597') +
+                 LFill( COD_AJ ) +
+                 LFill( DESCR_COMPL_AJ ) +
+                 LFill( COD_ITEM ) +
+                 LFill( VL_BC_ICMS,0,2 ) +
+                 LFill( ALIQ_ICMS,6,2 ) +
+                 LFill( VL_ICMS,0,2 ) +
+                 LFill( VL_OUTROS,0,2 )) ;
+          end;
         end;
         RegistroC990.QTD_LIN_C := RegistroC990.QTD_LIN_C + 1;
      end;
@@ -3884,6 +3931,8 @@ begin
            sdFiscalCompl:           strCOD_SIT := '06';
            sdExtempCompl:           strCOD_SIT := '07';
            sdRegimeEspecNEsp:       strCOD_SIT := '08';
+           sdReducaoValores:        strCOD_SIT := '09';
+           sdExtempReducaoValores:  strCOD_SIT := '10';
           end;
 
           /// Tratamento NFs canceladas 02/03, denegada 04 ou inutilizada 05 
