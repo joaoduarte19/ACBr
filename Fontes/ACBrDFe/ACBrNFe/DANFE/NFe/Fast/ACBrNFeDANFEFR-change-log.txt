@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+07/12/2026
+-- DANFeRetrato_RTC.fr3, DANFePaisagem_RTC.fr3 --
+[+] ACBR-10351 - DANFE RTC: ExibeCampoDePagamento = eipQuadro passa a imprimir o quadro de pagamentos, como no DANFE clássico.
+   Por: Daniel de Morais InfoCotidiano
+
 24/11/2026
 -- ACBrNFeDANFEFR, ACBrNFeDANFEFRDM --
 [+] ACBR-10250 / ACBR-10270 - DANFE RTC: imprime o código do produto (ImprimeCodigoProduto) e o EAN (nova propriedade ExibeEAN) antes da descrição.
