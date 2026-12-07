@@ -75,6 +75,7 @@ implementation
 
 uses
   ACBrUtil.Strings,
+  ACBrDFeUtil,
   ACBrConsts;
 
 //==============================================================================
@@ -142,7 +143,7 @@ begin
   if ANif <> '' then
     Result := Trim(ANif)
   else
-    Result := OnlyNumber(ACpfCnpj);
+    Result := RemoverLiteralChave(ACpfCnpj);
 end;
 
 function TNFSeW_Keep.GerarTomador: TACBrJSONObject;
@@ -160,7 +161,7 @@ begin
       Result.AddPair('nif', IdentificacaoTomador.Nif)
     else
     if IdentificacaoTomador.CpfCnpj <> '' then
-      Result.AddPair('cpf_cnpj', OnlyNumber(IdentificacaoTomador.CpfCnpj))
+      Result.AddPair('cpf_cnpj', RemoverLiteralChave(IdentificacaoTomador.CpfCnpj))
     else
       Result.AddPair('nao_nif',
                      StrToIntDef(NaoNIFToStr(IdentificacaoTomador.cNaoNIF), 0));

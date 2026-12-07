@@ -44,6 +44,9 @@ Símbolo : Significado
 
 07/12/2026
 -- Diversos --
+[*] ACBr-10403 - Trocado o OnlyNumber por RemoverLiteralChave para não remover as letras do CNPJ.
+   Por: Silvio Torres/Italo Giurizzato Junior
+-- Diversos --
 [*] ACBr-10012 - Alterações visando gerar o XML do provedor Sintese com os novos campos da RTC.
    Por: SupraMAIS
 -- ISSNet.Provider --

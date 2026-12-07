@@ -127,6 +127,7 @@ implementation
 uses
   ACBrUtil.XMLHTML,
   ACBrDFeException,
+  ACBrDFeUtil,
   ACBrDFe.Conversao,
   ACBrNFSeX,
   ACBrNFSeXConfiguracoes,
@@ -753,7 +754,7 @@ begin
         with Response do
         begin
           NumeroNota := NumNFSe;
-          CodigoVerificacao := OnlyNumber(ObterConteudoTag(AuxNode.Attributes.Items['Id']));
+          CodigoVerificacao := RemoverLiteralChave(ObterConteudoTag(AuxNode.Attributes.Items['Id']));
           Data := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('dhProc'), FpFormatoDataEmissao);
           Status := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('cStat'), tcInt);
         end;
@@ -890,7 +891,7 @@ begin
 
           AuxNode := AuxNode.Childrens.FindAnyNs('infNFSe');
 
-          CodVerif := OnlyNumber(ObterConteudoTag(AuxNode.Attributes.Items['Id']));
+          CodVerif := RemoverLiteralChave(ObterConteudoTag(AuxNode.Attributes.Items['Id']));
           NumNFSe := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('nNFSe'), tcStr);
           DataAut := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('dhProc'), FpFormatoDataEmissao);
 

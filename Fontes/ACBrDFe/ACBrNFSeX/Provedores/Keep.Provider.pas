@@ -110,6 +110,7 @@ implementation
 uses
   DateUtils,
   ACBrDFe.Conversao,
+  ACBrDFeUtil,
   ACBrUtil.Base,
   ACBrUtil.Strings,
   ACBrUtil.DateTime,
@@ -370,7 +371,7 @@ begin
 
   jo := TACBrJSONObject.Create;
   try
-    jo.AddPair('cpf_cnpj', OnlyNumber(Emitente.CNPJ))
+    jo.AddPair('cpf_cnpj', RemoverLiteralChave(Emitente.CNPJ))
       .AddPair('email', Emitente.WSUser)
       .AddPair('password', Emitente.WSSenha);
 

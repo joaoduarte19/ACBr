@@ -308,6 +308,7 @@ implementation
 uses
   synautil, types,
   ACBrUtil.Strings,
+  ACBrDFeUtil,
   ACBrDFeConsts,
   ACBrDFeException,
   ACBrNFSeX.GravarIni,
@@ -668,7 +669,7 @@ end;
 
 function TNFSeWClass.ObterNomeArquivo: String;
 begin
-  Result := OnlyNumber(NFSe.infID.ID) + '.xml';
+  Result := RemoverLiteralChave(NFSe.infID.ID) + '.xml';
 end;
 
 function TNFSeWClass.ObterNomeMunicipioUF(ACodigoMunicipio: Integer;

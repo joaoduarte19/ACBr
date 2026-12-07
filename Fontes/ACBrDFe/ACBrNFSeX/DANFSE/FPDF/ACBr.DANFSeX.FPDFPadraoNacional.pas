@@ -508,7 +508,7 @@ var
 begin
   Result := '-';
   if FNFSe = nil then Exit;
-  S := OnlyNumber(FNFSe.infNFSe.ID);
+  S := RemoverLiteralChave(FNFSe.infNFSe.ID);
   if Length(S) = 50 then
     Result := S
   else if Trim(FNFSe.ChaveAcesso) <> '' then
