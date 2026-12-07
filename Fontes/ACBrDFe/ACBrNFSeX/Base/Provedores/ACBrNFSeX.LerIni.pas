@@ -1929,6 +1929,7 @@ begin
 
     gIBSCBS.CST := StrToCSTIBSCBS(sValor);
     gIBSCBS.cClassTrib := AINIRec.ReadString(sSecao, 'cClassTrib', '');
+    gIBSCBS.DescricaoCST := AINIRec.ReadString(sSecao, 'DescricaoCST', '');
 
     sValor := AINIRec.ReadString(sSecao, 'cCredPres', '');
     if sValor <> '' then

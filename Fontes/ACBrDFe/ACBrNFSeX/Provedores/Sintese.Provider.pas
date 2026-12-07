@@ -92,6 +92,9 @@ begin
 
   ConfigGeral.ConsultaPorFaixaPreencherNumNfseFinal := True;
 
+  // O provedor deixou de utilizar schemas no novo leiaute.
+  ConfigSchemas.Validar := False;
+
   with ConfigAssinar do
   begin
     Rps := True;

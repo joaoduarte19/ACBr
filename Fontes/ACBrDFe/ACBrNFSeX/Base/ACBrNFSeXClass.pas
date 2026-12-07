@@ -2120,6 +2120,7 @@ type
   TgIBSCBS = class(TObject)
   private
     FCST: TCSTIBSCBS;
+    FDescricaoCST: string;
     FcClassTrib: string;
     FcCredPres: TcCredPres;
     FgTribRegular: TgTribRegular;
@@ -2129,6 +2130,8 @@ type
     destructor Destroy; override;
 
     property CST: TCSTIBSCBS read FCST write FCST;
+    // Sintese
+    property DescricaoCST: string read FDescricaoCST write FDescricaoCST;
     property cClassTrib: string read FcClassTrib write FcClassTrib;
     property cCredPres: TcCredPres read FcCredPres write FcCredPres;
     property gTribRegular: TgTribRegular read FgTribRegular write FgTribRegular;

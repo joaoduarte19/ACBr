@@ -1781,6 +1781,8 @@ begin
   LSecao := 'gIBSCBS';
 
   AINIRec.WriteString(LSecao, 'CST', CSTIBSCBSToStr(gIBSCBS.CST));
+  if gIBSCBS.DescricaoCST <> '' then
+    AINIRec.WriteString(LSecao, 'DescricaoCST', gIBSCBS.DescricaoCST);
   AINIRec.WriteString(LSecao, 'cClassTrib', gIBSCBS.cClassTrib);
   AINIRec.WriteString(LSecao, 'cCredPres', cCredPresToStr(gIBSCBS.cCredPres));
 
