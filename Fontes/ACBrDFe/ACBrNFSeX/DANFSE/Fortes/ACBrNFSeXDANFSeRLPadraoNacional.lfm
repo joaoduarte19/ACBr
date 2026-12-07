@@ -890,7 +890,6 @@ inherited frlXDANFSeRLPadraoNacional: TfrlXDANFSeRLPadraoNacional
         Height = 26
         Top = 29
         Width = 733
-        AutoSize = False
         Behavior = [beSiteExpander]
         Font.Color = clBlack
         Font.Height = -9

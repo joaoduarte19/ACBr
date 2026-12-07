@@ -50,6 +50,9 @@ Símbolo : Significado
 [*] Faz a virada de chave da NT Nº009 no ambiente de produção do padrão nacional.
    Por: Diego Folieni
    Veja: https://www.projetoacbr.com.br/forum/topic/96439-esclarecimento-sobre-a-virada-de-chave-em-produ%C3%A7%C3%A3o-das-releases-da-nt-n%C2%BA009-da-nfse-no-padr%C3%A3o-nacional/#comment-630837 
+-- ACBrNFSeXDANFSeRLPadraoNacional.dfm, ACBrNFSeXDANFSeRLPadraoNacional.lfm, ACBrNFSeXDANFSeRLPadraoNacional.pas --
+[-] Corrigido DANFSe em Fortes do Padrão Nacional, para impressão de xTribNac com 1 linha
+   Por: Renato Rubinho
 
 03/12/2026
 -- ACBrNFSeXServicos --

@@ -725,7 +725,7 @@ begin
 
   if LPos > RLLabel96.Top then
   begin
-    LPos := LPos - RLLabel96.Top;
+    LPos := LPos - RLLabel96.Top + 1;
     RLLabel96.Top := RLLabel96.Top + LPos;
     rlmDescServico.Top := rlmDescServico.Top + LPos;
     rlbBanda07_ServicoPrestado.Height := rlbBanda07_ServicoPrestado.Height + LPos;
