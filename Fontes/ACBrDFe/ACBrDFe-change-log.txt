@@ -39,6 +39,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+07/12/2026
+-- ACBrDFeReport --
+[+] ACBR-10308 - Adicionada a propriedade FrenteVerso (default False) para imprimir em
+    frente e verso (duplex), quando a impressora suportar.
+
+-- ACBrDFeReportFortes --
+[*] ACBR-10308 - AjustarReport passa a usar a propriedade FrenteVerso no RLPrinter.Duplex.
+  Por: Daniel de Morais InfoCotidiano
+
 03/12/2026
 -- ACBrDFe.Conversao --
 [+] Adiciona novo valor fggSomentegIBSCBS para o tipo TGerargIBSCBSEgTribSN.

@@ -95,7 +95,7 @@ begin
     end;
 
     if RLPrinter.SupportsDuplex Then
-       RLPrinter.Duplex := false;
+       RLPrinter.Duplex := AConfig.FrenteVerso;
 
     if RLPrinter.Copies <> AConfig.NumCopias then
       RLPrinter.Copies := AConfig.NumCopias;

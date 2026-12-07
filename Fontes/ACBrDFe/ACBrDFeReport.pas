@@ -164,6 +164,7 @@ type
     FNomeDocumento: String;
     FAlterarEscalaPadrao: Boolean;
     FNovaEscala: Integer;
+    FFrenteVerso: Boolean;
 
     procedure SetNumCopias(const AValue: Integer);
     procedure SetPathPDF(const AValue: String);
@@ -265,6 +266,9 @@ type
     {@prop NovaEscala - Configuração para alterar escala da impressão.
      @links TACBrDFeReport.NovaEscala :/}
     property NovaEscala: Integer read FNovaEscala write FNovaEscala default 96;
+    {@prop FrenteVerso - Define/retorna se a impressão será em frente e verso (duplex), quando a impressora suportar.
+     @links TACBrDFeReport.FrenteVerso :/}
+    property FrenteVerso: Boolean read FFrenteVerso write FFrenteVerso default False;
 
   end;
   
@@ -330,6 +334,7 @@ begin
   FAlterarEscalaPadrao := False;
   FNovaEscala := 96;
   FFormularioContinuo := False;
+  FFrenteVerso := False;
 
   FCasasDecimais := TCasasDecimais.Create(self);
   FCasasDecimais.Name := 'CasasDecimais';
