@@ -934,6 +934,12 @@ begin
                     '<qrcode_largura>'+IntToStr(LarguraModulo)+'</qrcode_largura>'+
                     '<qrcode>'+DadosQRCode+'</qrcode>');
 
+    // Restaura a largura configurada, pois a tag altera ConfigQRCode.LarguraModulo
+    if LarguraModulo <> FPosPrinter.ConfigQRCode.LarguraModulo then
+      InfoQrCode.Add('<qrcode_largura>' +
+                     IntToStr(FPosPrinter.ConfigQRCode.LarguraModulo) +
+                     '</qrcode_largura>');
+
     if Cancelamento then
     begin
       InfoQrCode.Add(ACBrStr(TagLigaCondensado+'Protocolo de Autorização'));
