@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+07/12/2026
+-- ACBrNFSeXServicos --
+[*] Faz a virada de chave da NT Nº009 no ambiente de produção do padrão nacional.
+   Por: Diego Folieni
+   Veja: https://www.projetoacbr.com.br/forum/topic/96439-esclarecimento-sobre-a-virada-de-chave-em-produ%C3%A7%C3%A3o-das-releases-da-nt-n%C2%BA009-da-nfse-no-padr%C3%A3o-nacional/#comment-630837 
+
 03/12/2026
 -- ACBrNFSeXServicos --
 [+] ACBR-10094 - Incluída a cidade Mortugaba/BA o provedor é Keep.
