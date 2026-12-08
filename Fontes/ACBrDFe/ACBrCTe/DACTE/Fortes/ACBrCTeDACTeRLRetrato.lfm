@@ -7755,7 +7755,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         Left = 0
         Height = 1
         Top = 25
-        Width = 451
+        Width = 357
         Borders.Sides = sdCustom
         Borders.DrawLeft = False
         Borders.DrawTop = False
@@ -7775,7 +7775,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         HoldStyle = hsVertically
       end
       object rlBarraiCanhoto3: TRLDraw
-        Left = 451
+        Left = 357
         Height = 70
         Top = 0
         Width = 1
@@ -7799,7 +7799,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         Left = 116
         Height = 12
         Top = 45
-        Width = 301
+        Width = 238
         Behavior = [beSiteExpander]
         Font.Color = clBlack
         Font.Height = -9
@@ -7809,7 +7809,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         Visible = False
       end
       object rlBarraNumero: TRLLabel
-        Left = 529
+        Left = 400
         Height = 16
         Top = 3
         Width = 94
@@ -7826,7 +7826,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         Left = 3
         Height = 12
         Top = 1
-        Width = 417
+        Width = 351
         AutoSize = False
         Behavior = [beSiteExpander]
         Font.Color = clBlack
@@ -7840,7 +7840,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         Left = 3
         Height = 12
         Top = 10
-        Width = 417
+        Width = 351
         Behavior = [beSiteExpander]
         Font.Color = clBlack
         Font.Height = -9
@@ -7849,7 +7849,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         ParentFont = False
       end
       object rlBarraSERIE: TRLLabel
-        Left = 639
+        Left = 510
         Height = 16
         Top = 3
         Width = 68
@@ -7861,7 +7861,7 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         ParentFont = False
       end
       object rllBarraCTe: TRLLabel
-        Left = 458
+        Left = 360
         Height = 16
         Top = 3
         Width = 45
@@ -7873,11 +7873,11 @@ inherited frmDACTeRLRetrato: TfrmDACTeRLRetrato
         ParentFont = False
       end
       object RLBarraBarcode: TRLBarcode
-        Left = 442
+        Left = 360
         Height = 38
         Top = 31
-        Width = 121
-        BarcodeType = bcCode128C
+        Width = 379
+        BarcodeType = bcCode128
         Margins.LeftMargin = 1
         Margins.RightMargin = 1
       end

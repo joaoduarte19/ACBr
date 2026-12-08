@@ -2467,7 +2467,7 @@ begin
   else
     lIAlimento                  := rlBarraiCanhoto.Top +1;
 
-  lIAlibarra                    := 530;
+  lIAlibarra                    := 440;
 
   rlBarraDataRecebimento.Top    := rlBarraiCanhoto1.Top + 1;
   rlBarraIdentificacao.Top      := rlBarraiCanhoto1.Top + 1;

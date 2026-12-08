@@ -44,6 +44,11 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+08/12/2026
+-- ACBrCTeDACTeRLRetrato --
+[-] ACBr-9471: Ajuste na banda do recibo com código de barras (PosCanhotoLayout = prlBarra)
+   Por: Daniel de Morais
+   
 01/09/2026
 -- Diversos --
 [*] ACBr-9471 - Ajustado Codigo de Barras para chaves alfanumericas Code128; 
