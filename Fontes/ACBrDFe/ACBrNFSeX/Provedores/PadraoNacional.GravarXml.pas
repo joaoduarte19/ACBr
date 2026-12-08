@@ -657,7 +657,8 @@ function TNFSeW_PadraoNacional.GerarXMLNFSe: TACBrXmlNode;
 var
   xmlNode: TACBrXmlNode;
 begin
-  FpVersao := VersaoNFSeToStr(VersaoNFSe);
+  FpVersao := VersaoNTPadraoNacionalToVersaoXML(FpVersaoNT,
+                                                VersaoNFSeToStr(VersaoNFSe));
 
   Result := CreateElement('NFSe');
   Result.SetAttribute('versao', FpVersao);
@@ -704,7 +705,7 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'cMotivoEmisTI', 1, 1, 0,
                                    cMotivoEmisTIToStr(NFSe.cMotivoEmisTI), ''));
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
     Result.AppendChild(AddNode(tcStr, '#1', 'finNFSe', 1, 1, 1,
                                         finNFSeToStr(NFSe.IBSCBS.finNFSe), ''));
 
@@ -718,7 +719,7 @@ begin
   Result.AppendChild(GerarXMLPrestador);
   Result.AppendChild(GerarXMLTomador);
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
   begin
     Result.AppendChild(AddNode(tcStr, '#1', 'indDest', 1, 1, 1,
                                         indDestToStr(NFSe.IBSCBS.indDest), ''));
@@ -739,9 +740,9 @@ begin
      (NFSe.IBSCBS.imovel.cCIB <> '') or
      (NFSe.IBSCBS.imovel.ender.CEP <> '') or
      (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
-     ((FpVersaoNT = ntPN009v101) and (NFSe.IBSCBS.imovel.cMun > 0)) or
-     ((FpVersaoNT = ntPN009v101) and (NFSe.IBSCBS.bensMoveis.Count > 0)) or
-     ((FpVersaoNT = ntPN009v101) and (NFSe.IBSCBS.condominios.gCobranca.Count > 0)) or
+     ((FpVersaoNT >= ntPN009v101) and (NFSe.IBSCBS.imovel.cMun > 0)) or
+     ((FpVersaoNT >= ntPN009v101) and (NFSe.IBSCBS.bensMoveis.Count > 0)) or
+     ((FpVersaoNT >= ntPN009v101) and (NFSe.IBSCBS.condominios.gCobranca.Count > 0)) or
      (NFSe.IBSCBS.valores.trib.gIBSCBS.CST <> cstNenhum) then
     Result.AppendChild(GerarXMLIBSCBS(NFSe.IBSCBS));
 end;
@@ -1028,11 +1029,22 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'tpDesconto', 1, 1, 1,
                                                      gDesconto.tpDesconto, ''));
 
-  Result.AppendChild(AddNode(tcDe2, '#1', 'vDesconto', 1, 15, 1,
+  if FpVersaoNT >= ntPN009v102 then
+  begin
+    Result.AppendChild(AddNode(tcStr, '#1', 'xTpDesconto', 1, 150, 1,
+                                                    gDesconto.xTpDesconto, ''));
+
+    Result.AppendChild(AddNode(tcDe2, '#1', 'vDesconto', 1, 15, 1,
+                                                      gDesconto.vDesconto, ''));
+  end
+  else
+  begin
+    Result.AppendChild(AddNode(tcDe2, '#1', 'vDesconto', 1, 15, 1,
                                                       gDesconto.vDesconto, ''));
 
-  Result.AppendChild(AddNode(tcStr, '#1', 'xTpDesconto', 1, 150, 1,
+    Result.AppendChild(AddNode(tcStr, '#1', 'xTpDesconto', 1, 150, 1,
                                                     gDesconto.xTpDesconto, ''));
+  end;
 end;
 
 function TNFSeW_PadraoNacional.GerarXMLSubstituicao: TACBrXmlNode;
@@ -1413,7 +1425,7 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'cIntContrib', 1, 20, 0,
                                             NFSe.Servico.CodigoInterContr, ''));
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
     Result.AppendChild(Descricao);
 end;
 
@@ -1434,7 +1446,7 @@ begin
     Result.AppendChild(AddNode(tcInt, '#1', 'tpMoeda', 3, 3, 1,
                                               NFSe.Servico.comExt.tpMoeda, ''));
 
-    if FpVersaoNT = ntPN009v101 then
+    if FpVersaoNT >= ntPN009v101 then
     begin
       Result.AppendChild(AddNode(tcStr, '#1', 'nFatura', 1, 20, 0,
                                               NFSe.Servico.comExt.nFatura, ''));
@@ -1455,7 +1467,7 @@ begin
     Result.AppendChild(AddNode(tcStr, '#1', 'movTempBens', 1, 1, 1,
                         movTempBensToStr(NFSe.Servico.comExt.movTempBens), ''));
 
-    if FpVersaoNT = ntPN009v101 then
+    if FpVersaoNT >= ntPN009v101 then
     begin
       Result.AppendChild(AddNode(tcStr, '#1', 'nDUIMP', 15, 15, 0,
                                                NFSe.Servico.comExt.nDUIMP, ''));
@@ -1475,7 +1487,7 @@ begin
     Result.AppendChild(AddNode(tcInt, '#1', 'mdic', 1, 1, 1,
                                                  NFSe.Servico.comExt.mdic, ''));
 
-    if FpVersaoNT = ntPN009v101 then
+    if FpVersaoNT >= ntPN009v101 then
       Result.AppendChild(AddNode(tcStr, '#1', 'nContCambio', 1, 20, 0,
                                           NFSe.Servico.comExt.nContCambio, ''));
   end;
@@ -1576,7 +1588,7 @@ begin
     Result.AppendChild(AddNode(tcDat, '#1', 'dtFim', 10, 10, 1,
                                                 NFSe.Servico.Evento.dtFim, ''));
 
-    if (FpVersaoNT = ntPN009v101) and (NFSe.Servico.Evento.cMun > 0) then
+    if (FpVersaoNT >= ntPN009v101) and (NFSe.Servico.Evento.cMun > 0) then
       Result.AppendChild(AddNode(tcInt, '#1', 'cMun', 7, 7, 1,
                                                  NFSe.Servico.Evento.cMun, ''));
 
@@ -1713,7 +1725,7 @@ begin
   Result.AppendChild(GerarXMLServicoPrestado);
   Result.AppendChild(GerarXMLDescontos);
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
     Result.AppendChild(GerarXMLAjusteBC)
   else
     Result.AppendChild(GerarXMLDeducoes);
@@ -2399,23 +2411,26 @@ end;
 function TNFSeW_PadraoNacional.GerarXml: Boolean;
 var
   NFSeNode, xmlNode: TACBrXmlNode;
-  chave, CodigoMun, CNPJ: string;
+  chave, CodigoMun, CNPJ, xVersaoNT: string;
   Ok: Boolean;
 begin
   Configuracao;
   LerParamsTabIni(True);
 
   if Ambiente = taProducao then
-    FpVersaoNT := StrToVersaoNTPadraoNacional(Ok, FpAOwner.ConfigWebServices.Producao.VersaoNT)
+    xVersaoNT := FpAOwner.ConfigWebServices.Producao.VersaoNT
   else
-    FpVersaoNT := StrToVersaoNTPadraoNacional(Ok, FpAOwner.ConfigWebServices.Homologacao.VersaoNT);
+    xVersaoNT := FpAOwner.ConfigWebServices.Homologacao.VersaoNT;
+
+  FpVersaoNT := StrToVersaoNTPadraoNacional(Ok, xVersaoNT);
 
   ListaDeAlertas.Clear;
 
-  if not (FpVersaoNT in [ntPNNenhuma, ntPN009v101]) then
-    raise EACBrNFSeException.Create('VersaoNT do Padrao Nacional nao suportada.');
+  if (not Ok) and (Trim(xVersaoNT) <> '') then
+    raise EACBrNFSeException.Create('VersaoNT do Padrao Nacional nao suportada: ' +
+                                    xVersaoNT);
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
   begin
     if VersaoNFSe <> ve101 then
       raise EACBrNFSeException.Create('NT009 exige a versao XML 1.01 da DPS.');
@@ -2448,7 +2463,8 @@ begin
 
   FDocument.Clear();
 
-  FpVersao := VersaoNFSeToStr(VersaoNFSe);
+  FpVersao := VersaoNTPadraoNacionalToVersaoXML(FpVersaoNT,
+                                                VersaoNFSeToStr(VersaoNFSe));
 
   CodigoMun := IntToStr(CodMunEmit);
   CNPJ := CNPJEmitente;
@@ -2535,7 +2551,7 @@ begin
   GerarINIValoresTotalTrib(AINIRec);
 
   // Reforma Tributária
-  if (FpVersaoNT = ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
+  if (FpVersaoNT >= ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
      (NFSe.IBSCBS.imovel.cCIB <> '') or
      (NFSe.IBSCBS.imovel.ender.CEP <> '') or
      (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
@@ -2573,7 +2589,7 @@ begin
   GerarINIValoresTotalTrib(AINIRec);
 
   // Reforma Tributária
-  if (FpVersaoNT = ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
+  if (FpVersaoNT >= ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
      (NFSe.IBSCBS.imovel.cCIB <> '') or
      (NFSe.IBSCBS.imovel.ender.CEP <> '') or
      (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
@@ -2609,6 +2625,14 @@ begin
 
     if NFSe.infNFSe.verCalcIBSCBS <> '' then
       AINIRec.WriteString(LSecao, 'verCalcIBSCBS', NFSe.infNFSe.verCalcIBSCBS);
+
+    if NFSe.infNFSe.emitRepres.indRepres <> '' then
+    begin
+      AINIRec.WriteString(LSecao, 'indRepres', NFSe.infNFSe.emitRepres.indRepres);
+      AINIRec.WriteString(LSecao, 'CNPJRepres', NFSe.infNFSe.emitRepres.CNPJ);
+      AINIRec.WriteString(LSecao, 'CPFRepres', NFSe.infNFSe.emitRepres.CPF);
+    end;
+
     AINIRec.WriteString(LSecao, 'tpEmis', tpEmisToStr(NFSe.infNFSe.tpEmis));
     AINIRec.WriteString(LSecao, 'procEmi', procEmisToStr(NFSe.infNFSe.procEmi));
     AINIRec.WriteInteger(LSecao, 'cStat', NFSe.infNFSe.cStat);
@@ -2631,7 +2655,7 @@ begin
   AINIRec.WriteString(LSecao, 'cLocEmi', NFSe.cLocEmi);
   AINIRec.WriteString(LSecao, 'chNFSeRej', NFSe.chNFSeRej);
 
-  if FpVersaoNT = ntPN009v101 then
+  if FpVersaoNT >= ntPN009v101 then
     AINIRec.WriteString(LSecao, 'finNFSe', finNFSeToStr(NFSe.IBSCBS.finNFSe));
 end;
 

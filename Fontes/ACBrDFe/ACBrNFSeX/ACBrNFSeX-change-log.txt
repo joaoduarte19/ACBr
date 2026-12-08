@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+08/12/2026
+-- Diversos --
+[-] Implementa a Release 3 da NT Nº009 adicionando dentre outras alterações a geração do XML da NFS-e e do evento com versão 1.02
+   Por: Cosme Eduardo Zanon
+   Veja: https://www.projetoacbr.com.br/forum/topic/96477-experimental-nt-009-v102-release-3-versao102-condominios-990501-chave-alfanum%C3%A9rica-emitrepres-sem-xsd-oficial-validado-em-5-munic%C3%ADpios/#comment-631148  
+
 07/12/2026
 -- Diversos --
 [*] ACBr-10403 - Trocado o OnlyNumber por RemoverLiteralChave para não remover as letras do CNPJ.

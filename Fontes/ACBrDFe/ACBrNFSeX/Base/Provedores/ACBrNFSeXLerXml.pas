@@ -943,7 +943,7 @@ begin
       NFSe.verAplic := AINIRec.ReadString(sSecao, 'verAplic', 'ACBrNFSeX-1.00');
       NFSe.chNFSeRej := AINIRec.ReadString(sSecao, 'chNFSeRej', '');
 
-      if FpVersaoNT = ntPN009v101 then
+      if FpVersaoNT >= ntPN009v101 then
         NFSe.IBSCBS.finNFSe := StrTofinNFSe(AINIRec.ReadString(sSecao, 'finNFSe', '0'));
     end;
 

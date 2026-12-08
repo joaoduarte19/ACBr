@@ -118,6 +118,7 @@ type
     function TrocaEscapeporConchete(const aXml: string): string;
   public
     function GetSchemaPath: string; override;
+    function VersaoXMLAmbiente: string;
 
     function RegimeEspecialTributacaoToStr(const t: TnfseRegimeEspecialTributacao): string; override;
     function StrToRegimeEspecialTributacao(out ok: boolean; const s: string): TnfseRegimeEspecialTributacao; override;
@@ -738,7 +739,7 @@ begin
     end;
 
     xEvento := '<pedRegEvento xmlns="' + ConfigMsgDados.EnviarEvento.xmlns +
-                           '" versao="' + ConfigWebServices.VersaoAtrib + '">' +
+                           '" versao="' + VersaoXMLAmbiente + '">' +
                  '<infPedReg ' + IdAttr + '>' +
                    '<tpAmb>' + IntToStr(tpAmb) + '</tpAmb>' +
                    '<verAplic>' + verAplic + '</verAplic>' +
@@ -1533,6 +1534,9 @@ procedure TACBrNFSeProviderPadraoNacional.ValidarSchema(
 begin
   if aMetodo in [tmGerar, tmEnviarEvento] then
   begin
+    ConfigSchemas.GerarNFSe := 'DPS_v' + VersaoXMLAmbiente + '.xsd';
+    ConfigSchemas.EnviarEvento := 'pedRegEvento_v' + VersaoXMLAmbiente + '.xsd';
+
     inherited ValidarSchema(Response, aMetodo);
   end;
 end;
@@ -1570,9 +1574,32 @@ begin
   end;
 end;
 
+function TACBrNFSeProviderPadraoNacional.VersaoXMLAmbiente: string;
+var
+  Ok: Boolean;
+  xVersaoNT: string;
+begin
+  if TACBrNFSeX(FAOwner).Configuracoes.WebServices.Ambiente = taProducao then
+    xVersaoNT := ConfigWebServices.Producao.VersaoNT
+  else
+    xVersaoNT := ConfigWebServices.Homologacao.VersaoNT;
+
+  Result := VersaoNTPadraoNacionalToVersaoXML(
+              StrToVersaoNTPadraoNacional(Ok, xVersaoNT),
+              VersaoNFSeToStr(TACBrNFSeX(FAOwner).Configuracoes.Geral.Versao));
+end;
+
 function TACBrNFSeProviderPadraoNacional.GetSchemaPath: string;
+var
+  xVersao: string;
 begin
   Result := inherited GetSchemaPath;
+
+  xVersao := VersaoNFSeToStr(TACBrNFSeX(FAOwner).Configuracoes.Geral.Versao);
+
+  if VersaoXMLAmbiente <> xVersao then
+    Result := PathWithDelim(ExtractFilePath(ExcludeTrailingPathDelimiter(Result)) +
+                            VersaoXMLAmbiente);
 
   if TACBrNFSeX(FAOwner).Configuracoes.WebServices.Ambiente = taProducao then
     Result := Result + 'Producao'

@@ -1904,6 +1904,19 @@ type
     property UFLocalidadeIncid: string read FUFLocalidadeIncid write FUFLocalidadeIncid;
   end;
 
+  { TemitRepres }
+
+  TemitRepres = class(TObject)
+  private
+    FindRepres: string;
+    FCNPJ: string;
+    FCPF: string;
+  public
+    property indRepres: string read FindRepres write FindRepres;
+    property CNPJ: string read FCNPJ write FCNPJ;
+    property CPF: string read FCPF write FCPF;
+  end;
+
   { TinfNFSe }
   // PadraoNacional
   TinfNFSe = class(TObject)
@@ -1920,6 +1933,7 @@ type
     FverAplic: string;
     FambGer: TambGer;
     FverCalcIBSCBS: string;
+    FemitRepres: TemitRepres;
     FtpEmis: TtpEmis;
     FprocEmi: TprocEmi;
     FcStat: Integer;
@@ -1947,6 +1961,7 @@ type
     property verAplic: string read FverAplic write FverAplic;
     property ambGer: TambGer read FambGer write FambGer;
     property verCalcIBSCBS: string read FverCalcIBSCBS write FverCalcIBSCBS;
+    property emitRepres: TemitRepres read FemitRepres write FemitRepres;
     property tpEmis: TtpEmis read FtpEmis write FtpEmis;
     property procEmi: TprocEmi read FprocEmi write FprocEmi;
     property cStat: Integer read FcStat write FcStat;
@@ -3780,6 +3795,7 @@ constructor TinfNFSe.Create;
 begin
   inherited Create;
   FcLocIncid := 0;
+  FemitRepres := TemitRepres.Create;
   Femit := TDadosPessoa.Create;
   Fvalores := TValoresNfse.Create;
   FIBSCBS := TIBSCBSNfse.Create;
@@ -3787,6 +3803,7 @@ end;
 
 destructor TinfNFSe.Destroy;
 begin
+  FemitRepres.Free;
   Femit.Free;
   Fvalores.Free;
   FIBSCBS.Free;

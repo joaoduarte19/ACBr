@@ -59,7 +59,7 @@ type
 
   // Revisao da Nota Tecnica do Padrao Nacional, independente de versao XML.
   // Novas revisoes devem acrescentar valores e regras explicitas neste tipo.
-  TVersaoNTPadraoNacional = (ntPNNenhuma, ntPN009v101);
+  TVersaoNTPadraoNacional = (ntPNNenhuma, ntPN009v101, ntPN009v102);
 
   TStatusRPS = (srNormal, srCancelado);
 
@@ -812,6 +812,8 @@ function StrToEmpreitadaGlobal(out ok: boolean; const s: string): TEmpreitadaGlo
 
 function VersaoNTPadraoNacionalToStr(const t: TVersaoNTPadraoNacional): string;
 function StrToVersaoNTPadraoNacional(out ok: Boolean; const s: string): TVersaoNTPadraoNacional;
+function VersaoNTPadraoNacionalToVersaoXML(const t: TVersaoNTPadraoNacional;
+  const AVersaoPadrao: string): string;
 
 function VersaoNFSeToStr(const t: TVersaoNFSe): string;
 function StrToVersaoNFSe(out ok: Boolean; const s: string): TVersaoNFSe;
@@ -13202,12 +13204,23 @@ end;
 
 function VersaoNTPadraoNacionalToStr(const t: TVersaoNTPadraoNacional): string;
 begin
-  Result := EnumeradoToStr(t, ['0', '009.1.01'], [ntPNNenhuma, ntPN009v101]);
+  Result := EnumeradoToStr(t, ['0', '009.1.01', '009.1.02'],
+                           [ntPNNenhuma, ntPN009v101, ntPN009v102]);
 end;
 
 function StrToVersaoNTPadraoNacional(out ok: Boolean; const s: string): TVersaoNTPadraoNacional;
 begin
-  Result := StrToEnumerado(ok, Trim(s), ['0', '009.1.01'], [ntPNNenhuma, ntPN009v101]);
+  Result := StrToEnumerado(ok, Trim(s), ['0', '009.1.01', '009.1.02'],
+                           [ntPNNenhuma, ntPN009v101, ntPN009v102]);
+end;
+
+function VersaoNTPadraoNacionalToVersaoXML(const t: TVersaoNTPadraoNacional;
+  const AVersaoPadrao: string): string;
+begin
+  if t >= ntPN009v102 then
+    Result := '1.02'
+  else
+    Result := AVersaoPadrao;
 end;
 
 function VersaoNFSeToStr(const t: TVersaoNFSe): string;

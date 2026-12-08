@@ -64,6 +64,7 @@ type
     procedure LerXMLImovel(const ANode: TACBrXmlNode; Imovel: TDadosimovel); override;
     procedure LerXMLIBSCBSDPS(const ANode: TACBrXmlNode; IBSCBS: TIBSCBSDPS); override;
     procedure LerXMLcondominios(const ANode: TACBrXmlNode; condominios: Tcondominios);
+    procedure LerXMLemitRepres(const ANode: TACBrXmlNode);
     procedure LerXMLSubstituicao(const ANode: TACBrXmlNode);
 
     procedure LerXMLPrestador(const ANode: TACBrXmlNode);
@@ -1019,15 +1020,12 @@ begin
     NFSe.cMotivoEmisTI := StrTocMotivoEmisTI(ObterConteudo(AuxNode.Childrens.FindAnyNs('cMotivoEmisTI'), tcStr));
     NFSe.cLocEmi := ObterConteudo(AuxNode.Childrens.FindAnyNs('cLocEmi'), tcStr);
 
-    if FpVersaoNT = ntPN009v101 then
-    begin
-      lvalor := ObterConteudo(AuxNode.Childrens.FindAnyNs('finNFSe'), tcStr);
+    lvalor := ObterConteudo(AuxNode.Childrens.FindAnyNs('finNFSe'), tcStr);
 
-      if Lvalor = '' then
-        NFSe.IBSCBS.finNFSe := fnfsRegular
-      else
-        NFSe.IBSCBS.finNFSe := StrTofinNFSe(Lvalor);
-    end;
+    if Lvalor = '' then
+      NFSe.IBSCBS.finNFSe := fnfsRegular
+    else
+      NFSe.IBSCBS.finNFSe := StrTofinNFSe(Lvalor);
 
     NFSe.chNFSeRej := ObterConteudo(AuxNode.Childrens.FindAnyNs('chNFSeRej'), tcStr);
 
@@ -1037,14 +1035,11 @@ begin
     LerXMLPrestador(AuxNode);
     LerXMLTomador(AuxNode);
 
-    if FpVersaoNT = ntPN009v101 then
-    begin
-      lvalor := ObterConteudo(AuxNode.Childrens.FindAnyNs('indDest'), tcStr);
-      if lvalor <> '' then
-        NFSe.IBSCBS.indDest := StrToindDest(lvalor);
+    lvalor := ObterConteudo(AuxNode.Childrens.FindAnyNs('indDest'), tcStr);
+    if lvalor <> '' then
+      NFSe.IBSCBS.indDest := StrToindDest(lvalor);
 
-      LerXMLDestinatario(AuxNode.Childrens.FindAnyNs('dest'), NFSe.IBSCBS.dest);
-    end;
+    LerXMLDestinatario(AuxNode.Childrens.FindAnyNs('dest'), NFSe.IBSCBS.dest);
 
     LerXMLIntermediario(AuxNode);
     LerXMLServico(AuxNode);
@@ -1137,6 +1132,19 @@ begin
   end;
 
   LerXMLcondominios(ANode.Childrens.FindAnyNs('condominios'), IBSCBS.condominios);
+end;
+
+procedure TNFSeR_PadraoNacional.LerXMLemitRepres(const ANode: TACBrXmlNode);
+begin
+  if not Assigned(ANode) then Exit;
+
+  NFSe.infNFSe.emitRepres.indRepres := ObterConteudo(ANode.Childrens.FindAnyNs('indRepresentacao'), tcStr);
+
+  if NFSe.infNFSe.emitRepres.indRepres = '' then
+    NFSe.infNFSe.emitRepres.indRepres := ObterConteudo(ANode.Childrens.FindAnyNs('indRepres'), tcStr);
+
+  NFSe.infNFSe.emitRepres.CNPJ := ObterConteudo(ANode.Childrens.FindAnyNs('CNPJ'), tcStr);
+  NFSe.infNFSe.emitRepres.CPF := ObterConteudo(ANode.Childrens.FindAnyNs('CPF'), tcStr);
 end;
 
 procedure TNFSeR_PadraoNacional.LerXMLcondominios(const ANode: TACBrXmlNode;
@@ -1268,6 +1276,7 @@ begin
     NFSe.infNFSe.verAplic := ObterConteudo(AuxNode.Childrens.FindAnyNs('verAplic'), tcStr);
     NFSe.infNFSe.ambGer := StrToambGer(Ok, ObterConteudo(AuxNode.Childrens.FindAnyNs('ambGer'), tcStr));
     NFSe.infNFSe.verCalcIBSCBS := ObterConteudo(AuxNode.Childrens.FindAnyNs('verCalcIBSCBS'), tcStr);
+    LerXMLemitRepres(AuxNode.Childrens.FindAnyNs('emitRepres'));
     NFSe.infNFSe.tpEmis := StrTotpEmis(Ok, ObterConteudo(AuxNode.Childrens.FindAnyNs('tpEmis'), tcStr));
     NFSe.infNFSe.procEmi := StrToprocEmis(Ok, ObterConteudo(AuxNode.Childrens.FindAnyNs('procEmi'), tcStr));
     NFSe.infNFSe.cStat := ObterConteudo(AuxNode.Childrens.FindAnyNs('cStat'), tcInt);
@@ -2150,6 +2159,9 @@ begin
       NFSe.infNFSe.verAplic := AINIRec.ReadString(sSecao, 'verAplic', '');
       NFSe.infNFSe.ambGer := StrToambGer(Ok, AINIRec.ReadString(sSecao, 'ambGer', ''));
       NFSe.infNFSe.verCalcIBSCBS := AINIRec.ReadString(sSecao, 'verCalcIBSCBS', '');
+      NFSe.infNFSe.emitRepres.indRepres := AINIRec.ReadString(sSecao, 'indRepres', '');
+      NFSe.infNFSe.emitRepres.CNPJ := AINIRec.ReadString(sSecao, 'CNPJRepres', '');
+      NFSe.infNFSe.emitRepres.CPF := AINIRec.ReadString(sSecao, 'CPFRepres', '');
       NFSe.infNFSe.tpEmis := StrTotpEmis(Ok, AINIRec.ReadString(sSecao, 'tpEmis', ''));
       NFSe.infNFSe.procEmi := StrToprocEmis(Ok, AINIRec.ReadString(sSecao, 'procEmi', ''));
       NFSe.infNFSe.cStat := AINIRec.ReadInteger(sSecao, 'cStat', 0);
@@ -2194,7 +2206,7 @@ begin
     NFSe.cMotivoEmisTI := StrTocMotivoEmisTI(AINIRec.ReadString(sSecao, 'cMotivoEmisTI', ''));
     NFSe.chNFSeRej := AINIRec.ReadString(sSecao, 'chNFSeRej', '');
 
-    if FpVersaoNT = ntPN009v101 then
+    if FpVersaoNT >= ntPN009v101 then
       NFSe.IBSCBS.finNFSe := StrTofinNFSe(AINIRec.ReadString(sSecao, 'finNFSe', '0'));
   end;
 end;

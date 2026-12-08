@@ -441,7 +441,7 @@ begin
     NFSe.cMotivoEmisTI := StrTocMotivoEmisTI(AINIRec.ReadString(sSecao, 'cMotivoEmisTI', ''));
     NFSe.chNFSeRej := AINIRec.ReadString(sSecao, 'chNFSeRej', '');
 
-    if FpVersaoNT = ntPN009v101 then
+    if FpVersaoNT >= ntPN009v101 then
       NFSe.IBSCBS.finNFSe := StrTofinNFSe(AINIRec.ReadString(sSecao, 'finNFSe', '0'));
 
     // Provedor Infisc e SigISS
