@@ -704,6 +704,8 @@ begin
   else
     Desc := fpNFSe.infNFSe.xTribNac;
 
+  rlmCodTribNac.Behavior := [];
+
   rlmCodTribNac.Lines.Clear;
   rlmCodTribNac.Lines.Add(Desc);
 
