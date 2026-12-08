@@ -517,7 +517,14 @@ type
                              tjJornadaComHorarioDiarioFixoEFolgaFixaExcetoDomingo,     { Item válido a partir da versão simplificada }
                              tjJornadaComHorarioDiarioFixoEFolhaFixaOutroDiaDaSemana,  { Item válido a partir da versão simplificada }
                              tjTurnoIninterruptoDeRevezamento,                         { Item válido a partir da versão simplificada }
-                             tjDemaisTiposJornada);
+                             tjDemaisTiposJornada,
+                             tjJornadaComUmDSRSempreNoDomingoEOutroEmDiaFixo,
+                             tjJornadaComUmDSRSempreNoDomingoEOutroEmDiaVariavel,
+                             tjJornadaComDoisDSRDiasVariaveisCoincidenciaPeriodicaComDomingo,
+                             tjJornadaComDoisDSRDiasFixosDistintosDoDomingoComFolgaExtraPeriodicaNoDomingo,
+                             tjJornadaComDoisDSRDiasVariaveisNuncaCoincidentesComDomingo,
+                             tjJornadaComDoisDSRDiasFixosNuncaCoincidentesComDomingo,
+                             tjRegimeCompensatorioDiferenteDo5x2PrevistoEmConvencaoColetivaAcordoColetivoOuPortariaComMediaMinimaDeDuasFolgasSemanais);
 
   tpTpDia                 = (diSegundaFeira, diTercaFeira, diQuartaFeira, diQuintaFeira, diSextaFeira, diSabado, diDomingo, diDiaVariavel);
 
@@ -1757,12 +1764,12 @@ end;
 
 function eSTpJornadaToStr(const t: tpTpJornada ): string;
 begin
-  result := EnumeradoToStr2(t,[ '1', '2', '3', '4', '5', '6', '7', '9' ] );
+  result := EnumeradoToStr2(t,[ '1', '2', '3', '4', '5', '6', '7', '9', '13', '14', '15', '16', '17', '18', '19' ] );
 end;
 
 function eSStrToTpJornada(var ok: boolean; const s: string): tpTpJornada;
 begin
-  result := tpTpJornada( StrToEnumerado2(ok , s, [ '1', '2', '3', '4', '5', '6', '7', '9' ] ) );
+  result := tpTpJornada( StrToEnumerado2(ok , s, [ '1', '2', '3', '4', '5', '6', '7', '9', '13', '14', '15', '16', '17', '18', '19' ] ) );
 end;
 
 function eSTpDiaToStr(const t: tpTpDia ): string;

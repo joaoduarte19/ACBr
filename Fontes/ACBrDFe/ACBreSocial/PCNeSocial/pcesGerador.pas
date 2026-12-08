@@ -756,7 +756,7 @@ begin
   if (pHorContratual.tpJornada = tjJornadaComHorarioDiarioFolgaFixos) then
     Gerador.wAlerta('', 'tpJornada', 'Atenção! Tipo de Jornada não existe na versão veS01_00_00', '');
 
-  Gerador.wCampo(tcStr, '', 'tpJornada', 1, 1, 1, eSTpJornadaToStr(pHorContratual.tpJornada));
+  Gerador.wCampo(tcStr, '', 'tpJornada', 1, 2, 1, eSTpJornadaToStr(pHorContratual.tpJornada));
 
   Gerador.wCampo(tcStr, '', 'tmpParc', 1, 1, 1, tpTmpParcToStr(pHorContratual.tmpParc));
 
