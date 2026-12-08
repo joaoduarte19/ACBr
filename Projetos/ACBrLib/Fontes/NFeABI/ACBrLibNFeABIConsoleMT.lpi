@@ -17,10 +17,14 @@
     </General>
     <VersionInfo>
       <UseVersionInfo Value="True"/>
-      <BuildNr Value="13"/>
+      <BuildNr Value="14"/>
       <Language Value="0416"/>
       <Attributes pvaPreRelease="True"/>
       <StringTable Comments="Projeto ACBr" CompanyName="ACBrNFeABI - Biblioteca para emissão e impressão da NF-e de Alienação de Bens Imóveis" FileDescription="ACBrLibNFeABI" InternalName="ACBrLibNFeABI" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="NFeABI" ProductVersion="0.0.0.0"/>
+      <AutoIncrementBuild Value="False"/>
+      <MajorVersionNr Value="0"/>
+      <MinorVersionNr Value="0"/>
+      <RevisionNr Value="0"/>
     </VersionInfo>
     <MacroValues Count="2">
       <Macro1 Name="ACBrDir" Value="$Env(ACBR_HOME)"/>
