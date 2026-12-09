@@ -634,7 +634,9 @@ begin
         end;
       end;
   else //ieFrete
-    URL_WSDL := 'http://schemas.ipc.adm.br/efrete/pefV2/';
+    FPMimeType := 'text/xml; charset=utf-8';
+    FPSoapVersion := 'soap';
+
     FPSoapEnvelopeAtributtes := 'xmlns:' + FPSoapVersion + '="http://schemas.xmlsoap.org/soap/envelope/" ';
 
     case FContratos.Items[0].CIOT.Integradora.Operacao of

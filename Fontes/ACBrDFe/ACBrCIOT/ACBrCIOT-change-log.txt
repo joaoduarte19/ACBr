@@ -38,6 +38,14 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+09/12/2026
+-- ACBrCIOTWebServices --
+[-] eFrete: Content-Type do envio passa a ser text/xml; charset=utf-8,
+    com a versão SOAP 1.1 (prefixo soap) definida na operação.
+[*] eFrete: o nome do serviço deixa de receber o namespace fixo pefV2.
+    O SOAPAction continua com o namespace de cada operação.
+  Por: Juliomar
+
 04/12/2026
 -- ACBrCIOTWebServices --
 [-] eFrete: declarado o namespace obj2 (pef/objects) no envelope SOAP de
