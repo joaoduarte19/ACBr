@@ -42,6 +42,30 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+09/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10418 - O município de Almirante Tamandare/PR aderiu ao Padrão Nacional
+	Por: Baltazar/Valter Patrick
+[*] ACBR-10416 - O município de Santo Antonio do Leverger/MT aderiu ao Padrão Nacional
+	Por: Baltazar
+[*] ACBR-10407 - Migração para o Layout Nacional no município de Nova Venecia/ES
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10406 - Inclução provedor EL para o município de Itaguacu/ES
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves/Larissa Santos
+[*] ACBR-10405 - Mudança de provedor para Afonso Claudio/ES, de ISSIntel para EL
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10404 - Remoção da chave ConsultarNFSeRps do Params ServicosPadraoNacional no Provedo EL. O provedor utiliza consulta própria
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10393 - Inclusão do Provedor Equiplano para o município de Manoel Ribas/PR
+	Veja: https://www.projetoacbr.com.br/forum/topic/96409-acbr-10393-inclus%C3%A3o-do-munic%C3%ADpio-de-manoel-ribas-pr-equiplano/
+	Por: Valmor Moreira
+[*] ACBR-10391 - Alteração de Provedor para o município de Novo Brasil/GO (De Padrão Nacional para Megasoft)
+	Por: Valmor Moreira
+	
 08/12/2026
 -- Diversos --
 [-] Implementa a Release 3 da NT Nº009 adicionando dentre outras alterações a geração do XML da NFS-e e do evento com versão 1.02
@@ -65,6 +89,24 @@ Símbolo : Significado
 -- Diversos --
 [*] Alterado o tipo do campo Cib de Integer para String, uma vez que o CIB da Obra pode ser alfa numérico.
    Por: fabiosulprog/Sawan/
+-- ACBrNFSeXServicos --
+[*] ACBR-10407 - Migração para o Layout Nacional no município de Nova Venecia/ES
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10406 - Inclução provedor EL para o município de Itaguacu/ES
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves/Larissa Santos
+[*] ACBR-10405 - Mudança de provedor para Afonso Claudio/ES, de ISSIntel para EL
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10404 - Remoção da chave ConsultarNFSeRps do Params ServicosPadraoNacional no Provedo EL. O provedor utiliza consulta própria
+	Veja: https://www.projetoacbr.com.br/forum/topic/95322-acbr-10038-provedor-el-api-pr%C3%B3pria-consulta-dps-e-urls-cidade-almenara/#comment-630748
+	Por: Patrick Alves
+[*] ACBR-10393 - Inclusão do Provedor Equiplano para o município de Manoel Ribas/PR
+	Veja: https://www.projetoacbr.com.br/forum/topic/96409-acbr-10393-inclus%C3%A3o-do-munic%C3%ADpio-de-manoel-ribas-pr-equiplano/
+	Por: Valmor Moreira
+[*] ACBR-10391 - Alteração de Provedor para o município de Novo Brasil/GO (De Padrão Nacional para Megasoft)
+	Por: Valmor Moreira
 -- ACBrNFSeXServicos --
 [-] Será disponibilizada uma nova URL própria para a NT Nº009, o processo de virada de chave precisou ser revertido.
    Por: Diego Folieni
