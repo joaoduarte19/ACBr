@@ -18,6 +18,11 @@
       <UseVersionInfo Value="True"/>
       <Language Value="0416"/>
       <StringTable Comments="Projeto ACBr" CompanyName="ACBrIMendes - Biblioteca para uso do IMendes" FileDescription="ACBrLibIMendes" InternalName="ACBrLibIMendes" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="IMendes" ProductVersion="0.0.0.0"/>
+      <AutoIncrementBuild Value="False"/>
+      <MajorVersionNr Value="0"/>
+      <MinorVersionNr Value="0"/>
+      <RevisionNr Value="0"/>
+      <BuildNr Value="2"/>
     </VersionInfo>
     <MacroValues Count="2">
       <Macro1 Name="ACBrDir" Value="$Env(ACBR_HOME)"/>

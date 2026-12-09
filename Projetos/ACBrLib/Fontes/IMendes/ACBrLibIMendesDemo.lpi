@@ -19,6 +19,11 @@
       <UseVersionInfo Value="True"/>
       <Language Value="0416"/>
       <StringTable Comments="Projeto ACBr" CompanyName="ACBrIMendes - Biblioteca para uso do IMendes" FileDescription="ACBrLibIMendes" InternalName="ACBrLibIMendes" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="IMendes" ProductVersion="0.0.0.0"/>
+      <AutoIncrementBuild Value="False"/>
+      <MajorVersionNr Value="0"/>
+      <MinorVersionNr Value="0"/>
+      <RevisionNr Value="0"/>
+      <BuildNr Value="2"/>
     </VersionInfo>
     <BuildModes Count="13">
       <Item1 Name="Win32-i386-CDECL" Default="True"/>
