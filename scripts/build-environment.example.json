@@ -1,0 +1,28 @@
+{
+  "compilers": {
+    "DELPHI7": { "runner": "delphi", "name": "Delphi 7", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI2005": { "runner": "delphi", "name": "Delphi 2005", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI2006": { "runner": "delphi", "name": "Delphi 2006", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI2007": { "runner": "delphi", "name": "Delphi 2007", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI2009": { "runner": "delphi", "name": "Delphi 2009", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI2010": { "runner": "delphi", "name": "Delphi 2010", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE": { "runner": "delphi", "name": "Delphi XE", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE2": { "runner": "delphi", "name": "Delphi XE2", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE3": { "runner": "delphi", "name": "Delphi XE3", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE4": { "runner": "delphi", "name": "Delphi XE4", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE5": { "runner": "delphi", "name": "Delphi XE5", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE6": { "runner": "delphi", "name": "Delphi XE6", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE7": { "runner": "delphi", "name": "Delphi XE7", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHIXE8": { "runner": "delphi", "name": "Delphi XE8", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI23": { "runner": "delphi", "name": "Delphi 10 Seattle", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI24": { "runner": "delphi", "name": "Delphi 10.1 Berlin", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI25": { "runner": "delphi", "name": "Delphi 10.2 Tokyo", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI26": { "runner": "delphi", "name": "Delphi 10.3 Rio", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI27": { "runner": "delphi", "name": "Delphi 10.4 Sydney", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI28": { "runner": "delphi", "name": "Delphi 11 Alexandria", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI29": { "runner": "delphi", "name": "Delphi 12 Athens", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "DELPHI37": { "runner": "delphi", "name": "Delphi 13 Florence", "compiler": "", "rsvars": "", "includePaths": [], "unitPaths": [], "namespaces": [] },
+    "LAZARUS44": { "runner": "lazarus", "name": "Lazarus 4.4", "lazbuild": "" },
+    "LAZARUS46": { "runner": "lazarus", "name": "Lazarus 4.6", "lazbuild": "" }
+  }
+}

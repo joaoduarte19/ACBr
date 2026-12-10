@@ -1,0 +1,80 @@
+{
+  "targets": [
+    {
+      "id": "test-acbrdiversos",
+      "compilers": {
+        "delphi": {
+          "path": "Testes\\Dunit\\ACBrDiversos\\ACBrDiversos.dpr",
+          "compiler_defines": ["NOGUI", "CI"],
+          "build_mode": "ConsoleRelease",
+          "build_mode_options": {
+            "ConsoleRelease": {
+              "compiler_options": ["-$O+", "-$D-", "-$L-", "-$Y-", "-$C-", "-$R-", "-$Q-"]
+            }
+          },
+          "run_after_build": true
+        },
+        "lazarus": {
+          "path": "Testes\\FPCUnit\\ACBrDiversos\\ACBrDiversosTestCase.lpi",
+          "build_mode": "ConsoleRelease",
+          "run_after_build": true
+        }
+      }
+    },
+    {
+      "id": "test-acbrcomum",
+      "compilers": {
+        "delphi": {
+          "path": "Testes\\Dunit\\ACBrComum\\ACBrComumTestCases.dpr",
+          "compiler_defines": ["NOGUI", "CI"],
+          "build_mode": "ConsoleRelease",
+          "build_mode_options": {
+            "ConsoleRelease": {
+              "compiler_options": ["-$O+", "-$D-", "-$L-", "-$Y-", "-$C-", "-$R-", "-$Q-"]
+            }
+          },
+          "run_after_build": true
+        },
+        "lazarus": {
+          "path": "Testes\\FPCUnit\\ACBrComum\\ACBrComumTestCases.lpi",
+          "build_mode": "ConsoleRelease",
+          "run_after_build": true
+        }
+      }
+    },
+    {
+      "id": "test-acbrnfe-atualizados",
+      "compilers": {
+        "delphi": {
+          "path": "Testes\\Dunit\\ACBrNFe\\Testes NFe atualizados\\ACBrNFeAtualizadosTestCases.dpr",
+          "compiler_defines": ["NOGUI", "CI"],
+          "build_mode": "ConsoleRelease",
+          "build_mode_options": {
+            "ConsoleRelease": {
+              "compiler_options": ["-$O+", "-$D+", "-$L+", "-V", "-$C+", "-$R+", "-$Q+"]
+            }
+          },
+          "run_after_build": true
+        },
+        "lazarus": {
+          "path": "Testes\\FPCUnit\\ACBrNFe\\Testes NFe atualizados\\ACBrNFeAtualizadosTestCases.lpi",
+          "build_mode": "ConsoleRelease",
+          "run_after_build": true
+        }
+      }
+    },
+    {
+      "id": "smoke-validador",
+      "compilers": {
+        "delphi": {
+          "path": "Exemplos\\ACBrDiversos\\ACBrValidador\\Delphi\\ValidadorTeste.dpr",
+          "run_after_build": false
+        },
+        "lazarus": {
+          "path": "Exemplos\\ACBrDiversos\\ACBrValidador\\Lazarus\\ValidadorTeste.lpi",
+          "run_after_build": false
+        }
+      }
+    }
+  ]
+}
