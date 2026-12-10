@@ -266,6 +266,7 @@ begin
   NFAg.Ide.nSiteAutoriz := StrToSiteAutorizator(ObterConteudo(ANode.Childrens.Find('nSiteAutoriz'), tcStr));
   NFAg.ide.cMunFG := ObterConteudo(ANode.Childrens.Find('cMunFG'), tcInt);
   NFAg.Ide.finNFAg := StrToFinNFAg(ObterConteudo(ANode.Childrens.Find('finNFAg'), tcStr));
+  NFAg.Ide.tpFat := StrTotpFat(ObterConteudo(ANode.Childrens.Find('tpFat'), tcStr));
   NFAg.Ide.verProc := ObterConteudo(ANode.Childrens.Find('verProc'), tcStr);
   NFAg.Ide.dhCont := ObterConteudo(ANode.Childrens.Find('dhCont'), tcDatHor);
   NFAg.Ide.xJust := ObterConteudo(ANode.Childrens.Find('xJust'), tcStr);

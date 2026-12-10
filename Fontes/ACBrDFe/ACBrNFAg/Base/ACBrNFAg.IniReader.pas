@@ -351,7 +351,7 @@ begin
       Item.Prod.xCategoria := AINIRec.ReadString(Secao, 'xCategoria', '');
       Item.Prod.qEconomias := AINIRec.ReadString(Secao, 'qEconomias', '');
       Item.Prod.uMed := StrTouMedFat(AINIRec.ReadString(Secao, 'uMed', ''));
-      Item.Prod.qFaturada := AINIRec.ReadInteger(Secao, 'qFaturada', 0);
+      Item.Prod.qFaturada := StringToFloatDef(AINIRec.ReadString(Secao, 'qFaturada', ''), 0);
       Item.Prod.vItem := StringToFloatDef(AINIRec.ReadString(Secao, 'vItem', ''), 0);
 
       Item.Prod.fatorPoluicao := StringToFloatDef(AINIRec.ReadString(Secao, 'fatorPoluicao', ''), 0);

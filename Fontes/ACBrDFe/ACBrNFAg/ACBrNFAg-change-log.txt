@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+10/12/2026
+-- ACBrNFAg.Classes/ACBrNFAg.IniReader/ACBrNFAg.XmlReader --
+[-] ACBr-10431: Correções visando a leitura do XML e do INI.
+   Por: ArecoDesenv
+
 30/10/2026
 -- ACBrNFAg.XmlReader --
 [-] ACBr-10301: Alteração visando a leitura do campo tpCategoria que é opcional.

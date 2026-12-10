@@ -356,7 +356,7 @@ type
     FxCategoria: string;
     FqEconomias: string;
     FuMed: TuMedFat;
-    FqFaturada: Integer;
+    FqFaturada: Double;
     FvItem: Double;
     FfatorPoluicao: Double;
     FvProd: Double;
@@ -379,7 +379,7 @@ type
     property xCategoria: string          read FxCategoria   write FxCategoria;
     property qEconomias: string          read FqEconomias   write FqEconomias;
     property uMed: TuMedFat              read FuMed         write FuMed;
-    property qFaturada: Integer          read FqFaturada    write FqFaturada;
+    property qFaturada: Double           read FqFaturada    write FqFaturada;
     property vItem: Double               read FvItem        write FvItem;
     property fatorPoluicao: Double       read FfatorPoluicao write FfatorPoluicao;
     property vProd: Double               read FvProd        write FvProd;
@@ -1530,6 +1530,7 @@ begin
 
   FgMedicao := TgMedicao.Create;
   FgPagAntecipado := TgPagAntecipadoProd.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TProd.Destroy;
@@ -1594,6 +1595,7 @@ begin
 
   FgProc := TgProcCollection.Create;
   FgIBSCBS := TgIBSCBSSemProcJud.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TgProcRef.Destroy;
