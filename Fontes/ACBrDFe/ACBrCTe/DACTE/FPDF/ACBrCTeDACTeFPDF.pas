@@ -656,10 +656,14 @@ begin
     if FCTE = nil then
       raise Exception.Create('FACBrCTe not initialized');
 
-    if FCTeUtils.CTe.Ide.tpImp = tiPaisagem then
-      LOrientation := poLandscape
-    else
-      LOrientation := poPortrait;
+    // Assim como no Fortes, tpImp/TipoDACTE sao ignorados e o DACTE sai sempre
+    // em Retrato: em Paisagem as bandas fixas nao cabem na pagina (ACBR-9718).
+    // Ao implementar o layout Paisagem, voltar a escolher a orientacao:
+    //   if FCTeUtils.CTe.Ide.tpImp = tiPaisagem then
+    //     LOrientation := poLandscape
+    //   else
+    //     LOrientation := poPortrait;
+    LOrientation := poPortrait;
 
     if FDACTEClassOwner.Logo <> '' then
     begin
@@ -791,6 +795,8 @@ begin
   for I := 0 to Pred(TACBrCTe(ACBrCTe).Conhecimentos.Count) do
   begin
     LCTe := TACBrCTe(ACBrCTe).Conhecimentos[I].CTE;
+    // Por enquanto existe apenas o layout Retrato, como no Fortes. Ao implementar
+    // Paisagem, escolher aqui a classe do relatorio conforme o tipo de impressao.
     Report := TCTeDACTeFPDF.Create(LCTe, TACBrCTeDACTEClass(TACBrCTe(ACBrCTe).DACTE));
 
     FIndexImpressaoIndividual := I;
