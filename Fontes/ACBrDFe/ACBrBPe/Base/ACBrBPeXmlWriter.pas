@@ -325,7 +325,11 @@ begin
 
   if BPe.procBPe.nProt <> '' then
   begin
-    xmlNode := FDocument.CreateElement('BPeProc', 'http://www.portalfiscal.inf.br/bpe');
+    if BPe.ide.tpBPe = tbBPeTM then
+      xmlNode := FDocument.CreateElement('bpeTMProc', 'http://www.portalfiscal.inf.br/bpe')
+    else
+      xmlNode := FDocument.CreateElement('bpeProc', 'http://www.portalfiscal.inf.br/bpe');
+
     xmlNode.SetAttribute('versao', FloatToString(BPe.infBPe.Versao, '.', '#0.00'));
     xmlNode.AppendChild(BPeNode);
     FDocument.Root := xmlNode;

@@ -118,7 +118,7 @@ end;
 
 function TBPeXmlReader.LerXml: Boolean;
 Var
-  BPeNode, infBPeNode: TACBrXmlNode;
+  BPeNode, infBPeNode, ProtNode: TACBrXmlNode;
   att: TACBrXmlAttribute;
 begin
   if not Assigned(FBPe) then
@@ -130,10 +130,25 @@ begin
   Document.Clear();
   Document.LoadFromXml(Arquivo);
 
-  if (Document.Root.Name = 'BPeProc') or (Document.Root.Name = 'bpeProc') then
+  if (Document.Root.Name = 'BPeProc') or (Document.Root.Name = 'bpeProc') or
+     (Document.Root.Name = 'procBPe') then
   begin
-    Ler_ProtBPe(Document.Root.Childrens.Find('protBPe').Childrens.Find('infProt'));
+    ProtNode := Document.Root.Childrens.Find('protBPe');
+
+    if ProtNode <> nil then
+      Ler_ProtBPe(ProtNode.Childrens.Find('infProt'));
+
     BPeNode := Document.Root.Childrens.Find('BPe');
+  end
+  else if (Document.Root.Name = 'bpeTMProc') or (Document.Root.Name = 'BPeTMProc') or
+          (Document.Root.Name = 'procBPeTM') then
+  begin
+    ProtNode := Document.Root.Childrens.Find('protBPe');
+
+    if ProtNode <> nil then
+      Ler_ProtBPe(ProtNode.Childrens.Find('infProt'));
+
+    BPeNode := Document.Root.Childrens.Find('BPeTM');
   end
   else
   begin
@@ -625,7 +640,7 @@ begin
   begin
     with Item.Det.New do
     begin
-      nViagem := StrToInt(ObterConteudoTag(ADetNodes[i].Attributes.Items['nViagem']));
+      nViagem := StrToIntDef(ObterConteudoTag(ADetNodes[i].Attributes.Items['nViagem']), 0);
       cMunIni := ObterConteudo(ADetNodes[i].Childrens.Find('cMunIni'), tcInt);
       cMunFim := ObterConteudo(ADetNodes[i].Childrens.Find('cMunFim'), tcInt);
       nContInicio := ObterConteudo(ADetNodes[i].Childrens.Find('nContInicio'), tcStr);
@@ -636,17 +651,18 @@ begin
 
       ANodeNivel3 := ADetNodes[i].Childrens.Find('imp');
 
-      if NodeNaoEncontrado(ANodeNivel3) then
+      if not NodeNaoEncontrado(ANodeNivel3) then
       begin
         Imp.infAdFisco := ObterConteudo(ANodeNivel3.Childrens.Find('infAdFisco'), tcStr);
 
-        ANodeNivel4 := ADetNodes[i].Childrens.Find('imp');
+        ANodeNivel4 := ANodeNivel3;
 
-        if NodeNaoEncontrado(ANodeNivel4) then
+        if not NodeNaoEncontrado(ANodeNivel4) then
         begin
-          Imp.infAdFisco := ObterConteudo(ANodeNivel4.Childrens.Find('infAdFisco'), tcStr);
-
           ANodeNivel5 := ANodeNivel4.Childrens.Find('ICMS');
+
+          if ANodeNivel5 <> nil then
+            ANodeNivel5 := ANodeNivel5.Childrens.Items[0];
 
           if ANodeNivel5 <> nil then
           begin
@@ -666,8 +682,11 @@ begin
             ANodeNivel6 := ANodeNivel5.Childrens.Find('ICMSSN');
 
             if ANodeNivel6 <> nil then
-              BPe.Imp.ICMS.CST := cstSN;
+              Imp.ICMS.CST := cstSN;
           end;
+
+          // Reforma Tributária
+          Ler_IBSCBS(ANodeNivel4.Childrens.Find('IBSCBS'), Imp.IBSCBS);
         end;
       end;
 
@@ -752,6 +771,7 @@ begin
   sQrCode := StringReplace(sQrCode, ']]>', '', []);
 
   BPe.infBPeSupl.qrCodBPe := sQrCode;
+  BPe.infBPeSupl.boardPassBPe := ObterConteudo(ANode.Childrens.Find('boardPassBPe'), tcStr);
 end;
 
 end.

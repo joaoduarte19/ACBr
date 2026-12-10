@@ -980,7 +980,7 @@ function TBilhetes.LoadFromString(const AXMLString: String;
   AGerarBPe: Boolean): Boolean;
 var
   ABPeXML, XMLStr: AnsiString;
-  P, N: integer;
+  P, N, Tam: integer;
   Modelo: TModeloBPe;
 
   function PosBPe: integer;
@@ -1005,6 +1005,7 @@ begin
   N := PosBPe;
   while N > 0 do
   begin
+    Tam := 10;
     P := pos('</BPeProc>', XMLStr);
 
     if P <= 0 then
@@ -1013,15 +1014,31 @@ begin
     if P <= 0 then
       P := pos('</procBPe>', XMLStr);  // BPe obtida pelo Portal da Receita
 
+    if P <= 0 then begin
+      Tam := 12;
+      P := pos('</bpeTMProc>', XMLStr);
+
+      if P <= 0 then
+        P := pos('</BPeTMProc>', XMLStr);
+
+      if P <= 0 then
+        P := pos('</procBPeTM>', XMLStr);
+    end;
+
     if P > 0 then
     begin
-      ABPeXML := copy(XMLStr, 1, P + 10);
-      XMLStr := Trim(copy(XMLStr, P + 10, length(XMLStr)));
+      ABPeXML := copy(XMLStr, 1, P + Tam - 1);
+      XMLStr := Trim(copy(XMLStr, P + Tam, length(XMLStr)));
     end
     else
     begin
-      ABPeXML := copy(XMLStr, 1, N + 7);
-      XMLStr := Trim(copy(XMLStr, N + 7, length(XMLStr)));
+      if Modelo = moBPeTM then
+        Tam := Length('</BPeTM>')
+      else
+        Tam := Length('</BPe>');
+
+      ABPeXML := copy(XMLStr, 1, N + Tam - 1);
+      XMLStr := Trim(copy(XMLStr, N + Tam, length(XMLStr)));
     end;
 
     with Self.Add do
