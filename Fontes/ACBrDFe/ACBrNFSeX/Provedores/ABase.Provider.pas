@@ -640,7 +640,7 @@ begin
 
       ANode := Document.Root;
 
-      Response.Data := ObterConteudoTag(ANode.Childrens.FindAnyNs('DataHoraRecebimento'), tcDatHor);
+      Response.Data := ObterConteudoTag(ANode.Childrens.FindAnyNs('DataRecebimento'), tcDatHor);
       Response.Protocolo := ObterConteudoTag(ANode.Childrens.FindAnyNs('Protocolo'), tcStr);
     except
       on E:Exception do
@@ -695,9 +695,11 @@ begin
 
       ProcessarMensagemErros(Document.Root, Response);
 
-      ANode := Document.Root;
+      ANode := Document.Root.Childrens.FindAnyNs('LoteDps');
+      if ANode = nil then
+        ANode := Document.Root;
 
-      Response.Data := ObterConteudoTag(ANode.Childrens.FindAnyNs('DataHoraRecebimento'), tcDatHor);
+      Response.Data := ObterConteudoTag(ANode.Childrens.FindAnyNs('DataHoraProcessamento'), tcDatHor);
       Response.Situacao := ObterConteudoTag(ANode.Childrens.FindAnyNs('Situacao'), tcStr);
     except
       on E:Exception do
