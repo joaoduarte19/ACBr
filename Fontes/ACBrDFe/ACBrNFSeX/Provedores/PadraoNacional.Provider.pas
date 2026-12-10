@@ -1534,8 +1534,11 @@ procedure TACBrNFSeProviderPadraoNacional.ValidarSchema(
 begin
   if aMetodo in [tmGerar, tmEnviarEvento] then
   begin
-    ConfigSchemas.GerarNFSe := 'DPS_v' + VersaoXMLAmbiente + '.xsd';
-    ConfigSchemas.EnviarEvento := 'pedRegEvento_v' + VersaoXMLAmbiente + '.xsd';
+    if Pos('DPS_v', ConfigSchemas.GerarNFSe) = 1 then
+      ConfigSchemas.GerarNFSe := 'DPS_v' + VersaoXMLAmbiente + '.xsd';
+
+    if Pos('pedRegEvento_v', ConfigSchemas.EnviarEvento) = 1 then
+      ConfigSchemas.EnviarEvento := 'pedRegEvento_v' + VersaoXMLAmbiente + '.xsd';
 
     inherited ValidarSchema(Response, aMetodo);
   end;

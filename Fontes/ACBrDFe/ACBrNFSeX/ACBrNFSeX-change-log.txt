@@ -42,6 +42,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+
+10/12/2026
+-- PadraoNacional.Provider --
+[-] Ajuste visando a correta escolha do nome do arquivo de schema para o padrão nacional e para os provedores de API própria que herdam da classe.
+  Por: Cosme Eduardo Zanon
+  Veja: https://www.projetoacbr.com.br/forum/topic/96549-acbrnfsex-issnet-api-pr%C3%B3pria-bras%C3%ADliadf-erro-de-schema-no-envio-ap%C3%B3s-a-r49674/ 
+
 09/12/2026
 -- ACBrNFSeXServicos --
 [*] ACBR-10418 - O município de Almirante Tamandare/PR aderiu ao Padrão Nacional
