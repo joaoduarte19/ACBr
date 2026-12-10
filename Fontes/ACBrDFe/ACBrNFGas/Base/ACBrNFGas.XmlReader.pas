@@ -562,7 +562,9 @@ begin
 
   Ler_gMedida(ANode.Childrens.FindAnyNs('gMedida'), gMedicao.gMedida);
 
-  gMedicao.tpMotNaoLeitura := StrTotpMotNaoLeitura(ObterConteudo(ANode.Childrens.FindAnyNs('tpMotNaoLeitura'), tcStr));
+  // tpMotNaoLeitura só existe quando não há gMedida (são alternativos no leiaute).
+  if Assigned(ANode.Childrens.FindAnyNs('tpMotNaoLeitura')) then
+    gMedicao.tpMotNaoLeitura := StrTotpMotNaoLeitura(ObterConteudo(ANode.Childrens.FindAnyNs('tpMotNaoLeitura'), tcStr));
   gMedicao.xMotNaoLeitura := ObterConteudo(ANode.Childrens.FindAnyNs('xMotNaoLeitura'), tcStr);
 end;
 

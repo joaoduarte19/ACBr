@@ -733,7 +733,7 @@ begin
   else
   begin
     Result.AppendChild(AddNode(tcStr, '#117', 'tpMotNaoLeitura', 1, 1, 1,
-      gMedicao.tpMotNaoLeitura, 'Tipo motivo da não leitura'));
+      tpMotNaoLeituraToStr(gMedicao.tpMotNaoLeitura), 'Tipo motivo da não leitura'));
 
     Result.AppendChild(AddNode(tcStr, '#118', 'xMotNaoLeitura', 1, 200, 0,
         gMedicao.xMotNaoLeitura, 'Detalhamento do motivo da não leitura'));

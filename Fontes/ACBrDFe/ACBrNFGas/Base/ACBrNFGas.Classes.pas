@@ -414,7 +414,7 @@ type
     FcClass: Integer;
     FCFOP: Integer;
     FuMed: TuMedItem;
-    FqFaturada: Integer;
+    FqFaturada: Double;
     FvItem: Double;
     FfatorPCS: Double;
     FfatorPTZ: Double;
@@ -438,7 +438,7 @@ type
     property cClass: Integer read FcClass write FcClass;
     property CFOP: Integer read FCFOP write FCFOP;
     property uMed: TuMedItem read FuMed write FuMed;
-    property qFaturada: Integer read FqFaturada write FqFaturada;
+    property qFaturada: Double read FqFaturada write FqFaturada;
     property vItem: Double read FvItem write FvItem;
     property fatorPCS: Double read FfatorPCS write FfatorPCS;
     property fatorPTZ: Double read FfatorPTZ write FfatorPTZ;
@@ -1523,6 +1523,7 @@ begin
 
   FgMedicao := TgMedicao.Create;
   FgPagAntecipado := TgPagAntecipadoProd.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TProd.Destroy;
@@ -1698,6 +1699,7 @@ begin
 
   FgProc := TgProcCollection.Create;
   FgIBSCBS := TgIBSCBSSemProcJud.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TgProcRef.Destroy;

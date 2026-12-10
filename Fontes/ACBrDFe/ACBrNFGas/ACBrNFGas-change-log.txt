@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+10/12/2026
+-- ACBrNFGasNotasFiscais/ACBrNFGas.Classes/ACBrNFGas.IniReader/ACBrNFGas.IniWriter --
+-- ACBrNFGas.XmlReader/ACBrNFGas.XmlWriter --
+[-] ACBr-10430: Correções visando a leitura e geração do INI e XML.
+   Por: ArecoDesenv
+
 13/10/2026
 -- Diversos --
 [*] ACBr-10172: Alterações visando atender a NT 2026/004 versão 1.01

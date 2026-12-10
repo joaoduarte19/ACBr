@@ -358,7 +358,7 @@ begin
     AINIRec.WriteInteger(Secao, 'cClass', Det[Index].gNormal.Prod.cClass);
     AINIRec.WriteInteger(Secao, 'CFOP', Det[Index].gNormal.Prod.CFOP);
     AINIRec.WriteString(Secao, 'uMed', uMedItemToStr(Det[Index].gNormal.Prod.uMed));
-    AINIRec.WriteInteger(Secao, 'qFaturada', Det[Index].gNormal.Prod.qFaturada);
+    AINIRec.WriteFloat(Secao, 'qFaturada', Det[Index].gNormal.Prod.qFaturada);
     AINIRec.WriteFloat(Secao, 'vItem', Det[Index].gNormal.Prod.vItem);
     AINIRec.WriteFloat(Secao, 'fatorPCS', Det[Index].gNormal.Prod.fatorPCS);
     AINIRec.WriteFloat(Secao, 'fatorPTZ', Det[Index].gNormal.Prod.fatorPTZ);
