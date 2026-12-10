@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+10/12/2026
+-- ACBrNF3eNotasFiscais/ACBrNF3eClass/ACBrNF3eIniReader/ACBrNF3eIniWriter --
+-- ACBrNF3eXmlReader/ACBrNF3eXmlWriter --
+[-] ACBr-10432: Correções visando a leitura e geração do XML.
+   Por: ArecoDesenv
+
 25/11/2026
 -- ACBrNF3eWebServices/ACBrNF3eXmlWriter --
 [-] ACBr-10223: Incluído a condição para cStat = 100 para saber se a nota foi autorizada

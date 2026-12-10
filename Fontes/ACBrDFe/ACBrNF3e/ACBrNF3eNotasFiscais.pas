@@ -919,6 +919,9 @@ begin
     P := pos('</nf3eProc>', XMLStr);
 
     if P <= 0 then
+      P := pos('</NF3eProc>', XMLStr);
+
+    if P <= 0 then
       P := pos('</procNF3e>', XMLStr);  // NF3e obtida pelo Portal da Receita
 
     if P > 0 then

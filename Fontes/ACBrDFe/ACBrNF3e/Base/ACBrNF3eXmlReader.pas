@@ -135,6 +135,8 @@ end;
 
 procedure TNF3eXmlReader.Ler_Dest(const ANode: TACBrXmlNode);
 begin
+  if not Assigned(ANode) then Exit;
+
   NF3e.Dest.xNome := ObterConteudo(ANode.Childrens.Find('xNome'), tcStr);
 
   NF3e.Dest.CNPJCPF := ObterCNPJCPF(ANode);
@@ -266,7 +268,7 @@ end;
 procedure TNF3eXmlReader.Ler_gConsumidor(const ANode: TACBrXmlNode);
 var
   i: Integer;
-  ANodes: TACBrXmlNodeArray;
+  ANodes, ANodesPosTar: TACBrXmlNodeArray;
   Item: TgConsumidorCollectionItem;
 begin
   if not Assigned(ANode) then Exit;
@@ -278,25 +280,31 @@ begin
   Item.tpFonteEnergia := StrTotpFonteEnergia(ObterConteudo(ANode.Childrens.Find('tpFonteEnergia'), tcStr));
 
   Item.enerAlocLista.Clear;
+  // No leiaute enerAloc/tpPosTar (e enerInjet/tpPosTarInjet) são tags irmãs repetidas em sequência
+  // dentro de gConsumidor, sem grupo próprio; por isso os pares são casados pelo índice.
   ANodes := ANode.Childrens.FindAllAnyNs('enerAloc');
+  ANodesPosTar := ANode.Childrens.FindAllAnyNs('tpPosTar');
 
   for i := 0 to Length(ANodes) - 1 do
   begin
     Item.enerAlocLista.New;
 
-    Item.enerAlocLista[i].enerAloc := ObterConteudo(ANode.Childrens.Find('enerAloc'), tcDe3);
-    Item.enerAlocLista[i].tpPosTar := StrTotpPosTar(ObterConteudo(ANode.Childrens.Find('tpPosTar'), tcStr));
+    Item.enerAlocLista[i].enerAloc := ObterConteudo(ANodes[i], tcDe3);
+    if i < Length(ANodesPosTar) then
+      Item.enerAlocLista[i].tpPosTar := StrTotpPosTar(ObterConteudo(ANodesPosTar[i], tcStr));
   end;
 
   Item.enerInjetLista.Clear;
   ANodes := ANode.Childrens.FindAllAnyNs('enerInjet');
+  ANodesPosTar := ANode.Childrens.FindAllAnyNs('tpPosTarInjet');
 
   for i := 0 to Length(ANodes) - 1 do
   begin
     Item.enerInjetLista.New;
 
-    Item.enerInjetLista[i].enerInjet := ObterConteudo(ANode.Childrens.Find('enerInjet'), tcDe3);
-    Item.enerInjetLista[i].tpPosTarInjet := StrTotpPosTar(ObterConteudo(ANode.Childrens.Find('tpPosTarInjet'), tcStr));
+    Item.enerInjetLista[i].enerInjet := ObterConteudo(ANodes[i], tcDe3);
+    if i < Length(ANodesPosTar) then
+      Item.enerInjetLista[i].tpPosTarInjet := StrTotpPosTar(ObterConteudo(ANodesPosTar[i], tcStr));
   end;
 end;
 
@@ -622,7 +630,7 @@ begin
           ItemgTarif.vTarifHom   := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('vTarifHom'), tcDe8);
           ItemgTarif.vTarifAplic := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('vTarifAplic'), tcDe8);
 
-          sAux := ObterConteudo(ANodeNivel3.Childrens.Find('motDifTarif'), tcStr);
+          sAux := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('motDifTarif'), tcStr);
           ItemgTarif.motDifTarif := mdtDecisaoJudicial;
           if sAux <> '' then
             ItemgTarif.motDifTarif := StrTomotDifTarif(sAux);
@@ -641,7 +649,7 @@ begin
           ItemgAdBand.vAdBand      := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('vAdBand'), tcDe10);
           ItemgAdBand.vAdBandAplic := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('vAdBandAplic'), tcDe10);
 
-          sAux := ObterConteudo(ANodeNivel3.Childrens.Find('motDifBand'), tcStr);
+          sAux := ObterConteudo(ADetChildrensNodes[j].Childrens.Find('motDifBand'), tcStr);
           ItemgAdBand.motDifBand := mdbDecisaoJudicial;
           if sAux <> '' then
             ItemgAdBand.motDifBand := StrTomotDifBand(sAux);
@@ -673,7 +681,7 @@ begin
           if sAux = '1' then
             detItem.Prod.indPrecoACL := tiSim;
 
-          Ler_gPagAntecipadoProd(ANode.Childrens.FindAnyNs('gPagAntecipado'), detItem.Prod.gPagAntecipado);
+          Ler_gPagAntecipadoProd(ANodeNivel4.Childrens.FindAnyNs('gPagAntecipado'), detItem.Prod.gPagAntecipado);
 
           ANodeNivel5 := ANodeNivel4.Childrens.Find('gMedicao');
 
@@ -682,7 +690,7 @@ begin
             detItem.Prod.gMedicao.nMed := ObterConteudo(ANodeNivel5.Childrens.Find('nMed'), tcInt);
             detItem.Prod.gMedicao.nContrat := ObterConteudo(ANodeNivel5.Childrens.Find('nContrat'), tcInt);
 
-            sAux := ObterConteudo(ANodeNivel3.Childrens.Find('tpMotNaoLeitura'), tcStr);
+            sAux := ObterConteudo(ANodeNivel5.Childrens.Find('tpMotNaoLeitura'), tcStr);
             detItem.Prod.gMedicao.tpMotNaoLeitura := tmConsumidor;
             if sAux <> '' then
               detItem.Prod.gMedicao.tpMotNaoLeitura := StrTotpMotNaoLeitura(sAux);
@@ -723,7 +731,15 @@ begin
             LerICMS('ICMS51', detItem.Imposto);
             LerICMS('ICMS60', detItem.Imposto);
             LerICMS('ICMS90', detItem.Imposto);
-            LerICMS('gICMSPrevistoPagtoAntecip', detItem.Imposto);
+
+            ANodeNivel5 := ANodeNivel4.Childrens.Find('gICMSPrevistoPagtoAntecip');
+
+            // Grupo alternativo aos ICMSxx no leiaute; o CST 'IS' é o que o writer usa para gerá-lo.
+            if not(NodeNaoEncontrado(ANodeNivel5)) then
+            begin
+              detItem.Imposto.ICMS.CST := cstICMSPrevisto;
+              detItem.Imposto.ICMS.vICMSPrevisto := ObterConteudo(ANodeNivel5.Childrens.Find('vICMSPrevisto'), tcDe2);
+            end;
           end;
 
           ANodeNivel5 := ANodeNivel4.Childrens.Find('PIS');
@@ -1048,7 +1064,7 @@ end;
 
 function TNF3eXmlReader.LerXml: Boolean;
 Var
-  NF3eNode, infNF3eNode: TACBrXmlNode;
+  NF3eNode, infNF3eNode, ANodeProt: TACBrXmlNode;
   att: TACBrXmlAttribute;
 begin
   if not Assigned(FNF3e) then
@@ -1061,9 +1077,14 @@ begin
   Document.Clear();
   Document.LoadFromXml(Arquivo);
 
-  if Document.Root.Name = 'nf3eProc' then
+  if (Document.Root.Name = 'nf3eProc') or (Document.Root.Name = 'NF3eProc') or
+     (Document.Root.Name = 'procNF3e') then
   begin
-    Ler_ProtNF3e(Document.Root.Childrens.Find('protNF3e').Childrens.Find('infProt'));
+    ANodeProt := Document.Root.Childrens.Find('protNF3e');
+
+    if Assigned(ANodeProt) then
+      Ler_ProtNF3e(ANodeProt.Childrens.Find('infProt'));
+
     NF3eNode := Document.Root.Childrens.Find('NF3e');
   end
   else

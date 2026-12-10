@@ -1482,7 +1482,7 @@ begin
 
     end
     else
-      Result := Result.AddChild('ICMSPrevistoPagtoAntecip');
+      Result := FDocument.CreateElement('gICMSPrevistoPagtoAntecip');
 
     case CST of
       cst00:

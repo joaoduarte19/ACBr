@@ -376,7 +376,7 @@ type
   TgProcRef = class(TObject)
   private
     FvItem: Double;
-    FqFaturada: Integer;
+    FqFaturada: Double;
     FvProd: Double;
     FindDevolucao: TIndicador;
     FvBC: Double;
@@ -404,7 +404,7 @@ type
     procedure Assign(Source: TgProcRef);
 
     property vItem: Double            read FvItem        write FvItem;
-    property qFaturada: Integer       read FqFaturada    write FqFaturada;
+    property qFaturada: Double        read FqFaturada    write FqFaturada;
     property vProd: Double            read FvProd        write FvProd;
     property indDevolucao: TIndicador read FindDevolucao write FindDevolucao;
     property vBC: Double              read FvBC          write FvBC;
@@ -644,7 +644,7 @@ type
     FcClass: Integer;
     FCFOP: Integer;
     FuMed: TuMedFat;
-    FqFaturada: Integer;
+    FqFaturada: Double;
     FvItem: Double;
     FvProd: Double;
     FvProdLiq: Double;
@@ -665,7 +665,7 @@ type
     property cClass: Integer             read FcClass       write FcClass;
     property CFOP: Integer               read FCFOP         write FCFOP;
     property uMed: TuMedFat              read FuMed         write FuMed;
-    property qFaturada: Integer          read FqFaturada    write FqFaturada;
+    property qFaturada: Double           read FqFaturada    write FqFaturada;
     property vItem: Double               read FvItem        write FvItem;
     property vProd: Double               read FvProd        write FvProd;
     property vItemLiq: Double            read FvItemLiq     write FvItemLiq;
@@ -1704,6 +1704,7 @@ begin
 
   FgProc := TgProcCollection.Create;
   FgIBSCBS := TgIBSCBSSemProcJud.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TgProcRef.Destroy;
@@ -1807,6 +1808,7 @@ begin
   inherited Create;
 
   FICMS       := TICMS.Create;
+  FICMS.indSemCST := tiNao;
   FPIS        := TPIS.Create;
   FPISEfet    := TPISEfet.Create;
   FCOFINS     := TCOFINS.Create;
@@ -1874,6 +1876,8 @@ begin
 
   FgMedicao := TgMedicao.Create;
   FgPagAntecipado := TgPagAntecipadoProd.Create;
+  FindDevolucao := tiNao;
+  FindPrecoACL := tiNao;
 end;
 
 destructor TProd.Destroy;
@@ -2037,6 +2041,7 @@ begin
   inherited Create;
 
   FretTrib := TretTrib.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TdetItemAnt.Destroy;

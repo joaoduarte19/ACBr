@@ -667,13 +667,13 @@ begin
     Prod.cClass := AINIRec.ReadInteger(sSecao, 'cClass', 0);
     Prod.CFOP := AINIRec.ReadInteger(sSecao, 'CFOP', 0);
     Prod.uMed := StrTouMedFat(AINIRec.ReadString(sSecao, 'uMedProd', ''));
-    Prod.qFaturada := AINIRec.ReadInteger(sSecao, 'qFaturada', 0);
+    Prod.qFaturada := StringToFloatDef(AINIRec.ReadString(sSecao, 'qFaturada', ''), 0);
     Prod.vItem := StringToFloatDef(AINIRec.ReadString(sSecao, 'vItem', ''), 0);
     Prod.vProd := StringToFloatDef(AINIRec.ReadString(sSecao, 'vProd', ''), 0);
     Prod.vItemLiq := StringToFloatDef(AINIRec.ReadString(sSecao, 'vItemLiq', ''), 0);
     Prod.vProdLiq := StringToFloatDef(AINIRec.ReadString(sSecao, 'vProdLiq', ''), 0);
-    Prod.indDevolucao := StrToTIndicador(AINIRec.ReadString(sSecao, 'indDevolucao', ''));
-    Prod.indPrecoACL := StrToTIndicador(AINIRec.ReadString(sSecao, 'indPrecoACL', ''));
+    Prod.indDevolucao := StrToTIndicador(AINIRec.ReadString(sSecao, 'indDevolucao', '0'));
+    Prod.indPrecoACL := StrToTIndicador(AINIRec.ReadString(sSecao, 'indPrecoACL', '0'));
 
     Prod.gMedicao.nMed := AINIRec.ReadInteger(sSecao, 'nMed', 0);
     Prod.gMedicao.nContrat := AINIRec.ReadInteger(sSecao, 'nContrat', 0);
@@ -842,9 +842,9 @@ begin
   if ((sFim <> 'FIM') and (Length(sFim) > 0)) then
   begin
     gProcRef.vItem := StringToFloatDef(sFim, 0);
-    gProcRef.qFaturada := AINIRec.ReadInteger(sSecao,'qFaturada', 0);
+    gProcRef.qFaturada := StringToFloatDef(AINIRec.ReadString(sSecao, 'qFaturada', ''), 0);
     gProcRef.vProd := StringToFloatDef(AINIRec.ReadString(sSecao,'vProd', ''), 0);
-    gProcRef.indDevolucao := StrToTIndicador(AINIRec.ReadString(sSecao,'indDevolucao', ''));
+    gProcRef.indDevolucao := StrToTIndicador(AINIRec.ReadString(sSecao,'indDevolucao', '0'));
     gProcRef.vBC := StringToFloatDef(AINIRec.ReadString(sSecao,'vBC', ''), 0);
     gProcRef.pICMS := StringToFloatDef(AINIRec.ReadString(sSecao,'pICMS', ''), 0);
     gProcRef.vICMS := StringToFloatDef(AINIRec.ReadString(sSecao,'vICMS', ''), 0);
