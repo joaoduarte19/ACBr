@@ -471,6 +471,16 @@ namespace ACBrLib.NFSe
         /// <returns>Resposta do provedor com a relação de documentos ou eventos disponíveis para o NSU informado.</returns>
         string ConsultarDFe(int aNSU);
 
+
+        /// <summary>
+        /// Consulta documentos fiscais eletrônicos de NFSe via DFe (Distribuição de Documentos Fiscais),
+        /// a partir de um CPF ou CNPJ e NSU
+        /// </summary>
+        /// <param name="CPFCNPJ">CPF ou CNPJ do participante envolvido nos documentos a serem consultados</param>
+        /// <param name="aNSU">Número Sequencial Único (NSU) para a consulta.</param>
+        /// <returns>Resposta do provedor com a relação de documentos ou eventos disponíveis para o NSU e CNPJ informado.</returns>
+        string ConsultarDFe(string CPFCNPJ, int aNSU);
+
         /// <summary>
         /// Obtém o DANFSe (Documento Auxiliar da NFSe) em formato pronto para impressão ou exibição.
         /// </summary>
@@ -508,7 +518,7 @@ namespace ACBrLib.NFSe
         /// <summary>
         /// Define a versão a ser utilizada em conjunto com o provedor (Usar apenas para SP)
         /// </summary>
-        /// <param name="Versao">Versão da NFS-e</param>
+        /// <param name="aVersao">Versão da NFS-e</param>
         void SetVersaoDF(string aVersao);
     }
 }
