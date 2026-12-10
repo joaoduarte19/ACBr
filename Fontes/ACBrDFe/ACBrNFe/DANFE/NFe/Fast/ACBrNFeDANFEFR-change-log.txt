@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+10/12/2026
+-- ACBrNFeDANFEFRDM --
+[+] DANFE Fast: DadosProdutos passa a expor vSegVisivel, vOutroVisivel, vFreteVisivel e ValorDescontosVisivel; CalculoImposto passa a expor vSegVisivel, vOutroVisivel e vFreteVisivel.
+   Cada campo fica verdadeiro quando o valor correspondente é maior que zero (no item, o desconto usa CalcularValorDescontoItem), para o relatório ocultar seguro, outras despesas, frete e desconto.
+
 07/12/2026
 -- DANFeRetrato_RTC.fr3, DANFePaisagem_RTC.fr3 --
 [+] ACBR-10351 - DANFE RTC: ExibeCampoDePagamento = eipQuadro passa a imprimir o quadro de pagamentos, como no DANFE clássico.

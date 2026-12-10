@@ -422,11 +422,16 @@ begin
         FieldDefs.Add('ValorDescontos'  , ftString, 18);
         FieldDefs.Add('xPed'            , ftString, 15);
         FieldDefs.Add('nItemPed'        , ftString, 6);
-        
+
         FieldDefs.Add('VTribChave' , ftString, 30);
         FieldDefs.Add('VTribFed'   , ftFloat);
         FieldDefs.Add('VTribEst'   , ftFloat);
-        FieldDefs.Add('VTribMun'   , ftFloat);
+	    FieldDefs.Add('VTribMun', ftFloat);
+
+        FieldDefs.Add('vSegVisivel', ftBoolean);
+        FieldDefs.Add('vOutroVisivel', ftBoolean);
+        FieldDefs.Add('vFreteVisivel', ftBoolean);
+        FieldDefs.Add('ValorDescontosVisivel', ftBoolean);
 
         // NT 2026.010 - DANFE Reforma Tributária
         FieldDefs.Add('vBCIPI'     , ftString, 18);
@@ -577,6 +582,10 @@ begin
         FieldDefs.Add('VTribFed'   , ftFloat);
         FieldDefs.Add('VTribEst'   , ftFloat);
         FieldDefs.Add('VTribMun'   , ftFloat);
+
+        FieldDefs.Add('vSegVisivel', ftBoolean);
+        FieldDefs.Add('vOutroVisivel', ftBoolean);
+        FieldDefs.Add('vFreteVisivel', ftBoolean);
 
         // NT 2026.010 - DANFE Reforma Tributária
         FieldDefs.Add('vICMSUFDest'    , ftFloat);
@@ -1025,6 +1034,10 @@ begin
       FieldByName('vIBS').AsCurrency    := FNFe.Total.IBSCBSTot.gIBS.vIBS;
       FieldByName('vIS').AsCurrency     := FNFe.Total.ISTot.vIS;
 
+      FieldByName('vSegVisivel').AsBoolean := (FieldByName('vSeg').AsFloat > 0);
+      FieldByName('vOutroVisivel').AsBoolean := (FieldByName('vOutro').AsFloat > 0);
+      FieldByName('vFreteVisivel').AsBoolean := (FieldByName('vFrete').AsFloat > 0);
+
       // NT 2026.010 - DANFE Reforma Tributária
       FieldByName('vICMSUFDest').AsFloat    := vICMSUFDest;
       FieldByName('vFCPUFDest').AsFloat     := vFCPUFDest;
@@ -1198,7 +1211,12 @@ begin
         *)
         FieldByName('ValorAcrescimos').AsString   := FormatFloatBr( Prod.vOutro + Prod.vFrete + Prod.vSeg, ',0.00');
         FieldByName('xPed').AsString              := Prod.xPed;
-        FieldByName('nItemPed').AsString          := Prod.nItemPed;
+		FieldByName('nItemPed').AsString := Prod.nItemPed;
+
+        FieldByName('vSegVisivel').AsBoolean := (Prod.vSeg > 0);
+        FieldByName('vOutroVisivel').AsBoolean := (Prod.vOutro > 0);
+        FieldByName('vFreteVisivel').AsBoolean := (Prod.vFrete > 0);
+        FieldByName('ValorDescontosVisivel').AsBoolean := (FDANFEClassOwner.CalcularValorDescontoItem(FNFe, inItem) > 0);
 
         // NT 2026.010 - DANFE Reforma Tributária
         LDescricao := FDANFEClassOwner.ManterXProd(FNFe, inItem);
@@ -1728,7 +1746,7 @@ var
     LMensagem := cdsParametros.FieldByName('Mensagem0').AsString;
     if LMensagem <> '' then
       LMensagem := LMensagem + sLineBreak;
-      
+
     LMensagem := LMensagem + ACBrStr( AMensagem );
     cdsParametros.FieldByName('Mensagem0').AsString := Trim( LMensagem );
   end;
