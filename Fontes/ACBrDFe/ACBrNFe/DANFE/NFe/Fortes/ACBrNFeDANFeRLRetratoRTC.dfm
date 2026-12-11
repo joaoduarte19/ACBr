@@ -4639,13 +4639,13 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
       object rlpInfCompl: TRLPanel
         Left = 0
         Top = 15
-        Width = 333
+        Width = 367
         Height = 86
         Borders.Sides = sdAll
         object rllTitInfCompl: TRLLabel
           Left = 2
           Top = 1
-          Width = 329
+          Width = 363
           Height = 8
           AutoSize = False
           Caption = 'INFORMA'#199#213'ES COMPLEMENTARES'
@@ -4659,26 +4659,26 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         object rlmDadosAdicionais: TRLMemo
           Left = 3
           Top = 10
-          Width = 327
+          Width = 361
           Height = 74
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False
         end
       end
       object rlpFisco: TRLPanel
-        Left = 332
+        Left = 366
         Top = 15
-        Width = 279
+        Width = 245
         Height = 86
         Borders.Sides = sdAll
         object rllTitFisco: TRLLabel
           Left = 2
           Top = 1
-          Width = 275
+          Width = 241
           Height = 8
           AutoSize = False
           Caption = 'RESERVADO AO FISCO'
@@ -4692,11 +4692,11 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         object rlmDadosFisco: TRLMemo
           Left = 3
           Top = 10
-          Width = 273
+          Width = 239
           Height = 74
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False
@@ -4745,12 +4745,12 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
       object rlmDadosAdicionaisAuxiliar: TRLMemo
         Left = 3
         Top = 25
-        Width = 327
+        Width = 361
         Height = 9
         AutoSize = True
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clBlack
-        Font.Height = -7
+        Font.Height = -9
         Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
@@ -4845,7 +4845,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           AutoSize = True
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
           ParentFont = False

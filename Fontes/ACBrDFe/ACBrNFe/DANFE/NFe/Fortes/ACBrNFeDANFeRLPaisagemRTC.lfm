@@ -4264,13 +4264,13 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
         Left = 0
         Height = 86
         Top = 15
-        Width = 448
+        Width = 520
         Borders.Sides = sdAll
         object rllTitInfCompl: TRLLabel
           Left = 3
           Height = 8
           Top = 1
-          Width = 442
+          Width = 514
           AutoSize = False
           Caption = 'INFORMAÇÕES COMPLEMENTARES'
           Font.Color = clBlack
@@ -4282,24 +4282,24 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
           Left = 4
           Height = 74
           Top = 10
-          Width = 440
+          Width = 512
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end
       end
       object rlpFisco: TRLPanel
-        Left = 447
+        Left = 519
         Height = 86
         Top = 15
-        Width = 420
+        Width = 348
         Borders.Sides = sdAll
         object rllTitFisco: TRLLabel
           Left = 2
           Height = 8
           Top = 1
-          Width = 416
+          Width = 344
           AutoSize = False
           Caption = 'RESERVADO AO FISCO'
           Font.Color = clBlack
@@ -4311,9 +4311,9 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
           Left = 3
           Height = 74
           Top = 10
-          Width = 414
+          Width = 342
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end
@@ -4361,10 +4361,10 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
         Left = 4
         Height = 9
         Top = 25
-        Width = 440
+        Width = 512
         AutoSize = True
         Font.Color = clBlack
-        Font.Height = -7
+        Font.Height = -9
         Font.Name = 'Arial'
         ParentFont = False
         Visible = False
@@ -4451,7 +4451,7 @@ inherited frlDANFeRLPaisagemRTC: TfrlDANFeRLPaisagemRTC
           Width = 990
           AutoSize = True
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end

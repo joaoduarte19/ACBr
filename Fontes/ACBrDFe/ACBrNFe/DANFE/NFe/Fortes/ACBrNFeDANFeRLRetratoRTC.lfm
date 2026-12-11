@@ -4154,13 +4154,13 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         Left = 0
         Height = 86
         Top = 15
-        Width = 333
+        Width = 367
         Borders.Sides = sdAll
         object rllTitInfCompl: TRLLabel
           Left = 2
           Height = 8
           Top = 1
-          Width = 329
+          Width = 363
           AutoSize = False
           Caption = 'INFORMAÇÕES COMPLEMENTARES'
           Font.Color = clBlack
@@ -4172,24 +4172,24 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           Left = 3
           Height = 74
           Top = 10
-          Width = 327
+          Width = 361
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end
       end
       object rlpFisco: TRLPanel
-        Left = 332
+        Left = 366
         Height = 86
         Top = 15
-        Width = 279
+        Width = 245
         Borders.Sides = sdAll
         object rllTitFisco: TRLLabel
           Left = 2
           Height = 8
           Top = 1
-          Width = 275
+          Width = 241
           AutoSize = False
           Caption = 'RESERVADO AO FISCO'
           Font.Color = clBlack
@@ -4201,9 +4201,9 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           Left = 3
           Height = 74
           Top = 10
-          Width = 273
+          Width = 239
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end
@@ -4251,10 +4251,10 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         Left = 3
         Height = 9
         Top = 25
-        Width = 327
+        Width = 361
         AutoSize = True
         Font.Color = clBlack
-        Font.Height = -7
+        Font.Height = -9
         Font.Name = 'Arial'
         ParentFont = False
         Visible = False
@@ -4341,7 +4341,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           Width = 736
           AutoSize = True
           Font.Color = clBlack
-          Font.Height = -7
+          Font.Height = -9
           Font.Name = 'Arial'
           ParentFont = False
         end

@@ -45,6 +45,11 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+11/12/2026
+-- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[*] #ACBR-10442 - DANFE RTC: ExpandirDadosAdicionaisAuto passa a expandir o quadro Dados Adicionais até o limite da primeira folha; o excedente segue para a continuação. Quadro Informações Complementares ampliado e fonte em 7pt.
+  Por: Daniel de Morais InfoCotidiano
+  
 03/12/2026
 -- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [+] #ACBR-10351 - DANFE RTC: ExibeCampoDePagamento = eipQuadro passa a imprimir o quadro de pagamentos, após o quadro Fatura/Duplicatas, como no DANFE clássico. 

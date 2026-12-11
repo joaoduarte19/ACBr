@@ -1337,12 +1337,52 @@ end;
 procedure TfrlDANFeRLPaisagemRTC.DefinirDadosAdicionais;
 var
   LTextoOriginal, LTexto: String;
-  LPosUltimoEspaco: Integer;
+  LPosUltimoEspaco, LDiferenca, LAlturaOcupada, I: Integer;
+  LBand: TRLBand;
+  LPrintIt: Boolean;
 begin
   rlmDadosAdicionaisAuxiliar.Width := rlmDadosAdicionais.Width;
   rlmDadosAdicionaisAuxiliar.Lines.Text := fpDANFe.ManterInformacoesDadosAdicionais(fpNFe);
   rlmContinuacaoDadosAdicionais.Lines.Clear;
 
+  if fpDANFe.ExpandirDadosAdicionaisAuto then
+  begin
+    // Altura real do primeiro item; o rlbItemBeforePrint recalcula na impressão
+    if (fpRTC.QuantidadeItens > 0) then
+    begin
+      FNumItem := 0;
+      LPrintIt := True;
+      rlbItemBeforePrint(rlbItem, LPrintIt);
+    end;
+
+    // Altura das bandas impressas na primeira folha, com ao menos um item
+    LAlturaOcupada := rlbItem.Height;
+    for I := 0 to (RLNFe.ControlCount - 1) do
+    begin
+      if not (RLNFe.Controls[I] is TRLBand) then
+        Continue;
+
+      LBand := TRLBand(RLNFe.Controls[I]);
+      if LBand.Visible and
+         (LBand.BandType in [btHeader, btTitle, btColumnHeader, btFooter]) then
+        LAlturaOcupada := LAlturaOcupada + LBand.Height;
+    end;
+
+    // Expande somente até o espaço livre da primeira folha
+    LDiferenca := Min(rlmDadosAdicionaisAuxiliar.Height - rlmDadosAdicionais.Height,
+                      RLNFe.ClientHeight - LAlturaOcupada);
+    if (LDiferenca > 0) then
+    begin
+      rlmDadosAdicionais.Height := rlmDadosAdicionais.Height + LDiferenca;
+      rlmDadosFisco.Height := rlmDadosFisco.Height + LDiferenca;
+      rlpInfCompl.Height := rlpInfCompl.Height + LDiferenca;
+      rlpFisco.Height := rlpFisco.Height + LDiferenca;
+      rlpQRCode.Height := rlpQRCode.Height + LDiferenca;
+      rlbDadosAdicionais.Height := rlbDadosAdicionais.Height + LDiferenca;
+    end;
+  end;
+
+  // O que não couber no quadro vai para a continuação
   if (rlmDadosAdicionaisAuxiliar.Height > rlmDadosAdicionais.Height) then
   begin
     LTextoOriginal := rlmDadosAdicionaisAuxiliar.Lines.Text;
