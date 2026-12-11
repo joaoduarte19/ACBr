@@ -1663,6 +1663,24 @@ object frmACBrCTe: TfrmACBrCTe
               TabOrder = 1
               OnClick = btnCancelarPagVincClick
             end
+            object btnSolicApropCredPres: TButton
+              Left = 3
+              Top = 38
+              Width = 150
+              Height = 25
+              Caption = 'Solic. Aprop. Cr'#233'd. Pres.'
+              TabOrder = 2
+              OnClick = btnSolicApropCredPresClick
+            end
+            object btnSolicEstornoCredPres: TButton
+              Left = 159
+              Top = 38
+              Width = 150
+              Height = 25
+              Caption = 'Solic. Estorno Cr'#233'd. Pres.'
+              TabOrder = 3
+              OnClick = btnSolicEstornoCredPresClick
+            end
           end
         end
       end

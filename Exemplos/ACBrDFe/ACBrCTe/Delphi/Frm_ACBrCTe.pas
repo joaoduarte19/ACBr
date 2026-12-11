@@ -43,7 +43,7 @@ uses
   ACBrBase, ACBrMail, ACBrDFe, ACBrCTe,
 {$IFDEF GERADOR_FORTES_REPORT}ACBrCTeDACTeRLClass,{$ENDIF}
 {$IFDEF GERADOR_FPDF}ACBrCTeDACTeFPDF,{$ENDIF}
-  ACBrDFeReport, ACBrCTeDACTEClass;
+  ACBrDFeReport, ACBrCTeDACTEClass, ACBrCTe.EnvEvento;
 type
   TfrmACBrCTe = class(TForm)
     pnlMenus: TPanel;
@@ -260,6 +260,8 @@ type
     btnEnviarEventoEmail: TButton;
     btnVincPagto: TButton;
     btnCancelarPagVinc: TButton;
+    btnSolicApropCredPres: TButton;
+    btnSolicEstornoCredPres: TButton;
 
     procedure FormCreate(Sender: TObject);
     procedure btnSalvarConfigClick(Sender: TObject);
@@ -329,6 +331,8 @@ type
     procedure btnLerArqINIClick(Sender: TObject);
     procedure btnVincPagtoClick(Sender: TObject);
     procedure btnCancelarPagVincClick(Sender: TObject);
+    procedure btnSolicApropCredPresClick(Sender: TObject);
+    procedure btnSolicEstornoCredPresClick(Sender: TObject);
   private
   {$IFDEF GERADOR_FORTES_REPORT}
     FACBrCTeDACTeRL   : TACBrCTeDACTeRL;
@@ -1458,6 +1462,7 @@ begin
     // crtNenhum, crtSimplesNacional, crtSimplesExcessoReceita, crtRegimeNormal,
     // crtSimplesNacionalMEI
     Emit.CRT               := crtRegimeNormal; {Obrigatório na versão 4.00}
+    Emit.tpRegimeIBSCBS    := trNenhum;
     Emit.CNPJ              := Trim(edtEmitCNPJ.Text);
     Emit.IE                := Trim(edtEmitIE.Text);
     Emit.xNome             := Trim(edtEmitRazao.Text);
@@ -1656,6 +1661,12 @@ begin
       Imp.IBSCBS.gIBSCBS.gTribCompraGov.pAliqCBS := 5;
       Imp.IBSCBS.gIBSCBS.gTribCompraGov.vTribCBS := 50;
 
+      Imp.IBSCBS.gTribSN.gIBSSN.pIBSSN := 10;
+      Imp.IBSCBS.gTribSN.gIBSSN.vIBSSN := 10;
+
+      Imp.IBSCBS.gTribSN.gCBSSN.pCBSSN := 10;
+      Imp.IBSCBS.gTribSN.gCBSSN.vCBSSN := 10;
+
       // Estorno de Crédito
       Imp.IBSCBS.gEstornoCred.vIBSEstCred := 10;
       Imp.IBSCBS.gEstornoCred.vCBSEstCred := 10;
@@ -1663,6 +1674,9 @@ begin
 
     Imp.infAdFisco := 'Lei da Transparencia: O valor aproximado de tributos incidentes sobre o preço deste servico é de R$ 17,00 (17,00%) Fonte: IBPT';
     Imp.vTotTrib   := 17.00;
+
+    total.IBSCBSTot.gTribSN.vIBSSN := 10;
+    total.IBSCBSTot.gTribSN.vCBSSN := 10;
 
     {Carrega as informacoes CTe Normal}
     with infCTeNorm do
@@ -3504,6 +3518,143 @@ begin
   Ahash := ACBrCTe1.SSL.CalcHash(Edit1.Text, dgstSHA256, outBase64, cbAssinar.Checked);
   MemoResp.Lines.Add( Ahash );
   pgRespostas.ActivePageIndex := 0;
+end;
+
+procedure TfrmACBrCTe.btnSolicApropCredPresClick(Sender: TObject);
+var
+  xvBCCredPres, cCredPres, xIBSpCredPres, xIBSvCredPres, xdecPag,
+  Titulo, xCBSpCredPres, xCBSvCredPres, xUf, xnSeq: String;
+  evtApropCredPres: TInfEventoCollectionItem;
+begin
+  OpenDialog1.Title := 'Selecione o CTe para enviar o Evento de Apropriação de Crédito Presumido';
+  OpenDialog1.DefaultExt := '*-cte.xml';
+  OpenDialog1.Filter := 'Arquivos CTe (*-cte.xml)|*-cte.xml|Arquivos XML (*.xml)|*.xml|Todos os Arquivos (*.*)|*.*';
+  if OpenDialog1.Execute then
+  begin
+    ACBrCTe1.Conhecimentos.Clear;
+    ACBrCTe1.Conhecimentos.LoadFromFile(OpenDialog1.FileName);
+
+    Titulo := 'Evento Apropriação de Crédito Presumido';
+
+    xUf := edtEmitUF.Text;
+    if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xUf)) then
+       exit;
+
+    xvBCCredPres := '100';
+    if not(InputQuery(Titulo, 'Informe o vBCCredPres', xvBCCredPres)) then
+       exit;
+
+    cCredPres := '01';
+    if not(InputQuery(Titulo, 'Informe o cCredPres', cCredPres)) then
+       exit;
+
+    xdecPag := '1';
+    if not(InputQuery(Titulo, 'Informe se deve gerar decPag ou não (S/N)', xdecPag)) then
+       exit;
+
+    xIBSpCredPres := '0';
+    if not(InputQuery(Titulo, 'Informe o pCredPres do IBS', xIBSpCredPres)) then
+       exit;
+
+    xIBSvCredPres := '0';
+    if not(InputQuery(Titulo, 'Informe o vCredPres do IBS', xIBSvCredPres)) then
+       exit;
+
+    xCBSpCredPres := '0';
+    if not(InputQuery(Titulo, 'Informe o pCredPres da CBS', xCBSpCredPres)) then
+       exit;
+
+    xCBSvCredPres := '0';
+    if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xCBSvCredPres)) then
+       exit;
+
+    xnSeq := '1';
+    if not(InputQuery(Titulo, 'Informe o nSeqEvento', xnSeq)) then
+       exit;
+
+    ACBrCTe1.EventoCTe.Evento.Clear;
+    evtApropCredPres := ACBrCTe1.EventoCTe.Evento.New;
+    evtApropCredPres.InfEvento.tpEvento := teSolicApropCredPres;
+    evtApropCredPres.InfEvento.dhEvento := Now;
+    evtApropCredPres.InfEvento.cOrgao     := UFparaCodigoUF(xUF);
+    evtApropCredPres.InfEvento.nSeqEvento := StrToIntDef(xnSeq, 1);
+    evtApropCredPres.InfEvento.CNPJ := edtEmitCNPJ.Text;
+    evtApropCredPres.InfEvento.chCTe := Copy(ACBrCTe1.Conhecimentos[0].CTe.infCTe.Id, 4, 44);
+    evtApropCredPres.InfEvento.detEvento.vBCCredPres := StrToFloatDef(xvBCCredPres, 0);
+    evtApropCredPres.InfEvento.detEvento.cCredPres := StrTocCredPres(cCredPres);
+    evtApropCredPres.InfEvento.detEvento.DecPag := StrToBool(xdecPag);
+    evtApropCredPres.InfEvento.detEvento.gIBSCredPres.pCredPres := StrToFloatDef(xIBSpCredPres, 0);
+    evtApropCredPres.InfEvento.detEvento.gIBSCredPres.vCredPres := StrToFloatDef(xIBSvCredPres, 0);
+    evtApropCredPres.InfEvento.detEvento.gCBSCredPres.pCredPres := StrToFloatDef(xCBSpCredPres, 0);
+    evtApropCredPres.InfEvento.detEvento.gCBSCredPres.vCredPres := StrToFloatDef(xCBSvCredPres, 0);
+
+    ACBrCTe1.EnviarEvento(StrToInt('1'));
+
+    MemoResp.Lines.Text := ACBrCTe1.WebServices.EnvEvento.RetWS;
+    memoRespWS.Lines.Text := ACBrCTe1.WebServices.EnvEvento.RetornoWS;
+    LoadXML(ACBrCTe1.WebServices.EnvEvento.RetornoWS, WBResposta);
+  end;
+end;
+
+procedure TfrmACBrCTe.btnSolicEstornoCredPresClick(Sender: TObject);
+var
+  xnProt, xnProtAprop, xIdEvento, xvCredPresIBS, xvCredPresCBS, Titulo,
+  xUf: String;
+  evtEstornoAproCredPres: TInfEventoCollectionItem;
+begin
+  OpenDialog1.Title := 'Selecione o CTe para enviar o Evento de Apropriação de Crédito Presumido';
+  OpenDialog1.DefaultExt := '*-cte.xml';
+  OpenDialog1.Filter := 'Arquivos CTe (*-cte.xml)|*-cte.xml|Arquivos XML (*.xml)|*.xml|Todos os Arquivos (*.*)|*.*';
+  if OpenDialog1.Execute then
+  begin
+    ACBrCTe1.Conhecimentos.Clear;
+    ACBrCTe1.Conhecimentos.LoadFromFile(OpenDialog1.FileName);
+
+    Titulo := 'Evento Estorno Apropriação de Crédito Presumido';
+
+    xUf := edtEmitUF.Text;
+    if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xUf)) then
+       exit;
+
+    xnProt := '';
+    if not(InputQuery(Titulo, 'Informe o nProt', xnProt)) then
+       exit;
+
+    xnProtAprop := '';
+    if not(InputQuery(Titulo, 'Informe o nProtApropCreedPres', xnProtAprop)) then
+       exit;
+
+    xidEvento := '';
+    if not(InputQuery(Titulo, 'Informe o IdEvento', xidEvento)) then
+       exit;
+
+    xvCredPresIBS := '0';
+    if not(InputQuery(Titulo, 'Informe o vCredPres do IBS', xvCredPresIBS)) then
+       exit;
+
+    xvCredPresCBS := '0';
+    if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xvCredPresCBS)) then
+       exit;
+
+    ACBrCTe1.EventoCTe.Evento.Clear;
+    evtEstornoAproCredPres := ACBrCTe1.EventoCTe.Evento.New;
+    evtEstornoAproCredPres.InfEvento.tpEvento := teSolicEstornoApropCredPres;
+    evtEstornoAproCredPres.InfEvento.dhEvento := Now;
+    evtEstornoAproCredPres.InfEvento.cOrgao     := UFparaCodigoUF(xUF);
+    evtEstornoAproCredPres.InfEvento.CNPJ := edtEmitCNPJ.Text;
+    evtEstornoAproCredPres.InfEvento.chCTe := Copy(ACBrCTe1.Conhecimentos[0].CTe.infCTe.Id, 4, 44);
+    evtEstornoAproCredPres.InfEvento.detEvento.nProt := xnProt;
+    evtEstornoAproCredPres.InfEvento.detEvento.nProtApropCredPres := xnProtAprop;
+    evtEstornoAproCredPres.InfEvento.detEvento.idEvento := xidEvento;
+    evtEstornoAproCredPres.InfEvento.detEvento.vCredPresIBS := StrToFloatDef(xvCredPresIBS, 0);
+    evtEstornoAproCredPres.InfEvento.detEvento.vCredPresCBS := StrToFloatDef(xvCredPresCBS, 0);
+
+    ACBrCTe1.EnviarEvento(StrToInt('1'));
+
+    MemoResp.Lines.Text := ACBrCTe1.WebServices.EnvEvento.RetWS;
+    memoRespWS.Lines.Text := ACBrCTe1.WebServices.EnvEvento.RetornoWS;
+    LoadXML(ACBrCTe1.WebServices.EnvEvento.RetornoWS, WBResposta);
+  end;
 end;
 
 procedure TfrmACBrCTe.btnStatusServClick(Sender: TObject);
