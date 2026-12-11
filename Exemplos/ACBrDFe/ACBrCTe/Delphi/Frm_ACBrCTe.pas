@@ -3537,7 +3537,7 @@ begin
     Titulo := 'Evento Apropriação de Crédito Presumido';
 
     xUf := edtEmitUF.Text;
-    if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xUf)) then
+    if not(InputQuery(Titulo, 'Informe o cUF', xUf)) then
        exit;
 
     xvBCCredPres := '100';
@@ -3549,7 +3549,7 @@ begin
        exit;
 
     xdecPag := '1';
-    if not(InputQuery(Titulo, 'Informe se deve gerar decPag ou não (S/N)', xdecPag)) then
+    if not(InputQuery(Titulo, 'Informe se deve gerar decPag ou não (0/1)', xdecPag)) then
        exit;
 
     xIBSpCredPres := '0';
@@ -3602,7 +3602,7 @@ var
   xUf: String;
   evtEstornoAproCredPres: TInfEventoCollectionItem;
 begin
-  OpenDialog1.Title := 'Selecione o CTe para enviar o Evento de Apropriação de Crédito Presumido';
+  OpenDialog1.Title := 'Selecione o CTe para enviar o Estorno de Apropriação de Crédito Presumido';
   OpenDialog1.DefaultExt := '*-cte.xml';
   OpenDialog1.Filter := 'Arquivos CTe (*-cte.xml)|*-cte.xml|Arquivos XML (*.xml)|*.xml|Todos os Arquivos (*.*)|*.*';
   if OpenDialog1.Execute then
@@ -3610,7 +3610,7 @@ begin
     ACBrCTe1.Conhecimentos.Clear;
     ACBrCTe1.Conhecimentos.LoadFromFile(OpenDialog1.FileName);
 
-    Titulo := 'Evento Estorno Apropriação de Crédito Presumido';
+    Titulo := 'Evento Estorno de Apropriação de Crédito Presumido';
 
     xUf := edtEmitUF.Text;
     if not(InputQuery(Titulo, 'Informe o vCredPres da CBS', xUf)) then
@@ -3621,7 +3621,7 @@ begin
        exit;
 
     xnProtAprop := '';
-    if not(InputQuery(Titulo, 'Informe o nProtApropCreedPres', xnProtAprop)) then
+    if not(InputQuery(Titulo, 'Informe o nProtApropCredPres', xnProtAprop)) then
        exit;
 
     xidEvento := '';
