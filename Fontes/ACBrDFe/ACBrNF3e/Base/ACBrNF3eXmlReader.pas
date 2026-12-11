@@ -734,7 +734,7 @@ begin
 
             ANodeNivel5 := ANodeNivel4.Childrens.Find('gICMSPrevistoPagtoAntecip');
 
-            // Grupo alternativo aos ICMSxx no leiaute; o CST 'IS' é o que o writer usa para gerá-lo.
+            // Grupo alternativo aos ICMSxx no leiaute; o CST 'IP' é o que o writer usa para gerá-lo.
             if not(NodeNaoEncontrado(ANodeNivel5)) then
             begin
               detItem.Imposto.ICMS.CST := cstICMSPrevisto;

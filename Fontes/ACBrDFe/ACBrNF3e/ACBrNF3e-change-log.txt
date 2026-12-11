@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+11/12/2026
+-- ACBrNF3eXmlReader --
+[*] ACBr-10432: ATENÇÃO: qFaturada de TProd/TgProcRef passou a ser Double e
+    trocado o 'IS' por 'IP' no comentário (ou citar cstICMSPrevisto, linha 737).
+   Por: Italo Giurizzato Junior
+
 10/12/2026
 -- ACBrNF3eNotasFiscais/ACBrNF3eClass/ACBrNF3eIniReader/ACBrNF3eIniWriter --
 -- ACBrNF3eXmlReader/ACBrNF3eXmlWriter --
