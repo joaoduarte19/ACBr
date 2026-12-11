@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ACBrLib.Core" Version="1.2.39" />
-     <PackageReference Include="ACBrLib.NFSeMT" Version="1.0.11" />
+
+     <PackageReference Include="ACBrLib.NFSeMT" Version="1.0.21" />
   </ItemGroup>
 
 </Project>
