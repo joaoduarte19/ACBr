@@ -44,8 +44,11 @@ Símbolo : Significado
 
 
 11/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-9767 - Incluída a cidade Alvorada/TO, o provedor é Setfocus.
+   Por: Italo Giurizzato Junior
 -- Diversos --
-[+] Implementado o provedor Setfocus que atende a cidade de Alvorada/TO.
+[+] ACBR-9767 - Implementado o provedor Setfocus que atende a cidade de Alvorada/TO.
    Por: Italo Giurizzato Junior
 
 10/12/2026
