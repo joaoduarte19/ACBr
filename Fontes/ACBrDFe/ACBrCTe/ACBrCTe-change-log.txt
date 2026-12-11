@@ -44,6 +44,19 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+11/12/2026
+-- Diversos --
+Tarefa: ACBR-10367
+[+] Adicionado suporte à NT 2026.004 v1.02.
+[+] Adicionado o campo de data de referência do pagamento (dRefPgto) no modal dutoviário.
+[+] Adicionado o evento 211110 - Apropriação de Crédito Presumido.
+[+] Adicionado o evento 211111 - Estorno da Apropriação do Crédito Presumido.
+[*] Os eventos de Apropriação e de Estorno da Apropriação do Crédito Presumido passam a ser enviados exclusivamente para a SVRS, conforme a NT.
+[*] Gerado alerta quando o indicador de CT-e Globalizado é informado, pois a NT eliminou o CT-e Globalizado.
+[-] Corrigida a identificação do schema dos eventos de Vínculo de Pagamento e de Cancelamento do Vínculo de Pagamento.    
+  Por: Diego Folieni
+  Veja: https://www.projetoacbr.com.br/forum/topic/96349-publicada-nota-t%C3%A9cnica-adicionando-novo-evento-e-eliminando-o-ct-e-globalizado-nt2026004-v102/
+
 03/12/2026
 -- ACBrCTeXmlWriter, ACBrCTeConfiguracoes --
 [+] Ajuste configuração para considerar o novo valor fggSomentegIBSCBS para a propriedade GerargIBSCBSEgTribSN.

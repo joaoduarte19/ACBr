@@ -90,6 +90,7 @@ resourcestring
   DSC_DPROG     = 'Data programada';
   DSC_DINI      = 'Data inicial';
   DSC_DFIM      = 'Data final';
+  DSC_DREF      = 'Data de referência do pagamento';
   DSC_TPHOR     = 'Tipo de hora para entrega';
   DSC_HPROG     = 'Hora programada';
   DSC_HINI      = 'Hora inicial';

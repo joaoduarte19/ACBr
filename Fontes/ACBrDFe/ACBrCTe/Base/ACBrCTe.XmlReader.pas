@@ -463,6 +463,7 @@ begin
   CTe.infCTeNorm.duto.vTar := ObterConteudo(ANode.Childrens.FindAnyNs('vTar'), tcDe6);
   CTe.infCTeNorm.duto.dIni := ObterConteudo(ANode.Childrens.FindAnyNs('dIni'), tcDat);
   CTe.infCTeNorm.duto.dFim := ObterConteudo(ANode.Childrens.FindAnyNs('dFim'), tcDat);
+  CTe.infCTeNorm.duto.dRefPgto := ObterConteudo(ANode.Childrens.FindAnyNs('dRefPgto'), tcDat);
   CTe.infCTeNorm.duto.classDuto := StrToclassDuto(Ok, ObterConteudo(ANode.Childrens.FindAnyNs('classDuto'), tcStr));
   CTe.infCTeNorm.duto.tpContratacao := StrTotpContratacao(Ok, ObterConteudo(ANode.Childrens.FindAnyNs('tpContratacao'), tcStr));
   CTe.infCTeNorm.duto.codPontoEntrada := ObterConteudo(ANode.Childrens.FindAnyNs('codPontoEntrada'), tcStr);

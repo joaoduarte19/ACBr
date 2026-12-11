@@ -128,6 +128,9 @@ type
     function Gerar_Evento_VinculoPagamento(AIdx: Integer): TACBrXmlNode;
     function Gerar_Pagamento(pgto: Tpgto): TACBrXmlNode;
     function Gerar_Evento_CancelamentoVinculoPagamento(AIdx: Integer): TACBrXmlNode;
+    function Gerar_Evento_SolicApropCredPres(const AIdx: Integer): TACBrXmlNode;
+    function Gerar_gIBSCBSCredPres(const AgIBSCBSCredPres: TgIBSgCBS_CredPres; const AElementName: string): TACBrXmlNode;
+    function Gerar_Evento_SolicEstornoApropCredPres(const AIdx: Integer): TACBrXmlNode;
   public
     constructor Create;
     destructor Destroy; override;
@@ -413,6 +416,52 @@ begin
 
   Result.AppendChild(AddNode(tcStr, 'EP04', 'xObs', 15, 255, 1,
                                         Evento[Idx].FInfEvento.detEvento.xObs));
+end;
+
+function TEventoCTe.Gerar_Evento_SolicApropCredPres(const AIdx: Integer): TACBrXmlNode;
+begin
+  Result := CreateElement('evApropriaCredPres');
+
+  Result.AppendChild(AddNode(tcStr, 'EP01', 'descEvento', 1, 30, 1,
+                                             Evento[AIdx].FInfEvento.DescEvento));
+
+  Result.AppendChild(AddNode(tcDe2, 'EP02', 'vBCCredPres', 1, 15, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.vBCCredPres));
+
+  Result.AppendChild(AddNode(tcStr, 'EP03', 'cCredPres', 2, 2, 1,
+                                             cCredPresToStr(Evento[AIdx].FInfEvento.detEvento.cCredPres)));
+
+  Result.AppendChild(Gerar_gIBSCBSCredPres(Evento[AIdx].FInfEvento.detEvento.gIBSCredPres, 'gIBSCredPres'));
+
+  Result.AppendChild(Gerar_gIBSCBSCredPres(Evento[AIdx].FInfEvento.detEvento.gCBSCredPres, 'gCBSCredPres'));
+
+  if Evento[AIdx].FInfEvento.detEvento.DecPag then
+    Result.AppendChild(AddNode(tcStr, 'EP04', 'xDecPag', 0, 700, 0,
+                                              Evento[AIdx].FInfEvento.detEvento.xDecPag));
+end;
+
+function TEventoCTe.Gerar_Evento_SolicEstornoApropCredPres(
+  const AIdx: Integer): TACBrXmlNode;
+begin
+  Result := CreateElement('evEstornoApropCredPres');
+
+  Result.AppendChild(AddNode(tcStr, 'EP01', 'descEvento', 1, 44, 1,
+                                             Evento[AIdx].FInfEvento.DescEvento));
+
+  Result.AppendChild(AddNode(tcStr, 'EP02', 'nProt', 1, 15, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.nProt));
+
+  Result.AppendChild(AddNode(tcStr, 'EP03', 'nProtApropCredPres', 1, 15, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.nProtApropCredPres));
+
+  Result.AppendChild(AddNode(tcStr, 'EP04', 'idEvento', 1, 53, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.idEvento));
+
+  Result.AppendChild(AddNode(tcDe2, 'EP05', 'vCredPresIBS', 1, 15, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.vCredPresIBS));
+
+  Result.AppendChild(AddNode(tcDe2, 'EP06', 'vCredPresCBS', 1, 15, 1,
+                                             Evento[AIdx].FInfEvento.detEvento.vCredPresCBS));
 end;
 
 function TEventoCTe.Gerar_Evento_CancPrestacaoDesacordo(
@@ -830,6 +879,12 @@ begin
 
     teCancVinculoPgto:
       Result.AppendChild(Gerar_Evento_CancelamentoVinculoPagamento(Idx));
+
+    teSolicApropCredPres:
+      Result.AppendChild(Gerar_Evento_SolicApropCredPres(Idx));
+
+    teSolicEstornoApropCredPres:
+      Result.AppendChild(Gerar_Evento_SolicEstornoApropCredPres(Idx));
   end;
 end;
 
@@ -925,6 +980,23 @@ begin
 
       // teCancVinculoPgto
       infEvento.DetEvento.nProtVincPgto := RetEventoCTe.InfEvento.DetEvento.nProtVincPgto;
+
+      //teSolicApropCredPres
+      infEvento.detEvento.vBCCredPres := RetEventoCTe.InfEvento.detEvento.vBCCredPres;
+      infEvento.detEvento.cCredPres := RetEventoCTe.InfEvento.detEvento.cCredPres;
+      infEvento.detEvento.DecPag := RetEventoCTe.InfEvento.detEvento.DecPag;
+
+      infEvento.detEvento.gIBSCredPres.pCredPres := RetEventoCTe.InfEvento.detEvento.gIBSCredPres.pCredPres;
+      infEvento.detEvento.gIBSCredPres.vCredPres := RetEventoCTe.InfEvento.detEvento.gIBSCredPres.vCredPres;
+
+      infEvento.detEvento.gCBSCredPres.pCredPres := RetEventoCTe.InfEvento.detEvento.gCBSCredPres.pCredPres;
+      infEvento.detEvento.gCBSCredPres.vCredPres := RetEventoCTe.InfEvento.detEvento.gCBSCredPres.vCredPres;
+
+      //teSolicEstornoApropCredPres
+      infEvento.detEvento.nProtApropCredPres := RetEventoCTe.InfEvento.detEvento.nProtApropCredPres;
+      infEvento.detEvento.idEvento := RetEventoCTe.InfEvento.detEvento.idEvento;
+      infEvento.detEvento.vCredPresIBS := RetEventoCTe.InfEvento.detEvento.vCredPresIBS;
+      infEvento.detEvento.vCredPresCBS := RetEventoCTe.InfEvento.detEvento.vCredPresCBS;
 
       for i := 0 to RetEventoCTe.InfEvento.detEvento.infCorrecao.Count -1 do
       begin
@@ -1253,6 +1325,29 @@ begin
 
           teCancVinculoPgto:
             infEvento.DetEvento.nProtVincPgto := INIRec.ReadString(sSecao, 'nProtVincPgto', '');
+
+          teSolicApropCredPres:
+            begin
+              infEvento.detEvento.vBCCredPres := StringToFloatDef(INIRec.ReadString(sSecao, 'vBCCredPres', ''), 0);
+              infEvento.detEvento.cCredPres := StrTocCredPres(INIRec.ReadString(sSecao, 'cCredPres', ''));
+              infEvento.detEvento.DecPag := INIRec.ReadBool(sSecao, 'DecPag', False);
+
+              sSecao := 'gIBSCredPres';
+              infEvento.detEvento.gIBSCredPres.pCredPres := StringToFloatDef(INIRec.ReadString(sSecao, 'pCredPres', ''), 0);
+              infEvento.detEvento.gIBSCredPres.vCredPres := StringToFloatDef(INIRec.ReadString(sSecao, 'vCredPres', ''), 0);
+
+              sSecao := 'gCBSCredPres';
+              infEvento.detEvento.gCBSCredPres.pCredPres := StringToFloatDef(INIRec.ReadString(sSecao, 'pCredPres', ''), 0);
+              infEvento.detEvento.gCBSCredPres.vCredPres := StringToFloatDef(INIRec.ReadString(sSecao, 'vCredPres', ''), 0);
+            end;
+
+          teSolicEstornoApropCredPres:
+            begin
+              infEvento.detEvento.nProtApropCredPres := INIRec.ReadString(sSecao, 'nProtApropCredPres', EmptyStr);
+              infEvento.detEvento.idEvento := INIRec.ReadString(sSecao, 'idEvento', EmptyStr);
+              infEvento.detEvento.vCredPresIBS := StringToFloatDef(INIRec.ReadString(sSecao, 'vCredPresIBS', EmptyStr), 0);
+              infEvento.detEvento.vCredPresCBS := StringToFloatDef(INIRec.ReadString(sSecao, 'vCredPresCBS', EmptyStr), 0);
+            end;
         end;
       end;
 
@@ -1321,6 +1416,22 @@ begin
                                       Evento[AIdx].FInfEvento.detEvento.nProt));
 
   Result.AppendChild(Gerar_Pagamento(Evento[AIdx].FInfEvento.detEvento.pgto));
+end;
+
+function TEventoCTe.Gerar_gIBSCBSCredPres(const AgIBSCBSCredPres: TgIBSgCBS_CredPres; const AElementName: string): TACBrXmlNode;
+begin
+  Result := nil;
+
+  if (AgIBSCBSCredPres.pCredPres = 0) or (AgIBSCBSCredPres.vCredPres = 0) then
+    exit;
+
+  Result := CreateElement(AElementName);
+
+  Result.AppendChild(AddNode(tcDe4, '#1', 'pCredPres', 1, 7, 1,
+                                          AgIBSCBSCredPres.pCredPres));
+
+  Result.AppendChild(AddNode(tcDe2, '#2', 'vCredPres', 1, 15, 1,
+                                          AgIBSCBSCredPres.vCredPres));
 end;
 
 function TEventoCTe.Gerar_Pagamento(pgto: Tpgto): TACBrXmlNode;

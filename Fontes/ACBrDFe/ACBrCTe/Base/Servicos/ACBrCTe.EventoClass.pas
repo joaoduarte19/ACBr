@@ -45,7 +45,8 @@ uses
   {$IfEnd}
   ACBrDFe.Conversao,
   ACBrCTe.Conversao,
-  ACBrBase;
+  ACBrBase,
+  ACBrUtil.Strings;
 
 type
   EventoException = class(Exception);
@@ -198,6 +199,16 @@ type
     property dhRecbto: TDateTime read FdhRecbto write FdhRecbto;
   end;
 
+  TgIBSgCBS_CredPres = class
+  private
+    FpCredPres: Double;
+    FvCredPres: Double;
+  public
+    constructor Create;
+    property pCredPres: Double read FpCredPres write FpCredPres;
+    property vCredPres: Double read FvCredPres write FvCredPres;
+  end;
+
   TDetEvento = class(TObject)
   private
     FdescEvento: string;
@@ -261,9 +272,21 @@ type
     FSegCodBarras: string;
     Fpgto: Tpgto;
     FnProtVincPgto: string;
+    FgCBSCredPres: TgIBSgCBS_CredPres;
+    FcCredPres: TcCredPres;
+    FvBCCredPres: Double;
+    FgIBSCredPres: TgIBSgCBS_CredPres;
+    FxDecPag: string;
+    FidEvento: string;
+    FvCredPresIBS: Double;
+    FvCredPresCBS: Double;
+    FnProtApropCredPres: string;
+    FDecPag: Boolean;
 
     procedure SetinfCorrecao(const Value: TInfCorrecaoCollection);
     procedure SetxCondUso(const Value: string);
+    procedure SetDecPag(const Value: Boolean);
+
   public
     constructor Create;
     destructor Destroy; override;
@@ -328,6 +351,16 @@ type
     property SegCodBarras: string read FSegCodBarras write FSegCodBarras;
     property pgto: Tpgto read Fpgto write Fpgto;
     property nProtVincPgto: string read FnProtVincPgto write FnProtVincPgto;
+    property vBCCredPres: Double read FvBCCredPres write FvBCCredPres;
+    property cCredPres: TcCredPres read FcCredPres write FcCredPres;
+    property gIBSCredPres: TgIBSgCBS_CredPres read FgIBSCredPres write FgIBSCredPres;
+    property gCBSCredPres: TgIBSgCBS_CredPres read FgCBSCredPres write FgCBSCredPres;
+    property DecPag: Boolean read FDecPag write SetDecPag;
+    property xDecPag: string read FxDecPag;
+    property nProtApropCredPres: string read FnProtApropCredPres write FnProtApropCredPres;
+    property idEvento: string read FidEvento write FidEvento;
+    property vCredPresIBS: Double read FvCredPresIBS write FvCredPresIBS;
+    property vCredPresCBS: Double read FvCredPresCBS write FvCredPresCBS;
   end;
 
   TInfEvento = class
@@ -520,6 +553,8 @@ begin
     teCancInsucessoEntregaCTe     : Result := 'Cancelamento do Insucesso de Entrega do CT-e';
     teVinculoPgto                 : Result := 'Vinculacao do Pagamento';
     teCancVinculoPgto             : Result := 'Cancelamento da vinculacao do pagamento';
+    teSolicApropCredPres          : Result := 'Apropriacao Credito Presumido';
+    teSolicEstornoApropCredPres   : Result := 'Estorno da Apropriacao do Credito Presumido';
   else
     Result := '';
   end;
@@ -580,6 +615,8 @@ begin
     teCancInsucessoEntregaCTe  : Result := 'Cancelamento do Insucesso de Entrega do CT-e';
     teVinculoPgto              : Result := 'Vinculacao do Pagamento';
     teCancVinculoPgto          : Result := 'Cancelamento da vinculacao do pagamento';
+    teSolicApropCredPres       : Result := 'Apropriacao Credito Presumido';
+    teSolicEstornoApropCredPres: Result := 'Estorno da Apropriacao do Credito Presumido';
   else
     Result := 'Não Definido';
   end;
@@ -622,6 +659,8 @@ begin
   FMDFe := TMDFe.Create;
   Femit := TInfRemDest.Create;
   Fpgto := Tpgto.Create;
+  FgIBSCredPres := TgIBSgCBS_CredPres.Create;
+  FgCBSCredPres := TgIBSgCBS_CredPres.Create;
 end;
 
 destructor TDetEvento.Destroy;
@@ -632,6 +671,8 @@ begin
   FMDFe.Free;
   Femit.Free;
   Fpgto.Free;
+  FgIBSCredPres.Free;
+  FgCBSCredPres.Free;
 
   inherited;
 end;
@@ -648,6 +689,29 @@ begin
               'II - a correcao de dados cadastrais que implique mudanca do ' +
               'emitente, tomador, remetente ou do destinatario;III - a data ' +
               'de emissao ou de saida.';
+end;
+
+procedure TDetEvento.SetDecPag(const Value: Boolean);
+begin
+  FDecPag := Value;
+
+  if FDecPag then
+  begin
+    FxDecPag := ACBrStr('Declaro, para fins de apropriacao do credito ' +
+                'presumido solicitado, relativo a operacao ' +
+                'registrada no documento fiscal eletronico a que se ' +
+                'refere este evento: I – ja ter efetuado o pagamento '+
+                'integral do valor da prestacao do servico ao ' +
+                'transportador, nos termos do art. 126, paragrafo ' +
+                '5o, II, da Lei Complementar no 214, de 16 de ' +
+                'janeiro de 2025; II – estar ciente de que a ' +
+                'prestacao de declaracao falsa sujeita-me as ' +
+                'penalidades administrativas e sancoes penais ' +
+                'previstas na legislacao, sem prejuizo do estorno ' +
+                'do credito indevidamente apropriado com os ' +
+                'acrescimos legais.');
+  end else
+    FxDecPag := EmptyStr;
 end;
 
 procedure TDetEvento.SetinfCorrecao(const Value: TInfCorrecaoCollection);
@@ -743,6 +807,15 @@ end;
 procedure TInfEntregaCollection.SetItem(Index: Integer; Value: TInfEntregaCollectionItem);
 begin
   inherited Items[Index] := Value;
+end;
+
+{ TgIBSgCBS_CredPres }
+
+constructor TgIBSgCBS_CredPres.Create;
+begin
+  inherited;
+  FpCredPres := 0;
+  FvCredPres := 0;
 end;
 
 end.

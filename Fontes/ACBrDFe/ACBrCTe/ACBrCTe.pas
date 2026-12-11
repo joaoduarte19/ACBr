@@ -486,7 +486,11 @@ begin
           teCancPrestDesacordo,
           teGTV,
           teComprEntrega,
-          teCancComprEntrega: Result := schEventoCTe;
+          teCancComprEntrega,
+          teVinculoPgto,
+          teCancVinculoPgto,
+          teSolicApropCredPres,
+          teSolicEstornoApropCredPres: Result := schEventoCTe;
         else
           Result := schErro;
         end;

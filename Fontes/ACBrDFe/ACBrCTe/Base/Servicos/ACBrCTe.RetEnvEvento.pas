@@ -97,6 +97,7 @@ type
     procedure Ler_Emitente(const ANode: TACBrXmlNode);
     procedure Ler_InfEntrega(const ANode: TACBrXmlNode);
     procedure Ler_Pagamento(const ANode: TACBrXmlNode);
+    procedure Ler_gIBSCBSCredPres(const ANode: TACBrXmlNode; const AgIBSCBSCredPres: TgIBSgCBS_CredPres);
   public
     constructor Create;
     destructor Destroy; override;
@@ -330,6 +331,10 @@ begin
     teVinculoPgto: AuxNode := ANode.Childrens.FindAnyNs('evVincPgto');
 
     teCancVinculoPgto: AuxNode := ANode.Childrens.FindAnyNs('evCancVincPgto');
+
+    teSolicApropCredPres: AuxNode := ANode.Childrens.FindAnyNs('evApropriaCredPres');
+
+    teSolicEstornoApropCredPres: AuxNode := ANode.Childrens.FindAnyNs('evEstornoApropCredPres');
   else
     AuxNode := nil;
   end;
@@ -416,6 +421,19 @@ begin
     infEvento.detEvento.nProtVincPgto := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('nProtVincPgto'), tcStr);
 
     Ler_Pagamento(AuxNode.Childrens.FindAnyNs('pgto'));
+
+    infEvento.detEvento.vBCCredPres := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('vBCCredPres'), tcDe2);
+    infEvento.detEvento.cCredPres := StrTocCredPres(ObterConteudoTag(AuxNode.Childrens.FindAnyNs('cCredPres'), tcStr));
+
+    infEvento.detEvento.DecPag := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('xDecPag'), tcStr) <> EmptyStr;
+
+    Ler_gIBSCBSCredPres(AuxNode.Childrens.FindAnyNs('gIBSCredPres'), infEvento.detEvento.gIBSCredPres);
+    Ler_gIBSCBSCredPres(AuxNode.Childrens.FindAnyNs('gCBSCredPres'), infEvento.detEvento.gCBSCredPres);
+
+    infEvento.detEvento.nProtApropCredPres := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('nProtApropCredPres'), tcStr);
+    infEvento.detEvento.idEvento := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('idEvento'), tcStr);
+    infEvento.detEvento.vCredPresIBS := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('vCredPresIBS'), tcDe2);
+    infEvento.detEvento.vCredPresCBS := ObterConteudoTag(AuxNode.Childrens.FindAnyNs('vCredPresCBS'), tcDe2);
   end;
 end;
 
@@ -446,6 +464,16 @@ begin
   Item.IE := ObterConteudoTag(ANode.Childrens.FindAnyNs('IE'), tcStr);
   Item.UF := ObterConteudoTag(ANode.Childrens.FindAnyNs('UF'), tcStr);
   Item.xNome := ObterConteudoTag(ANode.Childrens.FindAnyNs('xNome'), tcStr);
+end;
+
+procedure TRetEventoCTe.Ler_gIBSCBSCredPres(const ANode: TACBrXmlNode;
+  const AgIBSCBSCredPres: TgIBSgCBS_CredPres);
+begin
+  if not Assigned(ANode) then
+    exit;
+
+  AgIBSCBSCredPres.pCredPres := ObterConteudoTag(ANode.Childrens.FindAnyNs('pCredPres'), tcDe4);
+  AgIBSCBSCredPres.vCredPres := ObterConteudoTag(ANode.Childrens.FindAnyNs('vCredPres'), tcDe2);
 end;
 
 procedure TRetEventoCTe.Ler_InfEvento(const ANode: TACBrXmlNode);

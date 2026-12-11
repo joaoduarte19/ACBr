@@ -625,8 +625,12 @@ begin
                                                  CTe.Ide.verProc, DSC_VERPROC));
 
   if (VersaoDF >= ve300) and (ModeloDF = moCTe) and (CTe.ide.indGlobalizado = tiSim) then
+  begin
     Result.AppendChild(AddNode(tcStr, '#020', 'indGlobalizado', 1, 1, 1,
                   TindicadorToStr(CTe.Ide.indGlobalizado), DSC_INDGLOBALIZADO));
+
+    wAlerta('#20', 'indGlobalizado', DSC_INDGLOBALIZADO, 'A NT 2026.004 v1.02 eliminou o CTe Globalizado, altere o valor para tiNao');
+  end;
 
   if (VersaoDF < ve300) then
   begin
@@ -4200,6 +4204,9 @@ begin
 
   Result.AppendChild(AddNode(tcDat, '#04', 'dFim', 10, 10, 1,
                                                           duto.dFim, DSC_DFIM));
+
+  Result.AppendChild(AddNode(tcDat, '#10', 'dRefPgto', 10, 10, 0,
+                                                          duto.dRefPgto, DSC_DREF));
 
   Result.AppendChild(AddNode(tcStr, '#05', 'classDuto', 1, 1, 0,
                                 classDutoToStr(duto.classDuto), DSC_CLASSDUTO));

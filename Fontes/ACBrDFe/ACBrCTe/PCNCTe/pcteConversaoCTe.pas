@@ -162,13 +162,15 @@ const
   schevCancIECTe = {$IFDEF SUPPORTS_SCOPEDENUMS}TSchemaCTe.{$ENDIF}schevCancIECTe deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TSchemaCTe da Unit ACBrCTe.Conversao.pas' {$ENDIF};
   schevVincPgto = {$IFDEF SUPPORTS_SCOPEDENUMS}TSchemaCTe.{$ENDIF}schevVincPgto deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TSchemaCTe da Unit ACBrCTe.Conversao.pas' {$ENDIF};
   schevCancVincPgto = {$IFDEF SUPPORTS_SCOPEDENUMS}TSchemaCTe.{$ENDIF}schevCancVincPgto deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TSchemaCTe da Unit ACBrCTe.Conversao.pas' {$ENDIF};
+  schevApropriaCredPres = {$IFDEF SUPPORTS_SCOPEDENUMS}TSchemaCTe.{$ENDIF}schevApropriaCredPres deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TSchemaCTe da Unit ACBrCTe.Conversao.pas' {$ENDIF};
+  schevEstornoApropCredPres = {$IFDEF SUPPORTS_SCOPEDENUMS}TSchemaCTe.{$ENDIF}schevEstornoApropCredPres deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Use o tipo TSchemaCTe da Unit ACBrCTe.Conversao.pas' {$ENDIF};
 
   TSchemaCTeArrayStrings: array[TSchemaCTe] of string = ('', '', '', '', '', '',
     '', '', '', '', '', '', '', '', '', '', '', '', 'evEPECCTe', 'evCancCTe',
     'evRegMultimodal', 'evCCeCTe', 'distDFeInt', 'cteModalRodoviarioOS',
     'evPrestDesacordo', 'evGTV', 'evCECTe', 'evCancCECTe',
     'evCancPrestDesacordo', 'evIECTe', 'evCancIECTe', 'evVincPgto',
-    'evCancVincPgto');
+    'evCancVincPgto', 'evApropriaCredPres', 'evEstornoApropCredPres');
 
   // Enumerados do TLayOutCTe
 const

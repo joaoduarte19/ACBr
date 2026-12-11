@@ -1875,6 +1875,7 @@ type
     FvTar: Currency;
     FdIni: TDateTime;
     FdFim: TDateTime;
+    FdRefPgto: TDateTime;
     FclassDuto: TclassDuto;
     FtpContratacao: TtpContratacao;
     FcodPontoEntrada: string;
@@ -1884,6 +1885,7 @@ type
     property vTar: Currency  read FvTar write FvTar;
     property dIni: TDateTime read FdIni write FdIni;
     property dFim: TDateTime read FdFim write FdFim;
+    property dRefPgto: TDateTime read FdRefPgto write FdRefPgto;
     property classDuto: TclassDuto read FclassDuto write FclassDuto;
     property tpContratacao: TtpContratacao read FtpContratacao write FtpContratacao;
     property codPontoEntrada: string read FcodPontoEntrada write FcodPontoEntrada;

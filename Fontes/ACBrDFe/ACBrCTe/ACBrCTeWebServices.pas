@@ -3116,6 +3116,12 @@ begin
   else
     FPLayout := LayCTeEventoAN;
 
+  if (FEvento.Evento.Items[0].InfEvento.tpEvento in [teSolicApropCredPres, teSolicEstornoApropCredPres]) then
+  begin
+    FPLayout := LayCTeEvento;
+    UF := 'SVRS';
+  end;
+
   FPURL := '';
 
   TACBrCTe(FPDFeOwner).LerServicoDeParams(
@@ -3335,6 +3341,29 @@ begin
             SchemaEventoCTe := schevCancVincPgto;
             infEvento.detEvento.nProtVincPgto := FEvento.Evento[I].infEvento.detEvento.nProtVincPgto;
           end;
+
+          teSolicApropCredPres:
+          begin
+            SchemaEventoCTe := schevApropriaCredPres;
+            infEvento.detEvento.vBCCredPres := FEvento.Evento[I].InfEvento.detEvento.vBCCredPres;
+            infEvento.detEvento.cCredPres := FEvento.Evento[I].InfEvento.detEvento.cCredPres;
+            infEvento.detEvento.DecPag := FEvento.Evento[I].InfEvento.detEvento.DecPag;
+
+            infEvento.detEvento.gIBSCredPres.pCredPres := FEvento.Evento[I].InfEvento.detEvento.gIBSCredPres.pCredPres;
+            infEvento.detEvento.gIBSCredPres.vCredPres := FEvento.Evento[I].InfEvento.detEvento.gIBSCredPres.vCredPres;
+
+            infEvento.detEvento.gCBSCredPres.pCredPres := FEvento.Evento[I].InfEvento.detEvento.gCBSCredPres.pCredPres;
+            infEvento.detEvento.gCBSCredPres.vCredPres := FEvento.Evento[I].InfEvento.detEvento.gCBSCredPres.vCredPres;
+          end;
+
+          teSolicEstornoApropCredPres:
+          begin
+            SchemaEventoCte := schevEstornoApropCredPres;
+            infEvento.detEvento.nProtApropCredPres := FEvento.Evento[I].InfEvento.detEvento.nProtApropCredPres;
+            infEvento.detEvento.idEvento := FEvento.Evento[I].InfEvento.detEvento.idEvento;
+            infEvento.detEvento.vCredPresIBS := FEvento.Evento[I].InfEvento.detEvento.vCredPresIBS;
+            infEvento.detEvento.vCredPresCBS := FEvento.Evento[I].InfEvento.detEvento.vCredPresCBS;
+          end;
         end;
       end;
     end;
@@ -3460,6 +3489,18 @@ begin
           AXMLEvento := '<evCancVincPgto xmlns="' + ACBRCTE_NAMESPACE + '">' +
                           Trim(RetornarConteudoEntre(AXMLEvento, '<evCancVincPgto>', '</evCancVincPgto>')) +
                         '</evCancVincPgto>';
+        end;
+      schevApropriaCredPres:
+        begin
+          AXMLEvento := '<evApropriaCredPres xmlns="' + ACBRCTE_NAMESPACE + '">' +
+                          Trim(RetornarConteudoEntre(AXMLEvento, '<evApropriaCredPres>', '</evApropriaCredPres>')) +
+                        '</evApropriaCredPres>';
+        end;
+      schevEstornoApropCredPres:
+        begin
+          AXMLEvento := '<evEstornoApropCredPres xmlns="' + ACBRCTE_NAMESPACE + '">' +
+                          Trim(RetornarConteudoEntre(AXMLEvento, '<evEstornoApropCredPres>', '</evEstornoApropCredPres>')) +
+                        '</evEstornoApropCredPres>';
         end;
     else
       AXMLEvento := '';

@@ -75,7 +75,8 @@ type
                 schevEPECCTe, schevCancCTe, schevRegMultimodal, schevCCeCTe,
                 schdistDFeInt, schcteModalRodoviarioOS, schevPrestDesacordo,
                 schevGTV, schevCECTe, schevCancCECTe, schevCancPrestDesacordo,
-                schevIECTe, schevCancIECTe, schevVincPgto, schevCancVincPgto);
+                schevIECTe, schevCancIECTe, schevVincPgto, schevCancVincPgto,
+                schevApropriaCredPres, schevEstornoApropCredPres);
 
 const
   TSchemaCTeArrayStrings: array[TSchemaCTe] of string = ('', '', '', '', '', '',
@@ -83,7 +84,7 @@ const
     'evRegMultimodal', 'evCCeCTe', 'distDFeInt', 'cteModalRodoviarioOS',
     'evPrestDesacordo', 'evGTV', 'evCECTe', 'evCancCECTe',
     'evCancPrestDesacordo', 'evIECTe', 'evCancIECTe', 'evVincPgto',
-    'evCancVincPgto');
+    'evCancVincPgto', 'evApropriaCredPres', 'evEstornoApropCredPres');
 
 type
   TLayOutCTe = (LayCTeRecepcao, LayCTeRetRecepcao, LayCTeCancelamento,
@@ -500,12 +501,14 @@ begin
   Result := StrToEnumerado(ok, s,
             ['-99999', '110110', '110111', '110113', '110160', '110170',
              '110180', '110181', '610110', '310610', '310611', '610111',
-             '110190', '110191', '510630', '110300', '110301'],
+             '110190', '110191', '510630', '110300', '110301', '211110',
+             '211111'],
             [teNaoMapeado, teCCe, teCancelamento, teEPEC, teMultiModal,
              teGTV, teComprEntrega, teCancComprEntrega, tePrestDesacordo,
              teMDFeAutorizado2, teMDFeCancelado2, teCancPrestDesacordo,
              teInsucessoEntregaCTe, teCancInsucessoEntregaCTe, teRegistroPassagemMDFe,
-             teVinculoPgto, teCancVinculoPgto]);
+             teVinculoPgto, teCancVinculoPgto, teSolicApropCredPres,
+             teSolicEstornoApropCredPres]);
 end;
 
 function LayOutToServico(const t: TLayOutCTe): String;

@@ -1699,6 +1699,7 @@ begin
     duto.vTar := StringToFloatDef(AINIRec.ReadString(sSecao,'vTar','') ,0);
     duto.dIni := StringToDateTime(AINIRec.ReadString(sSecao,'dIni','0'));
     duto.dFim := StringToDateTime(AINIRec.ReadString(sSecao,'dFim','0'));
+    duto.dRefPgto := StringToDateTime(AINIRec.ReadString(sSecao, 'dRefPgto', '0'));
     duto.classDuto := StrToclassDuto(Ok, AINIRec.ReadString(sSecao,'classDuto',''));
     duto.tpContratacao := StrTotpContratacao(Ok, AINIRec.ReadString(sSecao,'tpContratacao',''));
     duto.codPontoEntrada := AINIRec.ReadString(sSecao,'codPontoEntrada','');

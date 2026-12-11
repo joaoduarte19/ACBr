@@ -1352,6 +1352,7 @@ begin
   AINIRec.WriteFloat(sSecao, 'vTar', duto.vTar);
   AINIRec.WriteString(sSecao, 'dIni', DateToStr(duto.dIni));
   AINIRec.WriteString(sSecao, 'dFim', DateToStr(duto.dFim));
+  AINIRec.WriteString(sSecao, 'dRefPgto', DateToStr(duto.dRefPgto));
   AINIRec.WriteString(sSecao, 'classDuto', classDutoToStr(duto.classDuto));
   AINIRec.WriteString(sSecao, 'tpContratacao', tpContratacaoToStr(duto.tpContratacao));
   AINIRec.WriteString(sSecao, 'codPontoEntrada', duto.codPontoEntrada);
