@@ -198,7 +198,7 @@ type
     procedure TratarRetornoObterDANFSE(Response: TNFSeObterDANFSEResponse); override;
 
     procedure ProcessarMensagemDeErros(LJson: TACBrJSONObject;
-      Response: TNFSeWebserviceResponse; const AListTag: string);
+      Response: TNFSeWebserviceResponse; const AListTag: string); override;
 
     procedure ValidarSchema(Response: TNFSeWebserviceResponse; aMetodo: TMetodo); override;
     function PrepararArquivoEnvio(const aXml: string; aMetodo: TMetodo): string; override;
@@ -1713,7 +1713,6 @@ begin
             begin
               for I := 0 to Document.AsJSONArray['message'].Count - 1 do
               begin
-                ItemObj := nil;
                 try
                   ItemObj := Document.AsJSONArray['message'].ItemAsJSONObject[I];
                 except
@@ -2014,7 +2013,6 @@ begin
             begin
               for I := 0 to Document.AsJSONArray['message'].Count - 1 do
               begin
-                ItemObj := nil;
                 try
                   ItemObj := Document.AsJSONArray['message'].ItemAsJSONObject[I];
                 except
@@ -2341,7 +2339,6 @@ var
 
     for i := 0 to jsLista.Count-1 do
     begin
-      ItemObj := nil;
       try
         ItemObj := jsLista.ItemAsJSONObject[i];
       except

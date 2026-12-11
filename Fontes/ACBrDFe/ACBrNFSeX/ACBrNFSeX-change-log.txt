@@ -44,6 +44,9 @@ Símbolo : Significado
 
 
 11/12/2026
+-- SigCorp.Provider --
+[*] Remoção de Hint.
+   Por: Italo Giurizzato Junior
 -- ACBrNFSeXServicos --
 [*] ACBR-9767 - Incluída a cidade Alvorada/TO, o provedor é Setfocus.
    Por: Italo Giurizzato Junior
