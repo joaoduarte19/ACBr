@@ -597,6 +597,7 @@ const
   CMetodoConsultaIdentEventosTrab =    'ConsultaIdentificadoresEventosTrabalhador';
   CMetodoDownloadEventos =             'DownloadEventos';
   CMetodoValidareSocial =              'validaresocial';
+  CMetodoListaTiposEvento =            'listatiposevento';
 
   CMetodoCriarEventoReinf =          'criareventoreinf';
   CMetodoCriarEnviarReinf =          'criarenviarreinf';

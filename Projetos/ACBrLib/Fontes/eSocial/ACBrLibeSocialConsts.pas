@@ -58,6 +58,7 @@ Resourcestring
   SErroeSocialAbrir = 'Erro ao abrir o arquivo do eSocial: %s';
   SMsgeSocialEventoAdicionado = 'Evento Adicionado: %s';
   SErroeSocialConsulta = 'Erro ao Consultar Evento - Parâmetro não Preenchido';
+  SErroeSocialDownloadEventosDescontinuado = 'Método descontinuado, utilizar eSocial_DownloadEventosRecibos';
   SInfEventosCarregados = '%d Evento(s) Carregado(s)';
   SInfeSocialCarregadas = '%d eSocial(s) Carregada(s)';
 

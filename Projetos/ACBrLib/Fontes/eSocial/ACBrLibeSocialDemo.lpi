@@ -239,7 +239,7 @@
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="C:\ACBr\Projetos\ACBrLib\Testes\eSocial\bin\ACBreSocial32"/>
+            <Filename Value="..\..\Testes\eSocial\bin\ACBreSocial32"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir);..\Comum"/>
@@ -257,7 +257,6 @@
           </CodeGeneration>
           <Linking>
             <Debugging>
-              <DebugInfoType Value="dsDwarf3"/>
               <UseHeaptrc Value="True"/>
               <TrashVariables Value="True"/>
             </Debugging>
@@ -528,13 +527,13 @@
     </PublishOptions>
     <RunParams>
       <local>
-        <LaunchingApplication PathPlusParams="C:\WINDOWS\system32\cmd.exe \C ${TargetCmdLine}"/>
+        <HostApplicationFilename Value="$(ProjSrcPath)\..\..\Testes\eSocial\bin\ACBrLibeSocialTest.exe"/>
       </local>
       <FormatVersion Value="2"/>
       <Modes Count="1">
         <Mode0 Name="default">
           <local>
-            <LaunchingApplication PathPlusParams="C:\WINDOWS\system32\cmd.exe \C ${TargetCmdLine}"/>
+            <HostApplicationFilename Value="$(ProjSrcPath)\..\..\Testes\eSocial\bin\ACBrLibeSocialTest.exe"/>
           </local>
         </Mode0>
       </Modes>

@@ -86,6 +86,8 @@ exports
   eSocial_ConsultaIdentificadoresEventosTabela,
   eSocial_ConsultaIdentificadoresEventosTrabalhador,
   eSocial_DownloadEventos,
+  eSocial_DownloadEventosRecibos,
+  eSocial_ListaTiposEvento,
   eSocial_ObterCertificados,
   eSocial_Validar;
 

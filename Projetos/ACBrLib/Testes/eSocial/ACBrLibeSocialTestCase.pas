@@ -72,6 +72,9 @@ type
     procedure Test_eSocial_ConsultaIdentificadoresEventosTabela;
     procedure Test_eSocial_ConsultaIdentificadoresEventosTrabalhador;
     procedure Test_eSocial_DownloadEventos;
+    procedure Test_eSocial_DownloadEventosRecibos_SemIdEmpregador;
+    procedure Test_eSocial_DownloadEventosRecibos;
+    procedure Test_eSocial_ListaTiposEvento;
 
   end;
 
@@ -409,6 +412,56 @@ begin
   AssertEquals('Resposta= ' + AnsiString(Resposta), '', '');
   AssertEquals('Tamanho= ' + IntToStr(Tamanho), '', '');
   AssertEquals(errOk, eSocial_Finalizar());
+end;
+
+procedure TTestACBreSocialLib.Test_eSocial_DownloadEventosRecibos_SemIdEmpregador;
+var
+  LResposta: PChar;
+  LTamanho: Integer;
+begin
+  LResposta := '';
+  LTamanho := 0;
+
+  AssertEquals(ErrOK, eSocial_Inicializar('', ''));
+  AssertEquals('Erro ao realizar Download Eventos Recibos', ErrParametroInvalido, eSocial_DownloadEventosRecibos('', 'ID1038734840000002022060912000000001', '', LResposta, LTamanho));
+  AssertEquals(ErrOK, eSocial_Finalizar());
+end;
+
+procedure TTestACBreSocialLib.Test_eSocial_DownloadEventosRecibos;
+var
+  LResposta: PChar;
+  LTamanho: Integer;
+begin
+  LResposta := '';
+  LTamanho := 0;
+
+  AssertEquals(ErrOK, eSocial_Inicializar('', ''));
+  AssertEquals('Erro ao realizar Download Eventos Recibos', ErrExecutandoMetodo, eSocial_DownloadEventosRecibos('03873484', 'ID1038734840000002022060912000000001', '', LResposta, LTamanho));
+
+  AssertEquals('Resposta= ' + AnsiString(LResposta), '', '');
+  AssertEquals('Tamanho= ' + IntToStr(LTamanho), '', '');
+  AssertEquals(ErrOK, eSocial_Finalizar());
+end;
+
+procedure TTestACBreSocialLib.Test_eSocial_ListaTiposEvento;
+var
+  LResposta: String;
+  LTamanho: Integer;
+begin
+  AssertEquals(ErrOK, eSocial_Inicializar('', ''));
+
+  // Obtendo o Tamanho //
+  LTamanho := 0;
+  AssertEquals(ErrOK, eSocial_ListaTiposEvento(Nil, LTamanho));
+  AssertTrue('Tamanho= ' + IntToStr(LTamanho), LTamanho > 0);
+
+  // Lendo a resposta //
+  LResposta := Space(LTamanho);
+  AssertEquals(ErrOK, eSocial_ListaTiposEvento(PChar(LResposta), LTamanho));
+  AssertEquals(Length(LResposta), LTamanho);
+  AssertEquals('0-S1000|', Copy(LResposta, 1, 8));
+  AssertEquals('|65-S8299', Copy(LResposta, Length(LResposta) - 8, 9));
+  AssertEquals(ErrOK, eSocial_Finalizar());
 end;
 
 initialization

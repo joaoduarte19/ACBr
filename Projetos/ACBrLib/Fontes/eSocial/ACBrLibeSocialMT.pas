@@ -119,6 +119,12 @@ function eSocial_ConfigGravarValor (const libHandle: PLibHandle; const eSessao, 
  function eSocial_DownloadEventos (const libHandle: PLibHandle; const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
   {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 
+ function eSocial_DownloadEventosRecibos (const libHandle: PLibHandle; const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+
+ function eSocial_ListaTiposEvento(const libHandle: PLibHandle; const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+
  function eSocial_ObterCertificados(const libHandle: PLibHandle; const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 
@@ -413,6 +419,36 @@ begin
 
    on E: Exception do
    Result := ErrExecutandoMetodo;
+  end;
+end;
+
+function eSocial_DownloadEventosRecibos (const libHandle: PLibHandle; const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+begin
+  try
+    VerificarLibInicializada(libHandle);
+    Result := TACBrLibeSocial(libHandle^.Lib).DownloadEventosRecibos(aIdEmpregador, aIdEvento, aNrRecibo, sResposta, esTamanho);
+  except
+    on E: EACBrLibException do
+      Result := E.Erro;
+
+    on E: Exception do
+      Result := ErrExecutandoMetodo;
+  end;
+end;
+
+function eSocial_ListaTiposEvento(const libHandle: PLibHandle; const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+begin
+  try
+    VerificarLibInicializada(libHandle);
+    Result := TACBrLibeSocial(libHandle^.Lib).ListaTiposEvento(sResposta, esTamanho);
+  except
+    on E: EACBrLibException do
+      Result := E.Erro;
+
+    on E: Exception do
+      Result := ErrExecutandoMetodo;
   end;
 end;
 

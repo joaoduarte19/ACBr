@@ -141,6 +141,12 @@ function eSocial_ConsultaIdentificadoresEventosTrabalhador (const aIdEmpregador:
 function eSocial_DownloadEventos (const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; sResposta: PAnsiChar; var esTamanho: Integer):Integer;
   {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
 
+function eSocial_DownloadEventosRecibos (const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
+
+function eSocial_ListaTiposEvento (const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
+
 function eSocial_ObterCertificados (const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
   {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
 

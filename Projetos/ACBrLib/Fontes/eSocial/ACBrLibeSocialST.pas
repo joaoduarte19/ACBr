@@ -119,6 +119,12 @@ function eSocial_ConsultaIdentificadoresEventosTrabalhador (const aIdEmpregador:
 function eSocial_DownloadEventos (const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 
+function eSocial_DownloadEventosRecibos (const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+
+function eSocial_ListaTiposEvento(const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+
 function eSocial_ObterCertificados(const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 
@@ -415,6 +421,36 @@ begin
 
    on E: Exception do
    Result := ErrExecutandoMetodo;
+  end;
+end;
+
+function eSocial_DownloadEventosRecibos (const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+begin
+  try
+    VerificarLibInicializada(pLib);
+    Result := TACBrLibeSocial(pLib^.Lib).DownloadEventosRecibos(aIdEmpregador, aIdEvento, aNrRecibo, sResposta, esTamanho);
+  except
+    on E: EACBrLibException do
+      Result := E.Erro;
+
+    on E: Exception do
+      Result := ErrExecutandoMetodo;
+  end;
+end;
+
+function eSocial_ListaTiposEvento(const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
+ {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+begin
+  try
+    VerificarLibInicializada(pLib);
+    Result := TACBrLibeSocial(pLib^.Lib).ListaTiposEvento(sResposta, esTamanho);
+  except
+    on E: EACBrLibException do
+      Result := E.Erro;
+
+    on E: Exception do
+      Result := ErrExecutandoMetodo;
   end;
 end;
 

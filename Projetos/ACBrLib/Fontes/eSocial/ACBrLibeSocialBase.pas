@@ -50,6 +50,7 @@ type
 
     function SetRetornoEventoCarregados(const NumEventos: integer): integer;
     function SetRetornoeSocialCarregadas(const NumeSocial: integer): integer;
+    function ListaTiposEvento: AnsiString;
 
   protected
     procedure CriarConfiguracao (ArqConfig: string = ''; ChaveCrypt: ansistring = ''); override;
@@ -73,6 +74,8 @@ type
     function ConsultaIdentificadoresEventosTabela (const aIdEmpregador: PAnsiChar; aTipoEvento: integer; aChave: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
     function ConsultaIdentificadoresEventosTrabalhador (const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial:TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
     function DownloadEventos (const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+    function DownloadEventosRecibos (const AIdEmpregador: PAnsiChar; AIdEvento: PAnsiChar; ANrRecibo: PAnsiChar; const AResposta: PAnsiChar; var ATamanho: Integer):Integer;
+    function ListaTiposEvento(const AResposta: PAnsiChar; var ATamanho: Integer): Integer;
     function ObterCertificados(const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
     function Validar: Integer;
 
@@ -84,7 +87,7 @@ implementation
 
 Uses
   ACBrLibConsts, ACBrLibeSocialConsts, ACBrLibConfig, ACBrLibeSocialConfig,
-  ACBrLibResposta, ACBrLibCertUtils, StrUtils;
+  ACBrLibResposta, ACBrLibCertUtils, StrUtils, TypInfo;
 
 { TACBrLibeSocial }
 
@@ -644,45 +647,57 @@ begin
 end;
 
 function TACBrLibeSocial.DownloadEventos (const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
-var
-  idEmpregador: String;
-  AId: String;
-  ANrRecibo: String;
-  DataInicial, DataFinal: TDateTime;
-  Resp: TConsultaEventos;
-  AResposta: String;
 begin
-  idEmpregador:= AnsiString(aIdEmpregador);
-  AId:= AnsiString(aCPFTrabalhador);
-  DataInicial:= aDataInicial;
-  DataFinal:= aDataFinal;
-  ANrRecibo:= '';
+  try
+    GravarLog('eSocial_DownloadEventos', logNormal);
+
+    Result := SetRetorno(ErrExecutandoMetodo, ConverterStringSaida(ACBrStr(SErroeSocialDownloadEventosDescontinuado)));
+  except
+    on E: EACBrLibException do
+      Result := SetRetorno(E.Erro, ConverterStringSaida(E.Message));
+
+    on E: Exception do
+      Result := SetRetorno(ErrExecutandoMetodo, ConverterStringSaida(E.Message));
+  end;
+end;
+
+function TACBrLibeSocial.DownloadEventosRecibos (const AIdEmpregador: PAnsiChar; AIdEvento: PAnsiChar; ANrRecibo: PAnsiChar; const AResposta: PAnsiChar; var ATamanho: Integer):Integer;
+var
+  LIdEmpregador: String;
+  LIdEvento: String;
+  LNrRecibo: String;
+  LResp: TConsultaEventos;
+  LResposta: String;
+begin
+  LIdEmpregador:= AnsiString(AIdEmpregador);
+  LIdEvento:= AnsiString(AIdEvento);
+  LNrRecibo:= AnsiString(ANrRecibo);
 
   try
     if Config.Log.Nivel > logNormal then
-      GravarLog('eSocial_DownloadEventos(' + aIdEmpregador + ', ' + aCPFTrabalhador + ',' + DateToStr(DataInicial) + ',' + DateToStr(DataFinal) + ')', logCompleto, True)
+      GravarLog('eSocial_DownloadEventosRecibos(' + LIdEmpregador + ', ' + LIdEvento + ', ' + LNrRecibo + ')', logCompleto, True)
     else
-      GravarLog('eSocial_DownloadEventos', logNormal);
+      GravarLog('eSocial_DownloadEventosRecibos', logNormal);
 
     eSocialDM.Travar;
     try
-      if ( (EstaVazio(idEmpregador)) ) then
+      if ( (EstaVazio(LIdEmpregador)) ) then
         raise EACBrLibException.Create(ErrParametroInvalido, ACBrStr(SErroeSocialConsulta));
 
-      AResposta:= '';
+      LResposta:= '';
       eSocialDM.ACBreSocial1.Eventos.Clear;
-      if eSocialDM.ACBreSocial1.DownloadEventos(idEmpregador, AID, ANrRecibo) then
+      if eSocialDM.ACBreSocial1.DownloadEventos(LIdEmpregador, LIdEvento, LNrRecibo) then
       begin
-        Resp := TConsultaEventos.Create(Config.TipoResposta, Config.CodResposta);
+        LResp := TConsultaEventos.Create(Config.TipoResposta, Config.CodResposta);
         try
-          Resp.Processar(eSocialDM.ACBreSocial1);
-          AResposta:= Resp.Gerar;
+          LResp.Processar(eSocialDM.ACBreSocial1);
+          LResposta:= LResp.Gerar;
         finally
-          Resp.Free;
+          LResp.Free;
         end;
 
-        MoverStringParaPChar(AResposta, sResposta, esTamanho);
-        Result := SetRetorno(ErrOK, AResposta);
+        MoverStringParaPChar(LResposta, AResposta, ATamanho);
+        Result := SetRetorno(ErrOK, LResposta);
       end;
     finally
       eSocialDM.Destravar;
@@ -746,6 +761,50 @@ begin
     on E: Exception do
       Result := SetRetorno(ErrExecutandoMetodo, ConverterStringSaida(E.Message));
   end;
+end;
+
+function TACBrLibeSocial.ListaTiposEvento(const AResposta: PAnsiChar; var ATamanho: Integer): Integer;
+var
+  LResposta: AnsiString;
+begin
+  try
+    GravarLog('eSocial_ListaTiposEvento', logNormal);
+
+    eSocialDM.Travar;
+    try
+      LResposta := '';
+      LResposta := ConverterStringSaida(ListaTiposEvento());
+      MoverStringParaPChar(LResposta, AResposta, ATamanho);
+      Result := SetRetorno(ErrOK, LResposta);
+    finally
+      eSocialDM.Destravar;
+    end;
+  except
+    on E: EACBrLibException do
+      Result := SetRetorno(E.Erro, ConverterStringSaida(E.Message));
+
+    on E: Exception do
+      Result := SetRetorno(ErrExecutandoMetodo, ConverterStringSaida(E.Message));
+  end;
+end;
+
+function TACBrLibeSocial.ListaTiposEvento: AnsiString;
+var
+  LTipoEvento: TTipoEvento;
+  LNomeTipoEvento: String;
+  LIndice: Integer;
+begin
+  Result := '';
+  for LTipoEvento := Low(TTipoEvento) to teS8299 do
+  begin
+    LIndice := Integer(LTipoEvento);
+    LNomeTipoEvento := GetEnumName(TypeInfo(TTipoEvento), LIndice);
+    Result := Result + IntToStr(LIndice) + '-' +
+              copy(LNomeTipoEvento, 3, Length(LNomeTipoEvento)) + '|';  //Remove "te"
+  end;
+
+  if (Result <> '') then
+    Result := copy(Result, 1, Length(Result)-1);
 end;
 
 end.

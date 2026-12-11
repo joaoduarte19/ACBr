@@ -141,6 +141,12 @@ function eSocial_ConsultaIdentificadoresEventosTrabalhador (var libHandle: TLibH
 function eSocial_DownloadEventos (var libHandle: TLibHandle; const aIdEmpregador: PAnsiChar; aCPFTrabalhador: PAnsiChar; aDataInicial: TDateTime; aDataFinal: TDateTime; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
   {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
 
+function eSocial_DownloadEventosRecibos (var libHandle: TLibHandle; const aIdEmpregador: PAnsiChar; aIdEvento: PAnsiChar; aNrRecibo: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
+
+function eSocial_ListaTiposEvento (var libHandle: TLibHandle; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
+
 function eSocial_ObterCertificados (var libHandle: TLibHandle; const sResposta: PAnsiChar; var esTamanho: Integer):Integer;
   {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf}; external CACBreSocialLIBName;
 

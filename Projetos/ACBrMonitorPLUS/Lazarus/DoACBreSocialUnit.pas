@@ -50,6 +50,7 @@ private
 public
   constructor Create(AConfig: TMonitorConfig; ACBreSocial: TACBreSocial); reintroduce;
   procedure Executar(ACmd: TACBrCmd); override;
+  function ListaTiposEvento: String;
 
   property ACBreSocial: TACBreSocial read fACBreSocial;
 end;
@@ -167,6 +168,13 @@ end;
 { TMetodoValidareSocial }
 
 TMetodoValidareSocial = class(TACBrMetodo)
+public
+  procedure Executar; override;
+end;
+
+{ TMetodoListaTiposEvento }
+
+TMetodoListaTiposEvento = class(TACBrMetodo)
 public
   procedure Executar; override;
 end;
@@ -686,6 +694,14 @@ begin
   end;
 end;
 
+{ TMetodoListaTiposEvento }
+
+procedure TMetodoListaTiposEvento.Executar;
+begin
+  with TACBrObjetoeSocial(fpObjetoDono) do
+    fpCmd.Resposta := ListaTiposEvento();
+end;
+
 { TACBrObjetoeSocial }
 
 constructor TACBrObjetoeSocial.Create(AConfig: TMonitorConfig;
@@ -710,6 +726,7 @@ begin
   ListaDeMetodos.Add(CMetodoSetTipoEmpregadoreSocial);
   ListaDeMetodos.Add(CMetodoSetVersaoDF);
   ListaDeMetodos.Add(CMetodoValidareSocial);
+  ListaDeMetodos.Add(CMetodoListaTiposEvento);
 
   //DoACBrUnit
   ListaDeMetodos.Add(CMetodoObterCertificados);
@@ -750,6 +767,7 @@ begin
     12 : AMetodoClass := TMetodoSetTipoEmpregador;
     13 : AMetodoClass := TMetodoSetVersaoDF;
     14 : AMetodoClass := TMetodoValidareSocial;
+    15 : AMetodoClass := TMetodoListaTiposEvento;
 
     else
       begin
@@ -774,6 +792,28 @@ begin
     end;
   end;
 
+end;
+
+function TACBrObjetoeSocial.ListaTiposEvento(): String;
+var
+  LTipoEvento: TTipoEvento;
+  LNomeTipoEvento: String;
+  LIndice: Integer;
+begin
+  Result := '';
+  LTipoEvento := Low(TTipoEvento);
+
+  while (LTipoEvento <= teS8299) do
+  begin
+    LIndice := Integer(LTipoEvento);
+    LNomeTipoEvento := GetEnumName(TypeInfo(TTipoEvento), LIndice);
+    Result := Result + IntToStr(LIndice) + '-' +
+              copy(LNomeTipoEvento, 3, Length(LNomeTipoEvento)) + '|';  //Remove "te"
+    Inc(LTipoEvento);
+  end;
+
+  if (Result <> '') then
+    Result := copy(Result, 1, Length(Result)-1);
 end;
 
 end.
