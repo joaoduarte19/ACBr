@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
+using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text;
 using ACBrLib.Core;
 using ACBrLib.Core.DFe;
-using ACBrLib.NFSe;
-using System.IO;
-using static ACBrLib.NFSe.ACBrNFSe;
 
 namespace ACBrLib.NFSe
 {
@@ -432,7 +427,7 @@ namespace ACBrLib.NFSe
         /// <inheritdoc/>
         public virtual void Imprimir(string cImpressora = "", int nNumCopias = 1, bool? bGerarPDF = null, bool? bMostrarPreview = null, string cCancelada = "")
         {
-            var gerarPDF = bGerarPDF.HasValue ? $"{Convert.ToInt32(bMostrarPreview.Value)}" : string.Empty;
+            var gerarPDF = bGerarPDF.HasValue ? $"{Convert.ToInt32(bGerarPDF.Value)}" : string.Empty;
             var mostrarPreview = bMostrarPreview.HasValue ? $"{Convert.ToInt32(bMostrarPreview.Value)}" : string.Empty;
 
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_Imprimir>();
@@ -607,6 +602,8 @@ namespace ACBrLib.NFSe
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_EnviarEvento>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, ToUTF8(aInfEvento), buffer, ref bufferLen));
 
+            CheckResult(ret);
+
             return CheckBuffer(buffer, bufferLen);
         }
 
@@ -618,6 +615,8 @@ namespace ACBrLib.NFSe
 
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarDPSPorChave>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, ToUTF8(aChaveDPS), buffer, ref bufferLen));
+
+            CheckResult(ret);
 
             return CheckBuffer(buffer, bufferLen);
         }
@@ -631,6 +630,8 @@ namespace ACBrLib.NFSe
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarNFSePorChave>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, ToUTF8(aChaveNFSe), buffer, ref bufferLen));
 
+            CheckResult(ret);
+
             return CheckBuffer(buffer, bufferLen);
         }
 
@@ -642,6 +643,8 @@ namespace ACBrLib.NFSe
 
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarEvento>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, ToUTF8(aChave), aTipoEvento, aNumSeq, buffer, ref bufferLen));
+
+            CheckResult(ret);
 
             return CheckBuffer(buffer, bufferLen);
         }
@@ -655,6 +658,8 @@ namespace ACBrLib.NFSe
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarDFe>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, aNSU, buffer, ref bufferLen));
 
+            CheckResult(ret);
+
             return CheckBuffer(buffer, bufferLen);
         }
 
@@ -666,7 +671,7 @@ namespace ACBrLib.NFSe
             var buffer = new StringBuilder(bufferLen);
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarDFePorCNPJCPFNSU>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle,CPFCNPJ, aNSU, buffer, ref bufferLen));
-
+            CheckResult(ret);
             return CheckBuffer(buffer, bufferLen);
 
         }
@@ -678,6 +683,8 @@ namespace ACBrLib.NFSe
 
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ObterDANFSE>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, ToUTF8(aChaveNFSe), buffer, ref bufferLen));
+
+            CheckResult(ret);
 
             return CheckBuffer(buffer, bufferLen);
         }
@@ -691,6 +698,8 @@ namespace ACBrLib.NFSe
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ConsultarParametros>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, aTipoParametroMunicipio, ToUTF8(aCodigoServico), aCompetencia, ToUTF8(aNumeroBeneficio), buffer, ref bufferLen));
 
+            CheckResult(ret);
+
             return CheckBuffer(buffer, bufferLen);
         }
 
@@ -702,6 +711,8 @@ namespace ACBrLib.NFSe
 
             var method = acbrNFseBridge.GetMethod<ACBrNFSeHandle.NFSE_ObterInformacoesProvedor>();
             var ret = acbrNFseBridge.ExecuteMethod(() => method(libHandle, buffer, ref bufferLen));
+
+            CheckResult(ret);
 
             return CheckBuffer(buffer, bufferLen);
         }
