@@ -39,6 +39,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+11/12/2026
+-- ACBrDFe.Conversao --
+Tarefa: ACBR-10367
+[+] Adicionado o tipo de evento 211111 - Estorno da Apropriação do Crédito Presumido.
+  Por: Diego Folieni
+  Veja: https://www.projetoacbr.com.br/forum/topic/96349-publicada-nota-t%C3%A9cnica-adicionando-novo-evento-e-eliminando-o-ct-e-globalizado-nt2026004-v102/ 
+
 07/12/2026
 -- ACBrDFeReport --
 [+] ACBR-10308 - Adicionada a propriedade FrenteVerso (default False) para imprimir em
