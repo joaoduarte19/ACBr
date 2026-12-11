@@ -43,6 +43,11 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 
+11/12/2026
+-- Diversos --
+[+] Implementado o provedor Setfocus que atende a cidade de Alvorada/TO.
+   Por: Italo Giurizzato Junior
+
 10/12/2026
 -- PadraoNacional.Provider --
 [-] Ajuste visando a correta escolha do nome do arquivo de schema para o padrão nacional e para os provedores de API própria que herdam da classe.

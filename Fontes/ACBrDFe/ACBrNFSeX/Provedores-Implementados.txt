@@ -71,6 +71,7 @@ ABRASFv2 PublicSoft            23 cidades
 PN       RLZ                    5 cidades - Pronto para a RTC (Padrão Nacional)
 ABRASFv2 Saatri                43 cidades - Pronto para a RTC (versão 2.03)
 Próprio  Sam                    6 cidades - Pronto para a RTC
+Próprio  Setfocus               1 cidade
 ABRASFv2 SH3                   15 cidades
 Próprio  Siappa                 1 cidade
 ABRASFv2 SigCorp               10 cidades - Pronto para a RTC
@@ -93,7 +94,7 @@ Próprio  WebFisco               2 cidades - Pronto para a RTC (Permite uma list
 ABRASFv2 WebISS                80 cidades - Pronto para a RTC
 Próprio  XTRTecnologia          6 cidades                     (Permite uma lista de itens)
 
-Total de provedores ativos: 92 
+Total de provedores ativos: 93 
 Total de provedores inativos: 51
 Total de cidades cujos prestadores estão gerando o XML no Padrão Nacional: 3612 (64,82%)
 

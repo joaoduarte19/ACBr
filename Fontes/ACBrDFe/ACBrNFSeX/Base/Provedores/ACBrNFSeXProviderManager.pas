@@ -164,6 +164,7 @@ uses
   Saatri.Provider,
   SafeWeb.Provider,
   Sam.Provider,
+  Setfocus.Provider,
   SH3.Provider,
   Siam.Provider,
   SiapNet.Provider,
@@ -670,6 +671,8 @@ begin
             Result := nil;
         end;
       end;
+
+      proSetfocus: Result := TACBrNFSeProviderSetfocus.Create(ACBrNFSe);
 
       proSaatri:
         begin
