@@ -312,7 +312,7 @@ begin
 
   // Reforma Tritutária
   Ler_gCompraGov(ANode.Childrens.Find('gCompraGov'), NFe.Ide.gCompraGov);
-  Ler_gPagAntecipadoIde(ANode.Childrens.Find('gPagAntecipado'), NFe.Ide.gPagAntecipado);
+  LergPagAntecipadoIde(ANode.Childrens.Find('gPagAntecipado'), NFe.Ide.gPagAntecipado);
 end;
 
 procedure TNFeXmlReader.LerIdeNFref(const ANode: TACBrXmlNode);

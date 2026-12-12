@@ -1248,15 +1248,18 @@ var
   i, j: Integer;
   DFeRef: Boolean;
 begin
+  DFeRef := False;
   i := 0;
-  repeat
+  while (i < NFe.Det.Count) and (not DFeRef) do
+  begin
     j := 0;
-    repeat
+    while (j < NFe.Det[i].DFeReferenciado.Count) and (not DFeRef) do
+    begin
       DFeRef := NaoEstaVazio(NFe.Det[i].DFeReferenciado[j].chaveAcesso);
       Inc(j);
-    until (j = NFe.Det[i].DFeReferenciado.Count) or DFeRef;
+    end;
     Inc(i);
-  until (i = NFe.Det.Count) or DFeRef;
+  end;
 
   if not DFeRef then
   begin
