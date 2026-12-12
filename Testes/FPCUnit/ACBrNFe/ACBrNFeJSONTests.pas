@@ -1085,7 +1085,7 @@ end;
 
 class procedure TNFeComparer.Compara_det(const ADetBase, ADetCompara: TDetCollection);
 var
-  i: Integer;
+  i, j: Integer;
 begin
   if ADetBase.Count <> ADetCompara.Count then
   begin
@@ -1112,8 +1112,12 @@ begin
     CheckEquals(ADetBase[i].obsFisco.xTexto, ADetCompara[i].obsFisco.xTexto, Format('Det[%d].obsFisco.xTexto difere do esperado', [i]));
     //RT
     CheckEquals(ADetBase[i].vItem, ADetCompara[i].vItem, Format('Det[%d].vItem difere do esperado', [i]));
-    CheckEquals(ADetBase[i].DFeReferenciado.nItem, ADetCompara[i].DFeReferenciado.nItem, Format('Det[%d].DFeReferenciado.nItem difere do esperado', [i]));
-    CheckEquals(ADetBase[i].DFeReferenciado.chaveAcesso, ADetCompara[i].DFeReferenciado.chaveAcesso, Format('Det[%d].DFeReferenciado.chaveAcesso difere do esperado', [i]));
+    CheckEquals(ADetBase[i].DFeReferenciado.Count, ADetCompara[i].DFeReferenciado.Count, Format('Det[%d].DFeReferenciado.Count difere do esperado', [i]));
+    for j := 0 to ADetBase[i].DFeReferenciado.Count - 1 do
+    begin
+      CheckEquals(ADetBase[i].DFeReferenciado[j].nItem, ADetCompara[i].DFeReferenciado[j].nItem, Format('Det[%d].DFeReferenciado[%d].nItem difere do esperado', [i, j]));
+      CheckEquals(ADetBase[i].DFeReferenciado[j].chaveAcesso, ADetCompara[i].DFeReferenciado[j].chaveAcesso, Format('Det[%d].DFeReferenciado[%d].chaveAcesso difere do esperado', [i, j]));
+    end;
   end;
 end;
 

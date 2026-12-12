@@ -116,6 +116,7 @@ type
     function GetItem(Index: Integer): TgRefNFeCollectionItem;
     procedure SetItem(Index: Integer; Value: TgRefNFeCollectionItem);
   public
+    procedure Assign(Source: TgRefNFeCollection); reintroduce;
     function New: TgRefNFeCollectionItem;
     property Items[Index: Integer]: TgRefNFeCollectionItem read GetItem write SetItem; default;
   end;
@@ -171,6 +172,7 @@ type
     function GetItem(Index: Integer): TDFeReferenciadoCollectionItem;
     procedure SetItem(Index: Integer; Value: TDFeReferenciadoCollectionItem);
   public
+    procedure Assign(Source: TDFeReferenciadoCollection); reintroduce;
     function New: TDFeReferenciadoCollectionItem;
     property Items[Index: Integer]: TDFeReferenciadoCollectionItem read GetItem write SetItem; default;
   end;
@@ -2183,6 +2185,16 @@ end;
 
 { TDFeReferenciadoCollection }
 
+procedure TDFeReferenciadoCollection.Assign(
+  Source: TDFeReferenciadoCollection);
+var
+  I: Integer;
+begin
+  Self.Clear;
+  for I := 0 to Source.Count - 1 do
+    Self.New.Assign(Source.Items[I]);
+end;
+
 function TDFeReferenciadoCollection.GetItem(
   Index: Integer): TDFeReferenciadoCollectionItem;
 begin
@@ -2224,7 +2236,8 @@ end;
 
 procedure TgPagAntecipadoNFe.SetgRefNFe(const Value: TgRefNFeCollection);
 begin
-  FgRefNFe := Value;
+  if Assigned(Value) and (Value <> FgRefNFe) then
+    FgRefNFe.Assign(Value);
 end;
 
 { TgRefNFeCollectionItem }
@@ -2235,6 +2248,15 @@ begin
 end;
 
 { TgRefNFeCollection }
+
+procedure TgRefNFeCollection.Assign(Source: TgRefNFeCollection);
+var
+  I: Integer;
+begin
+  Self.Clear;
+  for I := 0 to Source.Count - 1 do
+    Self.New.Assign(Source.Items[I]);
+end;
 
 function TgRefNFeCollection.GetItem(Index: Integer): TgRefNFeCollectionItem;
 begin

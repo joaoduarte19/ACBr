@@ -496,6 +496,7 @@ uses
   ACBrNFe.RetObterDFe,
   ACBrDFe.Conversao,
   ACBrDFe.RTC.Classes,
+  ACBrNFe.Conversao,
   pcnConversao,
   pcnConversaoNFe,
   ACBrDFeConfiguracoes,
@@ -875,14 +876,18 @@ begin
       if rgReformaTributaria.ItemIndex = 0 then
       begin
         // Indicador de fornecimento de bem móvel usado
-        Prod.indBemMovelUsado := tieNenhum;
+        Prod.indBemMovelUsado := ibmuNenhum;
 
         // Valor total do Item, correspondente à sua participação no total da nota.
         // A soma dos itens deverá corresponder ao total da nota.
         vItem := 100;
         // Referenciamento de item de outro Documento Fiscal Eletrônico - DF-e
-        DFeReferenciado.chaveAcesso := '';
-        DFeReferenciado.nItem := 1;
+        // DFeReferenciado é uma lista: adicione um item para cada DF-e referenciado.
+        // with DFeReferenciado.New do
+        // begin
+        //   chaveAcesso := '';
+        //   nItem := 1;
+        // end;
       end;
 
       // Declaração de Importação. Pode ser adicionada várias através do comando Prod.DI.New
@@ -1852,14 +1857,18 @@ begin
   if rgReformaTributaria.ItemIndex = 0 then
   begin
     // Indicador de fornecimento de bem móvel usado
-    Produto.Prod.indBemMovelUsado := tieNenhum;
+    Produto.Prod.indBemMovelUsado := ibmuNenhum;
 
     // Valor total do Item, correspondente à sua participação no total da nota.
     // A soma dos itens deverá corresponder ao total da nota.
     Produto.vItem := 100;
     // Referenciamento de item de outro Documento Fiscal Eletrônico - DF-e
-    Produto.DFeReferenciado.chaveAcesso := '';
-    Produto.DFeReferenciado.nItem := 1;
+    // DFeReferenciado é uma lista: adicione um item para cada DF-e referenciado.
+    // with Produto.DFeReferenciado.New do
+    // begin
+    //   chaveAcesso := '';
+    //   nItem := 1;
+    // end;
   end;
 
   with Produto.Imposto do

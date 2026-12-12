@@ -2668,7 +2668,8 @@ end;
 procedure TDetCollectionItem.SetDFeReferenciado(
   const Value: TDFeReferenciadoCollection);
 begin
-  FDFeReferenciado := Value;
+  if Assigned(Value) and (Value <> FDFeReferenciado) then
+    FDFeReferenciado.Assign(Value);
 end;
 
 { TIde }

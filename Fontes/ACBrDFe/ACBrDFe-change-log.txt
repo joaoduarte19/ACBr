@@ -40,6 +40,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 11/12/2026
+-- ACBrDFe.RTC.Classes --
+[-] ACBR-10399 - Implementado Assign em TDFeReferenciadoCollection e TgRefNFeCollection, que copiavam
+    apenas as referências dos itens (liberação dupla). Setter de gRefNFe passa a copiar os itens.
+  Por: Alexandre Paula
+
+11/12/2026
 -- Diversos --
 [*] ACBR-10399 - Alterações visando atender os novos campos da NT 2025/002 versão 1.60
   Por: Italo Giurizzato Junior

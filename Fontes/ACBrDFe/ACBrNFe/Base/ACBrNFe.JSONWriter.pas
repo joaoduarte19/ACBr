@@ -148,7 +148,7 @@ type
     procedure Gerar_IBSCBS_gIBSCBS_gIBSCBSCredPres(const AGIBSCredPres: TgIBSCBSCredPres; const AKeyName: String; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBS_gIBSCBS_gTribCompraGov(const AGTribCompraGov: TgTribCompraGov; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBS_gIBSCBS_gALCZFMCBS(const AgALCZFMCBS: TgALCZFMCBS; AJSONObject: TACBrJSONObject);
-    procedure Gerar_Det_DFeReferenciado(const ADFeReferenciado: TDFeReferenciado; AJSONObject: TACBrJSONObject);
+    procedure Gerar_Det_DFeReferenciado(const ADFeReferenciado: TDFeReferenciadoCollection; AJSONObject: TACBrJSONObject);
     procedure Gerar_ISTot(const AISTot: TISTot; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot(const AIBSCBSTot: TIBSCBSTot; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot_gIBS(const AGIBS: TgIBS; AJSONObject: TACBrJSONObject);
@@ -624,7 +624,7 @@ begin
       if lDetItem.vItem > 0 then
         lDetJSONObj.AddPair('vItem', lDetItem.vItem);
 
-//italo      Gerar_Det_DFeReferenciado(lDetItem.DFeReferenciado, lDetJSONObj);
+      Gerar_Det_DFeReferenciado(lDetItem.DFeReferenciado, lDetJSONObj);
 
       lDetJSONArray.AddElementJSON(lDetJSONObj);
     finally
@@ -2972,18 +2972,27 @@ begin
   AJSONObject.AddPair('gALCZFMCBS', lgALCZFMCBSJSONObj);
 end;
 
-procedure TNFeJSONWriter.Gerar_Det_DFeReferenciado(const ADFeReferenciado: TDFeReferenciado; AJSONObject: TACBrJSONObject);
+procedure TNFeJSONWriter.Gerar_Det_DFeReferenciado(const ADFeReferenciado: TDFeReferenciadoCollection; AJSONObject: TACBrJSONObject);
 var
+  i: Integer;
+  lDFeReferenciadoJSONArray: TACBrJSONArray;
   lDFeReferenciadoJSONObj: TACBrJSONObject;
 begin
-  if Trim(ADFeReferenciado.chaveAcesso) = '' then
+  if ADFeReferenciado.Count = 0 then
     exit;
 
-  lDFeReferenciadoJSONObj := TACBrJSONObject.Create;
-  lDFeReferenciadoJSONObj.AddPair('chaveAcesso', ADFeReferenciado.chaveAcesso);
-  lDFeReferenciadoJSONObj.AddPair('nItem', ADFeReferenciado.nItem);
+  lDFeReferenciadoJSONArray := TACBrJSONArray.Create;
+  for i := 0 to ADFeReferenciado.Count - 1 do
+  begin
+    lDFeReferenciadoJSONObj := TACBrJSONObject.Create;
+    lDFeReferenciadoJSONObj.AddPair('chaveAcesso', ADFeReferenciado[i].chaveAcesso);
+    lDFeReferenciadoJSONObj.AddPair('nItem', ADFeReferenciado[i].nItem);
+    if ADFeReferenciado[i].indRefPerda <> irpNenhum then
+      lDFeReferenciadoJSONObj.AddPair('indRefPerda', indRefPerdaToStr(ADFeReferenciado[i].indRefPerda));
+    lDFeReferenciadoJSONArray.AddElementJSON(lDFeReferenciadoJSONObj);
+  end;
 
-  AJSONObject.AddPair('DFeReferenciado', lDFeReferenciadoJSONObj);
+  AJSONObject.AddPair('DFeReferenciado', lDFeReferenciadoJSONArray);
 end;
 
 procedure TNFeJSONWriter.Gerar_ISTot(const AISTot: TISTot; AJSONObject: TACBrJSONObject);

@@ -144,7 +144,7 @@ type
     procedure Ler_IBSCBS_gIBSCBS_gIBSCBSCredPres(const AJSONObject: TACBrJSONObject; AGIBSCredPres: TgIBSCBSCredPres);
     procedure Ler_IBSCBS_gIBSCBS_gTribCompraGov(const AJSONObject: TACBrJSONObject; AGTribCompraGov: TgTribCompraGov);
     procedure Ler_IBSCBS_gIBSCBS_gALCZFMCBS(const AJSONObject: TACBrJSONObject; AgALCZFMCBS: TgALCZFMCBS);
-    procedure Ler_Det_DFeReferenciado(const AJSONObject: TACBrJSONObject; ADFeReferenciado: TDFeReferenciado);
+    procedure Ler_Det_DFeReferenciado(const AJSONObject: TACBrJSONObject; ADFeReferenciado: TDFeReferenciadoCollection);
     procedure Ler_ISTot(const AJSONObject: TACBrJSONObject; AISTot: TISTot);
     procedure Ler_IBSCBSTot(const AJSONObject: TACBrJSONObject; AIBSCBSTot: TIBSCBSTot);
     procedure Ler_IBSCBSTot_gIBS(const AJSONObject: TACBrJSONObject; AGIBS: TgIBS);
@@ -601,7 +601,7 @@ begin
     LerDetObs(lObsItemJSONObj.AsJSONObject['obsCont'], lDetItem.obsCont);
     LerDetObs(lObsItemJSONObj.AsJSONObject['obsFisco'], lDetItem.obsFisco);
     lDetItem.vItem := lDetJSONObj.AsFloat['vItem'];
-//Italo    Ler_Det_DFeReferenciado(lDetJSONObj.AsJSONObject['DFeReferenciado'], lDetItem.DFeReferenciado);
+    Ler_Det_DFeReferenciado(lDetJSONObj, lDetItem.DFeReferenciado);
   end;
 end;
 
@@ -2065,13 +2065,37 @@ begin
   AgALCZFMCBS.vTribRegCBS := AJSONObject.AsFloat['vTribRegCBS'];
 end;
 
-procedure TNFeJSONReader.Ler_Det_DFeReferenciado(const AJSONObject: TACBrJSONObject; ADFeReferenciado: TDFeReferenciado);
+procedure TNFeJSONReader.Ler_Det_DFeReferenciado(const AJSONObject: TACBrJSONObject; ADFeReferenciado: TDFeReferenciadoCollection);
+
+  procedure LerItem(const AItemJSONObj: TACBrJSONObject);
+  var
+    Item: TDFeReferenciadoCollectionItem;
+  begin
+    if not Assigned(AItemJSONObj) then
+      Exit;
+
+    Item := ADFeReferenciado.New;
+    Item.chaveAcesso := AItemJSONObj.AsString['chaveAcesso'];
+    Item.nItem := AItemJSONObj.AsInteger['nItem'];
+    Item.indRefPerda := StrToindRefPerda(AItemJSONObj.AsString['indRefPerda']);
+  end;
+
+var
+  i: Integer;
+  lDFeRefJSONArray: TACBrJSONArray;
 begin
   if not Assigned(AJSONObject) then
     Exit;
 
-  ADFeReferenciado.chaveAcesso := AJSONObject.AsString['chaveAcesso'];
-  ADFeReferenciado.nItem := AJSONObject.AsInteger['nItem'];
+  if AJSONObject.IsJSONArray('DFeReferenciado') then
+  begin
+    lDFeRefJSONArray := AJSONObject.AsJSONArray['DFeReferenciado'];
+    for i := 0 to lDFeRefJSONArray.Count - 1 do
+      LerItem(lDFeRefJSONArray.ItemAsJSONObject[i]);
+  end
+  else if AJSONObject.IsJSONObject('DFeReferenciado') then
+    // Formato anterior: um único objeto DFeReferenciado
+    LerItem(AJSONObject.AsJSONObject['DFeReferenciado']);
 end;
 
 procedure TNFeJSONReader.LerTotal_ICMSTot(const AJSONObject: TACBrJSONObject; AICMSTot: TICMSTot);

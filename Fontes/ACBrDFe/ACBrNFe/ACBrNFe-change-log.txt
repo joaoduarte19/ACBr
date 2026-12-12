@@ -45,6 +45,16 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 11/12/2026
+-- ACBrNFe.Classes --
+[-] ACBR-10399 - Corrigido o Assign e o setter de DFeReferenciado, que compartilhavam os itens entre duas listas (liberação dupla).
+-- ACBrNFe.JSONWriter / ACBrNFe.JSONReader --
+[-] ACBR-10399 - DFeReferenciado voltou a ser gerado e lido no JSON, agora como array (chaveAcesso, nItem, indRefPerda).
+  A leitura continua aceitando o formato anterior (objeto único).
+-- Demos --
+[*] ACBR-10399 - Demos Delphi/Lazarus ajustados para indBemMovelUsado (ibmuNenhum) e DFeReferenciado como lista.
+  Por: Alexandre Paula
+
+11/12/2026
 -- ACBrNFe.ValidarRegrasdeNegocio --
 [-] ACBR-10399 - Regra 321: corrigido EListError quando o item não possui DFeReferenciado.
 -- ACBrNFe.XmlReader --
