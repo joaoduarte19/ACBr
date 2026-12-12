@@ -276,6 +276,30 @@ type
     property fone: string read Ffone write Ffone;
   end;
 
+  { TgIdentificacaoAdicional }
+
+  TgIdentificacaoAdicional = class(TObject)
+  private
+    FCPFAdicional: string;
+    FCNPJAdicional: string;
+  public
+    procedure Assign(Source: TgIdentificacaoAdicional);
+
+    property CPFAdicional: string read FCPFAdicional write FCPFAdicional;
+    property CNPJAdicional: string read FCNPJAdicional write FCNPJAdicional;
+  end;
+
+  { TgContranotaPR }
+
+  TgContranotaPR = class(TObject)
+  private
+    FcIndOpCN: TcIndOpCN;
+  public
+    procedure Assign(Source: TgContranotaPR);
+
+    property cIndOpCN: TcIndOpCN read FcIndOpCN write FcIndOpCN;
+  end;
+
   { TEmit }
 
   TEmit = class(TObject)
@@ -291,6 +315,8 @@ type
     FCRT: TCRT;
     FISUFEmit: string;
     FtpRegimeIBSCBS: TtpRegimeIBSCBS;
+    FgIdentificacaoAdicional: TgIdentificacaoAdicional;
+    FgContranotaPR: TgContranotaPR;
   public
     constructor Create();
     destructor Destroy; override;
@@ -308,6 +334,8 @@ type
     property CRT: TCRT read FCRT write FCRT;
     property ISUFEmit: string read FISUFEmit write FISUFEmit;
     property tpRegimeIBSCBS: TtpRegimeIBSCBS read FtpRegimeIBSCBS write FtpRegimeIBSCBS;
+    property gIdentificacaoAdicional: TgIdentificacaoAdicional read FgIdentificacaoAdicional write FgIdentificacaoAdicional;
+    property gContranotaPR: TgContranotaPR read FgContranotaPR write FgContranotaPR;
   end;
 
   { TAvulsa }
@@ -383,6 +411,8 @@ type
     FISUF: string;
     FIM: string;
     Femail: string;
+    FcCIBObra: string;
+    FgIdentificacaoAdicional: TgIdentificacaoAdicional;
   public
     constructor Create();
     destructor Destroy; override;
@@ -397,6 +427,8 @@ type
     property ISUF: string read FISUF write FISUF;
     property IM: string read FIM write FIM;
     property Email: string read Femail write Femail;
+    property cCIBObra: string read FcCIBObra write FcCIBObra;
+    property gIdentificacaoAdicional: TgIdentificacaoAdicional read FgIdentificacaoAdicional write FgIdentificacaoAdicional;
   end;
 
   { TRetirada }
@@ -940,6 +972,52 @@ type
     property Items[Index: Integer]: TCredPresumidoCollectionItem read GetItem write SetItem; default;
   end;
 
+  { TcIdentProdCollectionItem }
+
+  TcIdentProdCollectionItem = class(TObject)
+  private
+    FcIdentProd: string;
+  public
+    procedure Assign(Source: TcIdentProdCollectionItem);
+
+    property cIdentProd: string read FcIdentProd write FcIdentProd;
+  end;
+
+  { TcIdentProdCollection }
+
+  TcIdentProdCollection = class(TACBrObjectList)
+  private
+    function GetItem(Index: Integer): TcIdentProdCollectionItem;
+    procedure SetItem(Index: Integer; Value: TcIdentProdCollectionItem);
+  public
+    procedure Assign(Source: TcIdentProdCollection); reintroduce;
+    function Add: TcIdentProdCollectionItem; overload; deprecated {$IfDef SUPPORTS_DEPRECATED_DETAILS} 'Obsoleta: Use a função New'{$EndIf};
+    function New: TcIdentProdCollectionItem;
+    property Items[Index: Integer]: TcIdentProdCollectionItem read GetItem write SetItem; default;
+  end;
+
+  { TidentProd }
+
+  TidentProd = class(TObject)
+  private
+    FtpIdentProd: TtpIdentProd;
+    FcIdentProdLista: TcIdentProdCollection;
+    FcIdentProd: string;
+    FindAutomotor: TIndicadorEx;
+
+    procedure SetcIdentProdLista(const Value: TcIdentProdCollection);
+  public
+    constructor Create();
+    destructor Destroy; override;
+
+    procedure Assign(Source: TidentProd);
+
+    property tpIdentProd: TtpIdentProd read FtpIdentProd write FtpIdentProd;
+    property cIdentProdLista: TcIdentProdCollection read FcIdentProdLista write SetcIdentProdLista;
+    property cIdentProd: string read FcIdentProd write FcIdentProd;
+    property indAutomotor: TIndicadorEx read FindAutomotor write FindAutomotor;
+  end;
+
   { TProd }
 
   TProd = class(TObject)
@@ -984,11 +1062,13 @@ type
     FcBarra: string;
     FcBarraTrib: string;
     FCredPresumido: TCredPresumidoCollection;
-    FindBemMovelUsado: TIndicadorEx;
+    FindBemMovelUsado: TindBemMovelUsado;
     FtpCredPresIBSZFM: TtpCredPresIBSZFM;
     FvUnComLiq: Double;
     FvProdLiq: Currency;
     FcAtivSN: TcAtivSN;
+    FnDPI: string;
+    FidentProd: TidentProd;
 
     procedure SetDI(Value: TDICollection);
     procedure SetRastro(Value: TRastroCollection);
@@ -1044,11 +1124,13 @@ type
     property CNPJFab: string read FCNPJFab write FCNPJFab;
     property cBenef: string read FcBenef write FcBenef;
     property CredPresumido: TCredPresumidoCollection read FCredPresumido write SetCredPresumido;
-    property indBemMovelUsado: TIndicadorEx read FindBemMovelUsado write FindBemMovelUsado default tieNenhum;
+    property indBemMovelUsado: TindBemMovelUsado read FindBemMovelUsado write FindBemMovelUsado default ibmuNenhum;
     property tpCredPresIBSZFM: TtpCredPresIBSZFM read FtpCredPresIBSZFM write FtpCredPresIBSZFM;
     property vUnComLiq: Double read FvUnComLiq write FvUnComLiq;
     property vProdLiq: Currency read FvProdLiq write FvProdLiq;
     property cAtivSN: TcAtivSN read FcAtivSN write FcAtivSN;
+    property nDPI: string read FnDPI write FnDPI;
+    property identProd: TidentProd read FidentProd write FidentProd;
   end;
 
   { TICMS }
@@ -1459,7 +1541,11 @@ type
     FobsCont: TobsItem;
     FobsFisco: TobsItem;
     FvItem: Currency;
-    FDFeReferenciado: TDFeReferenciado;
+//    FDFeReferenciado: TDFeReferenciado;
+    FDFeReferenciado: TDFeReferenciadoCollection;
+    FgPagAntecipado: TgPagAntecipadoNFe;
+
+    procedure SetDFeReferenciado(const Value: TDFeReferenciadoCollection);
   public
     constructor Create;
     destructor Destroy; override;
@@ -1475,7 +1561,9 @@ type
     property obsFisco: TobsItem read FobsFisco write FobsFisco;
     // Reforma Tributária
     property vItem: Currency read FvItem write FvItem;
-    property DFeReferenciado: TDFeReferenciado read FDFeReferenciado write FDFeReferenciado;
+//    property DFeReferenciado: TDFeReferenciado read FDFeReferenciado write FDFeReferenciado;
+    property DFeReferenciado: TDFeReferenciadoCollection read FDFeReferenciado write SetDFeReferenciado;
+    property gPagAntecipado: TgPagAntecipadoNFe read FgPagAntecipado write FgPagAntecipado;
   end;
 
   { TDetCollection }
@@ -2550,6 +2638,7 @@ begin
 
   obsCont.Assign(Source.obsCont);
   obsFisco.Assign(Source.obsFisco);
+  gPagAntecipado.Assign(Source.gPagAntecipado);
 end;
 
 constructor TDetCollectionItem.Create;
@@ -2560,7 +2649,8 @@ begin
   FImposto := TImposto.Create;
   FobsCont := TobsItem.Create;
   FobsFisco := TobsItem.Create;
-  FDFeReferenciado := TDFeReferenciado.Create;
+  FDFeReferenciado := TDFeReferenciadoCollection.Create;
+  FgPagAntecipado := TgPagAntecipadoNFe.Create;
 end;
 
 destructor TDetCollectionItem.Destroy;
@@ -2570,8 +2660,15 @@ begin
   FobsCont.Free;
   FobsFisco.Free;
   FDFeReferenciado.Free;
+  FgPagAntecipado.Free;
 
   inherited;
+end;
+
+procedure TDetCollectionItem.SetDFeReferenciado(
+  const Value: TDFeReferenciadoCollection);
+begin
+  FDFeReferenciado := Value;
 end;
 
 { TIde }
@@ -2716,6 +2813,8 @@ begin
   CRT     := Source.CRT;
   ISUFEmit := Source.ISUFEmit;
   tpRegimeIBSCBS := Source.tpRegimeIBSCBS;
+  gIdentificacaoAdicional.Assign(Source.gIdentificacaoAdicional);
+  gContranotaPR.Assign(Source.gContranotaPR);
 end;
 
 constructor TEmit.Create();
@@ -2723,11 +2822,16 @@ begin
   inherited Create;
   FEnderEmit := TEnderEmit.Create;
   FCRT:= crtRegimeNormal;
+  FgIdentificacaoAdicional := TgIdentificacaoAdicional.Create;
+  FgContranotaPR := TgContranotaPR.Create;
 end;
 
 destructor TEmit.Destroy;
 begin
   FEnderEmit.Free;
+  FgIdentificacaoAdicional.Free;
+  FgContranotaPR.Free;
+
   inherited;
 end;
 
@@ -2744,17 +2848,21 @@ begin
   ISUF          := Source.ISUF;
   IM            := Source.IM;
   Email         := Source.Email;
+  cCIBObra      := Source.cCIBObra;
+  gIdentificacaoAdicional.Assign(Source.gIdentificacaoAdicional);
 end;
 
 constructor TDest.Create();
 begin
   inherited Create;
   FEnderDest := TEnderDest.Create;
+  FgIdentificacaoAdicional := TgIdentificacaoAdicional.Create;
 end;
 
 destructor TDest.Destroy;
 begin
   FEnderDest.Free;
+  FgIdentificacaoAdicional.Free;
   inherited;
 end;
 
@@ -2774,6 +2882,7 @@ begin
   Farma      := TArmaCollection.Create;
   Fcomb      := TComb.Create;
   FCredPresumido := TCredPresumidoCollection.Create;
+  FidentProd := TidentProd.Create;
 end;
 
 destructor TProd.Destroy;
@@ -2787,6 +2896,7 @@ begin
   FArma.Free;
   Fcomb.Free;
   FCredPresumido.Free;
+  FidentProd.Free;
 
   inherited;
 end;
@@ -2837,6 +2947,8 @@ begin
   vUnComLiq := Source.vUnComLiq;
   vProdLiq := Source.vProdLiq;
   cAtivSN := Source.cAtivSN;
+  nDPI := Source.nDPI;
+  identProd.Assign(Source.identProd);
 end;
 
 procedure TProd.setCFOP(const Value: string);
@@ -4794,6 +4906,91 @@ begin
   FSignatureValue := Source.SignatureValue;
   FModulus := Source.Modulus;
   FExponent := Source.Exponent;
+end;
+
+{ TgIdentificacaoAdicional }
+
+procedure TgIdentificacaoAdicional.Assign(Source: TgIdentificacaoAdicional);
+begin
+  CPFAdicional := Source.CPFAdicional;
+  CNPJAdicional := Source.CNPJAdicional;
+end;
+
+{ TgContranotaPR }
+
+procedure TgContranotaPR.Assign(Source: TgContranotaPR);
+begin
+  cIndOpCN := Source.cIndOpCN;
+end;
+
+{ TidentProd }
+
+procedure TidentProd.Assign(Source: TidentProd);
+begin
+  tpIdentProd := Source.tpIdentProd;
+  cIdentProdLista.Assign(Source.cIdentProdLista);
+  cIdentProd := Source.cIdentProd;
+  indAutomotor := Source.indAutomotor;
+end;
+
+constructor TidentProd.Create;
+begin
+  inherited Create;
+
+  FcIdentProdLista := TcIdentProdCollection.Create;
+end;
+
+destructor TidentProd.Destroy;
+begin
+  FcIdentProdLista.Free;
+
+  inherited;
+end;
+
+procedure TidentProd.SetcIdentProdLista(const Value: TcIdentProdCollection);
+begin
+  FcIdentProdLista := Value;
+end;
+
+{ TcIdentProdCollectionItem }
+
+procedure TcIdentProdCollectionItem.Assign(Source: TcIdentProdCollectionItem);
+begin
+  cIdentProd := Source.cIdentProd;
+end;
+
+{ TcIdentProdCollection }
+
+function TcIdentProdCollection.Add: TcIdentProdCollectionItem;
+begin
+  Result := Self.New;
+end;
+
+procedure TcIdentProdCollection.Assign(Source: TcIdentProdCollection);
+var
+  I: Integer;
+begin
+  Self.Clear;
+  for I := 0 to Source.Count - 1 do
+    Self.New.Assign(Source.Items[I]);
+end;
+
+function TcIdentProdCollection.GetItem(
+  Index: Integer): TcIdentProdCollectionItem;
+begin
+  Result := TcIdentProdCollectionItem(inherited Items[Index]);
+end;
+
+function TcIdentProdCollection.New: TcIdentProdCollectionItem;
+begin
+  Result := TcIdentProdCollectionItem.Create;
+  Self.Add(Result);
+end;
+
+procedure TcIdentProdCollection.SetItem(Index: Integer;
+  Value: TcIdentProdCollectionItem);
+begin
+  inherited Items[Index] := Value;
 end;
 
 end.

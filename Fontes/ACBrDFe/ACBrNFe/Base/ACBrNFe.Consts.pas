@@ -421,8 +421,14 @@ resourcestring
   DSC_VCREDPRESIBSZFM = 'Valor do crédito presumido calculado sobre o saldo devedor apurado';
   DSC_INDBEMMOVELUSADO = 'Indicador de fornecimento de bem móvel usado';
   DSC_DPREVENTREGA = 'Data de previsão de entrega';
-  DSC_VBCCREDPRES = 'Valor da Base de Cálculo do Crédito Presumido da Operação ';
+  DSC_VBCCREDPRES = 'Valor da Base de Cálculo do Crédito Presumido da Operação';
   DSC_CATIVSN = 'Código de atividade do Simples Nacional';
+  DSC_CINDOPCN = 'Código do tipo de operação da contranota de produtor rural';
+  DSC_CCIBOBRA = 'Código do CIB-Obras';
+  DSC_NDPI = 'Número do DPI - Demonstrativo de Produto Internado';
+  DSC_TPIDENTPROD = 'Tipo da Identificação do Produto';
+  DSC_CIDENTPROD = 'Código de Identificação do Produto';
+  DSC_INDAUTOMOTOR = 'Identificador de Veículo Automotor';
 
 implementation
 

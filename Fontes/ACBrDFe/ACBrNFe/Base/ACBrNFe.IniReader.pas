@@ -40,6 +40,7 @@ uses
   Classes, SysUtils, IniFiles,
   ACBrDFe.RTC.IniReader,
   ACBrNFe.Classes,
+  ACBrDFe.RTC.Classes,
   ACBrXmlBase,
   ACBrDFe.Conversao,
   ACBrNFe.Conversao;
@@ -55,6 +56,7 @@ type
     FtpEmis: Integer;
 
     procedure Ler_Identificacao(AINIRec: TMemIniFile; Ide: TIde);
+    procedure Ler_gPagAntecipadoIde(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipado);
     procedure Ler_NFReferencia(AINIRec: TMemIniFile; NFref: TNFrefCollection);
     procedure Ler_Emitente(AINIRec: TMemIniFile; Emit: TEmit);
     procedure Ler_Avulsa(AINIRec: TMemIniFile; Avulsa: TAvulsa);
@@ -80,6 +82,9 @@ type
     procedure Ler_ProdutoCombustivelICMSComb(AINIRec: TMemIniFile; ICMS: TICMSComb; Idx: Integer);
     procedure Ler_ProdutoCombustivelICMSInter(AINIRec: TMemIniFile; ICMSInter: TICMSInter; Idx: Integer);
     procedure Ler_ProdutoCombustivelICMSCons(AINIRec: TMemIniFile; ICMSCons: TICMSCons; Idx: Integer);
+    procedure Ler_identProd(AINIRec: TMemIniFile; identProd: TidentProd; Idx: Integer);
+    procedure Ler_cIdentProd(AINIRec: TMemIniFile; cIdentProdLista: TcIdentProdCollection; Idx: Integer);
+    procedure Ler_gPagAntecipadoItem(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipadoNFe; Idx: Integer);
 
     procedure Ler_ProdutoImposto(AINIRec: TMemIniFile; Imposto: TImposto; Idx: Integer);
     procedure Ler_ImpostoICMS(AINIRec: TMemIniFile; ICMS: TICMS; Idx: Integer);
@@ -232,7 +237,7 @@ begin
   Ide.tpNFCredito := StrTotpNFCredito(AINIRec.ReadString(sSecao, 'tpNFCredito', ''));
 
   Ler_gCompraGov(AINIRec, Ide.gCompraGov);
-  Ler_gPagAntecipado(AINIRec, Ide.gPagAntecipado);
+  Ler_gPagAntecipadoIde(AINIRec, Ide.gPagAntecipado);
 end;
 
 procedure TNFeIniReader.Ler_NFReferencia(AINIRec: TMemIniFile;
@@ -348,6 +353,11 @@ begin
 
   if (FNFe.Ide.cMunFG = 0) then
     FNFe.Ide.cMunFG := AINIRec.ReadInteger( sSecao,'cMunFG' ,AINIRec.ReadInteger( sSecao,'CidadeCod' ,Emit.EnderEmit.cMun));
+
+  Emit.gIdentificacaoAdicional.CPFAdicional := AINIRec.ReadString(sSecao, 'CPFAdicional', '');
+  Emit.gIdentificacaoAdicional.CNPJAdicional := AINIRec.ReadString(sSecao, 'CNPJAdicional', '');
+
+  NFe.Emit.gContranotaPR.cIndOpCN := StrTocIndOpCN(AINIRec.ReadString(sSecao, 'cIndOpCN', ''));
 end;
 
 procedure TNFeIniReader.Ler_Avulsa(AINIRec: TMemIniFile; Avulsa: TAvulsa);
@@ -382,6 +392,7 @@ begin
   Dest.IM                := AINIRec.ReadString(  sSecao,'IM'         ,'');
   Dest.ISUF              := AINIRec.ReadString(  sSecao,'ISUF'       ,'');
   Dest.Email             := AINIRec.ReadString(  sSecao,'Email'      ,'');
+  Dest.cCIBObra := AINIRec.ReadString(sSecao, 'cCIBObra', '');
 
   Dest.EnderDest.xLgr := AINIRec.ReadString(  sSecao, 'xLgr' ,AINIRec.ReadString( sSecao, 'Logradouro', ''));
 
@@ -399,6 +410,9 @@ begin
   Dest.EnderDest.cPais   := AINIRec.ReadInteger( sSecao,'cPais'     ,AINIRec.ReadInteger(sSecao,'PaisCod',1058));
   Dest.EnderDest.xPais   := AINIRec.ReadString(  sSecao,'xPais'       ,AINIRec.ReadString( sSecao,'Pais','BRASIL'));
   Dest.EnderDest.Fone    := AINIRec.ReadString(  sSecao,'Fone'       ,'');
+
+  Dest.gIdentificacaoAdicional.CPFAdicional := AINIRec.ReadString(sSecao, 'CPFAdicional', '');
+  Dest.gIdentificacaoAdicional.CNPJAdicional := AINIRec.ReadString(sSecao, 'CNPJAdicional', '');
 end;
 
 procedure TNFeIniReader.Ler_Retirada(AINIRec: TMemIniFile; Retirada: TRetirada);
@@ -512,6 +526,7 @@ begin
       Prod.cBenef   := AINIRec.ReadString( sSecao,'cBenef'    ,'');
       Prod.tpCredPresIBSZFM := StrToTpCredPresIBSZFM(AINIRec.ReadString( sSecao,'tpCredPresIBSZFM', ''));
       Prod.EXTIPI   := AINIRec.ReadString( sSecao,'EXTIPI'      ,'');
+      Prod.nDPI := AINIRec.ReadString(sSecao, 'nDPI', '');
       Prod.CFOP     := AINIRec.ReadString( sSecao,'CFOP'     ,'');
       Prod.uCom     := AINIRec.ReadString( sSecao,'uCom'  ,AINIRec.ReadString( sSecao,'Unidade'  ,''));
       Prod.qCom     := StringToFloatDef( AINIRec.ReadString(sSecao,'qCom'   ,AINIRec.ReadString(sSecao,'Quantidade'  ,'')) ,0);
@@ -543,7 +558,7 @@ begin
       Imposto.vTotTrib := StringToFloatDef( AINIRec.ReadString(sSecao,'vTotTrib','') ,0);
 
       // Reforma Tributária
-      Prod.indBemMovelUsado := StrToTIndicadorEx(AINIRec.ReadString(sSecao, 'indBemMovelUsado', ''));
+      Prod.indBemMovelUsado := StrToindBemMovelUsado(AINIRec.ReadString(sSecao, 'indBemMovelUsado', ''));
       Prod.cAtivSN := StrTocAtivSN(AINIRec.ReadString(sSecao, 'cAtivSN', ''));
 
       vItem := StringToFloatDef( AINIRec.ReadString(sSecao,'vItem','') ,0);
@@ -570,8 +585,11 @@ begin
       Ler_ProdutoObsContItem(AINIRec, obsCont, I);
       Ler_ProdutoObsFiscoItem(AINIRec, obsFisco, I);
 
+      Ler_identProd(AINIRec, Prod.identProd, I);
+
       // Reforma Tributária
-      Ler_DFeReferenciado(AINIRec, DFeReferenciado, I);
+      Ler_DFeReferenciadoLista(AINIRec, DFeReferenciado, I);
+      Ler_gPagAntecipadoItem(AINIRec, gPagAntecipado, I);
     end;
 
     Inc( I );
@@ -969,6 +987,89 @@ begin
     ICMSCons.vBCICMSSTCons := StringToFloatDef(sFim,0);
     ICMSCons.vICMSSTCons   := StringToFloatDef(AINIRec.ReadString( sSecao,'vICMSSTCons',''),0);
     ICMSCons.UFcons        := AINIRec.ReadString( sSecao,'UFCons','');
+  end;
+end;
+
+procedure TNFeIniReader.Ler_identProd(AINIRec: TMemIniFile;
+  identProd: TidentProd; Idx: Integer);
+var
+  sSecao: string;
+begin
+  sSecao := 'identProd' + IntToStrZero(Idx, 3);
+
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    identProd.tpIdentProd := StrTotpIdentProd(AINIRec.ReadString( sSecao,'tpIdentProd',''));
+    identProd.indAutomotor := StrToTIndicadorEx(AINIRec.ReadString( sSecao,'indAutomotor',''));
+  end;
+
+  Ler_cIdentProd(AINIRec, identProd.cIdentProdLista, Idx)
+end;
+
+procedure TNFeIniReader.Ler_cIdentProd(AINIRec: TMemIniFile;
+  cIdentProdLista: TcIdentProdCollection; Idx: Integer);
+var
+  sSecao: string;
+  i: Integer;
+  Item: TcIdentProdCollectionItem;
+begin
+  i := 1;
+  while true do
+  begin
+    sSecao := 'cIdentProd' + IntToStrZero(Idx, 3) + IntToStrZero(I, 3);
+    if not AINIRec.SectionExists(sSecao) then
+      break;
+
+    Item := cIdentProdLista.New;
+
+    Item.cIdentProd := AINIRec.ReadString(sSecao, 'cIdentProd', '');
+
+    Inc(i);
+  end;
+end;
+
+procedure TNFeIniReader.Ler_gPagAntecipadoIde(AINIRec: TMemIniFile;
+  gPagAntecipado: TgPagAntecipado);
+var
+  I: Integer;
+  sSecao, sFim: string;
+  Item: TrefDFePagAntCollectionItem;
+begin
+  I := 1;
+  while true do
+  begin
+    sSecao   := 'gPagAntecipado' + IntToStrZero(I, 2);
+    sFim := AINIRec.ReadString(sSecao, 'refNFe', 'FIM');
+    if (sFim = 'FIM') or (Length(sFim) <= 0) then
+      break;
+
+    Item := gPagAntecipado.refNFe.New;
+
+    Item.refDFEChave := sFim;
+
+    Inc(I);
+  end;
+end;
+
+procedure TNFeIniReader.Ler_gPagAntecipadoItem(AINIRec: TMemIniFile;
+  gPagAntecipado: TgPagAntecipadoNFe; Idx: Integer);
+var
+  sSecao: string;
+  i: Integer;
+  Item: TgRefNFeCollectionItem;
+begin
+  i := 1;
+  while true do
+  begin
+    sSecao := 'gPagAntecipado' + IntToStrZero(Idx, 3) + IntToStrZero(I, 2);
+    if not AINIRec.SectionExists(sSecao) then
+      break;
+
+    Item := gPagAntecipado.grefNFe.New;
+
+    Item.refNFe := AINIRec.ReadString(sSecao, 'refNFe', '');
+
+    Inc(i);
   end;
 end;
 

@@ -624,7 +624,7 @@ begin
       if lDetItem.vItem > 0 then
         lDetJSONObj.AddPair('vItem', lDetItem.vItem);
 
-      Gerar_Det_DFeReferenciado(lDetItem.DFeReferenciado, lDetJSONObj);
+//italo      Gerar_Det_DFeReferenciado(lDetItem.DFeReferenciado, lDetJSONObj);
 
       lDetJSONArray.AddElementJSON(lDetJSONObj);
     finally
@@ -673,7 +673,7 @@ begin
   lProdJSONObj.AddPair('nRECOPI', AProd.nRECOPI);
   lProdJSONObj.AddPair('nFCI', AProd.nFCI);
   // Reforma Tributria
-  lProdJSONObj.AddPair('indBemMovelUsado', TIndicadorExToStr(AProd.indBemMovelUsado));
+  lProdJSONObj.AddPair('indBemMovelUsado', indBemMovelUsadoToStr(AProd.indBemMovelUsado));
   lProdJSONObj.AddPair('cAtivSN', cAtivSNToStr(AProd.cAtivSN));
 
   GerarDetProd_CredPresumido(AProd.CredPresumido, lProdJSONObj);

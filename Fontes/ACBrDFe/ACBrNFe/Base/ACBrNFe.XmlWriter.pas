@@ -108,6 +108,8 @@ type
     function GerarRefECF(const i: integer): TACBrXmlNode;
     function GerarEmit: TACBrXmlNode;
     function GerarEmitEnderEmit: TACBrXmlNode;
+    function GerargIdentificacaoAdicional(gIdentificacaoAdicional: TgIdentificacaoAdicional): TACBrXmlNode;
+    function GerargContranotaPR: TACBrXmlNode;
     function GerarAvulsa: TACBrXmlNode;
     function GerarDest: TACBrXmlNode;
     function GerarDestEnderDest(var UF: string): TACBrXmlNode;
@@ -129,6 +131,9 @@ type
     function GerarDetProdCombCIDE(const i: integer): TACBrXmlNode;
     function GerarDetProdCombencerrante(const i: integer): TACBrXmlNode;
     function GerarDetProdCombencerranteOrigComb(const i: integer): TACBrXmlNodeArray;
+    function GerarDetProdidentProd(const i: integer): TACBrXmlNode;
+    function GerargPagAntecipadoItem(const i: integer): TACBrXmlNode;
+    function GerargRefNFe(const i: integer): TACBrXmlNodeArray;
 
     function GerarDetProdCombICMS(const i: integer): TACBrXmlNode;
     function GerarDetProdCombICMSInter(const i: integer): TACBrXmlNode;
@@ -321,7 +326,7 @@ begin
     end;
   end;
 
-
+  DataEmissao := NFe.Ide.dEmi;
   tpNFDebito := NFe.Ide.tpNFDebito;
 
   case TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
@@ -672,7 +677,10 @@ begin
 
   // Reforma Tributária
   Result.AppendChild(Gerar_gCompraGov(NFe.Ide.gCompraGov));
-  Result.AppendChild(Gerar_gPagAntecipado(NFe.Ide.gPagAntecipado));
+  {
+   O grupo BC não deve mais ser preenchido (conforme regra de validação BC01-10).
+  }
+//  Result.AppendChild(Gerar_gPagAntecipado(NFe.Ide.gPagAntecipado));
 end;
 
 function TNFeXmlWriter.GerarIdeNFref: TACBrXmlNodeArray;
@@ -842,6 +850,13 @@ begin
 
   Result.AppendChild(AddNode(tcStr, 'C22', 'ISUFEmit', 8, 9, 0,
                                               NFe.Emit.ISUFEmit, DSC_ISUFEMIT));
+
+  if (OnlyNumber(NFe.Emit.gIdentificacaoAdicional.CPFAdicional) <> '') or
+     (OnlyCPFCNPJAlphaNum(NFe.Emit.gIdentificacaoAdicional.CNPJAdicional) <> '') then
+    Result.AppendChild(GerargIdentificacaoAdicional(NFe.Emit.gIdentificacaoAdicional));
+
+  if (ModeloDF = moNFe) and (NFe.Emit.gContranotaPR.cIndOpCN <> iocnNenhum) then
+    Result.AppendChild(GerargContranotaPR);
 end;
 
 function TNFeXmlWriter.GerarEmitEnderEmit: TACBrXmlNode;
@@ -877,6 +892,35 @@ begin
     NFe.Emit.enderEmit.xPais, DSC_XPAIS));
   Result.AppendChild(AddNode(tcStr, 'C16', 'fone', 06, 14, 0,
     OnlyNumber(NFe.Emit.enderEmit.fone), DSC_FONE));
+end;
+
+function TNFeXmlWriter.GerargIdentificacaoAdicional(
+  gIdentificacaoAdicional: TgIdentificacaoAdicional): TACBrXmlNode;
+var
+  lCPF, lCNPJ: string;
+begin
+  lCPF := OnlyNumber(gIdentificacaoAdicional.CPFAdicional);
+  lCNPJ := OnlyCPFCNPJAlphaNum(gIdentificacaoAdicional.CNPJAdicional);
+  if (lCPF <> '') and (lCNPJ <> '') then
+      wAlerta('C24', 'CPFAdicional e CNPJ Adicional', 'Nao preencher os dois, somente um', ERR_MSG_INVALIDO);
+
+  Result := FDocument.CreateElement('gIdentificacaoAdicional');
+
+  if lCPF <> '' then
+    Result.AppendChild(AddNode(tcStr, 'C24', 'CPFAdicional', 11, 11, 1,
+                                                                lCPF, DSC_CPF))
+  else
+  if lCNPJ <> '' then
+    Result.AppendChild(AddNode(tcStr, 'C25', 'CNPJAdicional', 14, 14, 1,
+                                                              lCNPJ, DSC_CNPJ));
+end;
+
+function TNFeXmlWriter.GerargContranotaPR: TACBrXmlNode;
+begin
+  Result := FDocument.CreateElement('gContranotaPR');
+
+  Result.AppendChild(AddNode(tcStr, 'C27', 'cIndOpCN', 1, 1, 1,
+                 cIndOpCNToStr(NFe.Emit.gContranotaPR.cIndOpCN), DSC_CINDOPCN));
 end;
 
 function TNFeXmlWriter.GerarAvulsa: TACBrXmlNode;
@@ -983,6 +1027,13 @@ begin
   Result.AppendChild(AddNode(tcStr, 'E18a', 'IM', 01, 15, 0, NFe.Dest.IM, DSC_IM));
   Result.AppendChild(AddNode(tcStr, 'E19', 'email', 01, 60, 0,
     NFe.Dest.Email, DSC_EMAIL));
+
+  Result.AppendChild(AddNode(tcStr, 'E20', 'cCIBObra', 12, 12, 0,
+                                              NFe.Dest.cCIBObra, DSC_CCIBOBRA));
+
+  if (OnlyNumber(NFe.Dest.gIdentificacaoAdicional.CPFAdicional) <> '') or
+     (OnlyCPFCNPJAlphaNum(NFe.Dest.gIdentificacaoAdicional.CNPJAdicional) <> '') then
+    Result.AppendChild(GerargIdentificacaoAdicional(NFe.Dest.gIdentificacaoAdicional));
 end;
 
 function TNFeXmlWriter.GerarDestEnderDest(var UF: string): TACBrXmlNode;
@@ -1201,7 +1252,8 @@ end;
 
 function TNFeXmlWriter.GerarDet: TACBrXmlNodeArray;
 var
-  i: integer;
+  nodeArray: TACBrXmlNodeArray;
+  i, j: integer;
 begin
   SetLength(Result, NFe.Det.Count);
   for i := 0 to NFe.Det.Count - 1 do
@@ -1223,7 +1275,13 @@ begin
     Result[i].AppendChild(AddNode(tcDe2, 'V01', 'vItem', 01, 15, 0,
                                                   NFe.Det[i].vItem, DSC_VITEM));
 
-    Result[i].AppendChild(Gerar_DFeReferenciado(NFe.Det[i].DFeReferenciado));
+    nodeArray := Gerar_DFeReferenciadoLista(NFe.Det[i].DFeReferenciado);
+    for j := 0 to NFe.Det[i].DFeReferenciado.Count - 1 do
+    begin
+      Result[i].AppendChild(nodeArray[j]);
+    end;
+
+    Result[i].AppendChild(GerargPagAntecipadoItem(i));
   end;
 
   if NFe.Det.Count > 990 then
@@ -1306,6 +1364,10 @@ begin
     TpCredPresIBSZFMToStr(NFe.Det[i].Prod.tpCredPresIBSZFM), DSC_TPCREDPRESIBSZFM));
   Result.AppendChild(AddNode(tcStr, 'I06', 'EXTIPI', 02, 03, 0,
     NFe.Det[i].Prod.EXTIPI, DSC_EXTIPI));
+
+  Result.AppendChild(AddNode(tcStr, 'I07', 'nDPI', 15, 15, 0,
+                                               NFe.Det[i].Prod.nDPI, DSC_NDPI));
+
   Result.AppendChild(AddNode(tcEsp, 'I08', 'CFOP', 04, 04, 1,
     OnlyNumber(NFe.Det[i].Prod.CFOP), DSC_CFOP));
   Result.AppendChild(AddNode(tcStr, 'I09', 'uCom', 01, 06, 1,
@@ -1360,9 +1422,9 @@ begin
       indTotToStr(NFe.Det[i].Prod.IndTot), DSC_INDTOT));
 
   // Reforma Tributária
-  if (NFe.infNFe.Versao >= 4) and (NFe.Det[i].Prod.indBemMovelUsado = tieSim) then
+  if (NFe.infNFe.Versao >= 4) and (NFe.Det[i].Prod.indBemMovelUsado <> ibmuNenhum) then
     Result.AppendChild(AddNode(tcStr, 'I17c', 'indBemMovelUsado', 1, 1, 1,
-      TIndicadorExToStr(NFe.Det[i].Prod.indBemMovelUsado), DSC_INDBEMMOVELUSADO));
+      indBemMovelUsadoToStr(NFe.Det[i].Prod.indBemMovelUsado), DSC_INDBEMMOVELUSADO));
 
   Result.AppendChild(AddNode(tcStr, 'I17d', 'cAtivSN', 2, 2, 0,
                            cAtivSNToStr(NFe.Det[i].Prod.cAtivSN), DSC_CATIVSN));
@@ -1414,6 +1476,8 @@ begin
   if trim(NFe.Det[i].Prod.nRECOPI) <> '' then
     if not ValidaRECOPI(NFe.Det[i].Prod.nRECOPI) then
       wAlerta('L109', 'nRECOPI', DSC_NRECOPI, ERR_MSG_INVALIDO);
+
+  Result.AppendChild(GerarDetProdidentProd(i));
 end;
 
 function TNFeXmlWriter.GerarDetProdDI(const i: integer): TACBrXmlNodeArray;
@@ -1891,6 +1955,71 @@ begin
     wAlerta('LA18', 'origComb', '', ERR_MSG_MAIOR_MAXIMO + '30');
 end;
 
+function TNFeXmlWriter.GerarDetProdidentProd(const i: integer): TACBrXmlNode;
+var
+  j: Integer;
+begin
+  Result := nil;
+
+  if (NFe.Det[i].Prod.identProd.tpIdentProd <> tipNenhum) or
+     (NFe.Det[i].Prod.identProd.cIdentProdLista.Count > 0) or
+     (NFe.Det[i].Prod.identProd.indAutomotor <> tieNenhum) then
+  begin
+    Result := FDocument.CreateElement('identProd');
+
+    Result.AppendChild(AddNode(tcStr, 'LC02', 'tpIdentProd', 02, 02, 0,
+     tpIdentProdToStr(NFe.Det[i].Prod.identProd.tpIdentProd), DSC_TPIDENTPROD));
+
+    for j := 0 to NFe.Det[i].Prod.identProd.cIdentProdLista.Count -1 do
+    begin
+      Result.AppendChild(AddNode(tcStr, 'LC03', 'cIdentProd', 02, 50, 0,
+        NFe.Det[i].Prod.identProd.cIdentProdLista[j].cIdentProd, DSC_CIDENTPROD));
+    end;
+
+    Result.AppendChild(AddNode(tcStr, 'LC04', 'indAutomotor', 01, 01, 0,
+     TIndicadorExToStr(NFe.Det[i].Prod.identProd.indAutomotor), DSC_INDAUTOMOTOR));
+  end;
+end;
+
+function TNFeXmlWriter.GerargPagAntecipadoItem(const i: integer): TACBrXmlNode;
+var
+  nodeArray: TACBrXmlNodeArray;
+  j: Integer;
+begin
+  Result := nil;
+
+  if NFe.Det[i].gPagAntecipado.gRefNFe.count > 0 then
+  begin
+    Result := FDocument.CreateElement('gPagAntecipado');
+
+    nodeArray := GerargRefNFe(i);
+
+    for j := 0 to NFe.Det[i].gPagAntecipado.gRefNFe.Count - 1 do
+    begin
+      Result.AppendChild(nodeArray[j]);
+    end;
+  end;
+end;
+
+function TNFeXmlWriter.GerargRefNFe(const i: integer): TACBrXmlNodeArray;
+var
+  j: integer;
+begin
+  Result := nil;
+  SetLength(Result, NFe.Det[i].gPagAntecipado.gRefNFe.Count);
+
+  for j := 0 to NFe.Det[i].gPagAntecipado.gRefNFe.Count - 1 do
+  begin
+    Result[j] := FDocument.CreateElement('gRefNFe');
+
+    Result[j].AppendChild(AddNode(tcStr, 'VD03', 'refNFe', 44, 44, 1,
+                                  NFe.Det[i].gPagAntecipado.gRefNFe[j].refNFe));
+  end;
+
+  if NFe.Det[i].gPagAntecipado.gRefNFe.Count > 99 then
+    wAlerta('VD02', 'gRefNFe', '', ERR_MSG_MAIOR_MAXIMO + '99');
+end;
+
 function TNFeXmlWriter.GerarDetProdCombICMS(const i: integer): TACBrXmlNode;
 begin
   Result := FDocument.CreateElement('ICMSComb');
@@ -1970,7 +2099,7 @@ begin
   if ((not (nfe.Ide.finNFe in [fnCredito, fnDebito]) and
        (nfe.Ide.gCompraGov.tpOperGov <> togRecebimentoPag))
       or (nfe.Ide.tpNFCredito in [tcRetorno, tcReducaoValores, tcRetornoRecusaParcial])
-      or (nfe.Ide.tpNFDebito in [tdPerdaEmEstoque, tdPagamentoAntecipado])) then
+      or (nfe.Ide.tpNFDebito in [tdPerdaEmEstoque, tdPagamentoAntecipado, tdRetornoRecusaParcial])) then
   begin
     if ((not (nfe.Ide.finNFe in [fnCredito, fnDebito]) and
         (nfe.Ide.gCompraGov.tpOperGov <> togRecebimentoPag)) or

@@ -1245,12 +1245,16 @@ end;
 
 procedure TNFeValidarRegras.ValidarRegra321;
 var
-  i: Integer;
+  i, j: Integer;
   DFeRef: Boolean;
 begin
   i := 0;
   repeat
-    DFeRef := NaoEstaVazio(NFe.Det[i].DFeReferenciado.chaveAcesso);
+    j := 0;
+    repeat
+      DFeRef := NaoEstaVazio(NFe.Det[i].DFeReferenciado[j].chaveAcesso);
+      Inc(j);
+    until (j = NFe.Det[i].DFeReferenciado.Count) or DFeRef;
     Inc(i);
   until (i = NFe.Det.Count) or DFeRef;
 

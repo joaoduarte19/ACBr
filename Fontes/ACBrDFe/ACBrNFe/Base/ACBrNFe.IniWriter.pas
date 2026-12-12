@@ -40,6 +40,7 @@ uses
   Classes, SysUtils, IniFiles,
   ACBrDFe.RTC.IniWriter,
   ACBrNFe.Classes,
+  ACBrDFe.RTC.Classes,
   ACBrDFeComum.Proc,
   ACBrDFe.Conversao,
   ACBrNFe.Conversao;
@@ -54,6 +55,7 @@ type
     FModeloDF: TModeloDF;
 
     procedure Gerar_Identificacao(AINIRec: TMemIniFile; Ide: TIde);
+    procedure Gerar_gPagAntecipadoIde(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipado);
     procedure Gerar_NFReferenciada(AINIRec: TMemIniFile; NFref: TNFrefCollection);
     procedure Gerar_Emitente(AINIRec: TMemIniFile; Emit: TEmit);
     procedure Gerar_Avulsa(AINIRec: TMemIniFile; Avulsa: TAvulsa);
@@ -77,6 +79,9 @@ type
     procedure Gerar_ICMSInterCombustivel(AINIRec: TMemIniFile; ICMSInter: TICMSInter; Idx: Integer);
     procedure Gerar_ICMSConsCombustivel(AINIRec: TMemIniFile; ICMSCons: TICMSCons; Idx: Integer);
     procedure Gerar_CreditoPresumido(AINIRec: TMemIniFile; CredPresumido: TCredPresumidoCollection; Idx: Integer);
+    procedure Gerar_identProd(AINIRec: TMemIniFile; identProd: TidentProd; Idx: Integer);
+    procedure Gerar_cIdentProd(AINIRec: TMemIniFile; cIdentProdLista: TcIdentProdCollection; Idx: Integer);
+    procedure Gerar_gPagAntecipadoItem(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipadoNFe; Idx: Integer);
     procedure Gerar_Imposto(AINIRec: TMemIniFile; Imposto: TImposto; Idx: Integer);
     procedure Gerar_ImpostoICMS(AINIRec: TMemIniFile; ICMS: TICMS; Idx: Integer);
     procedure Gerar_ImpostoICMSUFDest(AINIRec: TMemIniFile; ICMSUFDest: TICMSUFDest; Idx: Integer);
@@ -256,7 +261,7 @@ begin
   AINIRec.WriteString('Identificacao', 'cIndOp', Ide.cIndOp);
 
   Gerar_gCompraGov(AINIRec, Ide.gCompraGov);
-  Gerar_gPagAntecipado(AINIRec, Ide.gPagAntecipado);
+  Gerar_gPagAntecipadoIde(AINIRec, Ide.gPagAntecipado);
 end;
 
 procedure TNFeIniWriter.Gerar_NFReferenciada(AINIRec: TMemIniFile;
@@ -318,29 +323,36 @@ begin
 end;
 
 procedure TNFeIniWriter.Gerar_Emitente(AINIRec: TMemIniFile; Emit: TEmit);
+const
+  sSecao = 'Emitente';
 begin
-  AINIRec.WriteString('Emitente', 'CNPJCPF', Emit.CNPJCPF);
-  AINIRec.WriteString('Emitente', 'xNome', Emit.xNome);
-  AINIRec.WriteString('Emitente', 'xFant', Emit.xFant);
-  AINIRec.WriteString('Emitente', 'IE', Emit.IE);
-  AINIRec.WriteString('Emitente', 'IEST', Emit.IEST);
-  AINIRec.WriteString('Emitente', 'IM', Emit.IM);
-  AINIRec.WriteString('Emitente', 'CNAE', Emit.CNAE);
-  AINIRec.WriteString('Emitente', 'CRT', CRTToStr(Emit.CRT));
-  AINIRec.WriteString('Emitente', 'tpRegimeIBSCBS', tpRegimeIBSCBSToStr(Emit.tpRegimeIBSCBS));
-  AINIRec.WriteString('Emitente', 'ISUFEmit', Emit.ISUFEmit);
+  AINIRec.WriteString(sSecao, 'CNPJCPF', Emit.CNPJCPF);
+  AINIRec.WriteString(sSecao, 'xNome', Emit.xNome);
+  AINIRec.WriteString(sSecao, 'xFant', Emit.xFant);
+  AINIRec.WriteString(sSecao, 'IE', Emit.IE);
+  AINIRec.WriteString(sSecao, 'IEST', Emit.IEST);
+  AINIRec.WriteString(sSecao, 'IM', Emit.IM);
+  AINIRec.WriteString(sSecao, 'CNAE', Emit.CNAE);
+  AINIRec.WriteString(sSecao, 'CRT', CRTToStr(Emit.CRT));
+  AINIRec.WriteString(sSecao, 'tpRegimeIBSCBS', tpRegimeIBSCBSToStr(Emit.tpRegimeIBSCBS));
+  AINIRec.WriteString(sSecao, 'ISUFEmit', Emit.ISUFEmit);
 
-  AINIRec.WriteString('Emitente', 'xLgr', Emit.EnderEmit.xLgr);
-  AINIRec.WriteString('Emitente', 'nro', Emit.EnderEmit.nro);
-  AINIRec.WriteString('Emitente', 'xCpl', Emit.EnderEmit.xCpl);
-  AINIRec.WriteString('Emitente', 'xBairro', Emit.EnderEmit.xBairro);
-  AINIRec.WriteInteger('Emitente', 'cMun', Emit.EnderEmit.cMun);
-  AINIRec.WriteString('Emitente', 'xMun', Emit.EnderEmit.xMun);
-  AINIRec.WriteString('Emitente', 'UF', Emit.EnderEmit.UF);
-  AINIRec.WriteInteger('Emitente', 'CEP', Emit.EnderEmit.CEP);
-  AINIRec.WriteInteger('Emitente', 'cPais', Emit.EnderEmit.cPais);
-  AINIRec.WriteString('Emitente', 'xPais', Emit.EnderEmit.xPais);
-  AINIRec.WriteString('Emitente', 'Fone', Emit.EnderEmit.fone);
+  AINIRec.WriteString(sSecao, 'xLgr', Emit.EnderEmit.xLgr);
+  AINIRec.WriteString(sSecao, 'nro', Emit.EnderEmit.nro);
+  AINIRec.WriteString(sSecao, 'xCpl', Emit.EnderEmit.xCpl);
+  AINIRec.WriteString(sSecao, 'xBairro', Emit.EnderEmit.xBairro);
+  AINIRec.WriteInteger(sSecao, 'cMun', Emit.EnderEmit.cMun);
+  AINIRec.WriteString(sSecao, 'xMun', Emit.EnderEmit.xMun);
+  AINIRec.WriteString(sSecao, 'UF', Emit.EnderEmit.UF);
+  AINIRec.WriteInteger(sSecao, 'CEP', Emit.EnderEmit.CEP);
+  AINIRec.WriteInteger(sSecao, 'cPais', Emit.EnderEmit.cPais);
+  AINIRec.WriteString(sSecao, 'xPais', Emit.EnderEmit.xPais);
+  AINIRec.WriteString(sSecao, 'Fone', Emit.EnderEmit.fone);
+
+  AINIRec.WriteString(sSecao, 'CPFAdicional', Emit.gIdentificacaoAdicional.CPFAdicional);
+  AINIRec.WriteString(sSecao, 'CNPJAdicional', Emit.gIdentificacaoAdicional.CNPJAdicional);
+
+  AINIRec.WriteString(sSecao, 'cIndOpCN', cIndOpCNToStr(NFe.Emit.gContranotaPR.cIndOpCN));
 end;
 
 procedure TNFeIniWriter.Gerar_Avulsa(AINIRec: TMemIniFile; Avulsa: TAvulsa);
@@ -362,28 +374,36 @@ begin
 end;
 
 procedure TNFeIniWriter.Gerar_Destinatario(AINIRec: TMemIniFile; Dest: TDest);
+const
+  sSecao = 'Destinatario';
 begin
   if (Dest.idEstrangeiro <> EmptyStr) then
     AINIRec.WriteString('Destinatario', 'idEstrangeiro', Dest.idEstrangeiro);
 
-  AINIRec.WriteString('Destinatario', 'CNPJCPF', Dest.CNPJCPF);
-  AINIRec.WriteString('Destinatario', 'xNome', Dest.xNome);
-  AINIRec.WriteString('Destinatario', 'indIEDest', indIEDestToStr(Dest.indIEDest));
-  AINIRec.WriteString('Destinatario', 'IE', Dest.IE);
-  AINIRec.WriteString('Destinatario', 'ISUF', Dest.ISUF);
-  AINIRec.WriteString('Destinatario', 'IM', Dest.IM);
-  AINIRec.WriteString('Destinatario', 'Email', Dest.Email);
-  AINIRec.WriteString('Destinatario', 'xLgr', Dest.EnderDest.xLgr);
-  AINIRec.WriteString('Destinatario', 'nro', Dest.EnderDest.nro);
-  AINIRec.WriteString('Destinatario', 'xCpl', Dest.EnderDest.xCpl);
-  AINIRec.WriteString('Destinatario', 'xBairro', Dest.EnderDest.xBairro);
-  AINIRec.WriteInteger('Destinatario', 'cMun', Dest.EnderDest.cMun);
-  AINIRec.WriteString('Destinatario', 'xMun', Dest.EnderDest.xMun);
-  AINIRec.WriteString('Destinatario', 'UF', Dest.EnderDest.UF);
-  AINIRec.WriteInteger('Destinatario', 'CEP', Dest.EnderDest.CEP);
-  AINIRec.WriteInteger('Destinatario', 'cPais', Dest.EnderDest.cPais);
-  AINIRec.WriteString('Destinatario', 'xPais', Dest.EnderDest.xPais);
-  AINIRec.WriteString('Destinatario', 'Fone', Dest.EnderDest.Fone);
+  AINIRec.WriteString(sSecao, 'CNPJCPF', Dest.CNPJCPF);
+  AINIRec.WriteString(sSecao, 'xNome', Dest.xNome);
+  AINIRec.WriteString(sSecao, 'indIEDest', indIEDestToStr(Dest.indIEDest));
+  AINIRec.WriteString(sSecao, 'IE', Dest.IE);
+  AINIRec.WriteString(sSecao, 'ISUF', Dest.ISUF);
+  AINIRec.WriteString(sSecao, 'IM', Dest.IM);
+  AINIRec.WriteString(sSecao, 'Email', Dest.Email);
+
+  AINIRec.WriteString(sSecao, 'xLgr', Dest.EnderDest.xLgr);
+  AINIRec.WriteString(sSecao, 'nro', Dest.EnderDest.nro);
+  AINIRec.WriteString(sSecao, 'xCpl', Dest.EnderDest.xCpl);
+  AINIRec.WriteString(sSecao, 'xBairro', Dest.EnderDest.xBairro);
+  AINIRec.WriteInteger(sSecao, 'cMun', Dest.EnderDest.cMun);
+  AINIRec.WriteString(sSecao, 'xMun', Dest.EnderDest.xMun);
+  AINIRec.WriteString(sSecao, 'UF', Dest.EnderDest.UF);
+  AINIRec.WriteInteger(sSecao, 'CEP', Dest.EnderDest.CEP);
+  AINIRec.WriteInteger(sSecao, 'cPais', Dest.EnderDest.cPais);
+  AINIRec.WriteString(sSecao, 'xPais', Dest.EnderDest.xPais);
+  AINIRec.WriteString(sSecao, 'Fone', Dest.EnderDest.Fone);
+
+  AINIRec.WriteString(sSecao, 'cCIBObra', Dest.cCIBObra);
+
+  AINIRec.WriteString(sSecao, 'CPFAdicional', Dest.gIdentificacaoAdicional.CPFAdicional);
+  AINIRec.WriteString(sSecao, 'CNPJAdicional', Dest.gIdentificacaoAdicional.CNPJAdicional);
 end;
 
 procedure TNFeIniWriter.Gerar_Retirada(AINIRec: TMemIniFile;
@@ -481,7 +501,8 @@ begin
       Gerar_ObsFisco(AINIRec, obsFisco, I);
 
       // Reforma Tributária
-      Gerar_DFeReferenciado(AINIRec, DFeReferenciado, I);
+      Gerar_DFeReferenciadoLista(AINIRec, DFeReferenciado, I);
+      Gerar_gPagAntecipadoItem(AINIRec, gPagAntecipado, I);
     end;
   end;
 end;
@@ -505,6 +526,7 @@ begin
   AINIRec.WriteString(sSecao, 'cBenef', Prod.cBenef);
   AINIRec.WriteString(sSecao, 'tpCredPresIBSZFM', TpCredPresIBSZFMToStr(Prod.tpCredPresIBSZFM));
   AINIRec.WriteString(sSecao, 'EXTIPI', Prod.EXTIPI);
+  AINIRec.WriteString(sSecao, 'nDPI', Prod.nDPI);
   AINIRec.WriteString(sSecao, 'CFOP', Prod.CFOP);
   AINIRec.WriteString(sSecao, 'uCom', Prod.uCom);
   AINIRec.WriteFloat(sSecao, 'qCom', Prod.qCom);
@@ -527,8 +549,10 @@ begin
   AINIRec.WriteString(sSecao, 'nFCI', Prod.nFCI);
   AINIRec.WriteString(sSecao, 'nRECOPI', Prod.nRECOPI);
   // Reforma Tributária
-  AINIRec.WriteString(sSecao, 'indBemMovelUsado', TIndicadorExToStr(Prod.indBemMovelUsado));
+  AINIRec.WriteString(sSecao, 'indBemMovelUsado', indBemMovelUsadoToStr(Prod.indBemMovelUsado));
   AINIRec.WriteString(sSecao, 'cAtivSN', cAtivSNToStr(Prod.cAtivSN));
+
+  Gerar_identProd(AINIRec, Prod.identProd, Idx + 1);
 end;
 
 procedure TNFeIniWriter.Gerar_NVE(AINIRec: TMemIniFile; NVE: TNVECollection;
@@ -857,6 +881,63 @@ begin
       AINIRec.WriteFloat(sSecao, 'pCredPresumido', pCredPresumido);
       AINIRec.WriteFloat(sSecao, 'vCredPresumido', vCredPresumido);
     end;
+  end;
+end;
+
+procedure TNFeIniWriter.Gerar_identProd(AINIRec: TMemIniFile;
+  identProd: TidentProd; Idx: Integer);
+var
+  sSecao: string;
+begin
+  if (identProd.tpIdentProd <> tipNenhum) or
+     (identProd.cIdentProdLista.Count > 0) or
+     (identProd.indAutomotor <> tieNenhum) then
+  begin
+    sSecao := 'identProd' + IntToStrZero(Idx, 3);
+
+    AINIRec.WriteString(sSecao, 'tpIdentProd', tpIdentProdToStr(identProd.tpIdentProd));
+    AINIRec.WriteString(sSecao, 'indAutomotor', TIndicadorExToStr(identProd.indAutomotor));
+
+    Gerar_cIdentProd(AINIRec, identProd.cIdentProdLista, Idx)
+  end;
+end;
+
+procedure TNFeIniWriter.Gerar_cIdentProd(AINIRec: TMemIniFile;
+  cIdentProdLista: TcIdentProdCollection; Idx: Integer);
+var
+  sSecao: string;
+  i: Integer;
+begin
+  for i := 0 to cIdentProdLista.Count - 1 do
+  begin
+    sSecao := 'cIdentProd' + IntToStrZero(Idx, 3) + IntToStrZero(I + 1, 3);
+    AINIRec.WriteString(sSecao, 'cIdentProd', cIdentProdLista[I].cIdentProd);
+  end;
+end;
+
+procedure TNFeIniWriter.Gerar_gPagAntecipadoIde(AINIRec: TMemIniFile;
+  gPagAntecipado: TgPagAntecipado);
+var
+  I: Integer;
+  sSecao: string;
+begin
+  for I := 0 to gPagAntecipado.refNFe.Count - 1 do
+  begin
+    sSecao := 'gPagAntecipado' + IntToStrZero(I + 1, 2);
+    AINIRec.WriteString(sSecao, 'refNFe', gPagAntecipado.refNFe[I].refDFEChave);
+  end;
+end;
+
+procedure TNFeIniWriter.Gerar_gPagAntecipadoItem(AINIRec: TMemIniFile;
+  gPagAntecipado: TgPagAntecipadoNFe; Idx: Integer);
+var
+  sSecao: string;
+  i: Integer;
+begin
+  for i := 0 to gPagAntecipado.gRefNFe.Count - 1 do
+  begin
+    sSecao := 'gPagAntecipado' + IntToStrZero(Idx + 1, 3) + IntToStrZero(I + 1, 2);
+    AINIRec.WriteString(sSecao, 'refNFe', gPagAntecipado.gRefNFe[I].refNFe);
   end;
 end;
 

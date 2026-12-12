@@ -1151,7 +1151,6 @@ end;
 
 function TNotasFiscais.LoadFromJSON(const AJSONString: String): Boolean;
 begin
-  Result := False;
   Self.Add.LerJSON(AJSONString);
   Result := Self.Count > 0;
 end;

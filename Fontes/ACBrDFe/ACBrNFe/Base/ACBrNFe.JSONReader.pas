@@ -601,7 +601,7 @@ begin
     LerDetObs(lObsItemJSONObj.AsJSONObject['obsCont'], lDetItem.obsCont);
     LerDetObs(lObsItemJSONObj.AsJSONObject['obsFisco'], lDetItem.obsFisco);
     lDetItem.vItem := lDetJSONObj.AsFloat['vItem'];
-    Ler_Det_DFeReferenciado(lDetJSONObj.AsJSONObject['DFeReferenciado'], lDetItem.DFeReferenciado);
+//Italo    Ler_Det_DFeReferenciado(lDetJSONObj.AsJSONObject['DFeReferenciado'], lDetItem.DFeReferenciado);
   end;
 end;
 
@@ -644,7 +644,7 @@ begin
   AProd.nRECOPI  := AJSONObject.AsString['nRECOPI'];
   AProd.nFCI     := AJSONObject.AsString['nFCI'];
   // Reforma Tributria
-  AProd.indBemMovelUsado := StrToTIndicadorEx(AJSONObject.AsString['indBemMovelUsado']);
+  AProd.indBemMovelUsado := StrToindBemMovelUsado(AJSONObject.AsString['indBemMovelUsado']);
   AProd.cAtivSN := StrTocAtivSN(AJSONObject.AsString['cAtivSN']);
 
   LerDetProd_CredPresumido(AJSONObject.AsJSONArray['gCred'], AProd.CredPresumido);

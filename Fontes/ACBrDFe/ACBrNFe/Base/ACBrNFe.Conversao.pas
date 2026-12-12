@@ -418,6 +418,30 @@ const
   cAtivSNArrayStrings: array[TcAtivSN] of string = ('', '01', '02', '03', '04',
     '90');
 
+type
+  TcIndOpCN = (iocnNenhum, iocnContraNotaFixacao, iocnContraNotaSimples,
+              iocnNFeEntradaComplementacao, iocnNFeEntradaSemEmissaoNota,
+              iocnNFeEntradaComEmissaoNota);
+
+const
+  cIndOpCNArrayStrings: array[TcIndOpCN] of string = ('', '1', '2', '3', '4',
+    '5');
+
+type
+  TindBemMovelUsado = (ibmuNenhum, ibmuAquisicao, ibmuVenda, ibmuRevenda);
+
+const
+  indBemMovelUsadoArrayStrings: array[TindBemMovelUsado] of string = ('', '1',
+    '2', '3');
+
+type
+  TtpIdentProd = (tipNenhum, tipRENAVAM, tipTIE_PRPM, tipRAB, tipIMEI,
+    tipNumSerie, tipNumeracao, tipOutra, tipSemControle);
+
+const
+  tpIdentProdArrayStrings: array[TtpIdentProd] of string = ('', '01', '02', '03',
+    '04', '05', '90', '91', '99');
+
 {
   Declaração das funções de conversão
 }
@@ -502,6 +526,15 @@ function StrToTtpGuia(const s: string): TtpGuia;
 // Reforma Tributária
 function cAtivSNToStr(const t: TcAtivSN): string;
 function StrTocAtivSN(const s: string): TcAtivSN;
+
+function cIndOpCNToStr(const t: TcIndOpCN): string;
+function StrTocIndOpCN(const s: string): TcIndOpCN;
+
+function indBemMovelUsadoToStr(const t: TindBemMovelUsado): string;
+function StrToindBemMovelUsado(const s: string): TindBemMovelUsado;
+
+function tpIdentProdToStr(const t: TtpIdentProd): string;
+function StrTotpIdentProd(const s: string): TtpIdentProd;
 
 implementation
 
@@ -1657,6 +1690,66 @@ begin
     end;
   end;
   raise EACBrException.CreateFmt('Valor string inválido para TcAtivSN: %s', [s]);
+end;
+
+function cIndOpCNToStr(const t: TcIndOpCN): string;
+begin
+  Result := cIndOpCNArrayStrings[t];
+end;
+
+function StrTocIndOpCN(const s: string): TcIndOpCN;
+var
+  idx: TcIndOpCN;
+begin
+  for idx:= Low(cIndOpCNArrayStrings) to High(cIndOpCNArrayStrings) do
+  begin
+    if cIndOpCNArrayStrings[idx] = s then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TcIndOpCN: %s', [s]);
+end;
+
+function indBemMovelUsadoToStr(const t: TindBemMovelUsado): string;
+begin
+  Result := indBemMovelUsadoArrayStrings[t];
+end;
+
+function StrToindBemMovelUsado(const s: string): TindBemMovelUsado;
+var
+  idx: TindBemMovelUsado;
+begin
+  for idx:= Low(indBemMovelUsadoArrayStrings) to High(indBemMovelUsadoArrayStrings) do
+  begin
+    if indBemMovelUsadoArrayStrings[idx] = s then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TindBemMovelUsado: %s', [s]);
+end;
+
+function tpIdentProdToStr(const t: TtpIdentProd): string;
+begin
+  Result := tpIdentProdArrayStrings[t];
+end;
+
+function StrTotpIdentProd(const s: string): TtpIdentProd;
+var
+  idx: TtpIdentProd;
+begin
+  for idx:= Low(tpIdentProdArrayStrings) to High(tpIdentProdArrayStrings) do
+  begin
+    if tpIdentProdArrayStrings[idx] = s then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TtpIdentProd: %s', [s]);
 end;
 
 initialization
