@@ -40,6 +40,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 11/12/2026
+-- Diversos --
+[*] ACBR-10399 - Alterações visando atender os novos campos da NT 2025/002 versão 1.60
+  Por: Italo Giurizzato Junior
 -- ACBrDFe.Conversao --
 Tarefa: ACBR-10367
 [+] Adicionado o tipo de evento 211111 - Estorno da Apropriação do Crédito Presumido.

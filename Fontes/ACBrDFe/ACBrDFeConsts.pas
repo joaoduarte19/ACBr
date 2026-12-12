@@ -259,6 +259,13 @@ resourcestring
   DSC_TPREGIMEIBSCBS = 'Tipo de Regime de Apuração do IBS e da CBS';
   DSC_VICMSPREVISTO = 'Valor do ICMS Previsto';
 
+  DSC_VREDBCIBS = 'Valor da Redução da base de cálculo do IBS';
+  DSC_VREDBCCBS = 'Valor da Redução da base de cálculo do CBS';
+  DSC_INDTRANSICAO408 = 'Indicador de que o fornecimento se enquadra na situação do Artigo 408 da LC 214/25';
+  DSC_COMPETAPUR = 'Ano e mês referência do período de apuração (AAAA-MM)';
+  DSC_DPERDA = 'Data da ocorrência do perecimento, perda, roubo ou furto';
+  DSC_INDREFPERDA = 'Indicador do tributo a ser estornado do DF-e referenciado';
+
 implementation
 
 end.

@@ -59,6 +59,9 @@ type
 
     procedure Ler_IBSCBS(AINIRec: TMemIniFile; IBSCBS: TIBSCBS; Idx1, Idx2: Integer);
     procedure Ler_gIBSCBS(AINIRec: TMemIniFile; gIBSCBS: TgIBSCBS; Idx1, Idx2: Integer);
+
+    procedure Ler_gRedBC(AINIRec: TMemIniFile; gRedBC: TgRedBC; Idx1, Idx2: Integer);
+
     procedure Ler_gTribSN(AINIRec: TMemIniFile; gTribSN: TTribSN; Idx1, Idx2: Integer);
     procedure Ler_gIBSSN(AINIRec: TMemIniFile; gIBSSN: TgIBSSN; Idx1, Idx2: Integer);
     procedure Ler_gCBSSN(AINIRec: TMemIniFile; gCBSSN: TgCBSSN; Idx1, Idx2: Integer);
@@ -88,7 +91,6 @@ type
 
     // Usado pela NF-e
     procedure Ler_gCompraGov(AINIRec: TMemIniFile; gCompraGov: TgCompraGov);
-    procedure Ler_gPagAntecipado(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipado);
 
     procedure Ler_DFeRef(AINIRec: TMemIniFile; refDFe: TDFErefCollection);
 
@@ -127,6 +129,9 @@ type
 
     procedure Ler_DFeReferenciado(AINIRec: TMemIniFile;
       DFeReferenciado: TDFeReferenciado; Idx: Integer);
+    procedure Ler_DFeReferenciadoLista(AINIRec: TMemIniFile;
+      DFeReferenciado: TDFeReferenciadoCollection; Idx: Integer);
+
 
     procedure Ler_ISTot(AINIRec: TMemIniFile; ISTot: TISTot);
     procedure Ler_gMonoTot(AINIRec: TMemIniFile; gMono: TgMono);
@@ -280,6 +285,29 @@ begin
     Ler_gALCZFMCBS(AINIRec, gIBSCBS.gCBS.gALCZFMCBS, Idx1, Idx2);
     Ler_gTribReg(AINIRec, gIBSCBS.gTribRegular, Idx1, Idx2);
     Ler_gTribCompraGov(AINIRec, gIBSCBS.gTribCompraGov, Idx1, Idx2);
+    Ler_gRedBC(AINIRec, gIBSCBS.gRedBC, Idx1, Idx2);
+  end;
+end;
+
+procedure TDFeRTCIniReader.Ler_gRedBC(AINIRec: TMemIniFile; gRedBC: TgRedBC;
+  Idx1, Idx2: Integer);
+var
+  sSecao: string;
+begin
+  if Idx1 = -1 then
+    sSecao := 'gRedBC'
+  else
+  begin
+    if Idx2 = -1 then
+      sSecao := 'gRedBC' + IntToStrZero(Idx1, 3)
+    else
+      sSecao := 'gRedBC' + IntToStrZero(Idx1, 2) + IntToStrZero(Idx2, 3);
+  end;
+
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    gRedBC.vRedBCIBS := StringToFloatDef(AINIRec.ReadString(sSecao,'vRedBCIBS','') ,0);
+    gRedBC.vRedBCCBS := StringToFloatDef(AINIRec.ReadString(sSecao,'vRedBCCBS','') ,0);
   end;
 end;
 
@@ -412,6 +440,7 @@ begin
   begin
     gCBS.pCBS := StringToFloatDef(AINIRec.ReadString(sSecao,'pCBS','') ,0);
     gCBS.vCBS := StringToFloatDef(AINIRec.ReadString(sSecao,'vCBS','') ,0);
+    gCBS.indTransicao408 := StrToTIndicadorEx(AINIRec.ReadString(sSecao,'indTransicao408',''));
 
     gCBS.gDif.pDif := StringToFloatDef(AINIRec.ReadString(sSecao,'pDif','') ,0);
     gCBS.gDif.vDif := StringToFloatDef(AINIRec.ReadString(sSecao,'vDif','') ,0);
@@ -497,6 +526,7 @@ begin
   begin
     gEstornoCred.vIBSEstCred := StringToFloatDef(AINIRec.ReadString(sSecao,'vIBSEstCred','') ,0);
     gEstornoCred.vCBSEstCred := StringToFloatDef(AINIRec.ReadString(sSecao,'vCBSEstCred','') ,0);
+    gEstornoCred.dPerda := StringToDateTime(AINIRec.ReadString( sSecao,'dPerda','0'));
   end;
 end;
 
@@ -703,28 +733,6 @@ begin
   gCompraGov.tpOperGov := StrTotpOperGov(AINIRec.ReadString('gCompraGov', 'tpOperGov', ''));
 
   Ler_DFeRef(AINIRec, gCompraGov.refDFeAnt);
-end;
-
-procedure TDFeRTCIniReader.Ler_gPagAntecipado(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipado);
-var
-  I: Integer;
-  sSecao, sFim: string;
-  Item: TrefDFePagAntCollectionItem;
-begin
-  I := 1;
-  while true do
-  begin
-    sSecao   := 'gPagAntecipado' + IntToStrZero(I, 2);
-    sFim := AINIRec.ReadString(sSecao, 'refNFe', 'FIM');
-    if (sFim = 'FIM') or (Length(sFim) <= 0) then
-      break;
-
-    Item := gPagAntecipado.refNFe.New;
-
-    Item.refDFEChave := sFim;
-
-    Inc(I);
-  end;
 end;
 
 procedure TDFeRTCIniReader.Ler_DFeRef(AINIRec: TMemIniFile;
@@ -1039,6 +1047,7 @@ begin
 
   if AINIRec.SectionExists(sSecao) then
   begin
+    gTransfCred.competApur := StringToDateTime(AINIRec.ReadString(sSecao, 'competApur', '0'));
     gTransfCred.vIBS := StringToFloatDef(AINIRec.ReadString(sSecao, 'vIBS', ''), 0);
     gTransfCred.vCBS := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCBS', ''), 0);
   end;
@@ -1085,6 +1094,7 @@ begin
   begin
     gCredPresOper.vBCCredPres := StringToFloatDef(AINIRec.ReadString(sSecao,'vBCCredPres','') ,0);
     gCredPresOper.cCredPres := StrTocCredPres(AINIRec.ReadString(sSecao, 'cCredPres', ''));
+    gCredPresOper.xDecPag := AINIRec.ReadString(sSecao, 'xDecPag', '');
 
     Ler_gIBSCBSCredPres(AINIRec, gCredPresOper.gIBSCredPres, 'gIBSCredPres', Idx);
     Ler_gIBSCBSCredPres(AINIRec, gCredPresOper.gCBSCredPres, 'gCBSCredPres', Idx);
@@ -1118,6 +1128,31 @@ begin
   begin
     DFeReferenciado.chaveAcesso := AINIRec.ReadString(sSecao, 'chaveAcesso', '');
     DFeReferenciado.nItem := AINIRec.ReadInteger(sSecao, 'nItem', 0);
+  end;
+end;
+
+procedure TDFeRTCIniReader.Ler_DFeReferenciadoLista(AINIRec: TMemIniFile;
+  DFeReferenciado: TDFeReferenciadoCollection; Idx: Integer);
+var
+  sSecao: string;
+  I: Integer;
+begin
+  I := 1;
+  while true do
+  begin
+    sSecao := 'DFeReferenciado' + IntToStrZero(Idx, 3) + IntToStrZero(I, 2);
+
+    if not AINIRec.SectionExists(sSecao) then
+      Break;
+
+    with DFeReferenciado.New do
+    begin
+      chaveAcesso := AINIRec.ReadString(sSecao, 'chaveAcesso', '');
+      nItem := AINIRec.ReadInteger(sSecao, 'nItem', 0);
+      indRefPerda := StrToindrefPerda(AINIRec.ReadString(sSecao, 'indRefPerda', ''));
+    end;
+
+    Inc(I);
   end;
 end;
 

@@ -75,6 +75,8 @@ type
     procedure Gerar_gIBSCBS(AINIRec: TMemIniFile; gIBSCBS: TgIBSCBS; Idx1, Idx2: Integer);
     procedure Gerar_gIBSCBSNFeABI(AINIRec: TMemIniFile; gIBSCBS: TgIBSCBS; Idx1, Idx2: Integer);
 
+    procedure Gerar_gRedBC(AINIRec: TMemIniFile; gRedBC: TgRedBC; Idx1, Idx2: Integer);
+
     procedure Gerar_gTribSN(AINIRec: TMemIniFile; gTribSN: TTribSN; Idx1, Idx2: Integer);
     procedure Gerar_gIBSSN(AINIRec: TMemIniFile; gIBSSN: TgIBSSN; Idx1, Idx2: Integer);
     procedure Gerar_gCBSSN(AINIRec: TMemIniFile; gCBSSN: TgCBSSN; Idx1, Idx2: Integer);
@@ -108,7 +110,6 @@ type
 
     // Usado pela NF-e
     procedure Gerar_gCompraGov(AINIRec: TMemIniFile; gCompraGov: TgCompraGov);
-    procedure Gerar_gPagAntecipado(AINIRec: TMemIniFile; gPagAntecipado: TgPagAntecipado);
 
     procedure Gerar_DFeRef(AINIRec: TMemIniFile; refDFe: TDFErefCollection);
 
@@ -148,6 +149,9 @@ type
     procedure Gerar_DFeReferenciado(AINIRec: TMemIniFile;
       DFeReferenciado: TDFeReferenciado; Idx: Integer);
 
+    procedure Gerar_DFeReferenciadoLista(AINIRec: TMemIniFile;
+      DFeReferenciado: TDFeReferenciadoCollection; Idx: Integer);
+
     procedure Gerar_ISTot(AINIRec: TMemIniFile; ISTot: TISTot);
     procedure Gerar_gMonoTot(AINIRec: TMemIniFile; gMono: TgMono);
 
@@ -159,7 +163,8 @@ implementation
 
 uses
   ACBrDFeUtil,
-  ACBrUtil.Base;
+  ACBrUtil.Base,
+  ACBrUtil.DateTime;
 
 { TDFeRTCIniWriter }
 
@@ -425,6 +430,9 @@ begin
 
   if (FpRedutor > 0) and (FtpEnteGov <> tcgNenhum) then
     Gerar_gTribCompraGov(AINIRec, gIBSCBS.gTribCompraGov, Idx1, Idx2);
+
+  if ModelosDFe in [mdfNFe, mdfNFCe] then
+    Gerar_gRedBC(AINIRec, gIBSCBS.gRedBC, Idx1, Idx2);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gIBSCBSNFeABI(AINIRec: TMemIniFile;
@@ -455,6 +463,28 @@ begin
 
   if gIBSCBS.gTribCompraGov.pAliqIBSUF > 0 then
     Gerar_gTribCompraGov(AINIRec, gIBSCBS.gTribCompraGov, Idx1, Idx2);
+end;
+
+procedure TDFeRTCIniWriter.Gerar_gRedBC(AINIRec: TMemIniFile; gRedBC: TgRedBC;
+  Idx1, Idx2: Integer);
+var
+  sSecao: string;
+begin
+  if Idx1 = -1 then
+    sSecao := 'gRedBC'
+  else
+  begin
+    if Idx2 = -1 then
+      sSecao := 'gRedBC' + IntToStrZero(Idx1 + 1, 3)
+    else
+     sSecao := 'gRedBC' + IntToStrZero(Idx1 + 1, 2) + IntToStrZero(Idx2 + 1, 3);
+  end;
+
+  if (gRedBC.vRedBCIBS > 0) or (gRedBC.vRedBCCBS > 0) then
+  begin
+    AINIRec.WriteFloat(sSecao, 'vRedBCIBS', gRedBC.vRedBCIBS);
+    AINIRec.WriteFloat(sSecao, 'vRedBCCBS', gRedBC.vRedBCCBS);
+  end;
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gTribSN(AINIRec: TMemIniFile; gTribSN: TTribSN;
@@ -592,6 +622,9 @@ begin
   AINIRec.WriteFloat(sSecao, 'pCBS', gCBS.pCBS);
   AINIRec.WriteFloat(sSecao, 'vCBS', gCBS.vCBS);
 
+  if ModelosDFe in [mdfNFe, mdfNFCe] then
+    AINIRec.WriteString(sSecao, 'indTransicao408', TIndicadorExToStr(gCBS.indTransicao408));
+
   if (gCBS.gDif.pDif > 0) and (ModelosDFe <> mdfNFeABI) then
   begin
     AINIRec.WriteFloat(sSecao, 'pDif', gCBS.gDif.pDif);
@@ -674,6 +707,9 @@ begin
 
   AINIRec.WriteFloat(sSecao, 'vIBSEstCred', gEstornoCred.vIBSEstCred);
   AINIRec.WriteFloat(sSecao, 'vCBSEstCred', gEstornoCred.vCBSEstCred);
+
+  if (ModelosDFe = mdfNFe) and (gEstornoCred.dPerda > 0) then
+    AINIRec.WriteString(sSecao, 'dPerda', DateToStr(gEstornoCred.dPerda));
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gALCZFMCBS(AINIRec: TMemIniFile;
@@ -848,19 +884,6 @@ begin
     AINIRec.WriteString(sSecao, 'tpEnteGov', tpEnteGovToStr(gCompraGov.tpEnteGov));
     AINIRec.WriteFloat(sSecao, 'pRedutor', gCompraGov.pRedutor);
     AINIRec.WriteString(sSecao, 'tpOperGov', tpOperGovToStr(gCompraGov.tpOperGov));
-  end;
-end;
-
-procedure TDFeRTCIniWriter.Gerar_gPagAntecipado(AINIRec: TMemIniFile;
-  gPagAntecipado: TgPagAntecipado);
-var
-  I: Integer;
-  sSecao: string;
-begin
-  for I := 0 to gPagAntecipado.refNFe.Count - 1 do
-  begin
-    sSecao := 'gPagAntecipado' + IntToStrZero(I + 1, 2);
-    AINIRec.WriteString(sSecao, 'refNFe', gPagAntecipado.refNFe[I].refDFEChave);
   end;
 end;
 
@@ -1117,6 +1140,7 @@ var
 begin
   sSecao := 'gTransfCred' + IntToStrZero(Idx + 1, 3);
 
+  AINIRec.WriteString(sSecao, 'competApur', DateToStr(gTransfCred.competApur));
   AINIRec.WriteFloat(sSecao, 'vIBS', gTransfCred.vIBS);
   AINIRec.WriteFloat(sSecao, 'vCBS', gTransfCred.vCBS);
 end;
@@ -1154,6 +1178,7 @@ begin
 
   AINIRec.WriteFloat(sSecao, 'vBCCredPres', gCredPresOper.vBCCredPres);
   AINIRec.WriteString(sSecao, 'cCredPres', cCredPresToStr(gCredPresOper.cCredPres));
+  AINIRec.WriteString(sSecao, 'xDecPag', gCredPresOper.xDecPag);
 
   if gCredPresOper.gIBSCredPres.pCredPres > 0 then
     Gerar_gIBSCBSCredPres(AINIRec, gCredPresOper.gIBSCredPres, 'gIBSCredPres', Idx);
@@ -1187,6 +1212,22 @@ begin
 
   AINIRec.WriteString(sSecao, 'chaveAcesso', DFeReferenciado.chaveAcesso);
   AINIRec.WriteInteger(sSecao, 'nItem', DFeReferenciado.nItem);
+end;
+
+procedure TDFeRTCIniWriter.Gerar_DFeReferenciadoLista(AINIRec: TMemIniFile;
+  DFeReferenciado: TDFeReferenciadoCollection; Idx: Integer);
+var
+  sSecao: string;
+  I: Integer;
+begin
+  for I := 0 to DFeReferenciado.Count - 1 do
+  begin
+    sSecao := 'DFeReferenciado' + IntToStrZero(Idx + 1, 3) + IntToStrZero(I + 1, 2);
+
+    AINIRec.WriteString(sSecao, 'chaveAcesso', DFeReferenciado[I].chaveAcesso);
+    AINIRec.WriteInteger(sSecao, 'nItem', DFeReferenciado[I].nItem);
+    AINIRec.WriteString(sSecao, 'indRefPerda', indRefPerdaToStr(DFeReferenciado[I].indRefPerda));
+  end;
 end;
 
 procedure TDFeRTCIniWriter.Gerar_ISTot(AINIRec: TMemIniFile; ISTot: TISTot);

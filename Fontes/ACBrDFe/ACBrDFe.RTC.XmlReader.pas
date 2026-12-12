@@ -57,6 +57,9 @@ type
 
     procedure Ler_IBSCBS(const ANode: TACBrXmlNode; IBSCBS: TIBSCBS);
     procedure Ler_gIBSCBS(const ANode: TACBrXmlNode; gIBSCBS: TgIBSCBS);
+
+    procedure Ler_gRedBC(const ANode: TACBrXmlNode; gRedBC: TgRedBC);
+
     procedure Ler_gTribSN(const ANode: TACBrXmlNode; gTribSN: TTribSN);
     procedure Ler_gIBSSN(const ANode: TACBrXmlNode; gIBSSN: TgIBSSN);
     procedure Ler_gCBSSN(const ANode: TACBrXmlNode; gCBSSN: TgCBSSN);
@@ -90,7 +93,6 @@ type
 
     // Usado pela NF-e
     procedure Ler_gCompraGov(const ANode: TACBrXmlNode; gCompraGov: TgCompraGov);
-    procedure Ler_gPagAntecipado(const ANode: TACBrXmlNode; gPagAntecipado: TgPagAntecipado);
 
     procedure Ler_ISel(const ANode: TACBrXmlNode; ISel: TgIS);
 
@@ -124,6 +126,8 @@ type
     procedure Ler_gCBSCredPres(const ANode: TACBrXmlNode; gCBSCredPres: TgIBSCBSCredPres);
 
     procedure Ler_DFeReferenciado(const ANode: TACBrXmlNode; DFeReferenciado: TDFeReferenciado);
+    procedure Ler_DFeReferenciadoLista(const ANode: TACBrXmlNode;
+      DFeReferenciado: TDFeReferenciadoCollection);
 
     procedure Ler_ISTot(const ANode: TACBrXmlNode; ISTot: TISTot);
     procedure Ler_gMonoTot(const ANode: TACBrXmlNode; gMono: TgMono);
@@ -219,6 +223,16 @@ begin
   Ler_gCBS(ANode.Childrens.Find('gCBS'), gIBSCBS.gCBS);
   Ler_gTribRegular(ANode.Childrens.Find('gTribRegular'), gIBSCBS.gTribRegular);
   Ler_gTribCompraGov(ANode.Childrens.Find('gTribCompraGov'), gIBSCBS.gTribCompraGov);
+  Ler_gRedBC(ANode.Childrens.Find('gRedBC'), gIBSCBS.gRedBC);
+end;
+
+procedure TDFeRTCXmlReader.Ler_gRedBC(const ANode: TACBrXmlNode;
+  gRedBC: TgRedBC);
+begin
+  if not Assigned(ANode) then Exit;
+
+  gRedBC.vRedBCIBS := ObterConteudo(ANode.Childrens.Find('vRedBCIBS'), tcDe2);
+  gRedBC.vRedBCCBS := ObterConteudo(ANode.Childrens.Find('vRedBCCBS'), tcDe2);
 end;
 
 procedure TDFeRTCXmlReader.Ler_gTribSN(const ANode: TACBrXmlNode;
@@ -279,6 +293,7 @@ begin
   if not Assigned(ANode) then Exit;
 
   gCBS.pCBS := ObterConteudo(ANode.Childrens.Find('pCBS'), tcDe4);
+  gCBS.indTransicao408 := StrToTIndicadorEx(ObterConteudo(ANode.Childrens.Find('indTransicao408'), tcStr));
 
   Ler_gDif(ANode.Childrens.Find('gDif'), gCBS.gDif);
   Ler_gDevTrib(ANode.Childrens.Find('gDevTrib'), gCBS.gDevTrib);
@@ -347,6 +362,7 @@ begin
 
   gEstornoCred.vIBSEstCred := ObterConteudo(ANode.Childrens.Find('vIBSEstCred'), tcDe2);
   gEstornoCred.vCBSEstCred := ObterConteudo(ANode.Childrens.Find('vCBSEstCred'), tcDe2);
+  gEstornoCred.dPerda := ObterConteudo(ANode.Childrens.Find('dPerda'), tcDat);
 end;
 
 procedure TDFeRTCXmlReader.Ler_gALCZFMCBS(const ANode: TACBrXmlNode;
@@ -470,7 +486,7 @@ begin
 
   Item := pgto.New;
 
-  Item.nPag := StrToInt(ObterConteudoTag(ANode.Attributes.Items['nPag']));
+  Item.nPag := StrToIntDef(ObterConteudoTag(ANode.Attributes.Items['nPag']), 0);
   Item.idTransacao := ObterConteudoTag(ANode.Attributes.Items['idTransacao']);
 
   Item.tpMeioPgto := ObterConteudo(ANode.Childrens.Find('tpMeioPgto'), tcStr);
@@ -509,22 +525,6 @@ begin
   begin
     gCompraGov.refDFeAnt.New;
     gCompraGov.refDFeAnt[i].refDFeChave := ObterConteudo(ANodes[i], tcStr);
-  end;
-end;
-
-procedure TDFeRTCXmlReader.Ler_gPagAntecipado(const ANode: TACBrXmlNode;
-  gPagAntecipado: TgPagAntecipado);
-var
-  ANodes: TACBrXmlNodeArray;
-  i: Integer;
-begin
-  if not Assigned(ANode) then Exit;
-
-  ANodes := ANode.Childrens.FindAll('refNFe');
-  for i := 0 to Length(ANodes) - 1 do
-  begin
-    gPagAntecipado.refNFe.New;
-    gPagAntecipado.refNFe[i].refDFEChave := ObterConteudo(ANodes[i], tcStr);
   end;
 end;
 
@@ -716,8 +716,14 @@ begin
 end;
 
 procedure TDFeRTCXmlReader.Ler_gTransfCred(const ANode: TACBrXmlNode; gTransfCred: TgTransfCred);
+var
+  aData: string;
 begin
   if not Assigned(ANode) then Exit;
+
+  aData := ObterConteudo(ANode.Childrens.Find('competApur'), tcStr);
+  if aData <> '' then
+    gTransfCred.competApur := StringToDateTime(aData + '-01', 'YYYY-MM-DD');
 
   gTransfCred.vIBS := ObterConteudo(ANode.Childrens.Find('vIBS'), tcDe2);
   gTransfCred.vCBS := ObterConteudo(ANode.Childrens.Find('vCBS'), tcDe2);
@@ -753,6 +759,7 @@ begin
 
   gCredPresOper.vBCCredPres := ObterConteudo(ANode.Childrens.Find('vBCCredPres'), tcDe2);
   gCredPresOper.cCredPres := StrTocCredPres(ObterConteudo(ANode.Childrens.Find('cCredPres'), tcStr));
+  gCredPresOper.xDecPag := ObterConteudo(ANode.Childrens.Find('xDecPag'), tcStr);
   Ler_gIBSCredPres(ANode.Childrens.Find('gIBSCredPres'), gCredPresOper.gIBSCredPres);
   Ler_gCBSCredPres(ANode.Childrens.Find('gCBSCredPres'), gCredPresOper.gCBSCredPres);
 end;
@@ -783,6 +790,20 @@ begin
 
   DFeReferenciado.chaveAcesso := ObterConteudo(ANode.Childrens.Find('chaveAcesso'), tcStr);
   DFeReferenciado.nItem := ObterConteudo(ANode.Childrens.Find('nItem'), tcInt);
+end;
+
+procedure TDFeRTCXmlReader.Ler_DFeReferenciadoLista(const ANode: TACBrXmlNode;
+  DFeReferenciado: TDFeReferenciadoCollection);
+var
+  Item: TDFeReferenciadoCollectionItem;
+begin
+  if not Assigned(ANode) then Exit;
+
+  Item := DFeReferenciado.New;
+
+  Item.chaveAcesso := ObterConteudo(ANode.Childrens.Find('chaveAcesso'), tcStr);
+  Item.nItem := ObterConteudo(ANode.Childrens.Find('nItem'), tcInt);
+  Item.indRefPerda := StrToindrefPerda(ObterConteudo(ANode.Childrens.Find('indRefPerda'), tcStr));
 end;
 
 procedure TDFeRTCXmlReader.Ler_ISTot(const ANode: TACBrXmlNode; ISTot: TISTot);
