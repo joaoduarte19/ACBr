@@ -1228,6 +1228,16 @@ begin
     AINIRec.WriteInteger(sSecao, 'nItem', DFeReferenciado[I].nItem);
     AINIRec.WriteString(sSecao, 'indRefPerda', indRefPerdaToStr(DFeReferenciado[I].indRefPerda));
   end;
+
+  // Compatibilidade com o formato anterior, ainda lido pelos wrappers da ACBrLib:
+  // o primeiro item também é gravado na seção [DFeReferenciadoNNN]
+  if DFeReferenciado.Count > 0 then
+  begin
+    sSecao := 'DFeReferenciado' + IntToStrZero(Idx + 1, 3);
+
+    AINIRec.WriteString(sSecao, 'chaveAcesso', DFeReferenciado[0].chaveAcesso);
+    AINIRec.WriteInteger(sSecao, 'nItem', DFeReferenciado[0].nItem);
+  end;
 end;
 
 procedure TDFeRTCIniWriter.Gerar_ISTot(AINIRec: TMemIniFile; ISTot: TISTot);

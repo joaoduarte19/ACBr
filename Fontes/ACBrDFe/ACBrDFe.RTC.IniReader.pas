@@ -1136,6 +1136,7 @@ procedure TDFeRTCIniReader.Ler_DFeReferenciadoLista(AINIRec: TMemIniFile;
 var
   sSecao: string;
   I: Integer;
+  Item: TDFeReferenciadoCollectionItem;
 begin
   I := 1;
   while true do
@@ -1153,6 +1154,22 @@ begin
     end;
 
     Inc(I);
+  end;
+
+  // Compatibilidade com o formato anterior (um único DFeReferenciado por item),
+  // ainda usado pelos wrappers da ACBrLib: seção [DFeReferenciadoNNN]
+  if DFeReferenciado.Count = 0 then
+  begin
+    sSecao := 'DFeReferenciado' + IntToStrZero(Idx, 3);
+
+    if AINIRec.SectionExists(sSecao) and
+       (Trim(AINIRec.ReadString(sSecao, 'chaveAcesso', '')) <> '') then
+    begin
+      Item := DFeReferenciado.New;
+      Item.chaveAcesso := AINIRec.ReadString(sSecao, 'chaveAcesso', '');
+      Item.nItem := AINIRec.ReadInteger(sSecao, 'nItem', 0);
+      Item.indRefPerda := StrToindrefPerda(AINIRec.ReadString(sSecao, 'indRefPerda', ''));
+    end;
   end;
 end;
 

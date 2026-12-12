@@ -40,6 +40,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 11/12/2026
+-- ACBrDFe.RTC.IniReader / ACBrDFe.RTC.IniWriter --
+[*] ACBR-10399 - DFeReferenciado no INI: leitura da seção anterior [DFeReferenciadoNNN] quando não houver
+    as seções da lista, e gravação do primeiro item também nessa seção (compatibilidade com os wrappers
+    da ACBrLib).
+  Por: Alexandre Paula
+
+11/12/2026
 -- ACBrDFe.RTC.Classes --
 [-] ACBR-10399 - Implementado Assign em TDFeReferenciadoCollection e TgRefNFeCollection, que copiavam
     apenas as referências dos itens (liberação dupla). Setter de gRefNFe passa a copiar os itens.

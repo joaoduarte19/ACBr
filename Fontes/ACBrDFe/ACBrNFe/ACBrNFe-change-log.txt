@@ -45,6 +45,23 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 11/12/2026
+-- ACBrNFe.Conversao --
+[*] ACBR-10399 - StrToindBemMovelUsado passa a aceitar "0" como ibmuNenhum (compatibilidade com o
+    TIndicadorEx anterior e com os wrappers da ACBrLib).
+-- ACBrNFe.Classes --
+[*] ACBR-10399 - ATENÇÃO: quebra de compatibilidade (NT 2025.002-RTC v1.60/1.61).
+    - Det[i].Prod.indBemMovelUsado passou de TIndicadorEx (tieNenhum/tieSim/tieNao) para
+      TindBemMovelUsado (ibmuNenhum, ibmuAquisicao, ibmuVenda, ibmuRevenda).
+      No INI/XML o valor "1" passa a significar Aquisição.
+    - Det[i].DFeReferenciado passou a ser uma lista (TDFeReferenciadoCollection).
+      Antes: DFeReferenciado.chaveAcesso := ...; DFeReferenciado.nItem := ...;
+      Agora: with DFeReferenciado.New do begin chaveAcesso := ...; nItem := ...; end;
+    - INI: a lista usa as seções [DFeReferenciadoNNNII] (NNN = item, II = ocorrência).
+      A seção anterior [DFeReferenciadoNNN] continua sendo lida quando a nova não existir.
+    - JSON: DFeReferenciado passou de objeto para array (o objeto anterior continua sendo lido).
+  Por: Alexandre Paula
+
+11/12/2026
 -- ACBrNFe.Classes --
 [-] ACBR-10399 - Corrigido o Assign e o setter de DFeReferenciado, que compartilhavam os itens entre duas listas (liberação dupla).
 -- ACBrNFe.JSONWriter / ACBrNFe.JSONReader --

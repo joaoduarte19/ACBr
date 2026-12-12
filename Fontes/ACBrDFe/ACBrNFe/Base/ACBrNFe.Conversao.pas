@@ -1721,6 +1721,14 @@ function StrToindBemMovelUsado(const s: string): TindBemMovelUsado;
 var
   idx: TindBemMovelUsado;
 begin
+  // Compatibilidade: o tipo anterior (TIndicadorEx) e os wrappers da ACBrLib
+  // usavam "0" para "Não", que corresponde a não informar o campo
+  if s = '0' then
+  begin
+    Result := ibmuNenhum;
+    Exit;
+  end;
+
   for idx:= Low(indBemMovelUsadoArrayStrings) to High(indBemMovelUsadoArrayStrings) do
   begin
     if indBemMovelUsadoArrayStrings[idx] = s then
