@@ -1111,7 +1111,7 @@ begin
     Result.AppendChild(AddNode(tcDe2, 'UB06', 'vBCIS', 1, 15, 1,
                                                     ISel.vBCIS, DSC_VBCIMPSEL));
 
-    Result.AppendChild(AddNode(tcDe2, 'UB07', 'pIS', 1, 5, 1,
+    Result.AppendChild(AddNode(tcDe4, 'UB07', 'pIS', 1, 5, 1,
                                                         ISel.pIS, DSC_PIMPSEL));
 
     Result.AppendChild(AddNode(tcDe4, 'UB08', 'adRemIS', 1, 5, 0,

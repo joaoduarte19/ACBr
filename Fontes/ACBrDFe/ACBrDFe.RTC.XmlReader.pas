@@ -536,7 +536,7 @@ begin
   ISel.CSTIS := ObterConteudo(ANode.Childrens.Find('CSTIS'), tcStr);
   ISel.cClassTribIS := ObterConteudo(ANode.Childrens.Find('cClassTribIS'), tcStr);
   ISel.vBCIS := ObterConteudo(ANode.Childrens.Find('vBCIS'), tcDe2);
-  ISel.pIS := ObterConteudo(ANode.Childrens.Find('pIS'), tcDe2);
+  ISel.pIS := ObterConteudo(ANode.Childrens.Find('pIS'), tcDe4);
   ISel.adRemIS := ObterConteudo(ANode.Childrens.Find('adRemIS'), tcDe4);
   ISel.uTrib := ObterConteudo(ANode.Childrens.Find('uTrib'), tcStr);
   ISel.qTrib := ObterConteudo(ANode.Childrens.Find('qTrib'), tcDe4);

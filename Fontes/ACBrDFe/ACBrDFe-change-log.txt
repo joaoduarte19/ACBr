@@ -39,6 +39,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+14/12/2026
+-- ACBrDFe.RTC.XmlReader / ACBrDFe.RTC.XmlWriter --
+[*] Melhora a precisão da tag pIS para 4 casas decimais conforme NT e schemas
+   Por: C4Dev
+   Veja: https://www.projetoacbr.com.br/forum/topic/96610-nf-enfc-e-%E2%80%94-precis%C3%A3o-da-al%C3%ADquota-do-is-pis-suporte-a-quatro-casas-decimais/ 
+
 11/12/2026
 -- ACBrDFe.RTC.IniReader / ACBrDFe.RTC.IniWriter --
 [*] ACBR-10399 - DFeReferenciado no INI: leitura da seção anterior [DFeReferenciadoNNN] quando não houver
