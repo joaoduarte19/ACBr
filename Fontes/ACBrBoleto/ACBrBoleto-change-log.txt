@@ -48,6 +48,11 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+14/12/2026
+-- ACBrBoletoW_BancoBrasil_API.pas --
+[-] [ACBR-10443] Removidos o ponto e as vogais acentuadas dos caracteres válidos do campoUtilizacaoBeneficiario, rejeitados pela API do BB (erro 4678420 "Campo utilização beneficiário preenchido com dados inválidos").	
+	Por: Ronaldo - Corp. grupoacert
+
 30/11/2026
 -- ACBrBoletoW_Bradesco.pas --
 [+] Portal Developers: implementadas as ocorrências Conceder Desconto e Alterar Desconto no boleto híbrido (QRCode) com credenciais.

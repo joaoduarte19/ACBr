@@ -117,12 +117,7 @@ const
   C_AUTHORIZATION  = 'Authorization';
 
   CHARS_VALIDOS : TSetOfChars = ['A'..'Z','0'..'9',
-                                 ' ','-','.',
-                                 'À','Á','Â','Ã','Ä','Å',
-                                 'È','É','Ê','Ë',
-                                 'Ì','Í','Î','Ï',
-                                 'Ò','Ó','Ô','Õ','Ö',
-                                 'Ù','Ú','Û','Ü'];
+                                 ' ','-'];
 implementation
 
 uses
