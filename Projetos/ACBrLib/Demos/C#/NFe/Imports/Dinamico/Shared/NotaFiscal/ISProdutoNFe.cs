@@ -1,4 +1,7 @@
-﻿namespace ACBrLib.NFe
+﻿using System;
+using ACBrLib.Core;
+
+namespace ACBrLib.NFe
 {
     /// <summary>
     /// Imposto de Importação
@@ -28,9 +31,16 @@
         public decimal? pIS { get; set; }
 
         /// <summary>
+        /// Alíquota ad rem do Imposto Seletivo (alíquota específica por unidade de medida apropriada)
+        /// </summary>
+        public decimal? adRemIS { get; set; }
+
+        /// <summary>
         /// Alíquota especifica por unidade de medida apropriada
         /// </summary>
-        public decimal? pISEspec { get; set; }
+        [IniIgnore]
+        [Obsolete("Utilize adRemIS.")]
+        public decimal? pISEspec { get => adRemIS; set => adRemIS = value; }
 
         /// <summary>
         /// Unidade de Medida Tributável

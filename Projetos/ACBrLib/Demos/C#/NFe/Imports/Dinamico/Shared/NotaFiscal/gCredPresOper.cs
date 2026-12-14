@@ -19,6 +19,11 @@ namespace ACBrLib.NFe
 
         public TcCredPres cCredPres { get; set; }
 
+        /// <summary>
+        /// Descrição do pagamento
+        /// </summary>
+        public string xDecPag { get; set; }
+
         public gCredPres gIBSCredPres { get; }
 
         public gCredPres gCBSCredPres { get; }

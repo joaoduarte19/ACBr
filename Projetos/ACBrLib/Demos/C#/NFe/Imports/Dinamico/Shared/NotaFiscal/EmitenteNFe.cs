@@ -132,6 +132,31 @@ namespace ACBrLib.NFe
         /// </summary>
         public string Fone { get; set; }
 
+        /// <summary>
+        /// Tipo de regime do IBS/CBS
+        /// </summary>
+        public TipoRegimeIBSCBS tpRegimeIBSCBS { get; set; }
+
+        /// <summary>
+        /// Inscrição SUFRAMA do emitente
+        /// </summary>
+        public string ISUFEmit { get; set; }
+
+        /// <summary>
+        /// CPF adicional do emitente (grupo gIdentificacaoAdicional)
+        /// </summary>
+        public string CPFAdicional { get; set; }
+
+        /// <summary>
+        /// CNPJ adicional do emitente (grupo gIdentificacaoAdicional)
+        /// </summary>
+        public string CNPJAdicional { get; set; }
+
+        /// <summary>
+        /// Indicador da operação de contranota de produtor rural (grupo gContranotaPR)
+        /// </summary>
+        public TipoIndOpCN cIndOpCN { get; set; }
+
         #endregion Properties
     }
 }

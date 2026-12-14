@@ -32,6 +32,11 @@
         /// </summary>
         public decimal? vCOFINS { get; set; }
 
+        /// <summary>
+        /// Indica se o valor da COFINS ST compõe o valor total da NF-e
+        /// </summary>
+        public IndSomaST indSomaCOFINSST { get; set; }
+
         #endregion Properties
     }
 }

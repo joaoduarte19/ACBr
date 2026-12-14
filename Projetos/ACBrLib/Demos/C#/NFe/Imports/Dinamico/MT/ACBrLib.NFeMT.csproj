@@ -188,6 +188,19 @@
     <Compile Include="..\Shared\NotaFiscal\gCredPresOper.cs" Link="NotaFiscal\gCredPresOper.cs" />
     <Compile Include="..\Shared\NotaFiscal\gAjusteCompet.cs" Link="NotaFiscal\gAjusteCompet.cs" />
     <Compile Include="..\Shared\NotaFiscal\gEstornoCred.cs" Link="NotaFiscal\gEstornoCred.cs" />
+    <Compile Include="..\Shared\NotaFiscal\gCompraGovNFe.cs" Link="NotaFiscal\gCompraGovNFe.cs" />
+    <Compile Include="..\Shared\NotaFiscal\TipoRegimeIBSCBS.cs" Link="NotaFiscal\TipoRegimeIBSCBS.cs" />
+    <Compile Include="..\Shared\NotaFiscal\CAtivSN.cs" Link="NotaFiscal\CAtivSN.cs" />
+    <Compile Include="..\Shared\NotaFiscal\IndSomaST.cs" Link="NotaFiscal\IndSomaST.cs" />
+    <Compile Include="..\Shared\NotaFiscal\TipoAto.cs" Link="NotaFiscal\TipoAto.cs" />
+    <Compile Include="..\Shared\NotaFiscal\gALCZFMCBS.cs" Link="NotaFiscal\gALCZFMCBS.cs" />
+    <Compile Include="..\Shared\NotaFiscal\gTribSN.cs" Link="NotaFiscal\gTribSN.cs" />
+    <Compile Include="..\Shared\NotaFiscal\gMonoIBSCBS.cs" Link="NotaFiscal\gMonoIBSCBS.cs" />
+    <Compile Include="..\Shared\NotaFiscal\PgtoVincNFe.cs" Link="NotaFiscal\PgtoVincNFe.cs" />
+    <Compile Include="..\Shared\NotaFiscal\TipoIndOpCN.cs" Link="NotaFiscal\TipoIndOpCN.cs" />
+    <Compile Include="..\Shared\NotaFiscal\IndRefPerda.cs" Link="NotaFiscal\IndRefPerda.cs" />
+    <Compile Include="..\Shared\NotaFiscal\IdentProdNFe.cs" Link="NotaFiscal\IdentProdNFe.cs" />
+    <Compile Include="..\Shared\NotaFiscal\gRedBC.cs" Link="NotaFiscal\gRedBC.cs" />
 	<Compile Include="..\Shared\Respostas\CancelamentoResposta.cs" Link="Respostas\CancelamentoResposta.cs" />
     <Compile Include="..\Shared\Respostas\ConsultaNFeDetEventoResposta.cs" Link="Respostas\ConsultaNFeDetEventoResposta.cs" />
     <Compile Include="..\Shared\Respostas\ConsultaNFeInfCanResposta.cs" Link="Respostas\ConsultaNFeInfCanResposta.cs" />

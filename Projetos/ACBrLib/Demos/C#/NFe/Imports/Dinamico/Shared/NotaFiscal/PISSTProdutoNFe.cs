@@ -32,6 +32,11 @@
         /// </summary>
         public decimal? vPIS { get; set; }
 
+        /// <summary>
+        /// Indica se o valor do PIS ST compõe o valor total da NF-e
+        /// </summary>
+        public IndSomaST indSomaPISST { get; set; }
+
         #endregion Properties
     }
 }

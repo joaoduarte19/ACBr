@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using ACBrLib.Core.DFe;
 
 namespace ACBrLib.NFe
@@ -34,7 +35,9 @@ namespace ACBrLib.NFe
             gCred = new List<CreditoPresumidoNFe>();
             IS = new ISProdutoNFe();
             IBSCBS = new IBSCBSProdutoNFe();
+#pragma warning disable CS0618
             DFeReferenciado = new DFeReferenciado();
+#pragma warning restore CS0618
         }
 
         #endregion Constructors
@@ -111,6 +114,11 @@ namespace ACBrLib.NFe
         public string EXTIPI { get; set; }
 
         /// <summary>
+        /// Número da Declaração Prévia de Importação (DPI)
+        /// </summary>
+        public string nDPI { get; set; }
+
+        /// <summary>
         /// Código Fiscal de Operações e Prestações.
         /// Utilizar Tabela de CFOP.
         /// </summary>
@@ -141,6 +149,16 @@ namespace ACBrLib.NFe
         /// Valor Total Bruto dos Produtos ou Serviços
         /// </summary>
         public decimal vProd { get; set; }
+
+        /// <summary>
+        /// Valor unitário de comercialização líquido
+        /// </summary>
+        public decimal? vUnComLiq { get; set; }
+
+        /// <summary>
+        /// Valor total do produto líquido
+        /// </summary>
+        public decimal? vProdLiq { get; set; }
 
         /// <summary>
         /// Unidade Tributável
@@ -294,7 +312,23 @@ namespace ACBrLib.NFe
         /// <summary>
         /// Documento Fiscal Eletrônico Referenciado 
         /// </summary>
+        [Obsolete("Utilize a lista DFeReferenciados (seções [DFeReferenciadoNNNJJ]). Mantido por compatibilidade: é gravado na seção [DFeReferenciadoNNN] somente se a lista estiver vazia.")]
         public DFeReferenciado DFeReferenciado { get; }
+
+        /// <summary>
+        /// Documentos Fiscais Eletrônicos referenciados (seções [DFeReferenciadoNNNJJ])
+        /// </summary>
+        public List<DFeReferenciado> DFeReferenciados { get; } = new List<DFeReferenciado>();
+
+        /// <summary>
+        /// Identificação do produto (seções [identProdNNN] e [cIdentProdNNNJJJ])
+        /// </summary>
+        public IdentProdNFe identProd { get; } = new IdentProdNFe();
+
+        /// <summary>
+        /// NF-e de pagamento antecipado referenciadas no item (seções [gPagAntecipadoNNNJJ])
+        /// </summary>
+        public List<gPagAntecipado> gPagAntecipado { get; } = new List<gPagAntecipado>();
 
         /// <summary>
         /// Valor Total do Item da NF-e
@@ -304,6 +338,21 @@ namespace ACBrLib.NFe
         public IndBemMovelUsado IndBemMovelUsado { get; set; }
 
         public TipoCredPresIBSZFM tpCredPresIBSZFM { get; set; }
+
+        /// <summary>
+        /// Código da atividade do Simples Nacional
+        /// </summary>
+        public CAtivSN cAtivSN { get; set; }
+
+        /// <summary>
+        /// Observação do contribuinte do item (seção [obsContItemNNN])
+        /// </summary>
+        public InfoAdicionalNfe ObsContItem { get; } = new InfoAdicionalNfe();
+
+        /// <summary>
+        /// Observação do fisco do item (seção [obsFiscoItemNNN])
+        /// </summary>
+        public InfoAdicionalNfe ObsFiscoItem { get; } = new InfoAdicionalNfe();
 
         #endregion Properties
     }

@@ -5,5 +5,7 @@
         public string nProc { get; set; }
 
         public IndicadorProcesso indProc { get; set; }
+
+        public TipoAto tpAto { get; set; }
     }
 }

@@ -150,6 +150,11 @@
 
         public decimal vNFTot { get; set; }
 
+        /// <summary>
+        /// Valor total dos produtos líquido
+        /// </summary>
+        public decimal? vProdLiqTot { get; set; }
+
         #endregion Properties
     }
 }

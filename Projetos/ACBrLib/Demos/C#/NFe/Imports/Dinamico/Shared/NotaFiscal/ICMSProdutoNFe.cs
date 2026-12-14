@@ -108,7 +108,7 @@ namespace ACBrLib.NFe
         /// <summary>
         /// Sigla da UF para qual é devido o ICMS ST da operação. Informar "EX" para Exterior. (v2.0)
         /// </summary>
-        public decimal? UFST { get; set; }
+        public string UFST { get; set; }
 
         /// <summary>
         /// Percentual para determinação do valor da Base de Cálculo da operação própria.
@@ -308,7 +308,21 @@ namespace ACBrLib.NFe
         ///
         public decimal? vFCPEfet { get; set; }
 
-        
+        /// <summary>
+        /// Valor do ICMS-ST desonerado
+        /// </summary>
+        public decimal? vICMSSTDeson { get; set; }
+
+        /// <summary>
+        /// Motivo da desoneração do ICMS-ST
+        /// </summary>
+        public MotivoDesoneracaoICMS motDesICMSST { get; set; }
+
+        /// <summary>
+        /// Valor do ICMS previsto
+        /// </summary>
+        public decimal? vICMSPrevisto { get; set; }
+
         #endregion Properties
     }
 }

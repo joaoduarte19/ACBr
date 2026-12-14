@@ -11,6 +11,11 @@ namespace ACBrLib.NFe
 
         public decimal vCBSEstCred { get; set; }
 
+        /// <summary>
+        /// Data da perda (NF-e de débito por perda em estoque)
+        /// </summary>
+        public DateTime? dPerda { get; set; }
+
         #endregion
     }
 }

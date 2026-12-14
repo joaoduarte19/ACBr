@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ACBrLib.Core;
 using ACBrLib.Core.DFe;
 using ACBrLib.Core.NFe;
 
@@ -199,21 +200,40 @@ namespace ACBrLib.NFe
         /// <summary>
         /// Tipo de Ente Governamental
         /// </summary>
-        public TipoEnteGov tpEnteGov { get; set; }
+        [IniIgnore]
+        [Obsolete("Utilize gCompraGov.tpEnteGov. O valor é gravado na seção [gCompraGov].")]
+        public TipoEnteGov tpEnteGov { get => gCompraGov.tpEnteGov; set => gCompraGov.tpEnteGov = value; }
 
         /// <summary>
         /// Percentual de redução de alíquota em compra governamental
         /// </summary>
-        public decimal pRedutor { get; set; }
+        [IniIgnore]
+        [Obsolete("Utilize gCompraGov.pRedutor. O valor é gravado na seção [gCompraGov].")]
+        public decimal pRedutor { get => gCompraGov.pRedutor; set => gCompraGov.pRedutor = value; }
 
         /// <summary>
         /// Tipo Operação Governamental
         /// </summary>
-        public TipoOperGov tpOperGov { get; set; }
+        [IniIgnore]
+        [Obsolete("Utilize gCompraGov.tpOperGov. O valor é gravado na seção [gCompraGov].")]
+        public TipoOperGov tpOperGov { get => gCompraGov.tpOperGov; set => gCompraGov.tpOperGov = value; }
 
+        /// <summary>
+        /// Grupo de Compras Governamentais (seção [gCompraGov] e seções [refDFeAntNNN])
+        /// </summary>
+        public gCompraGovNFe gCompraGov { get; } = new gCompraGovNFe();
+
+        /// <summary>
+        /// Pagamento antecipado (seções [gPagAntecipadoNN])
+        /// </summary>
         public List<gPagAntecipado> gPagAntecipado { get; } = new List<gPagAntecipado>();
 
         public DateTime? dPrevEntrega {  get; set; }
+
+        /// <summary>
+        /// Código indicador da operação (IBS/CBS)
+        /// </summary>
+        public string cIndOp { get; set; }
 
         #endregion Properties
     }

@@ -3,7 +3,7 @@
 namespace ACBrLib.NFe
 {
     /// <summary>
-    /// Imposto de Importação
+    /// Documento Fiscal Eletrônico referenciado
     /// </summary>
     public class DFeReferenciado
     {
@@ -18,7 +18,12 @@ namespace ACBrLib.NFe
         /// Número do item do documento referenciado
         /// </summary>
         public int nItem { get; set; }
-       
+
+        /// <summary>
+        /// Indicador de referência de perda
+        /// </summary>
+        public IndRefPerda indRefPerda { get; set; }
+
         #endregion Properties
     }
 }

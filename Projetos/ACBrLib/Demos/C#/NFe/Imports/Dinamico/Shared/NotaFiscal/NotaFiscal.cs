@@ -35,6 +35,7 @@ namespace ACBrLib.NFe
             Fatura = new FaturaNFe();
             Duplicatas = new List<DuplicataNFe>();
             Pagamentos = new List<PagamentoNFe>();
+            PgtoVinc = new List<PgtoVincNFe>();
             InfIntermed = new InfIntermedNFe();
             DadosAdicionais = new DadosAdicionaisNFe();
             Exporta = new ExportaNFe();
@@ -92,6 +93,11 @@ namespace ACBrLib.NFe
 
         public List<PagamentoNFe> Pagamentos { get; }
 
+        /// <summary>
+        /// Pagamentos vinculados (seções [pgtoVincNN])
+        /// </summary>
+        public List<PgtoVincNFe> PgtoVinc { get; }
+
         public InfIntermedNFe InfIntermed { get; }
 
         public DadosAdicionaisNFe DadosAdicionais { get; }
@@ -106,7 +112,7 @@ namespace ACBrLib.NFe
 
         public InfRespTec InfRespTec { get; }
 
-        public Agropecuario Agropecuario { get; }        
+        public Agropecuario Agropecuario { get; }
 
         #endregion Properties
 
@@ -128,8 +134,14 @@ namespace ACBrLib.NFe
             iniData.WriteToIni(InfNFe, "infNFe");
             iniData.WriteToIni(Identificacao, "Identificacao");
 
+            if (Identificacao.gCompraGov.tpEnteGov != TipoEnteGov.tcgNenhum)
+                iniData.WriteToIni(Identificacao.gCompraGov, "gCompraGov");
+
+            for (var i = 0; i < Identificacao.gCompraGov.refDFeAnt.Count; i++)
+                iniData.WriteToIni(Identificacao.gCompraGov.refDFeAnt[i], $"refDFeAnt{i + 1:000}");
+
             for (var i = 0; i < Identificacao.gPagAntecipado.Count; i++)
-                iniData.WriteToIni(Identificacao.gPagAntecipado[i], $"gPagAntecipado{i + 1:000}");
+                iniData.WriteToIni(Identificacao.gPagAntecipado[i], $"gPagAntecipado{i + 1:00}");
 
             for (var i = 0; i < Identificacao.NFref.Count; i++)
                 iniData.WriteToIni(Identificacao.NFref[i], $"NFRef{i + 1:000}");
@@ -150,168 +162,7 @@ namespace ACBrLib.NFe
                 iniData.WriteToIni(AutXML[i], $"autXML{i + 1:00}");
 
             for (var i = 0; i < Produtos.Count; i++)
-            {
-                var produto = Produtos[i];
-
-                iniData.WriteToIni(produto, $"Produto{i + 1:000}");
-
-                for (var k = 0; k < produto.NVE.Count; k++)
-                    iniData.WriteToIni(produto.NVE[k], $"NVE{i + 1:000}{k + 1:000}");
-
-                for (var k = 0; k < produto.DI.Count; k++)
-                {
-                    iniData.WriteToIni(produto.DI[k], $"DI{i + 1:000}{k + 1:000}");
-                    for (var j = 0; j < produto.DI[k].LADI.Count; j++)
-                        iniData.WriteToIni(produto.DI[k].LADI[j], $"LADI{i + 1:000}{k + 1:000}{j + 1:000}");
-                }
-
-                for (var k = 0; k < produto.DetExport.Count; k++)
-                    iniData.WriteToIni(produto.DetExport[k], $"detExport{i + 1:000}{k + 1:000}");
-
-                for (var k = 0; k < produto.Rastro.Count; k++)
-                    iniData.WriteToIni(produto.Rastro[k], $"rastro{i + 1:000}{k + 1:000}");
-
-                for (var k = 0; k < produto.Medicamento.Count; k++)
-                    iniData.WriteToIni(produto.Medicamento[k], $"Medicamento{i + 1:000}{k + 1:000}");
-
-                for (var k = 0; k < produto.Arma.Count; k++)
-                    iniData.WriteToIni(produto.Arma[k], $"Arma{i + 1:000}{k + 1:000}");
-
-                if (produto.ImpostoDevol.pDevol > 0)
-                    iniData.WriteToIni(produto.ImpostoDevol, $"impostoDevol{i + 1:000}");
-
-                if (!string.IsNullOrEmpty(produto.Veiculo.chassi))
-                    iniData.WriteToIni(produto.Veiculo, $"Veiculo{i + 1:000}");
-
-                for (var k = 0; k < produto.gCred.Count; k++)
-                    iniData.WriteToIni(produto.gCred[k], $"gCred{i + 1:000}{k + 1:0}");
-
-                if (produto.Combustivel.cProdANP > 0)
-                {
-                    iniData.WriteToIni(produto.Combustivel, $"Combustivel{i + 1:000}");
-
-                    if (produto.Combustivel.CIDE.qBCprod > 0 || produto.Combustivel.CIDE.vAliqProd > 0 ||
-                        produto.Combustivel.CIDE.vCIDE > 0)
-                        iniData.WriteToIni(produto.Combustivel.CIDE, $"CIDE{i + 1:000}");
-
-                    if (produto.Combustivel.Encerrante.nBico > 0)
-                        iniData.WriteToIni(produto.Combustivel.Encerrante, $"encerrante{i + 1:000}");
-
-                    if (produto.Combustivel.OrigComb.Count > 0)
-                        for (var k = 0; k < produto.Combustivel.OrigComb.Count; k++)
-                             iniData.WriteToIni(produto.Combustivel.OrigComb[k], $"origComb{i + 1:000}{k + 1:00}");
-                }
-
-                if (produto.DFeReferenciado.chaveAcesso != "")
-                {
-                    iniData.WriteToIni(produto.DFeReferenciado, $"DFeReferenciado{i + 1:000}");
-                }
-
-                iniData.WriteToIni(produto.ICMS, $"ICMS{i + 1:000}");
-                if (produto.ICMSUFDEST.pICMSInterPart.HasValue)
-                    iniData.WriteToIni(produto.ICMSUFDEST, $"ICMSUFDEST{i + 1:000}");
-
-                if (!String.IsNullOrEmpty(produto.IPI.cEnq))
-                    iniData.WriteToIni(produto.IPI, $"IPI{i + 1:000}");
-
-                if (produto.II.vBC.HasValue)
-                    iniData.WriteToIni(produto.II, $"II{i + 1:000}");
-
-                if (produto.PIS.vBC.HasValue || CSTPISValues.Contains(produto.PIS.CST))
-                    iniData.WriteToIni(produto.PIS, $"PIS{i + 1:000}");
-
-                if (produto.PISST.vBC.HasValue)
-                    iniData.WriteToIni(produto.PISST, $"PISST{i + 1:000}");
-
-                if (produto.COFINS.vBC.HasValue || CSTCofinsValues.Contains(produto.COFINS.CST))
-                    iniData.WriteToIni(produto.COFINS, $"COFINS{i + 1:000}");
-                
-                if (produto.COFINSST.vBC.HasValue)
-                    iniData.WriteToIni(produto.COFINSST, $"COFINSST{i + 1:000}");
-
-                if (produto.ISSQN.vBC.HasValue)
-                    iniData.WriteToIni(produto.ISSQN, $"ISSQN{i + 1:000}");
-
-                if (produto.IS.CSTIS > 0)
-                {
-                    iniData.WriteToIni(produto.IS, $"IS{i + 1:000}");
-                }
-
-                if (produto.IBSCBS.CST != CSTIBSCBS.cstNenhum)
-                {
-                    //produto.IBSCBS.CST 
-                    iniData.WriteToIni(produto.IBSCBS, $"IBSCBS{i + 1:000}");
-                    switch (produto.IBSCBS.CST)
-                    {
-                        case CSTIBSCBS.cst000:
-                        case CSTIBSCBS.cst200:
-                        case CSTIBSCBS.cst220: 
-                        case CSTIBSCBS.cst510:
-                        case CSTIBSCBS.cst515:
-                        case CSTIBSCBS.cst550:
-                        case CSTIBSCBS.cst830:
-                            {
-                                iniData.WriteToIni(produto.IBSCBS.gIBSCBS, $"gIBSCBS{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gIBSCBS.gIBSUF, $"gIBSUF{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gIBSCBS.gIBSMun, $"gIBSMun{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gIBSCBS.gCBS, $"gCBS{i + 1:000}");
-
-                                if (produto.IBSCBS.gIBSCBS.gTribRegular.CSTReg != CSTIBSCBS.cstNenhum)
-                                {
-                                    iniData.WriteToIni(produto.IBSCBS.gIBSCBS.gTribRegular, $"gTribRegular{i + 1:000}");
-                                }
-                                if (produto.IBSCBS.gIBSCBS.gTribCompraGov.pAliqIBSMun > 0 ||
-                                    produto.IBSCBS.gIBSCBS.gTribCompraGov.pAliqIBSUF > 0  ||
-                                    produto.IBSCBS.gIBSCBS.gTribCompraGov.pAliqCBS > 0)
-                                {
-                                    iniData.WriteToIni(produto.IBSCBS.gIBSCBS.gTribCompraGov, $"gTribCompraGov{i + 1:000}");
-                                }                                
-                                break;
-                            }
-
-                        case CSTIBSCBS.cst620:
-                            {
-                                iniData.WriteToIni(produto.IBSCBS.gIBSCBSMono, $"gIBSCBSMono{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gMonoPadrao, $"gMonoPadrao{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gMonoReten, $"gMonoReten{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gMonoRet, $"gMonoRet{i + 1:000}");
-                                iniData.WriteToIni(produto.IBSCBS.gMonoDif, $"gMonoDif{i + 1:000}");
-                                break;
-                            }
-                        case CSTIBSCBS.cst800:
-                            {
-                                iniData.WriteToIni(produto.IBSCBS.gTransfCred, $"gTransfCred{i + 1:000}");                                
-                                break;
-                            }
-                        case CSTIBSCBS.cst811:
-                            {
-                                iniData.WriteToIni(produto.IBSCBS.gAjusteCompet, $"gAjusteCompet{i + 1:000}");
-                                break;
-                            }                                
-                    }
-                    if (produto.IBSCBS.gEstornoCred.vIBSEstCred > 0 || produto.IBSCBS.gEstornoCred.vCBSEstCred > 0)
-                    {
-                        iniData.WriteToIni(produto.IBSCBS.gEstornoCred, $"gEstornoCred{i + 1:000}");
-                    }
-                    if (produto.IBSCBS.gCredPresOper.cCredPres != TcCredPres.cpNenhum)
-                    {
-                        iniData.WriteToIni(produto.IBSCBS.gCredPresOper, $"gCredPresOper{i + 1:000}");
-                        
-                        if (produto.IBSCBS.gCredPresOper.gIBSCredPres.pCredPres > 0)
-                        {
-                            iniData.WriteToIni(produto.IBSCBS.gCredPresOper.gIBSCredPres, $"gIBSCredPres{i + 1:000}");
-                        }
-                        if (produto.IBSCBS.gCredPresOper.gCBSCredPres.pCredPres > 0)
-                        {
-                            iniData.WriteToIni(produto.IBSCBS.gCredPresOper.gIBSCredPres, $"gCBSCredPres{i + 1:000}");
-                        }
-                    }
-                    else
-                    {
-                        iniData.WriteToIni(produto.IBSCBS.gCredPresIBSZFM, $"gCredPresIBSZFM{i + 1:000}");
-                    }
-                }
-            }
+                WriteProdutoToIni(iniData, Produtos[i], i + 1);
 
             if (Agropecuario.GuiaTransito.tpGuia != tpGuiaTransito.tpgNenhum || Agropecuario.Defensivo?.Count > 0)
             {
@@ -323,17 +174,22 @@ namespace ACBrLib.NFe
                 iniData.WriteToIni(Agropecuario.GuiaTransito, "guiaTransito");
             }
 
-
             iniData.WriteToIni(Total, "Total");
             if (ISSQNtot.vBC.HasValue)
                 iniData.WriteToIni(ISSQNtot, "ISSQNtot");
 
-            iniData.WriteToIni(Total.ISTot, "ISTot");
+            if (Total.ISTot.vIS > 0)
+                iniData.WriteToIni(Total.ISTot, "ISTot");
+
             iniData.WriteToIni(Total.IBSCBSTot, "IBSCBSTot");
             iniData.WriteToIni(Total.IBSCBSTot.gIBS, "gIBS");
             iniData.WriteToIni(Total.IBSCBSTot.gIBS.gIBSUF, "gIBSUFTot");
             iniData.WriteToIni(Total.IBSCBSTot.gIBS.gIBSMun, "gIBSMunTot");
             iniData.WriteToIni(Total.IBSCBSTot.gCBS, "gCBSTot");
+
+            if (Total.IBSCBSTot.gTribSN.vIBSSN > 0 || Total.IBSCBSTot.gTribSN.vCBSSN > 0)
+                iniData.WriteToIni(Total.IBSCBSTot.gTribSN, "gTribSNTot");
+
             iniData.WriteToIni(Total.IBSCBSTot.gMono, "gMono");
             iniData.WriteToIni(Total.IBSCBSTot.gEstornoCredTot, "gEstornoCredTot");
 
@@ -360,6 +216,9 @@ namespace ACBrLib.NFe
 
             if (!string.IsNullOrEmpty(InfIntermed.CNPJ))
                 iniData.WriteToIni(InfIntermed, "infIntermed");
+
+            for (var i = 0; i < PgtoVinc.Count; i++)
+                iniData.WriteToIni(PgtoVinc[i], $"pgtoVinc{i + 1:00}");
 
             if (!string.IsNullOrEmpty(DadosAdicionais.infAdFisco) || !string.IsNullOrEmpty(DadosAdicionais.infCpl))
                 iniData.WriteToIni(DadosAdicionais, "DadosAdicionais");
@@ -395,344 +254,416 @@ namespace ACBrLib.NFe
 
             if (!string.IsNullOrEmpty(InfRespTec.CNPJ))
                 iniData.WriteToIni(InfRespTec, "infRespTec");
-            
+
             return iniData;
+        }
+
+        private void WriteProdutoToIni(ACBrIniFile iniData, ProdutoNFe produto, int i)
+        {
+            iniData.WriteToIni(produto, $"Produto{i:000}");
+
+            if (produto.identProd.tpIdentProd != TipoIdentProd.tipNenhum ||
+                produto.identProd.indAutomotor != IndicadorEx.tieNenhum ||
+                produto.identProd.cIdentProd.Count > 0)
+            {
+                iniData.WriteToIni(produto.identProd, $"identProd{i:000}");
+
+                for (var k = 0; k < produto.identProd.cIdentProd.Count; k++)
+                    iniData.WriteToIni(produto.identProd.cIdentProd[k], $"cIdentProd{i:000}{k + 1:000}");
+            }
+
+            for (var k = 0; k < produto.NVE.Count; k++)
+                iniData.WriteToIni(produto.NVE[k], $"NVE{i:000}{k + 1:000}");
+
+            for (var k = 0; k < produto.DI.Count; k++)
+            {
+                iniData.WriteToIni(produto.DI[k], $"DI{i:000}{k + 1:000}");
+                for (var j = 0; j < produto.DI[k].LADI.Count; j++)
+                    iniData.WriteToIni(produto.DI[k].LADI[j], $"LADI{i:000}{k + 1:000}{j + 1:000}");
+            }
+
+            for (var k = 0; k < produto.DetExport.Count; k++)
+                iniData.WriteToIni(produto.DetExport[k], $"detExport{i:000}{k + 1:000}");
+
+            for (var k = 0; k < produto.Rastro.Count; k++)
+                iniData.WriteToIni(produto.Rastro[k], $"Rastro{i:000}{k + 1:000}");
+
+            for (var k = 0; k < produto.Medicamento.Count; k++)
+                iniData.WriteToIni(produto.Medicamento[k], $"Medicamento{i:000}{k + 1:000}");
+
+            for (var k = 0; k < produto.Arma.Count; k++)
+                iniData.WriteToIni(produto.Arma[k], $"Arma{i:000}{k + 1:000}");
+
+            if (produto.ImpostoDevol.pDevol > 0)
+                iniData.WriteToIni(produto.ImpostoDevol, $"impostoDevol{i:000}");
+
+            if (!string.IsNullOrEmpty(produto.Veiculo.chassi))
+                iniData.WriteToIni(produto.Veiculo, $"Veiculo{i:000}");
+
+            for (var k = 0; k < produto.gCred.Count; k++)
+                iniData.WriteToIni(produto.gCred[k], $"gCred{i:000}{k + 1:0}");
+
+            if (produto.Combustivel.cProdANP > 0)
+            {
+                iniData.WriteToIni(produto.Combustivel, $"Combustivel{i:000}");
+
+                if (produto.Combustivel.CIDE.qBCprod > 0 || produto.Combustivel.CIDE.vAliqProd > 0 ||
+                    produto.Combustivel.CIDE.vCIDE > 0)
+                    iniData.WriteToIni(produto.Combustivel.CIDE, $"CIDE{i:000}");
+
+                if (produto.Combustivel.Encerrante.nBico > 0)
+                    iniData.WriteToIni(produto.Combustivel.Encerrante, $"encerrante{i:000}");
+
+                for (var k = 0; k < produto.Combustivel.OrigComb.Count; k++)
+                    iniData.WriteToIni(produto.Combustivel.OrigComb[k], $"origComb{i:000}{k + 1:00}");
+            }
+
+            if (!string.IsNullOrEmpty(produto.ObsContItem.xCampo))
+                iniData.WriteToIni(produto.ObsContItem, $"obsContItem{i:000}");
+
+            if (!string.IsNullOrEmpty(produto.ObsFiscoItem.xCampo))
+                iniData.WriteToIni(produto.ObsFiscoItem, $"obsFiscoItem{i:000}");
+
+            for (var k = 0; k < produto.DFeReferenciados.Count; k++)
+                iniData.WriteToIni(produto.DFeReferenciados[k], $"DFeReferenciado{i:000}{k + 1:00}");
+
+#pragma warning disable CS0618
+            // Compatibilidade: propriedade antiga (um único DF-e), lida pela ACBrLib somente se a lista estiver vazia
+            if (produto.DFeReferenciados.Count == 0 && !string.IsNullOrEmpty(produto.DFeReferenciado.chaveAcesso))
+                iniData.WriteToIni(produto.DFeReferenciado, $"DFeReferenciado{i:000}");
+#pragma warning restore CS0618
+
+            for (var k = 0; k < produto.gPagAntecipado.Count; k++)
+                iniData.WriteToIni(produto.gPagAntecipado[k], $"gPagAntecipado{i:000}{k + 1:00}");
+
+            iniData.WriteToIni(produto.ICMS, $"ICMS{i:000}");
+            if (produto.ICMSUFDEST.pICMSInterPart.HasValue)
+                iniData.WriteToIni(produto.ICMSUFDEST, $"ICMSUFDEST{i:000}");
+
+            if (!string.IsNullOrEmpty(produto.IPI.cEnq))
+                iniData.WriteToIni(produto.IPI, $"IPI{i:000}");
+
+            if (produto.II.vBC.HasValue)
+                iniData.WriteToIni(produto.II, $"II{i:000}");
+
+            if (produto.PIS.vBC.HasValue || CSTPISValues.Contains(produto.PIS.CST))
+                iniData.WriteToIni(produto.PIS, $"PIS{i:000}");
+
+            if (produto.PISST.vBC.HasValue)
+                iniData.WriteToIni(produto.PISST, $"PISST{i:000}");
+
+            if (produto.COFINS.vBC.HasValue || CSTCofinsValues.Contains(produto.COFINS.CST))
+                iniData.WriteToIni(produto.COFINS, $"COFINS{i:000}");
+
+            if (produto.COFINSST.vBC.HasValue)
+                iniData.WriteToIni(produto.COFINSST, $"COFINSST{i:000}");
+
+            if (produto.ISSQN.vBC.HasValue)
+                iniData.WriteToIni(produto.ISSQN, $"ISSQN{i:000}");
+
+            if (produto.IS.CSTIS != CSTIS.cstisNenhum)
+                iniData.WriteToIni(produto.IS, $"IS{i:000}");
+
+            WriteIBSCBSToIni(iniData, produto.IBSCBS, i, Identificacao.tpNFDebito == TipoNFeDebito.tdPerdaEmEstoque);
+        }
+
+        private static void WriteIBSCBSToIni(ACBrIniFile iniData, IBSCBSProdutoNFe ibscbs, int i, bool perdaEmEstoque)
+        {
+            if (ibscbs.CST == CSTIBSCBS.cstNenhum) return;
+
+            iniData.WriteToIni(ibscbs, $"IBSCBS{i:000}");
+
+            switch (ibscbs.CST)
+            {
+                case CSTIBSCBS.cst000:
+                case CSTIBSCBS.cst200:
+                case CSTIBSCBS.cst220:
+                case CSTIBSCBS.cst510:
+                case CSTIBSCBS.cst515:
+                case CSTIBSCBS.cst550:
+                case CSTIBSCBS.cst830:
+                    iniData.WriteToIni(ibscbs.gIBSCBS, $"gIBSCBS{i:000}");
+                    iniData.WriteToIni(ibscbs.gIBSCBS.gIBSUF, $"gIBSUF{i:000}");
+                    iniData.WriteToIni(ibscbs.gIBSCBS.gIBSMun, $"gIBSMun{i:000}");
+                    iniData.WriteToIni(ibscbs.gIBSCBS.gCBS, $"gCBS{i:000}");
+
+                    // Só gera a seção se houver algum valor informado (propriedades anuláveis)
+                    iniData.WriteToIni(ibscbs.gALCZFMCBS, $"gALCZFMCBS{i:000}");
+
+                    if (ibscbs.gIBSCBS.gTribRegular.CSTReg != CSTIBSCBS.cstNenhum)
+                        iniData.WriteToIni(ibscbs.gIBSCBS.gTribRegular, $"gTribRegular{i:000}");
+
+                    if (ibscbs.gIBSCBS.gTribCompraGov.pAliqIBSMun > 0 ||
+                        ibscbs.gIBSCBS.gTribCompraGov.pAliqIBSUF > 0 ||
+                        ibscbs.gIBSCBS.gTribCompraGov.pAliqCBS > 0)
+                        iniData.WriteToIni(ibscbs.gIBSCBS.gTribCompraGov, $"gTribCompraGov{i:000}");
+
+                    // Só gera a seção se houver algum valor informado (propriedades anuláveis)
+                    if (ibscbs.gRedBC.vRedBCIBS > 0 || ibscbs.gRedBC.vRedBCCBS > 0)
+                        iniData.WriteToIni(ibscbs.gRedBC, $"gRedBC{i:000}");
+                    break;
+
+                case CSTIBSCBS.cst620:
+                    iniData.WriteToIni(ibscbs.gIBSCBSMono, $"gIBSCBSMono{i:000}");
+
+                    // As seções abaixo só são geradas se houver algum valor informado (propriedades anuláveis)
+                    iniData.WriteToIni(ibscbs.gMonoPadraoIBSQtde, $"gMonoPadraoIBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetenIBSQtde, $"gMonoRetenIBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetIBSQtde, $"gMonoRetIBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gpBioDiferencaIBS, $"gpBioDiferencaIBS{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoPadraoIBSAliq, $"gMonoPadraoIBSAliq{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetenIBSAliq, $"gMonoRetenIBSAliq{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetIBSAliq, $"gMonoRetIBSAliq{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoPadraoCBSQtde, $"gMonoPadraoCBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetenCBSQtde, $"gMonoRetenCBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetCBSQtde, $"gMonoRetCBSQtde{i:000}");
+                    iniData.WriteToIni(ibscbs.gpBioDiferencaCBS, $"gpBioDiferencaCBS{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoPadraoCBSAliq, $"gMonoPadraoCBSAliq{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetenCBSAliq, $"gMonoRetenCBSAliq{i:000}");
+                    iniData.WriteToIni(ibscbs.gMonoRetCBSAliq, $"gMonoRetCBSAliq{i:000}");
+                    break;
+
+                case CSTIBSCBS.cst800:
+                    iniData.WriteToIni(ibscbs.gTransfCred, $"gTransfCred{i:000}");
+                    break;
+
+                case CSTIBSCBS.cst811:
+                    iniData.WriteToIni(ibscbs.gAjusteCompet, $"gAjusteCompet{i:000}");
+                    break;
+            }
+
+            // Simples Nacional: só gera as seções se houver algum valor informado (propriedades anuláveis)
+            iniData.WriteToIni(ibscbs.gIBSSN, $"gIBSSN{i:000}");
+            iniData.WriteToIni(ibscbs.gCBSSN, $"gCBSSN{i:000}");
+
+            if (ibscbs.gEstornoCred.vIBSEstCred > 0 || ibscbs.gEstornoCred.vCBSEstCred > 0 || perdaEmEstoque)
+                iniData.WriteToIni(ibscbs.gEstornoCred, $"gEstornoCred{i:000}");
+
+            if (ibscbs.gCredPresOper.cCredPres != TcCredPres.cpNenhum)
+            {
+                iniData.WriteToIni(ibscbs.gCredPresOper, $"gCredPresOper{i:000}");
+
+                if (ibscbs.gCredPresOper.gIBSCredPres.pCredPres > 0)
+                    iniData.WriteToIni(ibscbs.gCredPresOper.gIBSCredPres, $"gIBSCredPres{i:000}");
+
+                if (ibscbs.gCredPresOper.gCBSCredPres.pCredPres > 0)
+                    iniData.WriteToIni(ibscbs.gCredPresOper.gCBSCredPres, $"gCBSCredPres{i:000}");
+            }
+            else if (ibscbs.gCredPresIBSZFM.tpCredPresIBSZFM != TipoCredPresIBSZFM.tcpNenhum)
+            {
+                iniData.WriteToIni(ibscbs.gCredPresIBSZFM, $"gCredPresIBSZFM{i:000}");
+            }
         }
 
         private void ReadFromIni(ACBrIniFile iniData)
         {
-            iniData.ReadFromIni(ProcNFe, "procNFe");
-            iniData.ReadFromIni(InfNFe, "infNFe");
-            iniData.ReadFromIni(Identificacao, "Identificacao");
+            Ler(iniData, ProcNFe, "procNFe");
+            Ler(iniData, InfNFe, "infNFe");
+            Ler(iniData, Identificacao, "Identificacao");
+            Ler(iniData, Identificacao.gCompraGov, "gCompraGov");
+            LerLista(iniData, Identificacao.gCompraGov.refDFeAnt, i => $"refDFeAnt{i:000}");
+            LerLista(iniData, Identificacao.gPagAntecipado, i => $"gPagAntecipado{i:00}");
+            LerLista(iniData, Identificacao.NFref, i => $"NFRef{i:000}");
 
-            var i = 0;
-            gPagAntecipado gPagAntecipado;
-            do
+            Ler(iniData, Emitente, "Emitente");
+            Ler(iniData, Avulsa, "Avulsa");
+            Ler(iniData, Destinatario, "Destinatario");
+            Ler(iniData, Retirada, "Retirada");
+            Ler(iniData, Entrega, "Entrega");
+
+            LerLista(iniData, AutXML, i => $"autXML{i:00}");
+            if (AutXML.Count == 0)
+                LerLista(iniData, AutXML, i => $"autXML{i:000}");
+
+            for (var i = 1; ; i++)
             {
-                i++;
-                gPagAntecipado = iniData.ReadFromIni<gPagAntecipado>($"gPagAntecipado{i:000}");
-                if (gPagAntecipado == null) continue;
+                var produto = Ler<ProdutoNFe>(iniData, $"Produto{i:000}");
+                if (produto == null) break;
 
-                Identificacao.gPagAntecipado.Add(gPagAntecipado);
-            } while (gPagAntecipado != null);
-
-            i = 0;
-            NFRef nfRef;
-            do
-            {
-                i++;
-                nfRef = iniData.ReadFromIni<NFRef>($"NFRef{i:000}");
-                if (nfRef == null) continue;
-
-                Identificacao.NFref.Add(nfRef);
-            } while (nfRef != null);
-
-            iniData.ReadFromIni(Emitente, "Emitente");
-            iniData.ReadFromIni(Avulsa, "Avulsa");
-            iniData.ReadFromIni(Destinatario, "Destinatario");
-            iniData.ReadFromIni(Retirada, "Retirada");
-            iniData.ReadFromIni(Entrega, "Entrega");
-
-            i = 0;
-            AutXML autXml;
-            do
-            {
-                i++;
-                autXml = iniData.ReadFromIni<AutXML>($"autXML{i:00}");
-                if (autXml == null) continue;
-
-                AutXML.Add(autXml);
-            } while (autXml != null);
-
-            i = 0;
-            ProdutoNFe produto;
-            do
-            {
-                i++;
-                produto = iniData.ReadFromIni<ProdutoNFe>($"Produto{i:000}");
-                if (produto == null) continue;
-
-                var k = 0;
-                NVENFe nveItem;
-                do
-                {
-                    k++;
-                    nveItem = iniData.ReadFromIni<NVENFe>($"NVE{i:000}{k:000}");
-                    if (nveItem == null) continue;
-
-                    produto.NVE.Add(nveItem);
-                } while (nveItem != null);
-
-                k = 0;
-                DINFe diItem;
-                do
-                {
-                    k++;
-                    diItem = iniData.ReadFromIni<DINFe>($"DI{i:000}{k:000}");
-                    if (diItem == null) continue;
-
-                    var j = 0;
-                    LADINFe ladiItem;
-                    do
-                    {
-                        j++;
-                        ladiItem = iniData.ReadFromIni<LADINFe>($"DI{i:000}{k:000}{j:000}");
-                        if (ladiItem != null) diItem.LADI.Add(ladiItem);
-                    } while (ladiItem != null);
-
-                    produto.DI.Add(diItem);
-                } while (diItem != null);
-
-                k = 0;
-                DetExport detExport;
-                do
-                {
-                    k++;
-                    detExport = iniData.ReadFromIni<DetExport>($"detExport{i:000}{k:000}");
-                    if (detExport == null) continue;
-                    produto.DetExport.Add(detExport);
-                } while (detExport != null);
-
-                k = 0;
-                RastroNFe rastroItem;
-                do
-                {
-                    k++;
-                    rastroItem = iniData.ReadFromIni<RastroNFe>($"Rastro{i:000}{k:000}");
-                    if (rastroItem == null) continue;
-
-                    produto.Rastro.Add(rastroItem);
-                } while (rastroItem != null);
-
-                k = 0;
-                MedicamentoNFe medItem;
-                do
-                {
-                    k++;
-                    medItem = iniData.ReadFromIni<MedicamentoNFe>($"Medicamento{i:000}{k:000}");
-                    if (medItem == null) continue;
-
-                    produto.Medicamento.Add(medItem);
-                } while (medItem != null);
-
-                k = 0;
-                ArmaNFe armaItem;
-                do
-                {
-                    k++;
-                    armaItem = iniData.ReadFromIni<ArmaNFe>($"Arma{i:000}{k:000}");
-                    if (armaItem == null) continue;
-
-                    produto.Arma.Add(armaItem);
-                } while (armaItem != null);
-
-                k = 0;
-                CreditoPresumidoNFe creditoPresumidoNFe;
-                do
-                {
-                    k++;
-                    creditoPresumidoNFe = iniData.ReadFromIni<CreditoPresumidoNFe>($"gCred{i:000}{k:0}");
-                    if (creditoPresumidoNFe == null) continue;
-
-                    produto.gCred.Add(creditoPresumidoNFe);
-                } while (creditoPresumidoNFe != null);
-
-                iniData.ReadFromIni(produto.ImpostoDevol, $"impostoDevol{i:000}");
-                iniData.ReadFromIni(produto.Veiculo, $"Veiculo{i:000}");
-                iniData.ReadFromIni(produto.Combustivel, $"Combustivel{i:000}");
-                iniData.ReadFromIni(produto.Combustivel.CIDE, $"CIDE{i:000}");
-                iniData.ReadFromIni(produto.Combustivel.Encerrante, $"encerrante{i:000}");
-                iniData.ReadFromIni(produto.DFeReferenciado, $"DFeReferenciado{i:000}");
-
-                k = 0;
-                OrigCombNFe OrigComb;
-                do
-                {
-                    k++;
-                    OrigComb = iniData.ReadFromIni<OrigCombNFe>($"origComb{i:000}{k:00}");
-                    if (OrigComb == null) continue;
-
-                    produto.Combustivel.OrigComb.Add(OrigComb);
-                } while (OrigComb != null);
-
-                iniData.ReadFromIni(produto.ICMS, $"ICMS{i:000}");
-                iniData.ReadFromIni(produto.IPI, $"IPI{i:000}");
-                iniData.ReadFromIni(produto.II, $"II{i:000}");
-                iniData.ReadFromIni(produto.PIS, $"PIS{i:000}");
-                iniData.ReadFromIni(produto.PISST, $"PISST{i:000}");
-                iniData.ReadFromIni(produto.COFINS, $"COFINS{i:000}");
-                iniData.ReadFromIni(produto.COFINSST, $"COFINSST{i:000}");
-                iniData.ReadFromIni(produto.ISSQN, $"ISSQN{i:000}");
-                iniData.ReadFromIni(produto.IS, $"IS{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS, $"IBSCBS{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS, $"gIBSCBS{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS.gIBSUF, $"gIBSUF{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS.gIBSMun, $"gIBSMun{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS.gCBS, $"gCBS{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS.gTribRegular, $"gTribRegular{i:000}");                                
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBSMono, $"gIBSCBSMono{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gMonoPadrao, $"gMonoPadrao{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gMonoReten, $"gMonoReten{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gMonoRet, $"gMonoRet{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gMonoDif, $"gMonoDif{i:000}");                
-                iniData.ReadFromIni(produto.IBSCBS.gTransfCred, $"gTransfCred{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gCredPresIBSZFM, $"gCredPresIBSZFM{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gIBSCBS.gTribCompraGov, $"gTribCompraGov{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gAjusteCompet, $"gAjusteCompet{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gEstornoCred, $"gEstornoCred{i:000}");
-                iniData.ReadFromIni(produto.IBSCBS.gCredPresOper, $"gCredPresOper{i:000}");
-
+                ReadProdutoFromIni(iniData, produto, i);
                 Produtos.Add(produto);
-            } while (produto != null);
+            }
 
-            iniData.ReadFromIni(Total, "Total");
-            iniData.ReadFromIni(ISSQNtot, "ISSQNtot");
-            iniData.ReadFromIni(Total.ISTot, "ISTot");
-            iniData.ReadFromIni(Total.IBSCBSTot, "IBSCBSTot");
-            iniData.ReadFromIni(Total.IBSCBSTot.gIBS, "gIBS");
-            iniData.ReadFromIni(Total.IBSCBSTot.gIBS.gIBSUF, "gIBSUFTot");
-            iniData.ReadFromIni(Total.IBSCBSTot.gIBS.gIBSMun, "gIBSMunTot");
-            iniData.ReadFromIni(Total.IBSCBSTot.gCBS, "gCBSTot");
-            iniData.ReadFromIni(Total.IBSCBSTot.gMono, "gMono");
-            iniData.ReadFromIni(Total.IBSCBSTot.gEstornoCredTot, "gEstornoCredTot");
-            iniData.ReadFromIni(RetTrib, "retTrib");
-            iniData.ReadFromIni(Transportador, "Transportador");
+            Ler(iniData, Total, "Total");
+            Ler(iniData, ISSQNtot, "ISSQNtot");
+            Ler(iniData, Total.ISTot, "ISTot");
+            Ler(iniData, Total.IBSCBSTot, "IBSCBSTot");
+            Ler(iniData, Total.IBSCBSTot.gIBS, "gIBS");
+            Ler(iniData, Total.IBSCBSTot.gIBS.gIBSUF, "gIBSUFTot");
+            Ler(iniData, Total.IBSCBSTot.gIBS.gIBSMun, "gIBSMunTot");
+            Ler(iniData, Total.IBSCBSTot.gCBS, "gCBSTot");
+            Ler(iniData, Total.IBSCBSTot.gTribSN, "gTribSNTot");
+            Ler(iniData, Total.IBSCBSTot.gMono, "gMono");
+            Ler(iniData, Total.IBSCBSTot.gEstornoCredTot, "gEstornoCredTot");
+            Ler(iniData, RetTrib, "retTrib");
+            Ler(iniData, Transportador, "Transportador");
 
-            i = 0;
-            ReboqueNFe reboque;
-            do
+            LerLista(iniData, Transportador.Reboque, i => $"Reboque{i:000}");
+
+            for (var i = 1; ; i++)
             {
-                i++;
-                reboque = iniData.ReadFromIni<ReboqueNFe>($"Reboque{i:000}");
-                if (reboque == null) continue;
+                var volume = Ler<VolumeNFe>(iniData, $"Volume{i:000}");
+                if (volume == null) break;
 
-                Transportador.Reboque.Add(reboque);
-            } while (reboque != null);
-
-            i = 0;
-            VolumeNFe volume;
-            do
-            {
-                i++;
-                volume = iniData.ReadFromIni<VolumeNFe>($"Volume{i:000}");
-                if (volume == null) continue;
-
-                var k = 0;
-                LacresNFe lacre;
-                do
-                {
-                    k++;
-                    lacre = iniData.ReadFromIni<LacresNFe>($"Lacre{i:000}{k:000}");
-                    if (lacre == null) continue;
-
-                    volume.Lacres.Add(lacre);
-                } while (lacre != null);
-
+                LerLista(iniData, volume.Lacres, k => $"Lacre{i:000}{k:000}");
                 Volumes.Add(volume);
-            } while (volume != null);
+            }
 
-            iniData.ReadFromIni(Fatura, "Fatura");
+            Ler(iniData, Fatura, "Fatura");
+            LerLista(iniData, Duplicatas, i => $"Duplicata{i:000}");
+            LerLista(iniData, Pagamentos, i => $"pag{i:000}");
+            Ler(iniData, InfIntermed, "infIntermed");
+            LerLista(iniData, PgtoVinc, i => $"pgtoVinc{i:00}");
 
-            i = 0;
-            DuplicataNFe duplicata;
-            do
+            Ler(iniData, DadosAdicionais, "DadosAdicionais");
+            LerLista(iniData, DadosAdicionais.ObsCont, i => $"obsCont{i:000}");
+            LerLista(iniData, DadosAdicionais.ObsFisco, i => $"obsFisco{i:000}");
+            LerLista(iniData, DadosAdicionais.ProcRef, i => $"procRef{i:000}");
+
+            Ler(iniData, Exporta, "Exporta");
+            Ler(iniData, Compra, "compra");
+            Ler(iniData, Cana, "cana");
+            LerLista(iniData, Cana.forDia, i => $"forDia{i:000}");
+            LerLista(iniData, Cana.deduc, i => $"deduc{i:000}");
+
+            Ler(iniData, InfNFeSupl, "infNFeSupl");
+            Ler(iniData, InfRespTec, "infRespTec");
+
+            Ler(iniData, Agropecuario, "agropecuario");
+            LerLista(iniData, Agropecuario.Defensivo, i => $"defensivo{i:00}");
+            Ler(iniData, Agropecuario.GuiaTransito, "guiaTransito");
+        }
+
+        private static void ReadProdutoFromIni(ACBrIniFile iniData, ProdutoNFe produto, int i)
+        {
+            Ler(iniData, produto.identProd, $"identProd{i:000}");
+            LerLista(iniData, produto.identProd.cIdentProd, k => $"cIdentProd{i:000}{k:000}");
+            LerLista(iniData, produto.gPagAntecipado, k => $"gPagAntecipado{i:000}{k:00}");
+
+            LerLista(iniData, produto.NVE, k => $"NVE{i:000}{k:000}");
+
+            for (var k = 1; ; k++)
             {
-                i++;
-                duplicata = iniData.ReadFromIni<DuplicataNFe>($"Duplicata{i:000}");
-                if (duplicata == null) continue;
+                var diItem = Ler<DINFe>(iniData, $"DI{i:000}{k:000}");
+                if (diItem == null) break;
 
-                Duplicatas.Add(duplicata);
-            } while (duplicata != null);
+                LerLista(iniData, diItem.LADI, j => $"LADI{i:000}{k:000}{j:000}");
+                produto.DI.Add(diItem);
+            }
 
-            i = 0;
-            PagamentoNFe pag;
-            do
+            LerLista(iniData, produto.DetExport, k => $"detExport{i:000}{k:000}");
+            LerLista(iniData, produto.Rastro, k => $"Rastro{i:000}{k:000}");
+            LerLista(iniData, produto.Medicamento, k => $"Medicamento{i:000}{k:000}");
+            LerLista(iniData, produto.Arma, k => $"Arma{i:000}{k:000}");
+            LerLista(iniData, produto.gCred, k => $"gCred{i:000}{k:0}");
+
+            Ler(iniData, produto.ImpostoDevol, $"impostoDevol{i:000}");
+            Ler(iniData, produto.Veiculo, $"Veiculo{i:000}");
+            Ler(iniData, produto.Combustivel, $"Combustivel{i:000}");
+            Ler(iniData, produto.Combustivel.CIDE, $"CIDE{i:000}");
+            Ler(iniData, produto.Combustivel.Encerrante, $"encerrante{i:000}");
+            LerLista(iniData, produto.Combustivel.OrigComb, k => $"origComb{i:000}{k:00}");
+
+            Ler(iniData, produto.ObsContItem, $"obsContItem{i:000}");
+            Ler(iniData, produto.ObsFiscoItem, $"obsFiscoItem{i:000}");
+            LerLista(iniData, produto.DFeReferenciados, k => $"DFeReferenciado{i:000}{k:00}");
+
+#pragma warning disable CS0618
+            // Formato anterior (um único DF-e por item): mesmo critério da ACBrLib, usado só se a lista estiver vazia
+            if (produto.DFeReferenciados.Count == 0)
             {
-                i++;
-                pag = iniData.ReadFromIni<PagamentoNFe>($"pag{i:000}");
-                if (pag == null) continue;
-
-                Pagamentos.Add(pag);
-            } while (pag != null);
-
-            iniData.ReadFromIni(DadosAdicionais, "DadosAdicionais");
-
-            i = 0;
-            InfoAdicionalNfe info;
-            do
+                Ler(iniData, produto.DFeReferenciado, $"DFeReferenciado{i:000}");
+                if (!string.IsNullOrEmpty(produto.DFeReferenciado.chaveAcesso))
+                    produto.DFeReferenciados.Add(produto.DFeReferenciado);
+            }
+            else
             {
-                i++;
-                info = iniData.ReadFromIni<InfoAdicionalNfe>($"obsCont{i:000}");
-                if (info == null) continue;
+                produto.DFeReferenciado.chaveAcesso = produto.DFeReferenciados[0].chaveAcesso;
+                produto.DFeReferenciado.nItem = produto.DFeReferenciados[0].nItem;
+                produto.DFeReferenciado.indRefPerda = produto.DFeReferenciados[0].indRefPerda;
+            }
+#pragma warning restore CS0618
 
-                DadosAdicionais.ObsCont.Add(info);
-            } while (info != null);
+            Ler(iniData, produto.ICMS, $"ICMS{i:000}");
+            Ler(iniData, produto.ICMSUFDEST, $"ICMSUFDEST{i:000}");
+            Ler(iniData, produto.IPI, $"IPI{i:000}");
+            Ler(iniData, produto.II, $"II{i:000}");
+            Ler(iniData, produto.PIS, $"PIS{i:000}");
+            Ler(iniData, produto.PISST, $"PISST{i:000}");
+            Ler(iniData, produto.COFINS, $"COFINS{i:000}");
+            Ler(iniData, produto.COFINSST, $"COFINSST{i:000}");
+            Ler(iniData, produto.ISSQN, $"ISSQN{i:000}");
+            Ler(iniData, produto.IS, $"IS{i:000}");
 
-            i = 0;
-            do
+            var ibscbs = produto.IBSCBS;
+            Ler(iniData, ibscbs, $"IBSCBS{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS, $"gIBSCBS{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS.gIBSUF, $"gIBSUF{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS.gIBSMun, $"gIBSMun{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS.gCBS, $"gCBS{i:000}");
+            Ler(iniData, ibscbs.gALCZFMCBS, $"gALCZFMCBS{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS.gTribRegular, $"gTribRegular{i:000}");
+            Ler(iniData, ibscbs.gIBSCBS.gTribCompraGov, $"gTribCompraGov{i:000}");
+            Ler(iniData, ibscbs.gRedBC, $"gRedBC{i:000}");
+            Ler(iniData, ibscbs.gIBSSN, $"gIBSSN{i:000}");
+            Ler(iniData, ibscbs.gCBSSN, $"gCBSSN{i:000}");
+            Ler(iniData, ibscbs.gEstornoCred, $"gEstornoCred{i:000}");
+
+            Ler(iniData, ibscbs.gIBSCBSMono, $"gIBSCBSMono{i:000}");
+            Ler(iniData, ibscbs.gMonoPadraoIBSQtde, $"gMonoPadraoIBSQtde{i:000}");
+            Ler(iniData, ibscbs.gMonoRetenIBSQtde, $"gMonoRetenIBSQtde{i:000}");
+            Ler(iniData, ibscbs.gMonoRetIBSQtde, $"gMonoRetIBSQtde{i:000}");
+            Ler(iniData, ibscbs.gpBioDiferencaIBS, $"gpBioDiferencaIBS{i:000}");
+            Ler(iniData, ibscbs.gMonoPadraoIBSAliq, $"gMonoPadraoIBSAliq{i:000}");
+            Ler(iniData, ibscbs.gMonoRetenIBSAliq, $"gMonoRetenIBSAliq{i:000}");
+            Ler(iniData, ibscbs.gMonoRetIBSAliq, $"gMonoRetIBSAliq{i:000}");
+            Ler(iniData, ibscbs.gMonoPadraoCBSQtde, $"gMonoPadraoCBSQtde{i:000}");
+            Ler(iniData, ibscbs.gMonoRetenCBSQtde, $"gMonoRetenCBSQtde{i:000}");
+            Ler(iniData, ibscbs.gMonoRetCBSQtde, $"gMonoRetCBSQtde{i:000}");
+            Ler(iniData, ibscbs.gpBioDiferencaCBS, $"gpBioDiferencaCBS{i:000}");
+            Ler(iniData, ibscbs.gMonoPadraoCBSAliq, $"gMonoPadraoCBSAliq{i:000}");
+            Ler(iniData, ibscbs.gMonoRetenCBSAliq, $"gMonoRetenCBSAliq{i:000}");
+            Ler(iniData, ibscbs.gMonoRetCBSAliq, $"gMonoRetCBSAliq{i:000}");
+
+            Ler(iniData, ibscbs.gTransfCred, $"gTransfCred{i:000}");
+            Ler(iniData, ibscbs.gAjusteCompet, $"gAjusteCompet{i:000}");
+            Ler(iniData, ibscbs.gCredPresOper, $"gCredPresOper{i:000}");
+            Ler(iniData, ibscbs.gCredPresOper.gIBSCredPres, $"gIBSCredPres{i:000}");
+            Ler(iniData, ibscbs.gCredPresOper.gCBSCredPres, $"gCBSCredPres{i:000}");
+            Ler(iniData, ibscbs.gCredPresIBSZFM, $"gCredPresIBSZFM{i:000}");
+        }
+
+        /// <summary>
+        /// Retorna o nome da seção como está no INI, sem diferenciar maiúsculas de minúsculas
+        /// (mesmo comportamento do TMemIniFile utilizado pela ACBrLib).
+        /// </summary>
+        private static string NomeSecao(ACBrIniFile iniData, string secao)
+        {
+            if (iniData.Contains(secao)) return secao;
+
+            var encontrada = iniData.FirstOrDefault(x => string.Equals(x.Name, secao, StringComparison.OrdinalIgnoreCase));
+            return encontrada?.Name ?? secao;
+        }
+
+        private static void Ler<T>(ACBrIniFile iniData, T obj, string secao) where T : class
+        {
+            iniData.ReadFromIni(obj, NomeSecao(iniData, secao));
+        }
+
+        private static T Ler<T>(ACBrIniFile iniData, string secao) where T : class, new()
+        {
+            return iniData.ReadFromIni<T>(NomeSecao(iniData, secao));
+        }
+
+        private static void LerLista<T>(ACBrIniFile iniData, ICollection<T> lista, Func<int, string> secao) where T : class, new()
+        {
+            for (var i = 1; ; i++)
             {
-                i++;
-                info = iniData.ReadFromIni<InfoAdicionalNfe>($"obsFisco{i:000}");
-                if (info == null) continue;
+                var item = Ler<T>(iniData, secao(i));
+                if (item == null) break;
 
-                DadosAdicionais.ObsFisco.Add(info);
-            } while (info != null);
-
-            i = 0;
-            ProcRefNFe procRef;
-            do
-            {
-                i++;
-                procRef = iniData.ReadFromIni<ProcRefNFe>($"procRef{i:000}");
-                if (procRef == null) continue;
-
-                DadosAdicionais.ProcRef.Add(procRef);
-            } while (procRef != null);
-
-            iniData.ReadFromIni(Exporta, "Exporta");
-            iniData.ReadFromIni(Compra, "compra");
-            iniData.ReadFromIni(Cana, "cana");
-
-            i = 0;
-            ForDiaNFe forDia;
-            do
-            {
-                i++;
-                forDia = iniData.ReadFromIni<ForDiaNFe>($"forDia{i:000}");
-                if (forDia == null) continue;
-
-                Cana.forDia.Add(forDia);
-            } while (forDia != null);
-
-            i = 0;
-            DeducNFe deduc;
-            do
-            {
-                i++;
-                deduc = iniData.ReadFromIni<DeducNFe>($"deduc{i:000}");
-                if (deduc == null) continue;
-
-                Cana.deduc.Add(deduc);
-            } while (deduc != null);
-
-            iniData.ReadFromIni(InfNFeSupl, "infNFeSupl");
-
-            iniData.ReadFromIni(InfRespTec, "infRespTec");
-
-            iniData.ReadFromIni(Agropecuario, "agropecuario"); // validar  (remover)
-
-            i = 0;
-            Defensivo defensivo;
-            do
-            {
-                i++;
-                defensivo = iniData.ReadFromIni<Defensivo>($"defensivo{i:00}");
-                if (defensivo == null) continue;
-
-                Agropecuario.Defensivo.Add(defensivo);
-            } while (defensivo != null);
-
-            iniData.ReadFromIni(Agropecuario.GuiaTransito, "guiaTransito");
+                lista.Add(item);
+            }
         }
 
         public static NotaFiscal Load(string conteudo) => ACBrIniFile.Parse(conteudo);

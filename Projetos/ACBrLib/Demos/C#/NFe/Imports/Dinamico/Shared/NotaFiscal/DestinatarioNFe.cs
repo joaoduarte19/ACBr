@@ -134,6 +134,21 @@ namespace ACBrLib.NFe
         /// </summary>
         public string Fone { get; set; }
 
+        /// <summary>
+        /// Código do Cadastro Imobiliário Brasileiro (CIB) da obra
+        /// </summary>
+        public string cCIBObra { get; set; }
+
+        /// <summary>
+        /// CPF adicional do destinatário (grupo gIdentificacaoAdicional)
+        /// </summary>
+        public string CPFAdicional { get; set; }
+
+        /// <summary>
+        /// CNPJ adicional do destinatário (grupo gIdentificacaoAdicional)
+        /// </summary>
+        public string CNPJAdicional { get; set; }
+
         #endregion Properties
     }
 }

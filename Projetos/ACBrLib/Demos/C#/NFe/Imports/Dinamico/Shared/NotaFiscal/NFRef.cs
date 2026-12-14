@@ -6,6 +6,8 @@
 
         public string refNFe { get; set; }
 
+        public string refNFeSig { get; set; }
+
         public string cUF { get; set; }
 
         public string AAMM { get; set; }
