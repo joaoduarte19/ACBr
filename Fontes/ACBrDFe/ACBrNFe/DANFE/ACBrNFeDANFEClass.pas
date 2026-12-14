@@ -751,7 +751,7 @@ end;
 function TACBrNFeDANFEClass.ManterProtocolo(aNFE: TNFe): String;
 begin
   // Protocolo de autorização, nos casos de emissão em contingência
-  if (aNFe.Ide.tpEmis in [teContingencia, teFSDA]) and (aNFe.procNFe.cStat = 100) then
+  if (aNFe.Ide.tpEmis in [teContingencia, teFSDA]) and CStatNFeAutorizada(aNFe.procNFe.cStat) then
   begin
     Result := ACBrStr('PROTOCOLO DE AUTORIZAÇÃO DE USO: ') +
       aNFe.procNFe.nProt + ' ' + FormatDateTimeBr(aNFe.procNFe.dhRecbto) + CaractereQuebraDeLinha;

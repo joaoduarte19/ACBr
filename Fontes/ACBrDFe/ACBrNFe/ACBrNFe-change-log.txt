@@ -44,6 +44,23 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+14/12/2026
+-- ACBrECFVirtualNFCe --
+[-] ACBR-10384 - FechaCupomVirtual passa a aceitar os cStat 120 e 150 como NFC-e autorizada.
+    Antes só o 100 era aceito: as demais autorizações geravam "Erro ao enviar Dados da Venda" e,
+    na recuperação após travamento, a nota já autorizada não era reimpressa sem novo envio.
+  Por: Elton Barbosa
+
+-- ACBrNFeDANFEClass --
+[-] ACBR-10384 - ManterProtocolo passa a imprimir o protocolo de autorização em contingência
+    também para os cStat 120 (autorizado com alerta) e 150 (autorizado fora de prazo).
+  Por: Elton Barbosa
+
+-- ACBrNFe.Conversao/ACBrNFe --
+[+] ACBR-10384 - Nova função CStatNFeAutorizada (cStat 100, 120 e 150), usada por
+    TACBrNFe.CstatConfirmada e disponível para os DANFEs, que não têm acesso ao componente.
+  Por: Elton Barbosa
+
 11/12/2026
 -- ACBrNFe.Conversao --
 [*] ACBR-10399 - StrToindBemMovelUsado passa a aceitar "0" como ibmuNenhum (compatibilidade com o

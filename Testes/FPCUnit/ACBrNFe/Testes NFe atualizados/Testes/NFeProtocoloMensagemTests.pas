@@ -49,8 +49,8 @@ type
     procedure Autorizacao120_SemMensagem_NaoGeraTagXMsg;
     procedure Autorizacao120_DANFE_PDF;
 
-    { DANFE em contingência deve imprimir o protocolo de toda nota autorizada.
-      ACBrNFeDANFEClass.ManterProtocolo só considera cStat = 100. }
+    { DANFE em contingência deve imprimir o protocolo de toda nota autorizada
+      (cStat 100, 120 e 150; ACBR-10384). }
     procedure DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_100;
     procedure DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120;
     procedure DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_150;

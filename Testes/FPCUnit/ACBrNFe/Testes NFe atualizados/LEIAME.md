@@ -134,13 +134,14 @@ original, e não apareceu dependência de estado entre testes.
 ## Falhas esperadas
 
 **Defeitos do ACBr já documentados no ROTEIRO.md (§6).** Falham até a correção:
-`GravarStream_Evento`,
-`DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120/150`, os 4 testes de
+`GravarStream_Evento`, os 4 testes de
 fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`)
 e `M10`/`M11` (INI perde `Retirada.xNome`).
 
 `Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`, também listado no ROTEIRO.md,
 já passa: a correção "ACBr 10300" incluiu o cStat 120 em `ACBrNFe.RetConsSit.pas`.
+`DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120/150` também passam desde a
+ACBR-10384 (`ManterProtocolo` passou a aceitar os cStat 120 e 150).
 
 **Cobertura RTTI dos dados da NF-e (somente Delphi 2010+).** Os 5 testes
 `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` falham pelas propriedades perdidas que

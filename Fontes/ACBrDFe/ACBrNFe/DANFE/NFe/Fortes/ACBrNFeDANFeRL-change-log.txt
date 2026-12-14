@@ -45,6 +45,12 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+14/12/2026
+-- ACBrNFeDANFeRLEtiqueta, ACBrNFeDANFeRLSimplificado --
+[-] ACBR-10384 - cStat 150 (autorizado fora de prazo) passa a ser tratado como autorizado: imprime
+    "Protocolo de Autorização" e não exibe o xMotivo como aviso.
+  Por: Elton Barbosa
+
 11/12/2026
 -- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [*] #ACBR-10442 - DANFE RTC: ExpandirDadosAdicionaisAuto passa a expandir o quadro Dados Adicionais até o limite da primeira folha; o excedente segue para a continuação. Quadro Informações Complementares ampliado e fonte em 7pt.

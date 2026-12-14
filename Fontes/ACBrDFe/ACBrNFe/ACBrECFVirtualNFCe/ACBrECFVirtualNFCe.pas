@@ -834,12 +834,12 @@ var
 begin
   if fsEhVenda then
   begin
-    if (fsACBrNFCe.NotasFiscais.Items[0].Confirmada) AND (fsACBrNFCe.WebServices.Enviar.cStat = 100) and
+    if (fsACBrNFCe.NotasFiscais.Items[0].Confirmada) AND fsACBrNFCe.CstatConfirmada(fsACBrNFCe.WebServices.Enviar.cStat) and
        (fsACBrNFCe.NotasFiscais.Items[0].NFe.signature.DigestValue = fsACBrNFCe.NotasFiscais.Items[0].NFe.procNFe.digVal) then
     begin
       if fsACBrNFCe.DANFE is TACBrNFeDANFCEClass then
       begin
-        //Caso o sistema recuperou de um travamento de impressão e a mesma ja estiver autorizada cStar = 100,
+        //Caso o sistema recuperou de um travamento de impressão e a mesma ja estiver autorizada (cStat 100, 120 ou 150),
         //não será enviado a NFCe novamente, assim evitando o erro de duplicidade NFCe
         TACBrNFeDANFCEClass(fsACBrNFCe.DANFE).ViaConsumidor := True;
         FazerImpressaoDocumento;
@@ -916,7 +916,7 @@ begin
         begin
           Enviar(NotasFiscais.Items[0].NFe.Ide.nNF, false, true);
 
-          if WebServices.Enviar.cStat <> 100 then
+          if not CstatConfirmada(WebServices.Enviar.cStat) then
           begin
             cStat := IntToStr(WebServices.Enviar.cStat);
             xMotivo := ACBrStrToAnsi(WebServices.Enviar.xMotivo);

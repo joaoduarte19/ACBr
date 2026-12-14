@@ -291,11 +291,7 @@ end;
 
 function TACBrNFe.CstatConfirmada(AValue: integer): Boolean;
 begin
-  case AValue of
-    100, 120, 150: Result := True;
-  else
-    Result := False;
-  end;
+  Result := CStatNFeAutorizada(AValue);
 end;
 
 function TACBrNFe.CstatProcessado(AValue: integer): Boolean;

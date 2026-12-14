@@ -536,6 +536,10 @@ function StrToindBemMovelUsado(const s: string): TindBemMovelUsado;
 function tpIdentProdToStr(const t: TtpIdentProd): string;
 function StrTotpIdentProd(const s: string): TtpIdentProd;
 
+// Retorna True se o cStat do protocolo indica NF-e autorizada:
+// 100 (autorizado o uso), 120 (autorizado com alerta) ou 150 (autorizado fora de prazo)
+function CStatNFeAutorizada(const AcStat: Integer): Boolean;
+
 implementation
 
 uses
@@ -1758,6 +1762,15 @@ begin
     end;
   end;
   raise EACBrException.CreateFmt('Valor string inválido para TtpIdentProd: %s', [s]);
+end;
+
+function CStatNFeAutorizada(const AcStat: Integer): Boolean;
+begin
+  case AcStat of
+    100, 120, 150: Result := True;
+  else
+    Result := False;
+  end;
 end;
 
 initialization
