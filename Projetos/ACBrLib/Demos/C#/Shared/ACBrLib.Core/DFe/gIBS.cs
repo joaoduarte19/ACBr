@@ -20,6 +20,11 @@ namespace ACBrLib.NFe
         public decimal? vDif { get; set; }
 
         /// <summary>
+        /// Percentual do tributo devolvido
+        /// </summary>
+        public decimal? pDevTrib { get; set; }
+
+        /// <summary>
         /// Valor do tributo devolvido
         /// </summary>
         public decimal? vDevTrib { get; set; }

@@ -66,6 +66,8 @@
 
         [EnumValue("53")] cst53,
 
-        [EnumValue("61")] cst61
+        [EnumValue("61")] cst61,
+
+        [EnumValue("IP")] cstICMSPrevisto
     }
 }

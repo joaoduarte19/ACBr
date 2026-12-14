@@ -23,6 +23,26 @@ namespace ACBrLib.NFe
         #region Properties
 
         /// <summary>
+        /// Valor da operação individualizada
+        /// </summary>
+        public decimal? vOperacIndiv { get; set; }
+
+        /// <summary>
+        /// Valor que torna a operação individualizada
+        /// </summary>
+        public decimal? vTornaIndiv { get; set; }
+
+        /// <summary>
+        /// Valor da redução de ajuste individualizado
+        /// </summary>
+        public decimal? vRedAjusteIndiv { get; set; }
+
+        /// <summary>
+        /// Valor da redução social individualizada
+        /// </summary>
+        public decimal? vRedSocialIndiv { get; set; }
+
+        /// <summary>
         /// Base de cálculo do IBS e CBS
         /// </summary>
         public decimal vBC { get; set; }

@@ -22,6 +22,11 @@ namespace ACBrLib.NFe
         public decimal vCBS { get; set; }
 
         /// <summary>
+        /// Indicador de transição (art. 408)
+        /// </summary>
+        public IndicadorEx indTransicao408 { get; set; }
+
+        /// <summary>
         /// Percentual do diferimento
         /// </summary>
         public decimal? pDif { get; set; }
@@ -30,6 +35,11 @@ namespace ACBrLib.NFe
         /// Valor do diferimento
         /// </summary>
         public decimal? vDif { get; set; }
+
+        /// <summary>
+        /// Percentual do tributo devolvido
+        /// </summary>
+        public decimal? pDevTrib { get; set; }
 
         /// <summary>
         /// Valor do tributo devolvido

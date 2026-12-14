@@ -11,6 +11,11 @@ namespace ACBrLib.NFe
         #region Properties
 
         /// <summary>
+        /// Competência de apuração
+        /// </summary>
+        public System.DateTime? competApur { get; set; }
+
+        /// <summary>
         /// Valor do IBS
         /// </summary>
         public decimal vIBS { get; set; }

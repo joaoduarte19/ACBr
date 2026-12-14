@@ -30,6 +30,9 @@
         tdPerdaEmEstoque = 07,
 
         [EnumValue("08")]
-        tdDesenquadramentodoSN = 08
+        tdDesenquadramentodoSN = 08,
+
+        [EnumValue("09")]
+        tdRetornoRecusaParcial = 09
     }
 }

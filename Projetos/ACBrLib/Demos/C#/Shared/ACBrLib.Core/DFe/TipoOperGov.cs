@@ -10,5 +10,11 @@
 
         [EnumValue("2")]
         togRecebimentoPag,
+
+        [EnumValue("3")]
+        togFornecimentoPagRealizado,
+
+        [EnumValue("4")]
+        togRecebimentoPagFornecPosterior,
     }
 }

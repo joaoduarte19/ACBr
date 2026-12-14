@@ -1,4 +1,5 @@
-﻿namespace ACBrLib.Core.DFe
+﻿using System;
+namespace ACBrLib.Core.DFe
 {
     public enum TipoEnteGov
     {
@@ -18,6 +19,12 @@
         tcgMunicipios,
 
         [EnumValue("5")]
-        tcgOutro
+        tcgConsorcioPublico,
+
+        [EnumValue("6")]
+        tcgComiteGestorIBS,
+
+        [Obsolete("Use tcgConsorcioPublico")]
+        tcgOutro = tcgConsorcioPublico
     }
 }

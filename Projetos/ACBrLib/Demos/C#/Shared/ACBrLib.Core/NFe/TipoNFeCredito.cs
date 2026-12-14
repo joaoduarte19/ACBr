@@ -16,7 +16,9 @@
         [EnumValue("04")]
         tcReducaoValores,
         [EnumValue("05")]
-        tcTransferenciaCreditoSucessao
+        tcTransferenciaCreditoSucessao,
+        [EnumValue("06")]
+        tcRetornoRecusaParcial
     }
 }
 
