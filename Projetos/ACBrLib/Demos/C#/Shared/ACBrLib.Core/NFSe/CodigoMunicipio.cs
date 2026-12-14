@@ -3,6 +3,8 @@ using System.ComponentModel;
 
 namespace ACBrLib.Core.NFSe
 {
+    // Membros do enum não documentados individualmente (milhares de municípios IBGE): a descrição de cada um está no atributo [Description].
+    #pragma warning disable CS1591
     /// <summary>
     /// Enumera os códigos de municípios para configuração da NFSe.
     /// <para>Utilizado para identificar o município de emissão conforme tabela IBGE.</para>
@@ -3537,6 +3539,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5222054")]
         [Description("Vicentinopolis - GO")]
         Vicentinopolis = 5222054,
+
+        [EnumValue("5222203")]
+        [Description("Vila Boa - GO")]
+        VilaBoa = 5222203,
 
         [EnumValue("5222302")]
         [Description("Vila Propicio - GO")]
@@ -18750,4 +18756,5 @@ namespace ACBrLib.Core.NFSe
         Brasilia = 5300108
 
     }
+#pragma warning restore CS1591
 }
