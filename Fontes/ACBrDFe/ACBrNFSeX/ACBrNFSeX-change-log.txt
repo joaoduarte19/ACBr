@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-9307 - Para a cidade de Cubatão/SP incluído o a linha: Params=Serie:5|
+   Por: Italo Giurizzato Junior
 -- SilTecnologia.GravarXml --
 [*] ACBR-9307 - Verifica se em Params consta o campo Serie com o valor 5, caso
     afirmativo altera o valor de TamMinimo para 5.
