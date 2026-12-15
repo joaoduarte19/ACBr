@@ -749,6 +749,12 @@ begin
   Gerar_gCBSTot(AINIRec, IBSCBSTot.gCBS);
   Gerar_gTribSNTot(AINIRec, IBSCBSTot.gTribSN);
   Gerar_gEstornoCredTot(AINIRec, IBSCBSTot.gEstornoCred);
+
+  // Mesma condição do XML: o grupo gMono só existe com algum valor
+  if (IBSCBSTot.gMono.vIBSMono > 0) or (IBSCBSTot.gMono.vCBSMono > 0) or
+     (IBSCBSTot.gMono.vIBSMonoReten > 0) or (IBSCBSTot.gMono.vCBSMonoReten > 0) or
+     (IBSCBSTot.gMono.vIBSMonoRet > 0) or (IBSCBSTot.gMono.vCBSMonoRet > 0) then
+    Gerar_gMonoTot(AINIRec, IBSCBSTot.gMono);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gIBSTot(AINIRec: TMemIniFile; gIBS: TgIBS);
@@ -879,11 +885,17 @@ var
 begin
   sSecao := 'gCompraGov';
 
+  // Usados em Gerar_gIBSCBS para decidir se grava gTribCompraGov (como no XmlWriter)
+  FpRedutor := gCompraGov.pRedutor;
+  FtpEnteGov := gCompraGov.tpEnteGov;
+
   if (gCompraGov.pRedutor > 0) then
   begin
     AINIRec.WriteString(sSecao, 'tpEnteGov', tpEnteGovToStr(gCompraGov.tpEnteGov));
     AINIRec.WriteFloat(sSecao, 'pRedutor', gCompraGov.pRedutor);
     AINIRec.WriteString(sSecao, 'tpOperGov', tpOperGovToStr(gCompraGov.tpOperGov));
+
+    Gerar_DFeRef(AINIRec, gCompraGov.refDFeAnt);
   end;
 end;
 

@@ -39,6 +39,14 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+15/12/2026
+-- ACBrDFe.RTC.IniWriter --
+[-] ACBR-10380 - INI da Reforma Tributária: gCompraGov (NF-e) passa a gravar refDFeAnt e a informar
+    pRedutor/tpEnteGov para o gTribCompraGov dos itens, que antes não era gravado. IBSCBSTot passa a
+    gravar o grupo gMono quando algum valor for > 0, no INI de todos os DF-e que usam o grupo (NFe,
+    CTe, BPe, NF3e, NFCom, NFAg, NFGas). O IniReader já lia esses grupos.
+  Por: Elton Barbosa
+
 14/12/2026
 -- ACBrDFe.RTC.XmlReader / ACBrDFe.RTC.XmlWriter --
 [*] Melhora a precisão da tag pIS para 4 casas decimais conforme NT e schemas

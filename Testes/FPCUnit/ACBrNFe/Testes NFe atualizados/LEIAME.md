@@ -112,7 +112,8 @@ original, e não apareceu dependência de estado entre testes.
     estendida cobria também as `public`. Por isso a perda de
     `WebServices.ResourceName` (`public`) no `GravarIni`, registrada no
     ROTEIRO.md §6, não é detectada: o teste passa aqui e falha na suíte
-    original.
+    original. Na ACBR-10380 decidiu-se não persistir ResourceName: é parâmetro
+    do código (nome do recurso embutido), não configuração do usuário.
   - `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` só existem no Delphi 2010+.
   - `NFref_PorTipo` usa RTTI estendida no Delphi 2010+ e, nos demais
     compiladores, uma lista explícita dos campos de `TNFrefCollectionItem`

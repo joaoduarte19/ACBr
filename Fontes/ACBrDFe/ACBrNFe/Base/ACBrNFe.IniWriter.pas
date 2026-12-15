@@ -419,6 +419,13 @@ begin
     AINIRec.WriteInteger('Retirada', 'cMun', Retirada.cMun);
     AINIRec.WriteString('Retirada', 'xMun', Retirada.xMun);
     AINIRec.WriteString('Retirada', 'UF', Retirada.UF);
+    AINIRec.WriteString('Retirada', 'xNome', Retirada.xNome);
+    AINIRec.WriteString('Retirada', 'CEP', IntToStr(Retirada.CEP));
+    AINIRec.WriteInteger('Retirada', 'cPais', Retirada.cPais);
+    AINIRec.WriteString('Retirada', 'xPais', Retirada.xPais);
+    AINIRec.WriteString('Retirada', 'fone', Retirada.fone);
+    AINIRec.WriteString('Retirada', 'email', Retirada.Email);
+    AINIRec.WriteString('Retirada', 'IE', Retirada.IE);
   end;
 end;
 
@@ -625,7 +632,8 @@ begin
         begin
           AINIRec.WriteString(sSecao, 'tpViaTransp',
             TipoViaTranspToStr(tpViaTransp));
-          if (tpViaTransp = tvMaritima) then
+          // Obrigatório na via marítima; nas demais é opcional, como no XML
+          if (tpViaTransp = tvMaritima) or (vAFRMM > 0) then
             AINIRec.WriteFloat(sSecao, 'vAFRMM', vAFRMM);
         end;
 

@@ -196,7 +196,10 @@ begin
     (Pos('NFe.procNFe.', C) = 1) or          // protocolo: saída da SEFAZ (coberto no fixture 06)
     // NFref: cada item é de UM tipo (refNFe | refNFeSig | refCTe | RefNF | RefNFP | RefECF);
     // coberto tipo a tipo em NFref_PorTipo
-    ((Pos('NFe.Ide.NFref[', C) = 1) and (Pos('.refNFe', C) = 0));
+    ((Pos('NFe.Ide.NFref[', C) = 1) and (Pos('.refNFe', C) = 0)) or
+    // gIBSCredPres/gCBSCredPres: vCredPres e vCredPresCondSus são choice no schema (TCredPres);
+    // a cobertura preenche só vCredPres (ACBR-10380)
+    ((Pos('.gCredPresOper.g', C) > 0) and (Pos('CredPres.vCredPresCondSus', C) > 0));
 end;
 
 procedure TTestNFeCoberturaPropriedades.CoberturaNFe(const ACenario, AFormato: string);
