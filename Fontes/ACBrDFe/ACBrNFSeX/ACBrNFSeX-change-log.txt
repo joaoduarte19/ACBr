@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- Pronim.Provider --
+[+] ACBR-9222 - Implementado o método PrepararObterDANFSE pela chave da NFS-e.
+   Por: Marco Prodata/Italo Giurizzato Junior
 -- ACBrNFSeXConsts/EL.Provider/PadraoNacional.Provider --
 [*] ACBR-102916 - Alterações visando mostrar a mensagem "em processamento ADN nacional" retornada
     pelo provedor EL.

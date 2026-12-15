@@ -145,6 +145,7 @@ type
     procedure PrepararConsultarEvento(Response: TNFSeConsultarEventoResponse); override;
     procedure TratarRetornoConsultarEvento(Response: TNFSeConsultarEventoResponse); override;
 
+    procedure PrepararObterDANFSE(Response: TNFSeObterDANFSEResponse); override;
   end;
 
 implementation
@@ -1518,6 +1519,26 @@ begin
 
     Method := 'POST';
   end;
+end;
+
+procedure TACBrNFSeProviderPronimAPIPropria.PrepararObterDANFSE(
+  Response: TNFSeObterDANFSEResponse);
+var
+  AErro: TNFSeEventoCollectionItem;
+begin
+  if EstaVazio(Response.ChaveNFSe) then
+  begin
+    AErro := Response.Erros.New;
+    AErro.Codigo := Cod118;
+    AErro.Descricao := ACBrStr(Desc118);
+    Exit;
+  end;
+
+  Path := '/DownloadPDFChave/' + Response.ChaveNFSe;
+  Response.Metodo := tmObterDANFSE;
+
+  Response.ArquivoEnvio := Path;
+  Method := 'GET';
 end;
 
 end.
