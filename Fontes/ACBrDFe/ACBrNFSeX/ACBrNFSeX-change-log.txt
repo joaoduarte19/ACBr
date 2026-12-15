@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- Centi.GravarXml --
+[*] ACBR-9861 - Incluída uma condição para gerar ou não o campo CodigoNbs.
+   Por: C4Dev
 -- IPM.GravarXml --
 [*] ACBR-9768 - Alterado para opcional o campo pRedutor, atribuir o valor zero caso
     o campo não deva ser gerado.

@@ -286,7 +286,8 @@ begin
   Result.AppendChild(AddNode(tcStr, '#29', 'ItemListaServico', 1, 8, 0,
                                                         item, DSC_CLISTSERV));
 
-  Result.AppendChild(AddNode(tcStr, '#32', 'CodigoNbs', 12, 12, 0,
+  if NFSe.Servico.CodigoNBS <> '' then
+    Result.AppendChild(AddNode(tcStr, '#32', 'CodigoNbs', 12, 12, 0,
                             PadLeft(NFSe.Servico.CodigoNBS, 9, '0'), DSC_CMUN));
 
   Result.AppendChild(AddNode(tcStr, '#1', 'CodigoINDOP', 6, 6, 0,
