@@ -76,7 +76,8 @@
 	</xsd:simpleType>
 	<xsd:simpleType name="tsCodigoAutenticidade">
 		<xsd:restriction base="xsd:string">
-			<xsd:length value="32" />
+			<xsd:maxLength value="50" />
+			<xsd:minLength value="32" />
 			<xsd:whiteSpace value="collapse" />
 		</xsd:restriction>
 	</xsd:simpleType>
@@ -372,6 +373,16 @@
 			<xsd:pattern value="-1|-2|-3|-4|-5" />
 		</xsd:restriction>
 	</xsd:simpleType>
+	<xsd:simpleType name="tsCodigoSituacaoTributaria">
+		<xsd:restriction base="xsd:integer">
+			<xsd:pattern value="-1|-2|-3|-4|-5|-6|-7|-8|-9|-10|-11|-12|-13|-14|-15|-16|-17|-18|-19|-20|-21|-22|-23|-24|-25|-26|-27|-28|-29|-30|-31|-32|-33|-34" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="tsCodigoTipoRetencao">
+		<xsd:restriction base="xsd:integer">
+			<xsd:pattern value="-1|-2|-3|-4|-5|-6|-7|-8|-9|-10" />
+		</xsd:restriction>
+	</xsd:simpleType>
 	<!-- definicao de tipos complexos -->
 	<xsd:complexType name="ListaMensagemRetorno">
 		<xsd:sequence>
@@ -509,10 +520,11 @@
 			<xsd:element name="CodigoNBS" type="tsCodigoNBS" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ExigibilidadeISSQN" type="tcExigibilidadeISSQN" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="BeneficioProcesso" type="tsBeneficioProcesso" minOccurs="0" maxOccurs="1" />
-			<xsd:element name="MunicipioPrestacaoServico" type="tcIdentificacaoMunicipioPrestacaoServico" minOccurs="0" maxOccurs="1" />						
-			<xsd:element name="MunicipioIncidencia" type="tcIdentificacaoMunicipioIncidencia" minOccurs="0" maxOccurs="1" />		
+			<xsd:element name="MunicipioPrestacaoServico" type="tcLocalPrestacaoServico" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="MunicipioIncidencia" type="tcIdentificacaoMunicipioIncidencia" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorServicos" type="tsValor" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="ValorDescontos" type="tsValor" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="PisCofins" type="tcPisCofins" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorPis" type="tsValor" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorCofins" type="tsValor" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorInss" type="tsValor" minOccurs="0" maxOccurs="1" />
@@ -531,6 +543,8 @@
 			<xsd:element name="PercAbatimento" type="tsPercAbatimento" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorISSQNRecolher" type="tsValor" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorDeducaoConstCivil" type="tsValor" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="ValorDeducaoCartorio" type="tsValor" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="PercentualDeducaoConstrCivilPrestacaoDiferenteUG" type="tsValor" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="ValorLiquido" type="tsValor" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="Observacao" type="tsObservacaoNFSe" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="Complemento" type="tsComplementoNFSe" minOccurs="0" maxOccurs="1" />
@@ -574,7 +588,7 @@
 	</xsd:complexType>
 	<xsd:complexType name="tcDadosProfissionalParceiro">
 		<xsd:sequence>
-			<xsd:element name="IdentificacaoProfissionalParceiro" type="tcIdentificacaoProfissionalParceiro" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="IdentificacaoProfissionalParceiro" type=" tcIdentificacaoProfissionalParceiro " minOccurs="1" maxOccurs="1" />
 			<xsd:element name="RazaoSocial" type="tsRazaoSocial" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="PercentualProfissionalParceiro" type="tsPercProfissionalParceiro" minOccurs="1" maxOccurs="1" />
 		</xsd:sequence>
@@ -586,17 +600,15 @@
 			<xsd:element name="Uf" type="tsUf" minOccurs="0" maxOccurs="1" />
 		</xsd:sequence>
 	</xsd:complexType>
-	<xsd:complexType name="tcIdentificacaoMunicipioPrestacaoServico">
+	<xsd:complexType name="tcLocalPrestacaoServico">
 		<xsd:sequence>
-			<xsd:element name="MunicipioPrestacaoServico" type="tsDescricao" minOccurs="0" maxOccurs="1" />		
 			<xsd:element name="CodigoMunicipioIBGE" type="tsCodigoMunicipioIbge" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="Descricao" type="tsDescricao" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="Uf" type="tsUf" minOccurs="0" maxOccurs="1" />
 		</xsd:sequence>
-	</xsd:complexType>		
+	</xsd:complexType>
 	<xsd:complexType name="tcIdentificacaoMunicipioIncidencia">
 		<xsd:sequence>
-			<xsd:element name="MunicipioIncidencia" type="tsDescricao" minOccurs="0" maxOccurs="1" />		
 			<xsd:element name="CodigoMunicipioIBGE" type="tsCodigoMunicipioIbge" minOccurs="1" maxOccurs="1" />
 			<xsd:element name="Descricao" type="tsDescricao" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="Uf" type="tsUf" minOccurs="0" maxOccurs="1" />
@@ -748,6 +760,12 @@
 		<xsd:sequence>
 			<xsd:element name="ValorTotalDeducaoSubcontratacao" type="tsValor" minOccurs="0" maxOccurs="1" />
 			<xsd:element name="DescicaoSubcontratacao" type="tsDescricao" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="tcPisCofins">
+		<xsd:sequence>
+			<xsd:element name="CodigoSituacaoTributaria" type="tsCodigoSituacaoTributaria" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="CodigoTipoRetencao" type="tsCodigoTipoRetencao" minOccurs="1" maxOccurs="1" />
 		</xsd:sequence>
 	</xsd:complexType>
 
