@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- PadraoNacional.Provider --
+[*] ACBR-9491 - Alteração visando retornar o XML do arquivo na propriedade XmlRetorno.
+   Por: Leandro Vignoto
 -- ACBrNFSeXServicos --
 [*] ACBR-9307 - Para a cidade de Cubatão/SP incluído o a linha: Params=Serie:5|
    Por: Italo Giurizzato Junior

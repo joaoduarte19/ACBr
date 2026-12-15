@@ -1128,6 +1128,8 @@ begin
             Exit
           end;
 
+          AResumo.XmlRetorno := ArquivoXml;
+
           if TipoDoc = 'NFSE' then
           begin
             DocumentXml := TACBrXmlDocument.Create;
