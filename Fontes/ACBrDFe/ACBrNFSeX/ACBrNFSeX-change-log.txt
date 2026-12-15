@@ -43,6 +43,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- SilTecnologia.GravarXml --
+[*] ACBR-9307 - Verifica se em Params consta o campo Serie com o valor 5, caso
+    afirmativo altera o valor de TamMinimo para 5.
+   Por: Italo Giurizzato Junior
 -- Giap.GravarXml --
 [*] ACBR-9298 - Incluído o campo codObra e ajustes em outros campos como tamanho e
     se é obrigatório ou opcional.

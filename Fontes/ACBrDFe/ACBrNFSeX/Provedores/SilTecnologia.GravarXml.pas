@@ -111,11 +111,15 @@ begin
 
   NrOcorrtpAmb := -1;
   NrOcorrnNFSe := -1;
-
   FNrOcorrcPaisTomador := -1;
 
   if FpAOwner.ConfigGeral.Params.ParamTemValor('GerarTag', 'cPais') then
     FNrOcorrcPaisTomador := 1;
+
+  TamMinimo := 1;
+
+  if FpAOwner.ConfigGeral.Params.ParamTemValor('Serie', '5') then
+    TamMinimo := 5
 end;
 
 function TNFSeW_SilTecnologiaAPIPropria.GerarXml: Boolean;
