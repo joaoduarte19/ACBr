@@ -43,6 +43,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- Giap.GravarXml --
+[*] ACBR-9298 - Incluído o campo codObra e ajustes em outros campos como tamanho e
+    se é obrigatório ou opcional.
+   Por: Dino Rodrigo S. Moreira
 -- Pronim.Provider --
 [+] ACBR-9222 - Implementado o método PrepararObterDANFSE pela chave da NFS-e.
    Por: Marco Prodata/Italo Giurizzato Junior

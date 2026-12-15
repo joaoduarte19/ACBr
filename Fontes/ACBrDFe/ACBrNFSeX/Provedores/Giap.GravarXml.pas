@@ -178,6 +178,9 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'cidade', 1, 30, 1,
                                          NFSe.Servico.Endereco.xMunicipio, ''));
 
+  Result.AppendChild(AddNode(tcStr, '#1', 'codObra', 1, 30, 0,
+                                          NFSe.ConstrucaoCivil.CodigoObra, ''));
+
   Result.AppendChild(AddNode(tcStr, '#1', 'complemento', 1, 30, 0,
                                         NFSe.Servico.Endereco.Complemento, ''));
 
@@ -213,7 +216,7 @@ begin
   Result.AppendChild(AddNode(tcStr, '#1', 'documento', 1, 14, 1,
                     OnlyCPFCNPJAlphaNum(NFSe.Tomador.IdentificacaoTomador.CpfCnpj), ''));
 
-  Result.AppendChild(AddNode(tcStr, '#1', 'email', 1, 14, 1,
+  Result.AppendChild(AddNode(tcStr, '#1', 'email', 1, 255, 0,
                                                NFSe.Tomador.Contato.Email, ''));
 
   Result.AppendChild(AddNode(tcStr, '#1', 'ie', 1, 14, 0,
@@ -270,7 +273,7 @@ begin
   xmlNode := GerarItem;
   Result.AppendChild(xmlNode);
 
-  Result.AppendChild(AddNode(tcStr, '#1', 'obs', 1, 4000, 1,
+  Result.AppendChild(AddNode(tcStr, '#1', 'obs', 1, 500, 0,
     StringReplace(NFSe.OutrasInformacoes, Opcoes.QuebraLinha,
                FpAOwner.ConfigGeral.QuebradeLinha, [rfReplaceAll]), '', False));
 
@@ -483,7 +486,7 @@ begin
     Result.AppendChild(AddNode(tcStr, '#46', 'Telefone', 1, 11, NrOcorrFoneTomador,
                         OnlyNumber(NFSe.Prestador.Contato.Telefone), DSC_FONE));
 
-    Result.AppendChild(AddNode(tcStr, '#47', 'Email', 1, 80, NrOcorrEmailTomador,
+    Result.AppendChild(AddNode(tcStr, '#47', 'Email', 1, 255, NrOcorrEmailTomador,
                                       NFSe.Prestador.Contato.Email, DSC_EMAIL));
   end;
 end;
