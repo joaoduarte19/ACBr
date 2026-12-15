@@ -43,6 +43,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 15/12/2026
+-- IPM.GravarXml --
+[*] ACBR-9768 - Alterado para opcional o campo pRedutor, atribuir o valor zero caso
+    o campo não deva ser gerado.
+   Por: Centrodata Sistemas/Italo Giurizzato Junior
 -- PadraoNacional.Provider --
 [*] ACBR-9491 - Alteração visando retornar o XML do arquivo na propriedade XmlRetorno.
    Por: Leandro Vignoto

@@ -716,7 +716,7 @@ function TNFSeW_IPM204.GerarXMLIBSCBSServico: TACBrXmlNode;
 begin
   Result := CreateElement('IBSCBS');
 
-  Result.AppendChild(AddNode(tcDe2, '#1', 'pRedutor', 1, 2, 1,
+  Result.AppendChild(AddNode(tcDe2, '#1', 'pRedutor', 1, 2, 0,
                                                  NFSe.infNFSe.IBSCBS.pRedutor));
 
   Result.AppendChild(AddNode(tcInt, '#2', 'cLocalidadeIncid', 7, 7, 1,
