@@ -304,7 +304,9 @@ begin
 
       else if sType = 'ECF' then
       begin
-        RefECF.modelo := StrToECFModRef(ok,AINIRec.ReadString(  sSecao,'mod'  ,AINIRec.ReadString(  sSecao,'ModECF'  ,'')));
+        // 'modelo' é a chave gravada pelo ACBrNFe.IniWriter; 'mod' e 'ModECF' têm precedência (INIs existentes)
+        RefECF.modelo := StrToECFModRef(ok,AINIRec.ReadString(  sSecao,'mod'  ,AINIRec.ReadString(  sSecao,'ModECF'  ,
+          AINIRec.ReadString(  sSecao,'modelo'  ,''))));
         RefECF.nECF   := AINIRec.ReadString(  sSecao,'nECF'  ,'');
         RefECF.nCOO   := AINIRec.ReadString(  sSecao,'nCOO'  ,'');
       end;

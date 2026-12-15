@@ -147,8 +147,8 @@ ACBR-10384 (`ManterProtocolo` passou a aceitar os cStat 120 e 150).
 `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` falham pelas propriedades perdidas que
 o ROTEIRO.md §6 já lista.
 
-**Defeitos do ACBr no NFref.** Ficaram visíveis depois da correção do falso
-positivo e não dependem do compilador:
+**Defeitos do ACBr no NFref, corrigidos na ACBR-10382.** Ficaram visíveis depois da
+correção do falso positivo, não dependiam do compilador e os 3 testes passam desde então:
 
 - `NFref_PorTipo_*_RefNFP`: `ACBrNFe.XmlReader` lê `RefNFP.modelo` (string)
   como inteiro, e `'04'` vira `'4'`.

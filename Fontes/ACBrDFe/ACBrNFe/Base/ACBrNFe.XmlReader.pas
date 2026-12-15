@@ -346,7 +346,7 @@ begin
     NFe.Ide.NFref[i].RefNFP.AAMM    := ObterConteudo(refNode.Childrens.Find('AAMM'), tcEsp);
     NFe.Ide.NFref[i].RefNFP.CNPJCPF := ObterCNPJCPF(refNode);
     NFe.Ide.NFref[i].RefNFP.IE      := ObterConteudo(refNode.Childrens.Find('IE'), tcEsp);
-    NFe.Ide.NFref[i].RefNFP.Modelo  := ObterConteudo(refNode.Childrens.Find('mod'), tcInt);
+    NFe.Ide.NFref[i].RefNFP.Modelo  := ObterConteudo(refNode.Childrens.Find('mod'), tcStr); // '01' ou '04'
     NFe.ide.NFref[i].RefNFP.serie   := ObterConteudo(refNode.Childrens.Find('serie'), tcInt);
     NFe.Ide.NFref[i].RefNFP.nNF     := ObterConteudo(refNode.Childrens.Find('nNF'), tcInt);
   end;
