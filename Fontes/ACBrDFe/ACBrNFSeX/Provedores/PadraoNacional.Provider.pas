@@ -481,6 +481,14 @@ begin
       Response.Link := Document.AsString['chaveAcesso'];
       NFSeXml := Document.AsString['nfseXmlGZipB64'];
 
+      if NFSeXml = '<em processamento adn nacional>' then
+      begin
+        AErro := Response.Erros.New;
+        AErro.Codigo := Cod216;
+        AErro.Descricao := ACBrStr(Desc216);
+        Exit
+      end;
+
       if (NFSeXml <> '') and (Pos('<', NFSeXml) = 0) then
       begin
         NFSeXml := DeCompress(DecodeBase64(NFSeXml));

@@ -293,6 +293,8 @@ resourcestring
   Desc214 = 'Não foi retornado nenhum DANFSE, chave/ambiente pode estar errado.';
   Cod215 = 'X215';
   Desc215 = 'Identificacao do Prestador ou Senha inválida.';
+  Cod216 = 'X216';
+  Desc216 = 'Em processamento ADN Nacional.';
 
   Cod800 = 'X800';
   Desc800 = 'Erro de Validação: ';
