@@ -98,6 +98,7 @@ type
     function ObterURLAmbientePadrao(const Ambiente: TACBrPixCDAmbiente): String; override;
     procedure ConfigurarAutenticacao(const Method, EndPoint: string); override;
     procedure ConfigurarHeaders(const Method, AURL: string); override;
+    procedure ConfigurarQueryParameters(const Method, EndPoint: String); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -577,6 +578,11 @@ begin
     wOpenSSL.Free;
     wStrStream.Free;
   end;
+end;
+
+procedure TACBrPSPPixPDV.ConfigurarQueryParameters(const Method, EndPoint: String);
+begin
+  URLQueryParams.Values['psp'] := '04962772';
 end;
 
 function TACBrPSPPixPDV.ObterURLAmbientePadrao(const Ambiente: TACBrPixCDAmbiente): String;
