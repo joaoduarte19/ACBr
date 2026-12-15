@@ -439,12 +439,11 @@ begin
   GravarBytesArquivo(PastaSaidaTeste('ws') + 'gravarstream-evento.xml', B);
   LogLinha('  GravarStream(evento): ' + string(Copy(B, 1, 200)));
   CheckTrue(Pos(AnsiString('<envEvento'), B) > 0, 'envEvento no stream');
-  { ACHADO: TACBrNFe.GravarStream chama EventoNFe.GerarXML sem aplicar as
-    configurações do componente: RetirarAcentos fica no padrão (True) e versao="".
-    O XML do stream difere do que é efetivamente enviado à SEFAZ. }
-  CheckEquals(0, Pos(AnsiString('versao=""'), B), 'ACHADO: evento no stream com versao vazia');
+  { TACBrNFe.GravarStream gera o evento com as opções do componente e a versão do
+    serviço de evento, como no envio à SEFAZ (ACBR-10383). }
+  CheckEquals(0, Pos(AnsiString('versao=""'), B), 'Evento no stream com versao vazia');
   CheckEquals(NOMES_COD[cdUTF8Correto], NOMES_COD[ClassificarBytes(B, ACBrStr('Correção'))],
-    ACBrStr('ACHADO: GravarStream remove os acentos do evento (RetirarAcentos não vem da configuração)'));
+    ACBrStr('GravarStream removeu os acentos do evento (RetirarAcentos não veio da configuração)'));
 end;
 
 { Casos parametrizados ([TestCase] da suite DUnitX) }

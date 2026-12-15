@@ -803,10 +803,31 @@ end;
 function TACBrNFe.GravarStream(AStream: TStream): Boolean;
 begin
   if EstaVazio(FEventoNFe.XmlEnvio) then
+  begin
+    // Gera o XML do evento com as mesmas opções e a mesma versão usadas no envio
+    // (TNFeEnvEvento.DefinirDadosMsg). O fuso horário global (TimeZoneConf) não é alterado aqui.
+    FEventoNFe.Opcoes.FormatoAlerta := Configuracoes.Geral.FormatoAlerta;
+    FEventoNFe.Opcoes.RetirarAcentos := Configuracoes.Geral.RetirarAcentos;
+    FEventoNFe.Opcoes.RetirarEspacos := Configuracoes.Geral.RetirarEspacos;
+    FEventoNFe.Opcoes.IdentarXML := Configuracoes.Geral.IdentarXML;
+    FEventoNFe.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
+
+    if EstaVazio(FEventoNFe.Versao) then
+    begin
+      try
+        FEventoNFe.Versao := LerVersaoDeParams(LayNFeEvento);
+      except
+        on EACBrDFeException do
+          ; // Sem UF/serviço configurado, mantém o comportamento anterior (versão vazia)
+      end;
+    end;
+
     FEventoNFe.GerarXML;
+  end;
 
   AStream.Size := 0;
-  WriteStrToStream(AStream, AnsiString(FEventoNFe.XmlEnvio));
+  // XmlEnvio está na String nativa; o arquivo do evento é UTF-8, como no envio
+  WriteStrToStream(AStream, NativeStringToUTF8(FEventoNFe.XmlEnvio));
   Result := True;
 end;
 
