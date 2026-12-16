@@ -30,21 +30,22 @@
 //       Rua Coronel Aureliano de Camargo, 963 - Tatuí - SP - 18270-170         //
 //******************************************************************************//
 
-#addin nuget:?package=Cake.Incubator&version=7.0.0
+// #addin nuget:?package=Cake.Incubator&version=7.0.0
 
 var targetGetInfo = Argument("target", "GetInfo");
 var targetBuild = Argument("target", "Build");
 var targetPush = Argument("target", "PushNuget");
 var configuration = Argument("configuration", "Release");
+var tipoProjetoArgument = Argument("tipoProjeto", "");
 string projectFolder = "./";
 string project = "";
 string nugetPackage = "";
-string tipoProjeto = "";
+string tipoProjeto = tipoProjetoArgument;
 string nugetFolder = "bin/Release/";
 string apiKey = EnvironmentVariable<string>("NUGET_APIKEY", "nao_encontrada");
 string oldVersion = "";
 string newVersion = "";
-DotNetCoreMSBuildSettings msBuildSettings = new DotNetCoreMSBuildSettings();
+DotNetMSBuildSettings msBuildSettings = new DotNetMSBuildSettings();
 
 Task("GetInfo")
     .Does(() => 
@@ -56,8 +57,7 @@ Task("GetInfo")
 
         if(project != "")
         {
-            var props = ParseProject(project, "Release");
-            oldVersion = props.GetProjectProperty("Version");
+            oldVersion = XmlPeek(project, "/Project/PropertyGroup/Version");
         }  
     });
 
@@ -110,15 +110,16 @@ Task("Restore")
     .IsDependentOn("VersionAdd")
     .Does(() => 
     {
-        msBuildSettings
+        // Recria a cada execução: WithProperty acumula valores e quebraria o 2º projeto (MT)
+        msBuildSettings = new DotNetMSBuildSettings()
             .WithProperty("Version", newVersion)
             .WithProperty("AssemblyVersion", newVersion)
             .WithProperty("FileVersion", newVersion)
             .WithProperty("IsPacking", "true");
 
-        DotNetCoreRestore(project, new DotNetCoreRestoreSettings
+        DotNetRestore(project, new DotNetRestoreSettings
         {
-            Verbosity = DotNetCoreVerbosity.Minimal,
+            Verbosity = DotNetVerbosity.Minimal,
             Sources = new [] { "https://api.nuget.org/v3/index.json" },
             MSBuildSettings = msBuildSettings
         });
@@ -128,7 +129,7 @@ Task("Build")
     .IsDependentOn("Restore")
     .Does(() => 
     {
-        DotNetCoreBuild(project, new DotNetCoreBuildSettings
+        DotNetBuild(project, new DotNetBuildSettings
         {
             NoRestore = true,
             Configuration = configuration,
@@ -148,13 +149,17 @@ Task("PushNuget")
 .IsDependentOn("GetInfo")
 .Does(() =>
 {
+    if(apiKey == "nao_encontrada")
+        throw new Exception("ApiKey não encontrada na variável de ambiente *NUGET_APIKEY*");
+
     foreach (var item in GetFiles(projectFolder + tipoProjeto + nugetFolder + "*.nupkg"))
     {
         nugetPackage = item.ToString();
         Information(nugetPackage);
-        NuGetPush(nugetPackage, 
-        new NuGetPushSettings {
-            Source = "https://www.nuget.org/api/v2/package",
+        // dotnet nuget push (SDK) em vez de nuget.exe: funciona no Linux sem Mono
+        DotNetNuGetPush(nugetPackage, new DotNetNuGetPushSettings
+        {
+            Source = "https://api.nuget.org/v3/index.json",
             ApiKey = apiKey
         });
     }
@@ -162,10 +167,7 @@ Task("PushNuget")
         throw new Exception("Pacote nuget não encontrado em:" + projectFolder + tipoProjeto + nugetFolder);
 });
 
-if(apiKey == "nao_encontrada")
-    throw new Exception("ApiKey não encontrada na variável de ambiente *NUGET_APIKEY*");
-
-tipoProjeto = "";
+tipoProjeto = tipoProjetoArgument;
 RunTarget(targetGetInfo);
 
 // Projetos na pasta raiz
