@@ -1,35 +1,35 @@
 {******************************************************************************}
 { Projeto: Componentes ACBr                                                    }
-{  Biblioteca multiplataforma de componentes Delphi para interaÁ„o com equipa- }
-{ mentos de AutomaÁ„o Comercial utilizados no Brasil                           }
+{  Biblioteca multiplataforma de componentes Delphi para intera√ß√£o com equipa- }
+{ mentos de Automa√ß√£o Comercial utilizados no Brasil                           }
 {                                                                              }
 { Direitos Autorais Reservados (c) 2024 Daniel Simoes de Almeida               }
 {                                                                              }
 { Colaboradores nesse arquivo:                                                 }
-{ - Elias CÈsar Vieira                                                         }
+{ - Elias C√©sar Vieira                                                         }
 { - Newton Michel de OLiveira                                                  }
 {                                                                              }
-{  VocÍ pode obter a ˙ltima vers„o desse arquivo na pagina do  Projeto ACBr    }
+{  Voc√™ pode obter a √∫ltima vers√£o desse arquivo na pagina do  Projeto ACBr    }
 { Componentes localizado em      http://www.sourceforge.net/projects/acbr      }
 {                                                                              }
-{  Esta biblioteca È software livre; vocÍ pode redistribuÌ-la e/ou modific·-la }
-{ sob os termos da LicenÁa P˙blica Geral Menor do GNU conforme publicada pela  }
-{ Free Software Foundation; tanto a vers„o 2.1 da LicenÁa, ou (a seu critÈrio) }
-{ qualquer vers„o posterior.                                                   }
+{  Esta biblioteca √© software livre; voc√™ pode redistribu√≠-la e/ou modific√°-la }
+{ sob os termos da Licen√ßa P√∫blica Geral Menor do GNU conforme publicada pela  }
+{ Free Software Foundation; tanto a vers√£o 2.1 da Licen√ßa, ou (a seu crit√©rio) }
+{ qualquer vers√£o posterior.                                                   }
 {                                                                              }
-{  Esta biblioteca È distribuÌda na expectativa de que seja ˙til, porÈm, SEM   }
-{ NENHUMA GARANTIA; nem mesmo a garantia implÌcita de COMERCIABILIDADE OU      }
-{ ADEQUA«√O A UMA FINALIDADE ESPECÕFICA. Consulte a LicenÁa P˙blica Geral Menor}
-{ do GNU para mais detalhes. (Arquivo LICEN«A.TXT ou LICENSE.TXT)              }
+{  Esta biblioteca √© distribu√≠da na expectativa de que seja √∫til, por√©m, SEM   }
+{ NENHUMA GARANTIA; nem mesmo a garantia impl√≠cita de COMERCIABILIDADE OU      }
+{ ADEQUA√á√ÉO A UMA FINALIDADE ESPEC√çFICA. Consulte a Licen√ßa P√∫blica Geral Menor}
+{ do GNU para mais detalhes. (Arquivo LICEN√áA.TXT ou LICENSE.TXT)              }
 {                                                                              }
-{  VocÍ deve ter recebido uma cÛpia da LicenÁa P˙blica Geral Menor do GNU junto}
-{ com esta biblioteca; se n„o, escreva para a Free Software Foundation, Inc.,  }
-{ no endereÁo 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
-{ VocÍ tambÈm pode obter uma copia da licenÁa em:                              }
+{  Voc√™ deve ter recebido uma c√≥pia da Licen√ßa P√∫blica Geral Menor do GNU junto}
+{ com esta biblioteca; se n√£o, escreva para a Free Software Foundation, Inc.,  }
+{ no endere√ßo 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
+{ Voc√™ tamb√©m pode obter uma copia da licen√ßa em:                              }
 { http://www.opensource.org/licenses/lgpl-license.php                          }
 {                                                                              }
-{ Daniel Simıes de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
-{       Rua Coronel Aureliano de Camargo, 963 - TatuÌ - SP - 18270-170         }
+{ Daniel Sim√µes de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
+{       Rua Coronel Aureliano de Camargo, 963 - Tatu√≠ - SP - 18270-170         }
 {******************************************************************************}
 
 {$I ACBr.inc}
@@ -43,14 +43,14 @@ uses
   ACBrUtil.Strings;
 
 resourcestring
-  sDestaxa_TipoCartao_NaoInformado = 'Tipo do Cart„o n„o informado(CrÈdito, DÈbito)';
-  sDestaxa_TipoPagamento_NaoInformado = 'Tipo do Pagamento n„o informado(A Vista, Parcelado, PrÈ-Datado)';
-  sDestaxa_TipoPagamento_NaoAceito = 'Tipo de Pagamento n„o aceito';
-  sDestaxa_Erro_Cancelado_Operador = 'TransaÁ„o Cancelada pelo Operador';
-  sDestaxa_Erro_Cancelado_Cliente = 'TransaÁ„o Cancelada pelo Cliente';
-  sDestaxa_Erro_Parametros = 'Par‚metros insuficientes ou inv·lidos';
-  sDestaxa_Erro_Conexao_Servidor = 'Erro de Conex„o com o Servidor';
-  sDestaxa_Erro_Conexao_Rede = 'Erro de Conex„o com a rede';
+  sDestaxa_TipoCartao_NaoInformado = 'Tipo do Cart√£o n√£o informado(Cr√©dito, D√©bito)';
+  sDestaxa_TipoPagamento_NaoInformado = 'Tipo do Pagamento n√£o informado(A Vista, Parcelado, Pr√©-Datado)';
+  sDestaxa_TipoPagamento_NaoAceito = 'Tipo de Pagamento n√£o aceito';
+  sDestaxa_Erro_Cancelado_Operador = 'Transa√ß√£o Cancelada pelo Operador';
+  sDestaxa_Erro_Cancelado_Cliente = 'Transa√ß√£o Cancelada pelo Cliente';
+  sDestaxa_Erro_Parametros = 'Par√¢metros insuficientes ou inv√°lidos';
+  sDestaxa_Erro_Conexao_Servidor = 'Erro de Conex√£o com o Servidor';
+  sDestaxa_Erro_Conexao_Rede = 'Erro de Conex√£o com a rede';
   sDestaxa_Erro_Tempo_Excedido = 'Tempo limite excedido';
 
 const
@@ -117,12 +117,12 @@ type
 
   TACBrTEFDestaxaRetornoResposta = (
     drsNenhum,
-    drsSucessoComConfirmacao,            // Sucesso com confirmaÁ„o da AplicaÁ„o Comercial
-    drsSucessoSemConfirmacao,            // Sucesso sem confirmaÁ„o da AplicaÁ„o Comercial
-    drsErroSequencialInvalido,           // Erro: Sequencial inv·lido
-    drsErroTransacaoCanceladaOperador,   // Erro: TransaÁ„o cancelada pelo operador
-    drsErroTransacaoCanceladaCliente,    // Erro: TransaÁ„o cancelada pelo cliente
-    drsErroParametrosInvalidos,          // Erro: Par‚metros insuficientes ou inv·lidos
+    drsSucessoComConfirmacao,            // Sucesso com confirma√ß√£o da Aplica√ß√£o Comercial
+    drsSucessoSemConfirmacao,            // Sucesso sem confirma√ß√£o da Aplica√ß√£o Comercial
+    drsErroSequencialInvalido,           // Erro: Sequencial inv√°lido
+    drsErroTransacaoCanceladaOperador,   // Erro: Transa√ß√£o cancelada pelo operador
+    drsErroTransacaoCanceladaCliente,    // Erro: Transa√ß√£o cancelada pelo cliente
+    drsErroParametrosInvalidos,          // Erro: Par√¢metros insuficientes ou inv√°lidos
     drsErroComunicacaoClienteServidor,   // Erro: Problemas entre o V$PagueClient e V$PagueServer
     drsErroComunicacaoServidorRede,      // Erro: Problemas entre o V$PagueServer e a Rede
     drsErroTempoLimiteExcedido,          // Erro: Tempo limite de espera excedido
@@ -133,7 +133,7 @@ type
     dcrNenhum,
     dcrExecutarProcedimento,        // Executar procedimento / Procedimento Executado
     dcrFinalizarProcedimento,       // Finalizar procedimento
-    dcrErroParametrosInvalidos,     // Par‚metros insuficientes ou inv·lidos
+    dcrErroParametrosInvalidos,     // Par√¢metros insuficientes ou inv√°lidos
     dcrErroTempoLimiteExcedido,     // Tempo limite de espera excedido
     dcrCancelarProcedimento         // Cancelar o procedimento
   );
@@ -176,7 +176,8 @@ type
   TACBrDestaxaTipoCartao = (
     dtcNenhum,
     dtcDebito,
-    dtcCredito
+    dtcCredito,
+    dtcVoucher
   );
 
   TACBrTEFDestaxaMensagem = (
@@ -425,7 +426,7 @@ type
     property transacao_comprovante_1via: TStringList read ftransacao_comprovante_1via;
     property transacao_comprovante_2via: TStringList read ftransacao_comprovante_2via;
     property transacao_comprovante_resumido: String read ftransacao_comprovante_resumido;
-    property transacao_identificacao: String read ftransacao_identificacao write ftransacao_identificacao;  // N˙mero LÛgico
+    property transacao_identificacao: String read ftransacao_identificacao write ftransacao_identificacao;  // N√∫mero L√≥gico
     property transacao_nsu_rede: String read ftransacao_nsu_rede write ftransacao_nsu_rede;
     property transacao_codigo_vespague: String read ftransacao_codigo_vespague write ftransacao_codigo_vespague;
     property transacao_operadora: String read ftransacao_operadora write ftransacao_operadora;
@@ -718,6 +719,7 @@ begin
   case aCartao of
     dtcDebito: Result := 'Debito';
     dtcCredito: Result := 'Credito';
+    dtcVoucher: Result := 'Voucher';
   end;
 end;
 
@@ -727,7 +729,9 @@ begin
   if aString = 'Debito' then
     Result := dtcDebito
   else if aString = 'Credito' then
-    Result := dtcCredito;
+    Result := dtcCredito
+  else if aString = 'Voucher' then
+    Result := dtcVoucher;
 end;
 
 function DestaxaPagamentoToString(const aPagamento: TACBrTEFDestaxaPagamento): String;
@@ -924,31 +928,31 @@ var
 begin
   Result := dmsNenhum;
   Msg := UpperCase(aString);
-  if (Msg = 'SEM COMUNICA«√O') then
+  if (Msg = 'SEM COMUNICA√á√ÉO') then
     Result := dmsSemComunicacao
   else if (Msg = 'AGUARDE LIBERAR') then
     Result := dmsAguardeLiberar
-  else if (Msg = 'SELECIONE OP«√O') then
+  else if (Msg = 'SELECIONE OP√á√ÉO') then
     Result := dmsSelecioneOpcao
   else if (Msg = 'AGUARDE LIBERAR O PRODUTO') then
     Result := dmsAguardeLiberarProduto
-  else if (Msg = 'CONFIRME SELE«√O DO PRODUTO') then
+  else if (Msg = 'CONFIRME SELE√á√ÉO DO PRODUTO') then
     Result := dmsConfirmeSelecaoProduto
   else if (Msg = 'PRODUTO LIBERADO') then
     Result := dmsProdutoLiberado
-  else if (Msg = 'PRODUTO N√O LIBERADO') then
+  else if (Msg = 'PRODUTO N√ÉO LIBERADO') then
     Result := dmsProdutoNaoLiberado
   else if (Msg = 'RETIRE O PRODUTO') then
     Result := dmsRetireProduto
   else if (Msg = 'SELECIONE O PRODUTO') then
     Result := dmsSelecioneProduto
-  else if (Msg = 'CONFIRME SELE«√O') then
+  else if (Msg = 'CONFIRME SELE√á√ÉO') then
     Result := dmsConfirmeSelecao
   else if (Msg = 'SEM SINAL') then
     Result := dmsSemSinal
-  else if (Msg = 'TRANSA«√O APROVADA') then
+  else if (Msg = 'TRANSA√á√ÉO APROVADA') then
     Result := dmsTransacaoAprovada
-  else if (Msg = 'TRANSA«√O CANCELADA') then
+  else if (Msg = 'TRANSA√á√ÉO CANCELADA') then
     Result := dmsTransacaoCancelada
   else if (Pos(Msg, 'AGUARDE') > 0) then
     Result := dmsAguarde;
@@ -1208,7 +1212,7 @@ procedure TACBrTEFDestaxaTransacaoRequisicao.Setaplicacao_tela(aValue: String);
 begin
   if (faplicacao_tela = aValue) then
     Exit;
-  faplicacao_tela := Copy(aValue, 1, 32);  // Deve conter no m·ximo 32 posiÁıes
+  faplicacao_tela := Copy(aValue, 1, 32);  // Deve conter no m√°ximo 32 posi√ß√µes
 end;
 
 procedure TACBrTEFDestaxaTransacaoRequisicao.PreencherCampos(
@@ -1316,7 +1320,7 @@ begin
   fDestaxaClient.GravarLog(' - Transmitido ' + GetErrorDesc(Erro));
   if NaoEstaZerado(Erro) then
     raise EACBrTEFDestaxaErro.Create(
-      ACBrStr(sDestaxa_Erro_Conexao_Servidor + sLineBreak + 'EndereÁo: ' +
+      ACBrStr(sDestaxa_Erro_Conexao_Servidor + sLineBreak + 'Endere√ßo: ' +
       fDestaxaClient.EnderecoIP + sLineBreak + 'Porta: ' + fDestaxaClient.Porta +
       sLineBreak + 'Erro: ' + IntToStr(Erro) + '-' + GetErrorDesc(Erro)));
 end;
@@ -1761,7 +1765,6 @@ begin
   else
     result := wResposta;
 end;
-
 function TACBrTEFDestaxaClient.AutomacaoColetarDataExtrato: string;
 var
   wResposta: String;
@@ -1930,7 +1933,7 @@ begin
   if (Socket.LastError <> 10060) then
     raise EACBrTEFDestaxaErro.Create(
       ACBrStr('Erro ao Receber resposta do V&SPague' + sLineBreak +
-      'EndereÁo: ' + EnderecoIP + sLineBreak +
+      'Endere√ßo: ' + EnderecoIP + sLineBreak +
       'Porta: ' + Porta + sLineBreak + 'Erro: ' +
       IntToStr(Socket.LastError) + '-' + Socket.GetErrorDesc(Socket.LastError)));
 end;
@@ -1949,7 +1952,7 @@ begin
 
     if aCancelar then
     begin
-      GravarLog(' - TransaÁ„o Cancelada pelo Usu·rio');
+      GravarLog(' - Transa√ß√£o Cancelada pelo Usu√°rio');
 
       wSequencial := ColetaRequisicao.automacao_coleta_sequencial;
       ColetaRequisicao.Clear;
@@ -1962,7 +1965,7 @@ begin
   else
     raise EACBrTEFDestaxaErro.Create(
       ACBrStr('Erro ao Receber resposta do V&SPague' + sLineBreak +
-      'EndereÁo: ' + EnderecoIP + sLineBreak +
+      'Endere√ßo: ' + EnderecoIP + sLineBreak +
       'Porta: ' + Porta + sLineBreak + 'Erro: ' +
       IntToStr(Socket.LastError) + '-' + Socket.GetErrorDesc(Socket.LastError)));
 end;
@@ -2035,7 +2038,7 @@ begin
     raise EACBrTEFDestaxaErro.Create(
       ACBrStr(
         'Erro ao conectar Destaxa Client' + sLineBreak +
-        'EndereÁo: ' + EnderecoIP + sLineBreak +
+        'Endere√ßo: ' + EnderecoIP + sLineBreak +
         'Porta: ' + Porta + sLineBreak +
         'Erro: ' + IntToStr(wErro) + '-' + Socket.LastErrorDesc));
   Result := Socket.Iniciar(UltimoSequencial+1);

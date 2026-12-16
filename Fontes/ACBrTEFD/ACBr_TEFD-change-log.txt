@@ -45,6 +45,17 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+10/12/2026
+-- ACBrTEFDestaxaComum --
+[+] Novo tipo de cartão dtcVoucher em TACBrDestaxaTipoCartao, com conversão
+    de e para a string 'Voucher' (DestaxaTipoCartaoToString e
+    StringToDestaxaTipoCartao)
+
+-- ACBrTEFAPIDestaxa --
+[+] EfetuarPagamento: quando apenas voucher é aceito (teftcVoucher, sem crédito
+    e sem débito), envia transacao_tipo_cartao = Voucher e transacao_pagamento
+    à vista
+
 12/11/2026
 -- ACBrTEFDestaxaComum --
 [*] Coleta de Data do Extrato: Adicionada a função AutomacaoColetarDataExtrato para solicitar a data do extrato ao operador por meio do evento fOnColetarInformacao (configurado com o tipo dctDataHora e máscara dd/MM/yyyy).

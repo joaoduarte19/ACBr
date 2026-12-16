@@ -1,35 +1,35 @@
 {******************************************************************************}
 { Projeto: Componentes ACBr                                                    }
-{  Biblioteca multiplataforma de componentes Delphi para interação com equipa- }
-{ mentos de Automação Comercial utilizados no Brasil                           }
+{  Biblioteca multiplataforma de componentes Delphi para interaÃ§Ã£o com equipa- }
+{ mentos de AutomaÃ§Ã£o Comercial utilizados no Brasil                           }
 {                                                                              }
 { Direitos Autorais Reservados (c) 2024 Daniel Simoes de Almeida               }
 {                                                                              }
 { Colaboradores nesse arquivo:                                                 }
-{ - Elias César Vieira                                                         }
+{ - Elias CÃ©sar Vieira                                                         }
 { - Newton Michel de OLiveira                                                  }
 {                                                                              }
-{  Você pode obter a última versão desse arquivo na pagina do  Projeto ACBr    }
+{  VocÃª pode obter a Ãºltima versÃ£o desse arquivo na pagina do  Projeto ACBr    }
 { Componentes localizado em      http://www.sourceforge.net/projects/acbr      }
 {                                                                              }
-{  Esta biblioteca é software livre; você pode redistribuí-la e/ou modificá-la }
-{ sob os termos da Licença Pública Geral Menor do GNU conforme publicada pela  }
-{ Free Software Foundation; tanto a versão 2.1 da Licença, ou (a seu critério) }
-{ qualquer versão posterior.                                                   }
+{  Esta biblioteca Ã© software livre; vocÃª pode redistribuÃ­-la e/ou modificÃ¡-la }
+{ sob os termos da LicenÃ§a PÃºblica Geral Menor do GNU conforme publicada pela  }
+{ Free Software Foundation; tanto a versÃ£o 2.1 da LicenÃ§a, ou (a seu critÃ©rio) }
+{ qualquer versÃ£o posterior.                                                   }
 {                                                                              }
-{  Esta biblioteca é distribuída na expectativa de que seja útil, porém, SEM   }
-{ NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIABILIDADE OU      }
-{ ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. Consulte a Licença Pública Geral Menor}
-{ do GNU para mais detalhes. (Arquivo LICENÇA.TXT ou LICENSE.TXT)              }
+{  Esta biblioteca Ã© distribuÃ­da na expectativa de que seja Ãºtil, porÃ©m, SEM   }
+{ NENHUMA GARANTIA; nem mesmo a garantia implÃ­cita de COMERCIABILIDADE OU      }
+{ ADEQUAÃ‡ÃƒO A UMA FINALIDADE ESPECÃFICA. Consulte a LicenÃ§a PÃºblica Geral Menor}
+{ do GNU para mais detalhes. (Arquivo LICENÃ‡A.TXT ou LICENSE.TXT)              }
 {                                                                              }
-{  Você deve ter recebido uma cópia da Licença Pública Geral Menor do GNU junto}
-{ com esta biblioteca; se não, escreva para a Free Software Foundation, Inc.,  }
-{ no endereço 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
-{ Você também pode obter uma copia da licença em:                              }
+{  VocÃª deve ter recebido uma cÃ³pia da LicenÃ§a PÃºblica Geral Menor do GNU junto}
+{ com esta biblioteca; se nÃ£o, escreva para a Free Software Foundation, Inc.,  }
+{ no endereÃ§o 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
+{ VocÃª tambÃ©m pode obter uma copia da licenÃ§a em:                              }
 { http://www.opensource.org/licenses/lgpl-license.php                          }
 {                                                                              }
-{ Daniel Simões de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
-{       Rua Coronel Aureliano de Camargo, 963 - Tatuí - SP - 18270-170         }
+{ Daniel SimÃµes de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
+{       Rua Coronel Aureliano de Camargo, 963 - TatuÃ­ - SP - 18270-170         }
 {******************************************************************************}
 
 {$I ACBr.inc}
@@ -224,7 +224,7 @@ begin
   NomeAdministradora := DestaxaResposta.transacao_administradora;
   CodigoAutorizacaoTransacao := DestaxaResposta.transacao_autorizacao;
 
-  // Workaround, para situações onde a VERO / BANRICOMPRAS não retorna o CodigoAutorizacaoTransacao ou DestaxaResposta.transacao_autorizacao
+  // Workaround, para situaÃ§Ãµes onde a VERO / BANRICOMPRAS nÃ£o retorna o CodigoAutorizacaoTransacao ou DestaxaResposta.transacao_autorizacao
   if (CodigoAutorizacaoTransacao = '') then
   begin
     if (Pos('BANRI', UpperCase(NomeAdministradora)) > 0) and (UpperCase(Rede) = 'VERO') then
@@ -484,7 +484,7 @@ begin
       raise EACBrTEFDestaxaErro.Create(
         ACBrStr(
           'Erro ao conectar Destaxa Client' + sLineBreak +
-          'Endereço: ' + DestaxaClient.EnderecoIP + sLineBreak +
+          'EndereÃ§o: ' + DestaxaClient.EnderecoIP + sLineBreak +
           'Porta: ' + DestaxaClient.Porta + sLineBreak +
           'Erro: ' + IntToStr(wErro) + '-' + DestaxaClient.Socket.LastErrorDesc));
     fpInicializado := True;
@@ -530,6 +530,11 @@ begin
     DestaxaClient.Requisicao.transacao_tipo_cartao := dtcCredito;
   if (teftcDebito in CartoesAceitos) and (not (teftcCredito in CartoesAceitos)) then
     DestaxaClient.Requisicao.transacao_tipo_cartao := dtcDebito;
+  if (teftcVoucher in CartoesAceitos) and (not (teftcCredito in CartoesAceitos)) and (not (teftcDebito in CartoesAceitos)) then
+  begin
+    DestaxaClient.Requisicao.transacao_tipo_cartao := dtcVoucher;
+    DestaxaClient.Requisicao.transacao_pagamento := dpgAVista;
+  end;
 
   if (DestaxaClient.Requisicao.transacao_pagamento <> dpgAVista) and NaoEstaZerado(Parcelas) then
     DestaxaClient.Requisicao.transacao_parcela := Parcelas;
