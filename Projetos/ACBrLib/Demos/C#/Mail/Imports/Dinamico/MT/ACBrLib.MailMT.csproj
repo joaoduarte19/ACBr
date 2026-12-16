@@ -16,7 +16,7 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <Version>1.0.8.0</Version>
+    <Version>1.0.9.0</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(TargetFramework)' == 'netstandard2.0'">
@@ -56,7 +56,7 @@
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.48,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
       </ItemGroup>
     </When>
     <Otherwise>

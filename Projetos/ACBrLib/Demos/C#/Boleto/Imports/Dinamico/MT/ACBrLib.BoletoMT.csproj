@@ -15,11 +15,11 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <Version>1.0.34.0</Version>
+    <Version>1.0.35.0</Version>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>ProJetoACBr.snk</AssemblyOriginatorKeyFile>
     <AssemblyVersion>1.0.1.0</AssemblyVersion>
-    <FileVersion>1.0.34.0</FileVersion>
+    <FileVersion>1.0.35.0</FileVersion>
     <Platforms>AnyCPU;x86</Platforms>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
@@ -139,7 +139,7 @@
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.48,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
       </ItemGroup>
     </When>
     <Otherwise>

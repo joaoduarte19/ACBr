@@ -58,7 +58,7 @@
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.48,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
       </ItemGroup>
     </When>
     <Otherwise>

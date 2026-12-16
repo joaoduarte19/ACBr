@@ -88,6 +88,9 @@ namespace ACBrLibNFSe.Demo
             catch (Exception exception)
             {
                 MessageBox.Show(exception.Message, @"Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ACBrNFSe.Config.LayoutNFSe = LayoutNFSe.lnfsPadraoNacionalv101;
+                ACBrNFSe.ConfigGravar();
+                LoadConfig();
             }
         }
 
