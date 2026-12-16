@@ -49,6 +49,7 @@ uses
 
 resourcestring
   sErroDescontoDataFixaLimit = 'Limite de descontoDataFixa atingido (3)';
+  sErroDescontoDataFixaInvalido = 'Seção [%s]: "data" ou "valorPerc" ausente ou inválido';
 
 type
 
@@ -660,7 +661,12 @@ end;
 function TACBrPIXDescontosDataFixa.New: TACBrPIXDescontoDataFixa;
 begin
   Result := TACBrPIXDescontoDataFixa.Create;
-  Self.Add(Result);
+  try
+    Self.Add(Result);
+  except
+    Result.Free;
+    raise;
+  end;
 end;
 
 
@@ -689,6 +695,7 @@ end;
 procedure TACBrPIXDesconto.Assign(aSource: TACBrPIXDesconto);
 begin
   fmodalidade := aSource.modalidade;
+  fvalorPerc := aSource.valorPerc;
   fdescontosDataFixa.Assign(aSource.descontosDataFixa);
 end;
 
@@ -798,6 +805,30 @@ begin
   fmulta.ReadFromJSon(AJSon);
 end;
 
+procedure LerDescontosDataFixaIni(aIni: TMemIniFile; aDesconto: TACBrPIXDesconto);
+var
+  wSecao: String;
+  wItem: TACBrPIXDescontoDataFixa;
+  i: Integer;
+begin
+  if not (aDesconto.modalidade in [pdmValorFixo, pdmPercentual]) then
+    Exit;
+
+  i := 1;
+  wSecao := 'descontoDataFixa' + IntToStrZero(i, 3);
+  while aIni.SectionExists(wSecao) do
+  begin
+    wItem := aDesconto.descontosDataFixa.New;
+    wItem.data := aIni.ReadDateTime(wSecao, 'data', 0);
+    wItem.valorPerc := aIni.ReadFloat(wSecao, 'valorPerc', 0);
+    if wItem.IsEmpty then
+      raise EACBrPixException.CreateFmt(ACBrStr(sErroDescontoDataFixaInvalido), [wSecao]);
+
+    Inc(i);
+    wSecao := 'descontoDataFixa' + IntToStrZero(i, 3);
+  end;
+end;
+
 { TACBrPIXCobVSolicitada }
 
 constructor TACBrPIXCobVSolicitada.Create(const ObjectName: String);
@@ -856,7 +887,7 @@ var
   wIni: TMemIniFile;
   i: Integer;
 begin
-  Result := False;
+  Clear;
 
   wIni := TMemIniFile.Create('');
   try
@@ -884,6 +915,7 @@ begin
 
     fvalor.desconto.modalidade := TACBrPIXDescontoModalidade(wIni.ReadInteger(wSecao, 'descontoModalidade', 0));
     fvalor.desconto.valorPerc := wIni.ReadFloat(wSecao, 'descontoValorPercentual', 0);
+    LerDescontosDataFixaIni(wIni, fvalor.desconto);
 
     devedor.cpf := wIni.ReadString(wSecao, 'devedorCPF', EmptyStr);
     devedor.cnpj := wIni.ReadString(wSecao, 'devedorCNPJ', EmptyStr);
@@ -907,6 +939,8 @@ begin
       Inc(i);
       wSecao := 'infoAdicionais' + IntToStrZero(i, 3);
     end;
+
+    Result := True;
   finally
     wIni.Free;
   end;
@@ -956,7 +990,7 @@ var
   wIni: TMemIniFile;
   i: Integer;
 begin
-  Result := False;
+  Clear;
 
   wIni := TMemIniFile.Create('');
   try
@@ -984,6 +1018,7 @@ begin
 
     fvalor.desconto.modalidade := TACBrPIXDescontoModalidade(wIni.ReadInteger(wSecao, 'descontoModalidade', 0));
     fvalor.desconto.valorPerc := wIni.ReadFloat(wSecao, 'descontoValorPercentual', 0);
+    LerDescontosDataFixaIni(wIni, fvalor.desconto);
 
     devedor.cpf := wIni.ReadString(wSecao, 'devedorCPF', EmptyStr);
     devedor.cnpj := wIni.ReadString(wSecao, 'devedorCNPJ', EmptyStr);
@@ -1004,6 +1039,8 @@ begin
       Inc(i);
       wSecao := 'infoAdicionais' + IntToStrZero(i, 3);
     end;
+
+    Result := True;
   finally
     wIni.Free;
   end;

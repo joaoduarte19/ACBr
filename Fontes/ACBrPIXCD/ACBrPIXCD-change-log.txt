@@ -47,6 +47,18 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+15/12/2026
+-- ACBrPIXSchemasCobV --
+[-] LoadFromIni da CobVSolicitada e CobVRevisada passa a ler as seções [descontoDataFixa001..003] (data e valorPerc)
+    para desconto de modalidade 1 e 2. Antes o JSON saía sem a lista descontoDataFixa e o desconto era ignorado.
+    Data ou valor inválido e mais de 3 seções geram exceção.
+[*] LoadFromIni da CobVSolicitada e CobVRevisada chama Clear antes de ler e retorna True.
+    Valores atribuídos antes do LoadFromIni que o INI não lê (ex.: loc.id) passam a ser apagados.
+[-] TACBrPIXDesconto.Assign não copiava valorPerc (modalidades 3 a 6).
+[-] TACBrPIXDescontosDataFixa.New e TPixPDVDescontosDataFixa.New não liberavam o item criado quando o limite de 3 era atingido.
+  ACBR-10101 - https://www.projetoacbr.com.br/forum/topic/95469-emissão-pix-cobrança-cobv-com-desconto-juros-ou-multa
+  Por: Elias Cesar
+
 27/10/2026
 -- ACBrPIXPSPCielo --
 [*] Ajuste no retorno da API PIX Cielo.
