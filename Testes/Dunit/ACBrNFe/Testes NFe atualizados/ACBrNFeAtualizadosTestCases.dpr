@@ -1,7 +1,7 @@
 program ACBrNFeAtualizadosTestCases;
 
 {
-  Testes do componente TACBrNFe (porte da suite DUnitX "Testes Gerais NFe")
+  Testes do componente TACBrNFe (porte da suite DUnitX "Testes Gerais NFe", removida na ACBR-10378)
   com a ajuda da ACBrTests.Runner.pas
   -------------------------
   Este projeto deve funcionar tanto em DUnit/DUnitX/TestInsight, do Delphi 7

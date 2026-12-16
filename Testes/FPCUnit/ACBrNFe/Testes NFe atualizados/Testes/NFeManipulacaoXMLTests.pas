@@ -422,10 +422,9 @@ begin
 end;
 
 procedure TTestNFeManipulacaoXML.F03_ArquivoISO88591;
-{ ACHADO (FPC): ConverteXMLtoNativeString só converte XML com declaração UTF-8;
-  no FPC a string nativa é UTF-8, então um arquivo ISO-8859-1 chega ao libxml2
-  com bytes CP1252 e é rejeitado ("Input is not proper UTF-8"). No Delphi a
-  conversão AnsiString -> string trata o conteúdo. O teste falha no FPC até a correção. }
+{ No FPC a string nativa é UTF-8: ConverteXMLtoNativeString converte o arquivo
+  ISO-8859-1 para UTF-8 antes do libxml2 (ACBR-10386). No Delphi a conversão
+  AnsiString -> string trata o conteúdo. }
 var
   Arq, Nativo: string;
 begin

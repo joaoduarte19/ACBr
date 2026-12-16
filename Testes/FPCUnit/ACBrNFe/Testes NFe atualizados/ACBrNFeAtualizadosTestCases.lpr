@@ -1,6 +1,6 @@
 program ACBrNFeAtualizadosTestCases;
 {
-  Testes do componente TACBrNFe (porte da suíte DUnitX "Testes Gerais NFe")
+  Testes do componente TACBrNFe (porte da suíte DUnitX "Testes Gerais NFe", removida na ACBR-10378)
   com a ajuda da ACBrTests.Runner.pas
   -------------------------
   Projeto Lazarus/FPCUnit. Por padrão usa a interface gráfica (GUI).

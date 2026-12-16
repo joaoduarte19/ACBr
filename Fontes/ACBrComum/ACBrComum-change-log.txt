@@ -37,6 +37,14 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- ACBrUtil.XMLHTML.pas --
+[-] ACBR-10386 - Correção no método "ConverteXMLtoNativeString" no FPC: um XML declarado como
+    ISO-8859-1 (ou Windows-1252) não era convertido para a String nativa (UTF-8), e o LibXml2
+    recebia bytes Latin-1 ("Input is not proper UTF-8"). Agora o conteúdo é convertido para UTF-8
+    (exceto se já estiver em UTF-8) e a declaração passa a informar UTF-8. Sem mudança no Delphi.
+    (por: Elton Barbosa)
+
 27/11/2026
 -- ACBrUtil.Strings.pas --
 [-] Correção no método "NativeStringToAnsi" para converter corretamente para ANSI

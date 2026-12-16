@@ -7,8 +7,8 @@ O mesmo código compila em:
 - **Delphi 7** e Delphi moderno, com DUnit ou DUnitX (define `DUNITX`)
 - **FPC/Lazarus**, com FPCUnit
 
-A suíte original continua intacta. O roteiro detalhado de cada caso de teste
-continua em `Testes/Dunit/ACBrNFe/Testes Gerais NFe/ROTEIRO.md`.
+A suíte original foi removida do repositório na ACBR-10378. O roteiro de cada
+caso de teste está em `ROTEIRO.md`, nesta pasta.
 
 ## Estrutura
 
@@ -111,7 +111,7 @@ original, e não apareceu dependência de estado entre testes.
     só cobre propriedades `published` (65 no FPC). Na suíte original, a RTTI
     estendida cobria também as `public`. Por isso a perda de
     `WebServices.ResourceName` (`public`) no `GravarIni`, registrada no
-    ROTEIRO.md §6, não é detectada: o teste passa aqui e falha na suíte
+    ROTEIRO.md §4, não é detectada: o teste passa aqui e falha na suíte
     original. Na ACBR-10380 decidiu-se não persistir ResourceName: é parâmetro
     do código (nome do recurso embutido), não configuração do usuário.
   - `NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` só existem no Delphi 2010+.
@@ -134,9 +134,9 @@ original, e não apareceu dependência de estado entre testes.
 
 ## Falhas esperadas
 
-**Defeitos do ACBr já documentados no ROTEIRO.md (§6).** Falham até a correção:
+**Defeitos do ACBr já documentados no ROTEIRO.md (§4).** Falham até a correção:
 Os 4 testes de
-fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`).
+fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`), em reavaliação na ACBR-10385; ver ROTEIRO.md.
 
 `Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`, também listado no ROTEIRO.md,
 já passa: a correção "ACBr 10300" incluiu o cStat 120 em `ACBrNFe.RetConsSit.pas`.
@@ -161,23 +161,36 @@ correção do falso positivo, não dependiam do compilador e os 3 testes passam 
 - `NFref_PorTipo_INI_RefECF`: `ACBrNFe.IniWriter` grava `modelo`, mas o
   `IniReader` lê `mod`/`ModECF`.
 
-**Achado só no FPC:** `F03_ArquivoISO88591`. `ConverteXMLtoNativeString` não
-converte XML ISO-8859-1 no FPC, e o libxml2 recebe bytes CP1252 ("Input is not
-proper UTF-8").
+**Corrigido (ACBR-10386):** `F03_ArquivoISO88591`, que falhava só no FPC.
+`ConverteXMLtoNativeString` não convertia XML ISO-8859-1 no FPC, e o libxml2
+recebia bytes CP1252 ("Input is not proper UTF-8").
 
 ## Validação
 
-| Compilador                          | Testes | Falhas | Erros |
-|-------------------------------------|-------:|-------:|------:|
-| Lazarus 4.4 e 4.6 (FPC 3.2.2, i386) | 290    | 12     | 1     |
-| Delphi 12 Athens (DUnit, Win32)     | 295    | 17     | 0     |
-| Delphi 10.3 Rio (DUnit, Win32)      | 295    | 17     | 0     |
+| Compilador                            | Testes | Falhas | Erros | Base   |
+|---------------------------------------|-------:|-------:|------:|--------|
+| Lazarus 4.4 e 4.6 (FPC 3.2.2, i386)   | 290    | 12     | 1     | r49521 |
+| Lazarus 4.6 (FPC 3.2.2, i386)         | 290    | 12     | 1     | r49700 |
+| Lazarus trunk (FPC 3.3.1, i386)       | 290    | 12     | 1     | r49700 |
+| Delphi 12 Athens (DUnit, Win32)       | 295    | 17     | 0     | r49700 |
+| Delphi 10.3 Rio (DUnit, Win32)        | 295    | 17     | 0     | r49521 |
+| Delphi 7 (DUnit)                      | —      | —      | —     | pendente |
 
-Todas as falhas e erros são os listados acima. A lista é idêntica entre os dois
-Lazarus e entre os dois Delphi. Na mesma base, a suíte DUnitX original dá 15
+Todas as falhas e erros são os listados acima. O erro do FPC é o
+`F03_ArquivoISO88591` (exceção do libxml2). A lista é idêntica entre os
+Lazarus e entre os Delphi. Na mesma base, a suíte DUnitX original dá 15
 falhas no Delphi 12 e 10.3. Em relação à convertida, ela tem a falha de
 `Configuracoes_GravarIni_LerIni` (`ResourceName`) e não tem as 3 do NFref (falso
 positivo). O Delphi 7 e o modo `DUNITX` ainda não foram compilados.
+
+Observações sobre a r49700:
+
+- O `Exemplos/ACBrDFe/Schemas/NFe/DFeTiposBasicos_v1.00.xsd` da r49699 usa o
+  tipo `TDataRTC` (em `dPerda`), que não está definido em nenhum XSD da pasta.
+  Com ele, todos os testes que validam o schema de uma NF-e com RTC falham
+  (24 erros e 24 falhas a mais no FPC). A validação acima usou o XSD da r49698.
+- `ValidarRegrasdeNegocios_55_*` passou a usar a data atual: a data fixa das
+  fixtures (10/11/2026) disparava as rejeições 228 e 505 depois de 30 dias.
 
 Para compilar o `.dpr` por linha de comando, os caminhos de unit precisam
 incluir as pastas de `Fontes` usadas pela NF-e (ACBrDFe, ACBrNFe, DANFE,

@@ -378,11 +378,110 @@ begin
     Result := ADeclaracao + Result;
 end;
 
+{$IfDef FPC}
+{------------------------------------------------------------------------------
+   Localiza o valor do atributo encoding na declaração ADeclaracao.
+   Retorna o valor em minúsculas e, em APosIni/APosFim, a posição do primeiro
+   caractere do valor e a da aspa que o fecha. Retorna '' se não houver encoding.
+ ------------------------------------------------------------------------------}
+function EncodingDaDeclaracao(const ADeclaracao: String; out APosIni, APosFim: Integer): String;
+var
+  Declaracao: String;
+  P: Integer;
+begin
+  Result := '';
+  APosIni := 0;
+  APosFim := 0;
+  Declaracao := LowerCase(ADeclaracao);
+  if pos('<?xml', Declaracao) <> 1 then
+    Exit;
+
+  P := pos('encoding', Declaracao);
+  if P = 0 then
+    Exit;
+
+  P := PosEx('=', Declaracao, P);
+  while (P > 0) and (P < Length(Declaracao)) and not CharInSet(Declaracao[P], ['"', '''']) do
+    Inc(P);
+
+  if (P = 0) or (P >= Length(Declaracao)) then
+    Exit;
+
+  APosFim := PosEx(Declaracao[P], Declaracao, P + 1);
+  if APosFim = 0 then
+    Exit;
+
+  APosIni := P + 1;
+  Result := Trim(Copy(Declaracao, APosIni, APosFim - APosIni));
+end;
+
+{------------------------------------------------------------------------------
+   Retorna True se o encoding informado é ISO-8859-1 ou Windows-1252 (Latin-1).
+ ------------------------------------------------------------------------------}
+function EncodingEhLatin1(const AEncoding: String): Boolean;
+begin
+  Result := (AEncoding = 'iso-8859-1') or (AEncoding = 'iso8859-1') or
+            (AEncoding = 'iso_8859-1') or (AEncoding = 'latin1') or
+            (AEncoding = 'windows-1252') or (AEncoding = 'cp1252');
+end;
+
+{------------------------------------------------------------------------------
+   Retorna True se os bytes de AStr formam uma sequência UTF-8 válida.
+ ------------------------------------------------------------------------------}
+function BytesSaoUTF8Validos(const AStr: String): Boolean;
+var
+  i, Tam, Seguintes, j: Integer;
+  B: Byte;
+begin
+  Result := False;
+  Tam := Length(AStr);
+  i := 1;
+  while i <= Tam do
+  begin
+    B := Ord(AStr[i]);
+    if B < $80 then
+      Seguintes := 0
+    else if (B and $E0) = $C0 then
+      Seguintes := 1
+    else if (B and $F0) = $E0 then
+      Seguintes := 2
+    else if (B and $F8) = $F0 then
+      Seguintes := 3
+    else
+      Exit;
+
+    if (B = $C0) or (B = $C1) or (B > $F4) then  // sequências longas demais
+      Exit;
+
+    if i + Seguintes > Tam then
+      Exit;
+
+    for j := 1 to Seguintes do
+      if (Ord(AStr[i + j]) and $C0) <> $80 then
+        Exit;
+
+    Inc(i, Seguintes + 1);
+  end;
+
+  Result := True;
+end;
+{$EndIf}
+
 {------------------------------------------------------------------------------
    Se XML contiver a TAG de encoding em UTF8, no seu início, remove a TAG
    e converte o conteudo do mesmo para String Nativa da IDE (se necessário, dependendo da IDE)
+   No FPC, onde a String nativa é UTF-8, um XML declarado como ISO-8859-1 ou
+   Windows-1252 também é convertido para UTF-8, e o encoding da declaração passa
+   a ser UTF-8 (os demais atributos são mantidos). Se o conteúdo já estiver em
+   UTF-8, só a declaração é trocada. Limitação: um conteúdo misto (UTF-8 com
+   algum byte Latin-1 solto) é tratado inteiro como Latin-1.
  ------------------------------------------------------------------------------}
 function ConverteXMLtoNativeString(const AXML: String): String;
+{$IfDef FPC}
+var
+  Declaracao, Conteudo: String;
+  PosIni, PosFim: Integer;
+{$EndIf}
 begin
   if XmlEhUTF8(AXML) then   // Já foi convertido antes ou montado em UTF8 ?
   begin
@@ -390,9 +489,23 @@ begin
     {$IfNDef FPC}
      Result := RemoverDeclaracaoXML(Result);
     {$EndIf}
-  end
-  else
-    Result := AXML;
+    Exit;
+  end;
+
+  Result := AXML;
+  {$IfDef FPC}
+  Conteudo := RemoverUTF8BOM(AXML);
+  Declaracao := ObtemDeclaracaoXML(LeftStr(Conteudo, 100));
+  if not EncodingEhLatin1(EncodingDaDeclaracao(Declaracao, PosIni, PosFim)) then
+    Exit;
+
+  Conteudo := RemoverDeclaracaoXML(Conteudo);
+  if not BytesSaoUTF8Validos(Conteudo) then
+    Conteudo := CP1252ToUTF8(Conteudo);   // CP1252 contém o ISO-8859-1 imprimível
+
+  Result := Copy(Declaracao, 1, PosIni - 1) + 'UTF-8' +
+            Copy(Declaracao, PosFim, Length(Declaracao)) + Conteudo;
+  {$EndIf}
 end;
 
 function SeparaDados(const AString: String; const Chave: String; const MantemChave: Boolean = False;

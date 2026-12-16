@@ -228,10 +228,24 @@ var
   NF: NotaFiscal;
   Ok: Boolean;
   Erros: string;
+  Desloc: TDateTime;
+  i: Integer;
 begin
   Preparar(ACodigo);
-  FNFe.NotasFiscais.Assinar;
   NF := FNFe.NotasFiscais.Items[0];
+  // As regras 228 (emissão muito atrasada) e 505 (entrada/saída anterior ao permitido)
+  // comparam as datas com a data atual. A NF-e 55 das fixtures usa data fixa, que fica
+  // atrasada depois de 30 dias; aqui a nota é validada com a data de hoje. Os vencimentos
+  // das duplicatas andam o mesmo intervalo, para continuar depois da emissão (regras 894/867).
+  if NF.NFe.Ide.modelo = 55 then
+  begin
+    Desloc := Trunc(Now) - Trunc(NF.NFe.Ide.dEmi);
+    NF.NFe.Ide.dEmi := Now;
+    NF.NFe.Ide.dSaiEnt := NF.NFe.Ide.dEmi;
+    for i := 0 to NF.NFe.Cobr.Dup.Count - 1 do
+      NF.NFe.Cobr.Dup[i].dVenc := NF.NFe.Cobr.Dup[i].dVenc + Desloc;
+  end;
+  FNFe.NotasFiscais.Assinar;
   Ok := FNFe.NotasFiscais.ValidarRegrasdeNegocios(Erros);
   if not Ok then
     LogLinha('  [' + ACodigo + ACBrStr('] Regras de negócio: ') + StringReplace(Erros, sLineBreak, ' | ', [rfReplaceAll]));

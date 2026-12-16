@@ -80,6 +80,22 @@ type
     procedure ArquivoAnsi;
   end;
 
+  { TestConverteXMLtoNativeString }
+
+  TestConverteXMLtoNativeString = class(TTestCase)
+  private
+    function XmlLatin1: String;
+  published
+    procedure UTF8ComAcentos_ConteudoNativo;
+    procedure ISO88591ComAcentos_ConteudoNativo;
+    procedure ISO88591ComConteudoJaEmUTF8_NaoConverteDeNovo;
+    procedure AplicadoDuasVezes_MesmoResultado;
+    procedure SemDeclaracao_RetornaSemAlteracao;
+    procedure Windows1252AspasSimplesMaiusculas_ConteudoNativo;
+    procedure ISO88591ComStandalone_MantemAtributosDaDeclaracao;
+    procedure ISO88591ComBOM_RemoveBOM;
+  end;
+
   { SepararDadosTest }
 
   SepararDadosTest = class(TTestCase)
@@ -2764,6 +2780,92 @@ begin
   end;
 end;
 
+{ TestConverteXMLtoNativeString }
+
+// XML declarado como ISO-8859-1, com os bytes Latin-1 de "ação" (E7 E3).
+// No Delphi Unicode, Chr($E7) já é o caractere "ç".
+function TestConverteXMLtoNativeString.XmlLatin1: String;
+begin
+  Result := '<?xml version="1.0" encoding="ISO-8859-1"?><a>a' + Chr($E7) + Chr($E3) + 'o</a>';
+end;
+
+procedure TestConverteXMLtoNativeString.UTF8ComAcentos_ConteudoNativo;
+var
+  XML: String;
+begin
+  XML := CUTF8DeclaracaoXML + String(NativeStringToUTF8(ACBrStr('<a>ação</a>')));
+  CheckEquals(ACBrStr('<a>ação</a>'), RemoverDeclaracaoXML(ConverteXMLtoNativeString(XML)));
+end;
+
+procedure TestConverteXMLtoNativeString.ISO88591ComAcentos_ConteudoNativo;
+var
+  Resultado: String;
+begin
+  Resultado := ConverteXMLtoNativeString(XmlLatin1);
+  CheckEquals(ACBrStr('<a>ação</a>'), RemoverDeclaracaoXML(Resultado));
+  {$IfDef FPC}
+  // A String nativa do FPC é UTF-8: a declaração precisa acompanhar o conteúdo
+  CheckTrue(XmlEhUTF8(Resultado), 'A declaração deveria informar UTF-8: ' + Resultado);
+  {$EndIf}
+end;
+
+procedure TestConverteXMLtoNativeString.ISO88591ComConteudoJaEmUTF8_NaoConverteDeNovo;
+var
+  XML: String;
+begin
+  XML := '<?xml version="1.0" encoding="ISO-8859-1"?>' + ACBrStr('<a>ação</a>');
+  CheckEquals(ACBrStr('<a>ação</a>'), RemoverDeclaracaoXML(ConverteXMLtoNativeString(XML)));
+end;
+
+procedure TestConverteXMLtoNativeString.AplicadoDuasVezes_MesmoResultado;
+var
+  Uma: String;
+begin
+  Uma := ConverteXMLtoNativeString(XmlLatin1);
+  CheckEquals(Uma, ConverteXMLtoNativeString(Uma));
+end;
+
+procedure TestConverteXMLtoNativeString.SemDeclaracao_RetornaSemAlteracao;
+begin
+  CheckEquals(ACBrStr('<a>ação</a>'), ConverteXMLtoNativeString(ACBrStr('<a>ação</a>')));
+end;
+
+procedure TestConverteXMLtoNativeString.Windows1252AspasSimplesMaiusculas_ConteudoNativo;
+var
+  XML: String;
+begin
+  XML := '<?xml version=''1.0'' encoding=''WINDOWS-1252''?><a>a' + Chr($E7) + Chr($E3) + 'o</a>';
+  CheckEquals(ACBrStr('<a>ação</a>'), RemoverDeclaracaoXML(ConverteXMLtoNativeString(XML)));
+end;
+
+procedure TestConverteXMLtoNativeString.ISO88591ComStandalone_MantemAtributosDaDeclaracao;
+var
+  XML: String;
+begin
+  XML := '<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?><a>a' + Chr($E7) + Chr($E3) + 'o</a>';
+  {$IfDef FPC}
+  CheckEquals('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + ACBrStr('<a>ação</a>'),
+              ConverteXMLtoNativeString(XML));
+  {$Else}
+  CheckEquals(ACBrStr('<a>ação</a>'), RemoverDeclaracaoXML(ConverteXMLtoNativeString(XML)));
+  {$EndIf}
+end;
+
+procedure TestConverteXMLtoNativeString.ISO88591ComBOM_RemoveBOM;
+{$IfDef FPC}
+var
+  Resultado: String;
+{$EndIf}
+begin
+  {$IfDef FPC}
+  // No FPC a declaração é trocada por UTF-8: o BOM que vinha antes dela não pode ficar no meio do XML
+  Resultado := ConverteXMLtoNativeString(CUTF8BOM + XmlLatin1);
+  CheckEquals(CUTF8DeclaracaoXML + ACBrStr('<a>ação</a>'), Resultado);
+  {$Else}
+  CheckTrue(True);  // No Delphi o XML não declarado como UTF-8 é devolvido sem alteração
+  {$EndIf}
+end;
+
 { TestRemoverUTF8BOM }
 
 procedure TestRemoverUTF8BOM.ArquivoUTF8BOM;
@@ -3195,6 +3297,7 @@ initialization
   _RegisterTest('ACBrComum.ACBrUtil', TestXmlEhUTF8);
   _RegisterTest('ACBrComum.ACBrUtil', TestXmlEhUTF8BOM);
   _RegisterTest('ACBrComum.ACBrUtil', TestRemoverUTF8BOM);
+  _RegisterTest('ACBrComum.ACBrUtil', TestConverteXMLtoNativeString);
   _RegisterTest('ACBrComum.ACBrUtil', SepararDadosTest);
   _RegisterTest('ACBrComum.ACBrUtil', TruncFixTest);
   _RegisterTest('ACBrComum.ACBrUtil', TruncToTest);
