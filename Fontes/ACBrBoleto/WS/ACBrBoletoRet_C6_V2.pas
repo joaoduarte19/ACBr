@@ -186,7 +186,12 @@ begin
               ARetornoWS.DadosRet.TituloRet.TxId  := LJsonPix.AsString['reference'];
             end;
           end
-          else if (LTipoOperacao in [tpConsultaDetalhe{,tpAltera. Não tem endpoint para alteração do boleto}]) then
+          else if (LTipoOperacao = tpAltera) and LJsonObject.ValueExists('denial_date') then
+          begin
+            ARetornoWS.DadosRet.TituloRet.NossoNumeroCorrespondente := LJsonObject.AsString['external_reference_id'];
+            ARetornoWS.DadosRet.TituloRet.EstadoTituloCobranca      := LJsonObject.AsString['status'];
+          end
+          else if (LTipoOperacao in [tpConsultaDetalhe, tpAltera]) then
           begin
             LJSonPaymentMethod := nil;
             LJsonBankSlip       := nil;
@@ -204,9 +209,11 @@ begin
             end;
 
             ARetornoWS.DadosRet.IDBoleto.IDBoleto       := LJsonObject.AsString['id'];
-            ARetornoWS.DadosRet.TituloRet.SeuNumero     := LJsonBankSlip.AsString['your_number'];
+            if Assigned(LJsonBankSlip) then
+              ARetornoWS.DadosRet.TituloRet.SeuNumero   := LJsonBankSlip.AsString['your_number'];
             ARetornoWS.DadosRet.TituloRet.NossoNumeroCorrespondente := LJsonObject.AsString['external_reference_id'];
             ARetornoWS.DadosRet.TituloRet.Vencimento    := DateToDateTime(LJsonObject.AsString['due_date']);
+            ARetornoWS.DadosRet.TituloRet.DataRegistro  := DateToDateTime(LJsonObject.AsString['emission_date']);
             ARetornoWS.DadosRet.TituloRet.ValorDocumento  := LJsonObject.AsCurrency['amount'];
             ARetornoWS.DadosRet.TituloRet.ValorAtual      := LJsonObject.AsCurrency['amount'];
             ARetornoWS.DadosRet.TituloRet.EstadoTituloCobranca  := LJsonObject.asString['status'];
@@ -416,7 +423,7 @@ begin
             LListaRetorno.DadosRet.IDBoleto.IDBoleto       := LJsonObjectItem.AsString['id'];
             LListaRetorno.DadosRet.TituloRet.NossoNumeroCorrespondente := LJsonObjectItem.AsString['external_reference_id'];
             LListaRetorno.DadosRet.TituloRet.Vencimento    := DateToDateTime(LJsonObjectItem.AsString['due_date']);
-            LListaRetorno.DadosRet.TituloRet.DataRegistro  := DateToDateTime(LJsonObjectItem.AsString['created_at']);
+            LListaRetorno.DadosRet.TituloRet.DataRegistro  := DateToDateTime(LJsonObjectItem.AsString['emission_date']);
 
             LListaRetorno.DadosRet.TituloRet.ValorDocumento  := LJsonObjectItem.AsCurrency['amount'];
             LListaRetorno.DadosRet.TituloRet.ValorAtual      := LJsonObjectItem.AsCurrency['amount'];

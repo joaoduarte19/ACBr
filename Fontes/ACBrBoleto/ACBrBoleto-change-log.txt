@@ -49,6 +49,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 14/12/2026
+-- ACBrBoletoW_C6_V2.pas, ACBrBoletoRet_C6_V2.pas --
+[+] [ACBR-10462] API V2 (manual v1.2.0): permitir alteração do boleto via tpAltera que não existiam antes na API.
+	Ajuste do retorno DataRegistro preenchida pelo emission_date na consulta e na listagem.
+	Por: Daniel de Morais Infocotidiano.
+
 -- ACBrBoletoW_BancoBrasil_API.pas --
 [-] [ACBR-10443] Removidos o ponto e as vogais acentuadas dos caracteres válidos do campoUtilizacaoBeneficiario, rejeitados pela API do BB (erro 4678420 "Campo utilização beneficiário preenchido com dados inválidos").	
 	Por: Ronaldo - Corp. grupoacert

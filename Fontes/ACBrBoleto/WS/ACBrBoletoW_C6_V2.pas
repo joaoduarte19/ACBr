@@ -100,9 +100,19 @@ uses
 procedure TBoletoW_C6_V2.DefinirURL;
 var
   LNossoNumeroCorrespondente: string;
+  LComplementoURL: string;
 begin
   if Assigned(Atitulo) then
     LNossoNumeroCorrespondente := ATitulo.NossoNumeroCorrespondente;
+
+  LComplementoURL := '';
+  if Assigned(ATitulo) then
+    case ATitulo.OcorrenciaOriginal.Tipo of
+      toRemessaNegativacaoSemProtesto,
+      toRemessaPedidoNegativacao,
+      toRemessaExcluirNegativacaoBaixar :
+        LComplementoURL := '/denial';
+    end;
 
   case Boleto.Configuracoes.WebService.Ambiente of
     tawsProducao    : FPURL.URLProducao    := C_URL;
@@ -111,7 +121,7 @@ begin
 
   case Boleto.Configuracoes.WebService.Operacao of
     tpInclui           :    FPURL.SetPathURI( '/' );
-    tpAltera           :    FPURL.SetPathURI( '/' + LNossoNumeroCorrespondente );
+    tpAltera           :    FPURL.SetPathURI( '/' + LNossoNumeroCorrespondente + LComplementoURL );
     tpConsulta         :    FPURL.SetPathURI( DefinirParametros);
     tpConsultaDetalhe  :    FPURL.SetPathURI( '/' + LNossoNumeroCorrespondente );
     tpCancelar,
@@ -145,7 +155,15 @@ begin
       end;
     tpAltera:
       begin
-        FMetodoHTTP := htPUT; // Define Método PUT para Baixa
+        FMetodoHTTP := htPATCH; // Define Método PATCH para Alteração
+        if Assigned(ATitulo) then
+          case ATitulo.OcorrenciaOriginal.Tipo of
+            toRemessaNegativacaoSemProtesto,
+            toRemessaPedidoNegativacao :
+              FMetodoHTTP := htPOST; // Define Método POST para agendar a Negativação
+            toRemessaExcluirNegativacaoBaixar :
+              FMetodoHTTP := htDELETE; // Define Método DELETE para cancelar a Negativação
+          end;
         RequisicaoAltera;
       end;
     tpConsulta,
@@ -449,8 +467,90 @@ begin
 end;
 
 procedure TBoletoW_C6_V2.RequisicaoAltera;
+var
+  LJson: TACBrJSONObject;
+  LValorMoraJuros : Double;
 begin
-  raise Exception.Create('Não há endpoints disponíveis para alteração na v2, apenas geração, consulta/listagem, pdf e cancelamento');
+  if not Assigned(ATitulo) then
+    Exit;
+
+  if EstaVazio(ATitulo.NossoNumeroCorrespondente) then
+    raise Exception.Create('Campo NossoNumeroCorrespondente (external_reference_id) é obrigatório para alteração!');
+
+  LJson := TACBrJSONObject.Create;
+  try
+    case ATitulo.OcorrenciaOriginal.Tipo of
+      toRemessaAlteracaoValorNominal,
+      toRemessaAlterarValorTitulo :
+        LJson.AddPair('amount', ATitulo.ValorDocumento);
+      toRemessaAlterarVencimento :
+        LJson.AddPair('due_date', DateTimeToDate(ATitulo.Vencimento));
+      toRemessaAlterarDesconto :
+        begin
+          if (ATitulo.ValorDesconto <= 0) then
+            raise Exception.Create('Campo ValorDesconto deve ser informado para alteração do desconto!');
+
+          LJson.AddPair('fees',
+            TACBrJSONObject.Create
+              .AddPair('discount_type', IfThen(ATitulo.CodigoDesconto = cdValorFixo, 'VALUE_PER_DAY', 'MONTHLY_PERCENTAGE'))
+              .AddPair('first_discount_value', ATitulo.ValorDesconto)
+              .AddPair('first_discount_deadline', IfThen(ATitulo.DataDesconto > 0, DaysBetween(ATitulo.Vencimento, ATitulo.DataDesconto), 0))
+            );
+        end;
+      toRemessaAlterarJurosMora :
+        begin
+          if (ATitulo.ValorMoraJuros <= 0) then
+            raise Exception.Create('Campo ValorMoraJuros deve ser informado para alteração dos juros!');
+
+          case ATitulo.CodigoMoraJuros of
+            cjValorDia    : LValorMoraJuros := ATitulo.ValorMoraJuros;
+            cjValorMensal : LValorMoraJuros := ATitulo.ValorMoraJuros / 30;
+            cjTaxaDiaria  : LValorMoraJuros := RoundABNT(ATitulo.ValorMoraJuros * 30,2);
+            cjTaxaMensal  : LValorMoraJuros := ATitulo.ValorMoraJuros;
+            else
+              LValorMoraJuros := 0;
+          end;
+
+          LJson.AddPair('fees',
+            TACBrJSONObject.Create
+              .AddPair('interest_type', IfThen(ATitulo.CodigoMoraJuros in [cjValorDia, cjValorMensal], 'VALUE_PER_DAY', 'MONTHLY_PERCENTAGE'))
+              .AddPair('interest_value', LValorMoraJuros)
+              .AddPair('interest_deadline', IfThen(ATitulo.DataMoraJuros > ATitulo.Vencimento, DaysBetween(ATitulo.Vencimento, ATitulo.DataMoraJuros), 1))
+            );
+        end;
+      toRemessaAlterarMulta :
+        begin
+          if (ATitulo.PercentualMulta <= 0) then
+            raise Exception.Create('Campo PercentualMulta deve ser informado para alteração da multa!');
+
+          LJson.AddPair('fees',
+            TACBrJSONObject.Create
+              .AddPair('fine_type', IfThen(ATitulo.MultaValorFixo, 'FIXED_VALUE', 'PERCENTAGE'))
+              .AddPair('fine_value', ATitulo.PercentualMulta)
+              .AddPair('fine_deadline', IfThen(ATitulo.DataMulta > ATitulo.Vencimento, DaysBetween(ATitulo.Vencimento, ATitulo.DataMulta), 1))
+            );
+        end;
+      toRemessaNegativacaoSemProtesto,
+      toRemessaPedidoNegativacao :
+        begin
+          if (ATitulo.DiasDeNegativacao <= 0) then
+            raise Exception.Create('Campo DiasDeNegativacao deve ser informado para negativação!');
+
+          LJson.AddPair('deadline', ATitulo.DiasDeNegativacao);
+        end;
+      toRemessaExcluirNegativacaoBaixar :
+        begin
+          FPDadosMsg := ''; // Sem Payload - DELETE para cancelar a Negativação
+          Exit;
+        end;
+    else
+      raise Exception.Create('Ocorrência de alteração não suportada pela API do C6 Bank!');
+    end;
+
+    FPDadosMsg := LJson.ToJSON;
+  finally
+    LJson.Free;
+  end;
 end;
 
 constructor TBoletoW_C6_V2.Create(ABoletoWS: TBoletoWS);
