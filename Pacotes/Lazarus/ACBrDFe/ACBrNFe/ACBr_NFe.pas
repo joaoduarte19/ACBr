@@ -16,7 +16,7 @@ uses
   ACBrNFe.Conversao, ACBrNFe.IniReader, ACBrNFe.IniWriter, ACBrNFe.JSONReader, 
   ACBrNFe.JSONWriter, ACBrNFe.ValidarRegrasdeNegocio, pcnDI, pcnDIR, 
   ACBrDIDeclaracaoImportacao, ACBrNFe.RetObterDFe, ACBrNFeDANFeRTC,
-  LazarusPackageIntf;
+  ACBrNFeReportData, LazarusPackageIntf;
 
 implementation
 

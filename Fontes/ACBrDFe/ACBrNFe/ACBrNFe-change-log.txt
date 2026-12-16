@@ -44,6 +44,14 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- ACBrNFeReportData --
+[+] Nova unit com a classe TACBrNFeReportData, que centraliza as regras de negócio da impressão do
+    DANFE (NF-e e NFC-e): totais, valores dos itens, troco e os tributos da Reforma Tributária
+    (IBS, CBS e IS). Os geradores de relatório passam a poder apenas ler os valores e cuidar do layout.
+[+] Regras de 2027 aplicadas em homologação e, em produção, para emissão a partir de 01/01/2027.
+  Por: Victor H Gonzales - Pandaaa
+
 14/12/2026
 -- ACBrECFVirtualNFCe --
 [-] ACBR-10384 - FechaCupomVirtual passa a aceitar os cStat 120 e 150 como NFC-e autorizada.
