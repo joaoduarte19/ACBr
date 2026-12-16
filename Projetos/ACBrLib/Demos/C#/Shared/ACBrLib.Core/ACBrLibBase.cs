@@ -176,6 +176,9 @@ namespace ACBrLib.Core
                 case -1:
                     throw new Exception($"Biblioteca não inicializada");
 
+                case -3:
+                    throw new Exception(message.Equals("") ? "Arquivo ACBrLib.ini com configuração inválida" : message);
+
                 case -6:
                     throw new DirectoryNotFoundException(message);
 
