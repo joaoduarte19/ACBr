@@ -42,6 +42,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+15/12/2026
+-- ACBrLibNFe, ACBrLibNFeBase, ACBrLibNFeMT, ACBrLibNFeST, ACBrLibNFeConsts --
+[+] ACBR-10481 - Novo método NFE_SetModeloDF para alterar o modelo do documento (55 = NF-e, 65 = NFC-e).
+    Altera a configuração em memória (chave [NFe] ModeloDF), com o mesmo comportamento do NFE_ConfigGravarValor: o arquivo INI é atualizado
+    ao chamar NFE_ConfigGravar ou NFE_Finalizar.
+   Por: Alexandre de Paula
+
 04/12/2026
 -- ACBrLibNFeConfig --
 [-] ACBR-10351 - A chave [DANFENFe] ExibeCampoDePagamento passa a ser aplicada também ao DANFE FPDF.

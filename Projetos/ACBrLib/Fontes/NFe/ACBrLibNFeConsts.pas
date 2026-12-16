@@ -40,6 +40,8 @@ uses
   Classes, SysUtils;
 
 const
+  CChaveModeloDF = 'ModeloDF';
+
   CSessaoDANFE = 'DANFE';
   CChaveProtocolo = 'Protocolo';
   CChaveCancelada = 'Cancelada';
@@ -156,6 +158,7 @@ Resourcestring
   SErrCNPJInvalido = 'CNPJ % inválido.';
   SErrCNPJCPFInvalido = 'CNPJ/CPF % inválido.';
   SErrDataHoraInvalida = 'Data/Hora % inválida.';
+  SErrModeloDFInvalido = 'Modelo %s inválido. Informe 55 (NF-e) ou 65 (NFC-e).';
 
 implementation
 

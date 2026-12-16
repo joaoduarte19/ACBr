@@ -60,6 +60,12 @@ type
     procedure Test_NFE_Nome_Lendo_Buffer_Tamanho_Menor;
     procedure Test_NFE_Versao;
     procedure Test_NFE_ConfigLerValor;
+    procedure Test_NFE_SetModeloDF_65_AtualizaConfigEComponente;
+    procedure Test_NFE_SetModeloDF_55_VoltaParaNFe;
+    procedure Test_NFE_SetModeloDF_Invalido_PreservaModelo;
+    procedure Test_NFE_SetModeloDF_SemInicializar;
+    procedure Test_NFE_SetModeloDF_MantidoAposConfigGravarValor;
+    procedure Test_NFE_SetModeloDF_IniAlteradoEmDisco;
 
   end;
 
@@ -242,6 +248,133 @@ begin
 
   NFE_ConfigGravarValor(Handle,'DFe', 'DadosPFX', '');
   AssertEquals(ErrOk, NFE_Finalizar(Handle));
+end;
+
+function LerModeloDF(const AHandle: TLibHandle): String;
+var
+  Bufflen: Integer;
+begin
+  Bufflen := 255;
+  Result := '';
+  SetLength(Result, Bufflen);
+  TAssert.AssertEquals(ErrOK, NFE_ConfigLerValor(AHandle, CSessaoNFe, CChaveModeloDF, PChar(Result), Bufflen));
+  Result := Copy(Result, 1, Bufflen);
+end;
+
+// Com SepararPorModelo o final do path vem do modelo configurado no componente
+function LerPastaModelo(const AHandle: TLibHandle): String;
+var
+  Bufflen: Integer;
+begin
+  Bufflen := 1024;
+  Result := '';
+  SetLength(Result, Bufflen);
+  TAssert.AssertEquals(ErrOK, NFE_GetPath(AHandle, 0, PChar(Result), Bufflen));
+  Result := ExtractFileName(ExcludeTrailingPathDelimiter(Copy(Result, 1, Bufflen)));
+end;
+
+function InicializarModeloDF(const ANomeIni: String): TLibHandle;
+var
+  Dir: String;
+begin
+  Dir := IncludeTrailingPathDelimiter(GetTempDir) + 'ACBrLibNFeTest' + PathDelim;
+  ForceDirectories(Dir);
+  DeleteFile(Dir + ANomeIni);
+  TAssert.AssertEquals(ErrOK, NFE_Inicializar(Result, PChar(Dir + ANomeIni), ''));
+  TAssert.AssertEquals(ErrOK, NFE_ConfigGravarValor(Result, CSessaoNFe, 'PathSalvar', PChar(Dir)));
+  TAssert.AssertEquals(ErrOK, NFE_ConfigGravarValor(Result, CSessaoNFe, 'PathNFe', PChar(Dir)));
+  TAssert.AssertEquals(ErrOK, NFE_ConfigGravarValor(Result, CSessaoNFe, 'SepararPorModelo', '1'));
+  TAssert.AssertEquals(ErrOK, NFE_ConfigGravar(Result, ''));
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_65_AtualizaConfigEComponente;
+var
+  Handle: TLibHandle;
+begin
+  Handle := InicializarModeloDF('modelo65.ini');
+  try
+    AssertEquals('NFe', LerPastaModelo(Handle));
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '65'));
+    AssertEquals('1', LerModeloDF(Handle));
+    AssertEquals('NFCe', LerPastaModelo(Handle));
+  finally
+    NFE_Finalizar(Handle);
+  end;
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_55_VoltaParaNFe;
+var
+  Handle: TLibHandle;
+begin
+  Handle := InicializarModeloDF('modelo55.ini');
+  try
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '65'));
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '55'));
+    AssertEquals('0', LerModeloDF(Handle));
+    AssertEquals('NFe', LerPastaModelo(Handle));
+  finally
+    NFE_Finalizar(Handle);
+  end;
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_Invalido_PreservaModelo;
+const
+  CInvalidos: array[0..4] of String = ('', '0', '1', '57', 'abc');
+var
+  Handle: TLibHandle;
+  I: Integer;
+begin
+  Handle := InicializarModeloDF('modeloinvalido.ini');
+  try
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '65'));
+    for I := Low(CInvalidos) to High(CInvalidos) do
+      AssertEquals('Modelo "' + CInvalidos[I] + '"', ErrExecutandoMetodo, NFE_SetModeloDF(Handle, PChar(CInvalidos[I])));
+    AssertEquals('1', LerModeloDF(Handle));
+    AssertEquals('NFCe', LerPastaModelo(Handle));
+  finally
+    NFE_Finalizar(Handle);
+  end;
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_SemInicializar;
+var
+  Handle: TLibHandle;
+begin
+  Handle := 0;
+  AssertEquals(ErrLibNaoInicializada, NFE_SetModeloDF(Handle, '65'));
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_MantidoAposConfigGravarValor;
+var
+  Handle: TLibHandle;
+begin
+  Handle := InicializarModeloDF('modelomantido.ini');
+  try
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '65'));
+    AssertEquals(ErrOK, NFE_ConfigGravarValor(Handle, CSessaoPrincipal, CChaveLogNivel, '0'));
+    AssertEquals('1', LerModeloDF(Handle));
+    AssertEquals('NFCe', LerPastaModelo(Handle));
+  finally
+    NFE_Finalizar(Handle);
+  end;
+end;
+
+procedure TTestACBrNFeLib.Test_NFE_SetModeloDF_IniAlteradoEmDisco;
+var
+  Handle: TLibHandle;
+  ArqIni: String;
+begin
+  Handle := InicializarModeloDF('modelodisco.ini');
+  try
+    ArqIni := IncludeTrailingPathDelimiter(GetTempDir) + 'ACBrLibNFeTest' + PathDelim + 'modelodisco.ini';
+    // Simula a gravação do INI por outro processo
+    FileSetDate(ArqIni, DateTimeToFileDate(Now + EncodeTime(0, 1, 0, 0)));
+    AssertEquals(ErrOK, NFE_SetModeloDF(Handle, '65'));
+    AssertEquals('1', LerModeloDF(Handle));
+    AssertEquals('NFCe', LerPastaModelo(Handle));
+  finally
+    NFE_Finalizar(Handle);
+  end;
 end;
 
 initialization

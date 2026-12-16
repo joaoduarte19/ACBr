@@ -113,7 +113,8 @@ exports
   NFE_GerarChave,
   NFE_ObterCertificados,
   NFE_GetPath,
-  NFE_GetPathEvento;
+  NFE_GetPathEvento,
+  NFE_SetModeloDF;
 
 begin
   {$IFDEF DEBUG}

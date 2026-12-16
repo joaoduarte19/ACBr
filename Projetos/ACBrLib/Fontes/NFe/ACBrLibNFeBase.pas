@@ -90,6 +90,7 @@ type
       var esTamanho: Integer): Integer;
     function GetPathEvento(ACodEvento: PAnsiChar; const sResposta: PAnsiChar;
       var esTamanho: Integer): Integer;
+    function SetModeloDF(const eModelo: PAnsiChar): Integer;
     function StatusServico(const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
     function Consultar(const eChaveOuNFe: PAnsiChar; AExtrairEventos: boolean;
       const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
@@ -151,7 +152,7 @@ uses
   ACBrNFeDANFeESCPOS, ACBrLibConsts, ACBrLibNFeConsts, ACBrLibConfig,
   ACBrLibResposta, ACBrLibDistribuicaoDFe, ACBrLibConsReciDFe,
   ACBrLibConsultaCadastro, ACBrLibNFeConfig, ACBrLibNFeRespostas,
-  ACBrDFeUtil, ACBrNFe, ACBrMail, ACBrLibCertUtils,
+  ACBrDFeUtil, ACBrNFe.Conversao, ACBrNFe, ACBrMail, ACBrLibCertUtils,
   pcnConversao, pcnConversaoNFe, blcksock, strutils;
 
 { TACBrLibNFe }
@@ -764,6 +765,52 @@ begin
         MoverStringParaPChar(Resposta, sResposta, esTamanho);
         Result := SetRetorno(ErrOK, Resposta);
       end;
+    finally
+      NFeDM.Destravar;
+    end;
+  except
+    on E: EACBrLibException do
+      Result := SetRetorno(E.Erro, ConverterStringSaida(E.Message));
+
+    on E: Exception do
+      Result := SetRetorno(ErrExecutandoMetodo, ConverterStringSaida(E.Message));
+  end;
+end;
+
+function TACBrLibNFe.SetModeloDF(const eModelo: PAnsiChar): Integer;
+var
+  Modelo: Ansistring;
+  ModeloDF: TModeloDF;
+  LibConfig: TLibNFeConfig;
+  Ok: Boolean;
+begin
+  try
+    Modelo := Trim(ConverterStringEntrada(eModelo));
+
+    if Config.Log.Nivel > logNormal then
+      GravarLog('NFE_SetModeloDF(' + Modelo + ')', logCompleto, True)
+    else
+      GravarLog('NFE_SetModeloDF', logNormal);
+
+    ModeloDF := ACBrNFe.Conversao.StrToModeloDF(Ok, Modelo);
+    if not Ok then
+      raise EACBrLibException.Create(ErrExecutandoMetodo, Format(SErrModeloDFInvalido, [Modelo]));
+
+    NFeDM.Travar;
+    try
+      // Atualiza também a configuração em memória, senão o próximo ConfigGravarValor desfaz a troca.
+      // Não usa Config.GravarValor, pois ele reaplica toda a configuração e descarrega o certificado.
+      LibConfig := TLibNFeConfig(Config);
+
+      // LerValor recarrega o INI se ele foi alterado em disco, senão a próxima leitura descartaria a troca.
+      if LibConfig.Ini.ValueExists(CSessaoNFe, CChaveModeloDF) then
+        LibConfig.LerValor(CSessaoNFe, CChaveModeloDF);
+
+      LibConfig.NFe.Geral.ModeloDF := ModeloDF;
+      LibConfig.Ini.WriteInteger(CSessaoNFe, CChaveModeloDF, Integer(ModeloDF));
+
+      NFeDM.ACBrNFe1.Configuracoes.Geral.ModeloDF := ModeloDF;
+      Result := SetRetorno(ErrOK);
     finally
       NFeDM.Destravar;
     end;

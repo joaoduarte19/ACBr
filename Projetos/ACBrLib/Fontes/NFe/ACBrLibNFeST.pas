@@ -108,6 +108,8 @@ function NFE_GetPath(ATipo: Integer; const sResposta: PAnsiChar; var esTamanho: 
     {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 function NFE_GetPathEvento(ACodEvento: PAnsiChar; const sResposta: PAnsiChar; var esTamanho: Integer): Integer;
     {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+function NFE_SetModeloDF(const eModelo: PAnsiChar): Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 {%endregion}
 
 {%region Servicos}
@@ -529,6 +531,21 @@ begin
   try
     VerificarLibInicializada(pLib);
     Result := TACBrLibNFe(pLib^.Lib).GetPathEvento(ACodEvento, sResposta, esTamanho);
+  except
+    on E: EACBrLibException do
+     Result := E.Erro;
+
+    on E: Exception do
+      Result := ErrExecutandoMetodo;
+  end;
+end;
+
+function NFE_SetModeloDF(const eModelo: PAnsiChar): Integer;
+  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
+begin
+  try
+    VerificarLibInicializada(pLib);
+    Result := TACBrLibNFe(pLib^.Lib).SetModeloDF(eModelo);
   except
     on E: EACBrLibException do
      Result := E.Erro;
