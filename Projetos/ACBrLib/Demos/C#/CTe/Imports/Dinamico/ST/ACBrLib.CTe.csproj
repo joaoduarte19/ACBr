@@ -6,7 +6,7 @@
 	<Product>ACBrLib.CTe</Product>
 	<Company>Projeto ACBr</Company>
 	<Authors>Projeto ACBr</Authors>
-	<Copyright>Copyright © Projeto ACBr 2018 - 2021</Copyright>
+	<Copyright>Copyright © Projeto ACBr 2018 - 2026</Copyright>
 	<PackageProjectUrl>http://projetoacbr.com.br/</PackageProjectUrl>
 	<RepositoryType>svn</RepositoryType>
 	<RepositoryUrl>http://svn.code.sf.net/p/acbr/code/trunk2/</RepositoryUrl>
@@ -15,7 +15,7 @@
 	<EmbedUntrackedSources>true</EmbedUntrackedSources>
 	<IncludeSymbols>true</IncludeSymbols>
 	<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-	<Version>1.0.17.0</Version>
+	<Version>1.0.18.0</Version>
 	<GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
 
@@ -150,7 +150,7 @@
 		<When Condition=" '$(IsPacking)' == 'true' ">
 
 			<ItemGroup>
-				<PackageReference Include="ACBrLib.Core" Version="[1.2.49,)" />
+				<PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
 			</ItemGroup>
 		</When>
 		<Otherwise>
