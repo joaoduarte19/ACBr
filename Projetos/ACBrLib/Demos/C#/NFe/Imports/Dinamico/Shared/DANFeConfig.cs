@@ -170,6 +170,15 @@ namespace ACBrLib.NFe
             set => SetProperty(value);
         }
 
+        /// <summary>
+        /// Define o layout de impressão da DANFe
+        /// </summary>
+        public LeiauteDANFeNFe LeiauteDANFe
+        {
+            get => GetProperty<LeiauteDANFeNFe>();
+            set => SetProperty(value);
+        }
+
         #endregion Properties
     }
 }

@@ -1,5 +1,6 @@
 ﻿using ACBrLib.Core;
 using ACBrLib.Core.Config;
+using ACBrLib.Core.DFe;
 using ACBrLib.Core.NFe;
 
 namespace ACBrLib.NFe
@@ -194,6 +195,15 @@ namespace ACBrLib.NFe
         public string CSRT
         {
             get => GetProperty<string>();
+            set => SetProperty(value);
+        }
+
+        /// <summary>
+        /// Define como os grupos gIBSCBS e gTribSN serão gerados no XML da NF-e, conforme a configuração selecionada
+        /// </summary>
+        public GerargIBSCBSegTribSN GerargIBSCBSegTribSN
+        {
+            get => GetProperty<GerargIBSCBSegTribSN>();
             set => SetProperty(value);
         }
 
