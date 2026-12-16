@@ -39,6 +39,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- ACBrDFeException --
+[+] Nova exceção EACBrDFeReportException, herdada de EACBrDFeException, para separar os erros de
+    impressão dos documentos (DANFE, DACTE, DAMDFE...) dos erros dos componentes.
+  Por: Victor H Gonzales - Pandaaa
+
 15/12/2026
 -- ACBrDFe.RTC.IniWriter --
 [-] ACBR-10380 - INI da Reforma Tributária: gCompraGov (NF-e) passa a gravar refDFeAnt e a informar

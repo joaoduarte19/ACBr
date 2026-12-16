@@ -147,6 +147,7 @@ implementation
 
 uses
   DateUtils,
+  ACBrDFeException,
   ACBrDFe.Conversao,
   ACBrNFe.Conversao,
   ACBrDFe.RTC.Classes,
@@ -166,7 +167,7 @@ begin
   inherited Create;
 
   if not (ADANFe is TACBrDFeDANFeReport) then
-    raise Exception.Create(ACBrStr('Componente de DANFE não informado ou inválido'));
+    raise EACBrDFeReportException.Create('Componente de DANFE não informado ou inválido');
 
   FDANFe := ADANFe;
   SetNFe(ANFe);
@@ -175,7 +176,7 @@ end;
 procedure TACBrNFeReportData.SetNFe(const AValue: TNFe);
 begin
   if not Assigned(AValue) then
-    raise Exception.Create(ACBrStr('NFe não informada'));
+    raise EACBrDFeReportException.Create('NFe não informada');
 
   FNFe := AValue;
 end;
@@ -422,7 +423,7 @@ begin
   LLista := ListarTributos;
 
   if (AIndex < 0) or (AIndex > High(LLista)) then
-    raise Exception.Create(ACBrStr('Tributo não encontrado: ') + IntToStr(AIndex));
+    raise EACBrDFeReportException.Create('Tributo não encontrado: ' + IntToStr(AIndex));
 
   Result := LLista[AIndex];
 end;

@@ -52,6 +52,9 @@ type
   EACBrDFeExceptionNoPrivateKey = class(EACBrDFeException);
   EACBrDFeExceptionTimeOut = class(EACBrDFeException);
 
+  // Erros na impressão dos documentos (DANFE, DACTE, DAMDFE...), separados dos erros do componente
+  EACBrDFeReportException = class(EACBrDFeException);
+
 implementation
 
 uses

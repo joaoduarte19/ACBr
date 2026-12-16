@@ -85,6 +85,7 @@ Símbolo : Significado
     DANFE (NF-e e NFC-e): totais, valores dos itens, troco e os tributos da Reforma Tributária
     (IBS, CBS e IS). Os geradores de relatório passam a poder apenas ler os valores e cuidar do layout.
 [+] Regras de 2027 aplicadas em homologação e, em produção, para emissão a partir de 01/01/2027.
+[*] As validações da TACBrNFeReportData passam a gerar EACBrDFeReportException em vez de Exception.
   Por: Victor H Gonzales - Pandaaa
 
 14/12/2026
