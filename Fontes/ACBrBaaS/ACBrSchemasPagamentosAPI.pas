@@ -86,7 +86,10 @@ type
     epgPago,           // Pago - Pagamento efetuado;
     epgPendente,       // Pendente - Falta autorização para o débito do pagamento na conta do cliente conveniado
     epgRejeitado,      // Rejeitado - Dados do pagamento não passaram na validações físicas e/ou lógicas. Ex: agência e conta não existem, conta não pertence ao CPF informado
-    epgVencido         // Vencido - Pagamento não efetuado na data indicada por falta de saldo ou falta de autorização para débito do pagamento na conta do cliente conveniado
+    epgVencido,        // Vencido - Pagamento não efetuado na data indicada por falta de saldo ou falta de autorização para débito do pagamento na conta do cliente conveniado
+    epgAguardandoDebito,
+    epgBloqueado,
+    epgDebitado
   );
 
   TACBrTipoContribuinte = (
@@ -393,6 +396,9 @@ type
     fmensagem: String;
     focorrencia: String;
     fversao: String;
+    fcode: String;
+    ftitle: String;
+    fdetail: String;
   protected
     procedure AssignSchema(aSource: TACBrAPISchema); override;
     procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
@@ -407,6 +413,9 @@ type
     property versao: String read fversao write fversao;
     property mensagem: String read fmensagem write fmensagem;
     property ocorrencia: String read focorrencia write focorrencia;
+    property code: String read fcode write fcode;
+    property title: String read ftitle write ftitle;
+    property detail: String read fdetail write fdetail;
   end;
 
   { TACBrPagamentosAPIErros }
@@ -424,7 +433,8 @@ type
     procedure Insert(aIndex: Integer; aItem: TACBrPagamentosAPIErro);
     function New: TACBrPagamentosAPIErro;
     function IsOAuthError: Boolean;
-              
+    procedure ReadFromJSon(AJSon: TACBrJSONObject); override;
+
     property OAuthError: TACBrPagamentosErroOAuth read GetOAuthError write fOAuthError;
     property Items[aIndex: Integer]: TACBrPagamentosAPIErro read GetItem write SetItem; default;
   end;
@@ -1917,6 +1927,17 @@ type
   function IntegerToTipoContribuinte(const aValue: Integer): TACBrTipoContribuinte;
   function EstadoPagamentoToString(const aValue: TACBrEstadoPagamento): String;
   function StringToEstadoPagamento(const aValue: String): TACBrEstadoPagamento;
+  function EstadoPagamentoToCodigo(const aValue: TACBrEstadoPagamento): Integer;
+  function CodigoToEstadoPagamento(const aValue: Integer): TACBrEstadoPagamento;
+
+  function DateToJSONFmt(const aValue: TDateTime; const aFormat: String = 'DD-MM-YYYY'): String;
+  function DateToJSONInt(const aValue: TDateTime): Int64;
+  function DecodeDateInt(aValue: Int64): TDateTime;
+  function DecodeDateStr(const aValue: String): TDateTime;
+  procedure ReadJSONDate(aJSon: TACBrJSONObject; const aName: String; out aValue: TDateTime);
+  procedure ReadJSONInt64(aJSon: TACBrJSONObject; const aName: String; out aValue: Int64);
+  procedure ReadJSONInteger(aJSon: TACBrJSONObject; const aName: String; out aValue: Integer);
+  procedure ReadJSONIdentificador(aJSon: TACBrJSONObject; const aName: String; out aValue: String);
 
 implementation
 
@@ -1925,6 +1946,162 @@ uses
   ACBrSocket,
   ACBrUtil.DateTime,
   ACBrUtil.Base;
+
+function DateToJSONFmt(const aValue: TDateTime; const aFormat: String): String;
+begin
+  Result := EmptyStr;
+  if NaoEstaZerado(aValue) then
+    Result := FormatDateTime(aFormat, aValue);
+end;
+
+function DateToJSONInt(const aValue: TDateTime): Int64;
+begin
+  Result := 0;
+  if NaoEstaZerado(aValue) then
+    Result := StrToInt64Def(FormatDateTime('DDMMYYYY', aValue), 0);
+end;
+
+function DecodeDateInt(aValue: Int64): TDateTime;
+var
+  S: String;
+  D, M, Y: Word;
+begin
+  Result := 0;
+  if (aValue = 0) then
+    Exit;
+
+  S := Format('%.8d', [aValue]);
+  D := StrToIntDef(Copy(S, 1, 2), 0);
+  M := StrToIntDef(Copy(S, 3, 2), 0);
+  Y := StrToIntDef(Copy(S, 5, 4), 0);
+
+  if not TryEncodeDate(Y, M, D, Result) then
+    Result := 0;
+end;
+
+function DecodeDateStr(const aValue: String): TDateTime;
+var
+  S: String;
+  D, M, Y: Word;
+begin
+  Result := 0;
+  S := Trim(aValue);
+  if EstaVazio(S) then
+    Exit;
+
+  if (Length(S) >= 10) then
+  begin
+    D := 0;
+    M := 0;
+    Y := 0;
+    if ((S[5] = '-') and (S[8] = '-')) or
+       ((S[5] = '/') and (S[8] = '/')) then
+    begin
+      Y := StrToIntDef(Copy(S, 1, 4), 0);
+      M := StrToIntDef(Copy(S, 6, 2), 0);
+      D := StrToIntDef(Copy(S, 9, 2), 0);
+    end
+    else if ((S[3] = '-') and (S[6] = '-')) or
+            ((S[3] = '/') and (S[6] = '/')) then
+    begin
+      D := StrToIntDef(Copy(S, 1, 2), 0);
+      M := StrToIntDef(Copy(S, 4, 2), 0);
+      Y := StrToIntDef(Copy(S, 7, 4), 0);
+    end;
+
+    if TryEncodeDate(Y, M, D, Result) then
+      Exit;
+  end;
+
+  Result := DecodeDateInt(StrToInt64Def(S, 0));
+end;
+
+procedure ReadJSONDate(aJSon: TACBrJSONObject; const aName: String; out aValue: TDateTime);
+var
+  I: Int64;
+  S: String;
+begin
+  S := EmptyStr;
+  aValue := 0;
+
+  aJSon.Value(aName, S);
+  if EstaVazio(S) then
+    Exit;
+
+  I := StrToInt64Def(S, 0);
+  if (I > 0) then
+    aValue := DecodeDateInt(I)
+  else
+    aValue := DecodeDateStr(S);
+end;
+
+function ReadJSONNumeroLongo(aJSon: TACBrJSONObject; const aName, aTexto: String; out aValue: Int64): Boolean;
+{$IfNDef FPC}{$IfNDef UNICODE}
+var
+  i: Integer;
+{$EndIf}{$EndIf}
+begin
+  aValue := 0;
+  Result := False;
+{$IfNDef FPC}{$IfNDef UNICODE}
+  Result := (Pos('E', UpperCase(aTexto)) > 1);
+  i := 1;
+  while Result and (i <= Length(aTexto)) do
+  begin
+    case aTexto[i] of
+      '0'..'9', '.', ',', '+', '-', 'E', 'e': ;
+    else
+      Result := False;
+    end;
+    Inc(i);
+  end;
+
+  if Result then
+  try
+    aJSon.Value(aName, aValue);
+  except
+    on EConvertError do
+    begin
+      aValue := 0;
+      Result := False;
+    end;
+  end;
+{$EndIf}{$EndIf}
+end;
+
+procedure ReadJSONInt64(aJSon: TACBrJSONObject; const aName: String; out aValue: Int64);
+var
+  S: String;
+begin
+  aValue := 0;
+  S := EmptyStr;
+  aJSon.Value(aName, S);
+  S := Trim(S);
+  if EstaVazio(S) then
+    Exit;
+
+  if not TryStrToInt64(S, aValue) then
+    ReadJSONNumeroLongo(aJSon, aName, S, aValue);
+end;
+
+procedure ReadJSONInteger(aJSon: TACBrJSONObject; const aName: String; out aValue: Integer);
+var
+  I: Int64;
+begin
+  ReadJSONInt64(aJSon, aName, I);
+  aValue := Integer(I);
+end;
+
+procedure ReadJSONIdentificador(aJSon: TACBrJSONObject; const aName: String; out aValue: String);
+var
+  I: Int64;
+begin
+  aValue := EmptyStr;
+  aJSon.Value(aName, aValue);
+  aValue := Trim(aValue);
+  if ReadJSONNumeroLongo(aJSon, aName, aValue, I) then
+    aValue := IntToStr(I);
+end;
 
 function TipoPessoaToInt(const aTipo: TACBrPagamentoTipoPessoa): Integer;
 begin
@@ -2557,16 +2734,22 @@ begin
     epgPendente: Result := 'PENDENTE';
     epgRejeitado: Result := 'REJEITADO';
     epgVencido: Result := 'VENCIDO';
+    epgAguardandoDebito: Result := 'AGUARDANDO DEBITO';
+    epgBloqueado: Result := 'BLOQUEADO';
+    epgDebitado: Result := 'DEBITADO';
   end;
 end;
 
 function StringToEstadoPagamento(const aValue: String): TACBrEstadoPagamento;
 var
   s: String;
+  i: Integer;
 begin
   Result := epgNenhum;
-  s := UpperCase(Trim(aValue));
-  if (s = 'AGENDADO') then
+  s := UpperCase(TiraAcentos(Trim(aValue)));
+  if TryStrToInt(s, i) then
+    Result := CodigoToEstadoPagamento(i)
+  else if (s = 'AGENDADO') then
     Result := epgAgendado
   else if (s = 'CANCELADO') then
     Result := epgCancelado
@@ -2583,7 +2766,49 @@ begin
   else if (s = 'REJEITADO') then
     Result := epgRejeitado
   else if (s = 'VENCIDO') then
-    Result := epgVencido;
+    Result := epgVencido
+  else if (s = 'AGUARDANDO DEBITO') then
+    Result := epgAguardandoDebito
+  else if (s = 'BLOQUEADO') then
+    Result := epgBloqueado
+  else if (s = 'DEBITADO') then
+    Result := epgDebitado;
+end;
+
+function EstadoPagamentoToCodigo(const aValue: TACBrEstadoPagamento): Integer;
+begin
+  Result := 0;
+  case aValue of
+    epgConsistente: Result := 1;
+    epgInconsistente: Result := 2;
+    epgPendente: Result := 3;
+    epgAgendado: Result := 4;
+    epgPago: Result := 5;
+    epgRejeitado: Result := 6;
+    epgDevolvido: Result := 7;
+    epgCancelado: Result := 8;
+    epgDebitado: Result := 9;
+    epgBloqueado: Result := 10;
+    epgAguardandoDebito: Result := 11;
+  end;
+end;
+
+function CodigoToEstadoPagamento(const aValue: Integer): TACBrEstadoPagamento;
+begin
+  Result := epgNenhum;
+  case aValue of
+    1: Result := epgConsistente;
+    2: Result := epgInconsistente;
+    3: Result := epgPendente;
+    4: Result := epgAgendado;
+    5: Result := epgPago;
+    6: Result := epgRejeitado;
+    7: Result := epgDevolvido;
+    8: Result := epgCancelado;
+    9: Result := epgDebitado;
+    10: Result := epgBloqueado;
+    11: Result := epgAguardandoDebito;
+  end;
 end;
 
 { TACBrDARFLancamentoResposta }
@@ -3170,22 +3395,11 @@ begin
 end;
 
 procedure TACBrPagamentoDevolucao.DoReadFromJSon(aJSon: TACBrJSONObject);
-var
-  i, d, m, a: Integer;
-  s: String;
 begin
   aJSon
     .Value('codigoMotivo', fcodigoMotivo)
-    .Value('dataDevolucao', i)
     .Value('valorDevolucao', fvalorDevolucao);
-  if NaoEstaZerado(i) then
-  begin
-    s := IntToStrZero(i, 8);
-    d := StrToIntDef(Copy(s, 1, 2), 0);
-    m := StrToIntDef(Copy(s, 3, 2), 0);
-    a := StrToIntDef(Copy(s, 5, 4), 0);
-    fdataDevolucao := EncodeDate(a, m, d);
-  end;
+  ReadJSONDate(aJSon, 'dataDevolucao', fdataDevolucao);
 end;
 
 procedure TACBrPagamentoDevolucao.Clear;
@@ -3827,6 +4041,65 @@ begin
   Result := Assigned(fOAuthError) and NaoEstaVazio(fOAuthError.error);
 end;
 
+procedure TACBrPagamentosAPIErros.ReadFromJSon(AJSon: TACBrJSONObject);
+var
+  LErro: TACBrPagamentosAPIErro;
+  LBBMsg: TACBrJSONObject;
+  LCodigoMensagem: Int64;
+  LCodigo, LMensagem, LAjuda, LInstancia, LTipo, LCategoria: String;
+begin
+  if AJSon.ValueExists(fpArrayName) then
+    inherited ReadFromJSon(AJSon)
+  else if AJSon.ValueExists('errors') then
+    ReadFromJSonArray(AJSon.AsJSONArray['errors'])
+  else if AJSon.ValueExists('detail') or AJSon.ValueExists('errorCode') or AJSon.ValueExists('bbMsg') then
+  begin
+    Clear;
+    LCodigo := EmptyStr;
+    LMensagem := EmptyStr;
+    LAjuda := EmptyStr;
+    LInstancia := EmptyStr;
+    LTipo := EmptyStr;
+    LCategoria := EmptyStr;
+    LCodigoMensagem := 0;
+
+    AJSon
+      .Value('errorCode', LCodigo)
+      .Value('detail', LMensagem)
+      .Value('UserHelp', LAjuda)
+      .Value('instance', LInstancia);
+
+    LBBMsg := nil;
+    if AJSon.ValueExists('bbMsg') then
+      LBBMsg := AJSon.AsJSONObject['bbMsg'];
+
+    if Assigned(LBBMsg) then
+    begin
+      ReadJSONInt64(LBBMsg, 'codigoMensagem', LCodigoMensagem);
+      LBBMsg
+        .Value('tipo', LTipo)
+        .Value('categoria', LCategoria);
+    end;
+
+    if EstaVazio(LCodigo) and (LCodigoMensagem <> 0) then
+      LCodigo := IntToStr(LCodigoMensagem);
+
+    if EstaVazio(LMensagem) then
+      LMensagem := LAjuda;
+    if EstaVazio(LMensagem) then
+      LMensagem := LTipo;
+    if EstaVazio(LMensagem) then
+      LMensagem := LCategoria;
+
+    LErro := New;
+    LErro.codigo := LCodigo;
+    LErro.mensagem := LMensagem;
+    LErro.ocorrencia := LInstancia;
+  end
+  else
+    inherited ReadFromJSon(AJSon);
+end;
+
 { TACBrPagamentosErroOAuth }
 
 procedure TACBrPagamentosErroOAuth.AssignSchema(aSource: TACBrAPISchema);
@@ -4183,7 +4456,10 @@ begin
     .AddPair('codigo', fcodigo)
     .AddPair('mensagem', fmensagem)
     .AddPair('ocorrencia', focorrencia)
-    .AddPair('versao', fversao);
+    .AddPair('versao', fversao)
+    .AddPair('code', fcode, False)
+    .AddPair('title', ftitle, False)
+    .AddPair('detail', fdetail, False);
 end;
 
 procedure TACBrPagamentosAPIErro.DoReadFromJSon(aJSon: TACBrJSONObject);
@@ -4192,7 +4468,21 @@ begin
     .Value('codigo', fcodigo)
     .Value('mensagem', fmensagem)
     .Value('ocorrencia', focorrencia)
-    .Value('versao', fversao);
+    .Value('versao', fversao)
+    .Value('code', fcode)
+    .Value('title', ftitle)
+    .Value('detail', fdetail);
+
+  if EstaVazio(fcodigo) then
+    fcodigo := fcode;
+
+  if EstaVazio(fmensagem) then
+  begin
+    if NaoEstaVazio(fdetail) then
+      fmensagem := fdetail
+    else
+      fmensagem := ftitle;
+  end;
 end;
 
 destructor TACBrPagamentosAPIErro.Destroy;
@@ -4206,6 +4496,9 @@ begin
   fmensagem := EmptyStr;
   focorrencia := EmptyStr;
   fversao := EmptyStr;
+  fcode := EmptyStr;
+  ftitle := EmptyStr;
+  fdetail := EmptyStr;
 end;
 
 function TACBrPagamentosAPIErro.IsEmpty: Boolean;
@@ -4214,7 +4507,10 @@ begin
     EstaVazio(fcodigo) and
     EstaVazio(fmensagem) and
     EstaVazio(focorrencia) and
-    EstaVazio(fversao);
+    EstaVazio(fversao) and
+    EstaVazio(fcode) and
+    EstaVazio(ftitle) and
+    EstaVazio(fdetail);
 end;
 
 procedure TACBrPagamentosAPIErro.Assign(aSource: TACBrPagamentosAPIErro);
@@ -4223,6 +4519,9 @@ begin
   fmensagem := aSource.mensagem;
   focorrencia := aSource.ocorrencia;
   fversao := aSource.versao;
+  fcode := aSource.code;
+  ftitle := aSource.title;
+  fdetail := aSource.detail;
 end;
 
 { TACBrLoteRequisicaoClass }
@@ -4714,7 +5013,6 @@ begin
     .Value('dataVencimento', i5) 
     .Value('data', i6)
     .Value('valor', fvalor)
-    .Value('numeroReferencia', fnumeroReferencia)
     .Value('mesAnoCompetencia', fmesAnoCompetencia)
     .Value('idContribuinte', fidContribuinte)
     .Value('valorPrincipal', fvalorPrincipal)
@@ -4727,6 +5025,7 @@ begin
     .Value('valorOutrosAcrescimos', fvalorOutrosAcrescimos)
     .Value('cpfCnpjContribuinte', fcpfCnpjContribuinte)
     .Value('indicadorMovimentoAceito', findicadorMovimentoAceito);
+  ReadJSONIdentificador(aJSon, 'numeroReferencia', fnumeroReferencia);
   if NaoEstaZerado(i5) then
   begin           
     s := IntToStrZero(i5, 8);

@@ -41,6 +41,7 @@ uses
   Classes, SysUtils, ACBrSocket, ACBrBase,
   ACBrUtil.Base, ACBrUtil.FilesIO,
   ACBrSchemasPagamentosAPI, 
+  ACBrSchemasPagamentosAPIBB,
   ACBrSchemasTransferenciasAPIBB;
 
 type
@@ -81,6 +82,11 @@ type
     fLoteTransferenciaPixConsultado: TACBrLoteTransferenciaPixResposta;
     fLoteTransferenciaPixCriado: TACBrLoteTransferenciaPixResposta;
     fLoteTransferenciaPixSolicitado: TACBrLoteTransferenciaPixRequisicao;
+    fLoteQrCodePixConsultado: TACBrLoteQrCodePixConsultado;
+    fLoteQrCodePixCriado: TACBrLoteQrCodePixResposta;
+    fLoteQrCodePixSolicitado: TACBrLoteQrCodePixRequisicao;
+    fQrCodePixConsultada: TACBrPagamentoEspecificoQrCodePixResposta;
+    fQrCodePixCancelarResposta: TACBrQrCodePixCancelarResposta;
     fPagamentoBoletoConsultado: TACBrPagamentoEspecificoBoletoResposta;
     fPagamentoGPSConsultado: TACBrPagamentoEspecificoGPSResposta;
     fPagamentoGRUConsultado: TACBrPagamentoEspecificoGRUResposta;
@@ -90,6 +96,10 @@ type
     fPagamentosCancelarSolicitado: TACBrPagamentosCancelarLotePagamentos;
     fTransferenciaConsultada: TACBrPagamentoEspecificoTransferenciaResposta;
     fTransferenciaPixConsultada: TACBrPagamentoEspecificoPixResposta;
+    fLiberarPagamentosSolicitado: TACBrPagamentosBBLiberarPagamentosRequisicao;
+    fLiberarPagamentosResposta: TACBrPagamentosBBLiberarPagamentosResposta;
+    fLancamentosPeriodoParametros: TACBrPagamentosBBLancamentosPeriodoParametros;
+    fLancamentosPeriodoConsultado: TACBrPagamentosBBLancamentosPeriodoResposta;
     fRespostaErros: TACBrPagamentosAPIErros;
     function GetLoteBoletosConsultado: TACBrLoteBoletosResposta;
     function GetLoteBoletosCriado: TACBrLoteBoletosResposta;
@@ -112,6 +122,11 @@ type
     function GetLoteTransferenciaPixConsultado: TACBrLoteTransferenciaPixResposta;
     function GetLoteTransferenciaPixCriado: TACBrLoteTransferenciaPixResposta;
     function GetLoteTransferenciaPixSolicitado: TACBrLoteTransferenciaPixRequisicao;
+    function GetLoteQrCodePixConsultado: TACBrLoteQrCodePixConsultado;
+    function GetLoteQrCodePixCriado: TACBrLoteQrCodePixResposta;
+    function GetLoteQrCodePixSolicitado: TACBrLoteQrCodePixRequisicao;
+    function GetQrCodePixConsultada: TACBrPagamentoEspecificoQrCodePixResposta;
+    function GetQrCodePixCancelarResposta: TACBrQrCodePixCancelarResposta;
     function GetPagamentoBoletoConsultado: TACBrPagamentoEspecificoBoletoResposta;
     function GetPagamentoGPSConsultado: TACBrPagamentoEspecificoGPSResposta;
     function GetPagamentoGRUConsultado: TACBrPagamentoEspecificoGRUResposta;
@@ -121,6 +136,10 @@ type
     function GetPagamentosCancelarSolicitado: TACBrPagamentosCancelarLotePagamentos;
     function GetTransferenciaConsultada: TACBrPagamentoEspecificoTransferenciaResposta;
     function GetTransferenciaPixConsultada: TACBrPagamentoEspecificoPixResposta;
+    function GetLiberarPagamentosSolicitado: TACBrPagamentosBBLiberarPagamentosRequisicao;
+    function GetLiberarPagamentosResposta: TACBrPagamentosBBLiberarPagamentosResposta;
+    function GetLancamentosPeriodoParametros: TACBrPagamentosBBLancamentosPeriodoParametros;
+    function GetLancamentosPeriodoConsultado: TACBrPagamentosBBLancamentosPeriodoResposta;
     function GetRespostaErros: TACBrPagamentosAPIErros;
   protected
     fpBanco: TACBrPagamentosAPIBancoClass;
@@ -160,6 +179,15 @@ type
     function TransferenciaPixConsultarLote(const aId: String): Boolean; virtual;
     function TransferenciaPixConsultar(const aId: String): Boolean; virtual;
 
+    function QrCodePixSolicitarLote: Boolean; virtual;
+    function QrCodePixConsultarLote(const aId: String): Boolean; virtual;
+    function QrCodePixConsultar(const aLote, aId: String): Boolean; virtual;
+    function QrCodePixLiberarLote(const aId, aContrato: String): Boolean; virtual;
+    function QrCodePixCancelar(const aLote, aId, aContrato: String): Boolean; virtual;
+
+    function LiberarPagamentos: Boolean; virtual;
+    function LancamentosPeriodoConsultar: Boolean; virtual;
+
     function PagamentosCancelar: Boolean; virtual;
 
     property LoteBoletosCriado: TACBrLoteBoletosResposta read GetLoteBoletosCriado write fLoteBoletosCriado;
@@ -196,6 +224,18 @@ type
     property LoteTransferenciaPixConsultado: TACBrLoteTransferenciaPixResposta read GetLoteTransferenciaPixConsultado write fLoteTransferenciaPixConsultado;
     property LoteTransferenciaPixSolicitado: TACBrLoteTransferenciaPixRequisicao read GetLoteTransferenciaPixSolicitado write fLoteTransferenciaPixSolicitado;
     property TransferenciaPixConsultada: TACBrPagamentoEspecificoPixResposta read GetTransferenciaPixConsultada write fTransferenciaPixConsultada;
+
+    property LoteQrCodePixCriado: TACBrLoteQrCodePixResposta read GetLoteQrCodePixCriado write fLoteQrCodePixCriado;
+    property LoteQrCodePixConsultado: TACBrLoteQrCodePixConsultado read GetLoteQrCodePixConsultado write fLoteQrCodePixConsultado;
+    property LoteQrCodePixSolicitado: TACBrLoteQrCodePixRequisicao read GetLoteQrCodePixSolicitado write fLoteQrCodePixSolicitado;
+    property QrCodePixConsultada: TACBrPagamentoEspecificoQrCodePixResposta read GetQrCodePixConsultada write fQrCodePixConsultada;
+    property QrCodePixCancelarResposta: TACBrQrCodePixCancelarResposta read GetQrCodePixCancelarResposta write fQrCodePixCancelarResposta;
+
+    property LiberarPagamentosSolicitado: TACBrPagamentosBBLiberarPagamentosRequisicao read GetLiberarPagamentosSolicitado write fLiberarPagamentosSolicitado;
+    property LiberarPagamentosResposta: TACBrPagamentosBBLiberarPagamentosResposta read GetLiberarPagamentosResposta write fLiberarPagamentosResposta;
+
+    property LancamentosPeriodoParametros: TACBrPagamentosBBLancamentosPeriodoParametros read GetLancamentosPeriodoParametros write fLancamentosPeriodoParametros;
+    property LancamentosPeriodoConsultado: TACBrPagamentosBBLancamentosPeriodoResposta read GetLancamentosPeriodoConsultado write fLancamentosPeriodoConsultado;
 
     property PagamentosCancelarSolicitado: TACBrPagamentosCancelarLotePagamentos read GetPagamentosCancelarSolicitado write fPagamentosCancelarSolicitado;
     property PagamentosCancelarResposta: TACBrPagamentosPagamentoCancelarRespostaLista read GetPagamentosCancelarResposta write fPagamentosCancelarResposta;
@@ -407,6 +447,41 @@ begin
   Result := fLoteTransferenciaPixSolicitado;
 end;
 
+function TACBrPagamentosAPIClass.GetLoteQrCodePixConsultado: TACBrLoteQrCodePixConsultado;
+begin
+  if (not Assigned(fLoteQrCodePixConsultado)) then
+    fLoteQrCodePixConsultado := TACBrLoteQrCodePixConsultado.Create;
+  Result := fLoteQrCodePixConsultado;
+end;
+
+function TACBrPagamentosAPIClass.GetLoteQrCodePixCriado: TACBrLoteQrCodePixResposta;
+begin
+  if (not Assigned(fLoteQrCodePixCriado)) then
+    fLoteQrCodePixCriado := TACBrLoteQrCodePixResposta.Create;
+  Result := fLoteQrCodePixCriado;
+end;
+
+function TACBrPagamentosAPIClass.GetLoteQrCodePixSolicitado: TACBrLoteQrCodePixRequisicao;
+begin
+  if (not Assigned(fLoteQrCodePixSolicitado)) then
+    fLoteQrCodePixSolicitado := TACBrLoteQrCodePixRequisicao.Create;
+  Result := fLoteQrCodePixSolicitado;
+end;
+
+function TACBrPagamentosAPIClass.GetQrCodePixConsultada: TACBrPagamentoEspecificoQrCodePixResposta;
+begin
+  if (not Assigned(fQrCodePixConsultada)) then
+    fQrCodePixConsultada := TACBrPagamentoEspecificoQrCodePixResposta.Create;
+  Result := fQrCodePixConsultada;
+end;
+
+function TACBrPagamentosAPIClass.GetQrCodePixCancelarResposta: TACBrQrCodePixCancelarResposta;
+begin
+  if (not Assigned(fQrCodePixCancelarResposta)) then
+    fQrCodePixCancelarResposta := TACBrQrCodePixCancelarResposta.Create;
+  Result := fQrCodePixCancelarResposta;
+end;
+
 function TACBrPagamentosAPIClass.GetPagamentoBoletoConsultado: TACBrPagamentoEspecificoBoletoResposta;
 begin
   if (not Assigned(fPagamentoBoletoConsultado)) then
@@ -468,6 +543,34 @@ begin
   if (not Assigned(fTransferenciaPixConsultada)) then
     fTransferenciaPixConsultada := TACBrPagamentoEspecificoPixResposta.Create;
   Result := fTransferenciaPixConsultada;
+end;
+
+function TACBrPagamentosAPIClass.GetLiberarPagamentosSolicitado: TACBrPagamentosBBLiberarPagamentosRequisicao;
+begin
+  if (not Assigned(fLiberarPagamentosSolicitado)) then
+    fLiberarPagamentosSolicitado := TACBrPagamentosBBLiberarPagamentosRequisicao.Create;
+  Result := fLiberarPagamentosSolicitado;
+end;
+
+function TACBrPagamentosAPIClass.GetLiberarPagamentosResposta: TACBrPagamentosBBLiberarPagamentosResposta;
+begin
+  if (not Assigned(fLiberarPagamentosResposta)) then
+    fLiberarPagamentosResposta := TACBrPagamentosBBLiberarPagamentosResposta.Create;
+  Result := fLiberarPagamentosResposta;
+end;
+
+function TACBrPagamentosAPIClass.GetLancamentosPeriodoParametros: TACBrPagamentosBBLancamentosPeriodoParametros;
+begin
+  if (not Assigned(fLancamentosPeriodoParametros)) then
+    fLancamentosPeriodoParametros := TACBrPagamentosBBLancamentosPeriodoParametros.Create;
+  Result := fLancamentosPeriodoParametros;
+end;
+
+function TACBrPagamentosAPIClass.GetLancamentosPeriodoConsultado: TACBrPagamentosBBLancamentosPeriodoResposta;
+begin
+  if (not Assigned(fLancamentosPeriodoConsultado)) then
+    fLancamentosPeriodoConsultado := TACBrPagamentosBBLancamentosPeriodoResposta.Create;
+  Result := fLancamentosPeriodoConsultado;
 end;
 
 function TACBrPagamentosAPIClass.GetRespostaErros: TACBrPagamentosAPIErros;
@@ -534,6 +637,16 @@ begin
     fLoteTransferenciaPixConsultado.Free;
   if Assigned(fLoteTransferenciaPixSolicitado) then
     fLoteTransferenciaPixSolicitado.Free;
+  if Assigned(fLoteQrCodePixCriado) then
+    fLoteQrCodePixCriado.Free;
+  if Assigned(fLoteQrCodePixConsultado) then
+    fLoteQrCodePixConsultado.Free;
+  if Assigned(fLoteQrCodePixSolicitado) then
+    fLoteQrCodePixSolicitado.Free;
+  if Assigned(fQrCodePixConsultada) then
+    fQrCodePixConsultada.Free;
+  if Assigned(fQrCodePixCancelarResposta) then
+    fQrCodePixCancelarResposta.Free;
   if Assigned(fLoteGRUCriado) then
     fLoteGRUCriado.Free;
   if Assigned(fLoteGRUConsultado) then
@@ -566,6 +679,14 @@ begin
     fTransferenciaConsultada.Free;
   if Assigned(fTransferenciaPixConsultada) then
     fTransferenciaPixConsultada.Free;
+  if Assigned(fLiberarPagamentosSolicitado) then
+    fLiberarPagamentosSolicitado.Free;
+  if Assigned(fLiberarPagamentosResposta) then
+    fLiberarPagamentosResposta.Free;
+  if Assigned(fLancamentosPeriodoParametros) then
+    fLancamentosPeriodoParametros.Free;
+  if Assigned(fLancamentosPeriodoConsultado) then
+    fLancamentosPeriodoConsultado.Free;
   inherited Destroy;
 end;
 
@@ -597,6 +718,16 @@ begin
     fLoteTransferenciaPixConsultado.Clear;
   if Assigned(fLoteTransferenciaPixSolicitado) then
     fLoteTransferenciaPixSolicitado.Clear;
+  if Assigned(fLoteQrCodePixCriado) then
+    fLoteQrCodePixCriado.Clear;
+  if Assigned(fLoteQrCodePixConsultado) then
+    fLoteQrCodePixConsultado.Clear;
+  if Assigned(fLoteQrCodePixSolicitado) then
+    fLoteQrCodePixSolicitado.Clear;
+  if Assigned(fQrCodePixConsultada) then
+    fQrCodePixConsultada.Clear;
+  if Assigned(fQrCodePixCancelarResposta) then
+    fQrCodePixCancelarResposta.Clear;
   if Assigned(fLoteGRUCriado) then
     fLoteGRUCriado.Clear;
   if Assigned(fLoteGRUConsultado) then
@@ -629,6 +760,14 @@ begin
     fTransferenciaConsultada.Clear;
   if Assigned(fTransferenciaPixConsultada) then
     fTransferenciaPixConsultada.Clear;
+  if Assigned(fLiberarPagamentosSolicitado) then
+    fLiberarPagamentosSolicitado.Clear;
+  if Assigned(fLiberarPagamentosResposta) then
+    fLiberarPagamentosResposta.Clear;
+  if Assigned(fLancamentosPeriodoParametros) then
+    fLancamentosPeriodoParametros.Clear;
+  if Assigned(fLancamentosPeriodoConsultado) then
+    fLancamentosPeriodoConsultado.Clear;
 end;
 
 function TACBrPagamentosAPIClass.BoletoSolicitarLotePagamentos: Boolean;
@@ -758,6 +897,48 @@ begin
 end;
 
 function TACBrPagamentosAPIClass.TransferenciaPixConsultar(const aId: String): Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.QrCodePixSolicitarLote: Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.QrCodePixConsultarLote(const aId: String): Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.QrCodePixConsultar(const aLote, aId: String): Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.QrCodePixLiberarLote(const aId, aContrato: String): Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.QrCodePixCancelar(const aLote, aId, aContrato: String): Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.LiberarPagamentos: Boolean;
+begin
+  Result := False;
+  { abstract }
+end;
+
+function TACBrPagamentosAPIClass.LancamentosPeriodoConsultar: Boolean;
 begin
   Result := False;
   { abstract }

@@ -64,6 +64,10 @@ type
     pscGuiasCodigoBarrasRequisicao,    // pagamentos-lote.guias-codigo-barras-requisicao: Permite pagamento em lote de guias de recolhimento com código de barras.
     pscTransferenciasPixInfo,          // pagamentos-lote.transferencias-pix-info: Permite consultar solicitação de transferências Pix.
     pscTransferenciasPixRequisicao,    // pagamentos-lote.transferencias-pix-requisicao: Permite efetuar pagamentos em lote via transferência PIX.
+    pscLoteQrCodePixRequisicao,        // pagbb.requisicao: Incluir Lote de Pagamento Pix
+    pscQrCodePixRequisicao,            // pagbb.pix-requisicao: Incluir Lote de Pagamento Pix
+    pscLotesQrCodePixInfo,             // pagbb.info: Consultar um lote Pix
+    pscQrCodePixInfo,                  // pagbb.pix-info: Consultar um lançamento específico em um lote Pix.
     pscPixInfo,                        // pagamentos-lote.pix-info: Permite consultar um pagamento específico de um lote de PIX
     pscBoletosInfo,                    // pagamentos-lote.boletos-info: Permite consultar a solicitação de um lote de pagamentos via boletos
     pscLancamentosInfo                 // pagamentos-lote.lancamentos-info: Permite Consultar pagamentos em um determinado período
@@ -73,15 +77,18 @@ type
 
   TACBrPagamentosBBEstado = (
     pgeNenhum,
-    pgeAgendado,       // Agendado - Pagamento aguardando a data para efetivação do crédito
-    pgeCancelado,      // Cancelado - Pagamento cancelado pelo Cliente Conveniado antes da data do crédito
-    pgeConsistente,    // Consistente - Dados recebidos pelo Banco sem ocorrências quanto ao formato. Aguardando validação dos dados para liberação/efetivação dos pagamentos
-    pgeDevolvido,      // Devolvido - Pagamento efetuado e posteriormente recusado pelo recebedor. O valor é devolvida para a Conta corrente onde ocorreu o débito da requisição
-    pgeInconsistente,  // Inconsistente - Dados recebidos pelo Banco com ocorrências quanto ao formato. A situação será alterada para rejeitado
-    pgePago,           // Pago - Pagamento efetuado;
-    pgePendente,       // Pendente - Falta autorização para o débito do pagamento na conta do cliente conveniado
-    pgeRejeitado,      // Rejeitado - Dados do pagamento não passaram na validações físicas e/ou lógicas. Ex: agência e conta não existem, conta não pertence ao CPF informado
-    pgeVencido        // Vencido - Pagamento não efetuado na data indicada por falta de saldo ou falta de autorização para débito do pagamento na conta do cliente conveniado
+    pgeAgendado,           // 4 - Agendado - Pagamento aguardando a data para efetivação do crédito
+    pgeCancelado,          // 8 - Cancelado - Pagamento cancelado pelo Cliente Conveniado antes da data do crédito
+    pgeConsistente,        // 1 - Consistente - Dados recebidos pelo Banco sem ocorrências quanto ao formato. Aguardando validação dos dados para liberação/efetivação dos pagamentos
+    pgeDevolvido,          // 7 - Devolvido - Pagamento efetuado e posteriormente recusado pelo recebedor. O valor é devolvida para a Conta corrente onde ocorreu o débito da requisição
+    pgeInconsistente,      // 2 - Inconsistente - Dados recebidos pelo Banco com ocorrências quanto ao formato. A situação será alterada para rejeitado
+    pgePago,               // 5 - Pago - Pagamento efetuado;
+    pgePendente,           // 3 - Pendente - Falta autorização para o débito do pagamento na conta do cliente conveniado
+    pgeRejeitado,          // 6 - Rejeitado - Dados do pagamento não passaram na validações físicas e/ou lógicas. Ex: agência e conta não existem, conta não pertence ao CPF informado
+    pgeVencido,            // Vencido - Pagamento não efetuado na data indicada por falta de saldo ou falta de autorização para débito do pagamento na conta do cliente conveniado
+    pgeAguardandoDebito,   // 11 - Aguardando Débito
+    pgeBloqueado,          // 10 - Bloqueado
+    pgeDebitado            // 9 - Debitado
   );
 
   TACBrPagamentosBBLoteEstado = (
@@ -919,7 +926,7 @@ type
     fcontaCorrenteDebito: Integer;
     fcontaCredito: Integer;
     fcontaPagamentoCredito: String;
-    fcpfCnpj: Int64;
+    fcpfCnpj: String;
     fdataDevolucao: Integer;
     fdataPagamento: TDateTime;
     fdddTelefone: Integer;
@@ -965,7 +972,7 @@ type
     property digitoVerificadorContaCredito: String read fdigitoVerificadorContaCredito write fdigitoVerificadorContaCredito;
     property contaPagamentoCredito: String read fcontaPagamentoCredito write fcontaPagamentoCredito;
     property tipoBeneficiario: TACBrPagamentosBBTipoBeneficiario read ftipoBeneficiario write ftipoBeneficiario;
-    property cpfCnpj: Int64 read fcpfCnpj write fcpfCnpj;
+    property cpfCnpj: String read fcpfCnpj write fcpfCnpj;
     property nome: String read fnome write fnome;
     property valorPagamento: Double read fvalorPagamento write fvalorPagamento;
     property codigoBarrasBoleto: String read fcodigoBarrasBoleto write fcodigoBarrasBoleto;
@@ -1075,11 +1082,65 @@ type
     property indicadorFloat: String read findicadorFloat write findicadorFloat;
   end;
 
+  { TACBrPagamentosBBLiberarPagamentosResposta }
+
+  TACBrPagamentosBBLiberarPagamentosResposta = class(TACBrAPISchema)
+  private
+    fmensagemRetorno: String;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrPagamentosBBLiberarPagamentosResposta);
+
+    property mensagemRetorno: String read fmensagemRetorno write fmensagemRetorno;
+  end;
+
+  { TACBrPagamentosBBLancamentosPeriodoParametros }
+
+  TACBrPagamentosBBLancamentosPeriodoParametros = class(TObject)
+  private
+    fcodigoClienteConveniado: Integer;
+    fnumeroAgenciaDebito: Integer;
+    fnumeroContaCorrenteDebito: Int64;
+    fdigitoVerificadorContaCorrenteDebito: String;
+    fdataInicialdeEnviodaRequisicao: TDateTime;
+    fdataFinaldeEnviodaRequisicao: TDateTime;
+    fcodigodoEstadodoPagamento: Integer;
+    fcodigoProduto: Integer;
+    fnumeroDaPosicaoDePesquisa: Integer;
+  public
+    procedure Clear; virtual;
+    procedure Assign(aSource: TACBrPagamentosBBLancamentosPeriodoParametros);
+
+    // Opcional - preenchido pela API quando login M2M
+    property codigoClienteConveniado: Integer read fcodigoClienteConveniado write fcodigoClienteConveniado;
+    // Opcional
+    property numeroAgenciaDebito: Integer read fnumeroAgenciaDebito write fnumeroAgenciaDebito;
+    // Opcional
+    property numeroContaCorrenteDebito: Int64 read fnumeroContaCorrenteDebito write fnumeroContaCorrenteDebito;
+    // Opcional
+    property digitoVerificadorContaCorrenteDebito: String read fdigitoVerificadorContaCorrenteDebito write fdigitoVerificadorContaCorrenteDebito;
+    // Obrigatório - formato ddMMyyyy
+    property dataInicialdeEnviodaRequisicao: TDateTime read fdataInicialdeEnviodaRequisicao write fdataInicialdeEnviodaRequisicao;
+    // Opcional - se não informado, assume igual à data inicial - formato ddMMyyyy
+    property dataFinaldeEnviodaRequisicao: TDateTime read fdataFinaldeEnviodaRequisicao write fdataFinaldeEnviodaRequisicao;
+    // Opcional - 1 a 11
+    property codigodoEstadodoPagamento: Integer read fcodigodoEstadodoPagamento write fcodigodoEstadodoPagamento;
+    // Opcional - 0=Todos, 126, 127, 128
+    property codigoProduto: Integer read fcodigoProduto write fcodigoProduto;
+    // Paginação - zero na primeira consulta (não é enviado)
+    property numeroDaPosicaoDePesquisa: Integer read fnumeroDaPosicaoDePesquisa write fnumeroDaPosicaoDePesquisa;
+  end;
+
   { TACBrPagamentosBBLotePagamento }
 
   TACBrPagamentosBBLotePagamento = class(TACBrAPISchema)
   private
-    fcpfCnpjBeneficiario: Int64;
+    fcpfCnpjBeneficiario: String;
     fdataPagamento: Integer;
     fdescricaoPagamento: String;
     ferros: TACBrPagamentosBBLancamentoErros;
@@ -1105,7 +1166,7 @@ type
     property valorPagamento: Double read fvalorPagamento write fvalorPagamento;
     property tipoCredito: TACBrPagamentosBBTipoCredito read ftipoCredito write ftipoCredito;
     property tipoBeneficiario: TACBrPagamentosBBTipoBeneficiario read ftipoBeneficiario write ftipoBeneficiario;
-    property cpfCnpjBeneficiario: Int64 read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
+    property cpfCnpjBeneficiario: String read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
     property nomeBeneficiario: String read fnomeBeneficiario write fnomeBeneficiario;
     property estadoPagamento: TACBrPagamentosBBLoteEstado read festadoPagamento write festadoPagamento;
     property descricaoPagamento: String read fdescricaoPagamento write fdescricaoPagamento;
@@ -1165,12 +1226,12 @@ type
     fcodigoAutenticacaoPagamento: String;
     fcodigoDoTipoDePessoa: TACBrPagamentosBBTipoBeneficiario;
     fcodigoFormaCredito: Integer;
-    fcodigoIdentificadorDoPagamento: Int64;
+    fcodigoIdentificadorPagamento: Int64;
     fcodigoTipoPagamento: TACBrPagamentosBBTipoPagamento;
     fdataDebito: TDateTime;
     fdataPagamento: TDateTime;
     fnomeDoFavorecido: String;
-    fnumeroCPFouCNPJ: Int64;
+    fnumeroCPFouCNPJ: String;
     fnumeroDocumentoCredito: Int64;
     fnumeroDocumentoDebito: Int64;
     fnumeroRequisicaoPagamento: Integer;
@@ -1187,10 +1248,10 @@ type
 
     property numeroRequisicaoPagamento: Integer read fnumeroRequisicaoPagamento write fnumeroRequisicaoPagamento;
     property textoEstadoPagamento: String read ftextoEstadoPagamento write ftextoEstadoPagamento;
-    property codigoIdentificadorDoPagamento: Int64 read fcodigoIdentificadorDoPagamento write fcodigoIdentificadorDoPagamento;
+    property codigoIdentificadorPagamento: Int64 read fcodigoIdentificadorPagamento write fcodigoIdentificadorPagamento;
     property nomeDoFavorecido: String read fnomeDoFavorecido write fnomeDoFavorecido;
     property codigoDoTipoDePessoa: TACBrPagamentosBBTipoBeneficiario read fcodigoDoTipoDePessoa write fcodigoDoTipoDePessoa;
-    property numeroCPFouCNPJ: Int64 read fnumeroCPFouCNPJ write fnumeroCPFouCNPJ;
+    property numeroCPFouCNPJ: String read fnumeroCPFouCNPJ write fnumeroCPFouCNPJ;
     property dataPagamento: TDateTime read fdataPagamento write fdataPagamento;
     property valorPagamento: Double read fvalorPagamento write fvalorPagamento;
     property numeroDocumentoDebito: Int64 read fnumeroDocumentoDebito write fnumeroDocumentoDebito;
@@ -1321,7 +1382,7 @@ type
   TACBrPagamentosBBTransferenciaRequisicao = class(TACBrAPISchema)
   private
     fagenciaCredito: Int64;
-    fcnpjBeneficiario: Int64;
+    fcnpjBeneficiario: String;
     fcodigoFinalidadeDOC: Int64;
     fcodigoFinalidadeTED: Int64;
     fcontaCorrenteCredito: Int64;
@@ -1352,7 +1413,7 @@ type
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
     property contaPagamentoCredito: String read fcontaPagamentoCredito write fcontaPagamentoCredito;
     property cpfBeneficiario: Int64 read fcpfBeneficiario write fcpfBeneficiario;
-    property cnpjBeneficiario: Int64 read fcnpjBeneficiario write fcnpjBeneficiario;
+    property cnpjBeneficiario: String read fcnpjBeneficiario write fcnpjBeneficiario;
     property dataTransferencia: TDateTime read fdataTransferencia write fdataTransferencia;
     property valorTransferencia: Double read fvalorTransferencia write fvalorTransferencia;
     property documentoDebito: Int64 read fdocumentoDebito write fdocumentoDebito;
@@ -1484,7 +1545,7 @@ type
   private
     fagenciaCredito: Integer;
     fcontaCorrenteCredito: Integer;
-    fcpfCnpjBeneficiario: Integer;
+    fcpfCnpjBeneficiario: String;
     fdigitoVerificadorContaCorrente: String;
     fdocumentoCredito: Integer;
     fnomeBeneficiario: String;
@@ -1509,7 +1570,7 @@ type
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
     property numeroContaCredito: String read fnumeroContaCredito write fnumeroContaCredito;
     property tipoBeneficiario: TACBrPagamentosBBTipoBeneficiario read ftipoBeneficiario write ftipoBeneficiario;
-    property cpfCnpjBeneficiario: Integer read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
+    property cpfCnpjBeneficiario: String read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
     property nomeBeneficiario: String read fnomeBeneficiario write fnomeBeneficiario;
     property documentoCredito: Integer read fdocumentoCredito write fdocumentoCredito;
     property texto: String read ftexto write ftexto;
@@ -1565,7 +1626,7 @@ type
   TACBrPagamentosBBSolicitacaoLotePagamento = class(TACBrAPISchema)
   private
     fagenciaCredito: Int64;
-    fcnpjBeneficiario: Int64;
+    fcnpjBeneficiario: String;
     fcodigoFinalidadeDOC: Integer;
     fcodigoFinalidadeTED: Integer;
     fcontaCorrenteCredito: Int64;
@@ -1603,7 +1664,7 @@ type
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
     property contaPagamentoCredito: String read fcontaPagamentoCredito write fcontaPagamentoCredito;
     property cpfBeneficiario: Int64 read fcpfBeneficiario write fcpfBeneficiario;
-    property cnpjBeneficiario: Int64 read fcnpjBeneficiario write fcnpjBeneficiario;
+    property cnpjBeneficiario: String read fcnpjBeneficiario write fcnpjBeneficiario;
     property dataPagamento: TDateTime read fdataPagamento write fdataPagamento;
     property valorPagamento: Double read fvalorPagamento write fvalorPagamento;
     property documentoDebito: Int64 read fdocumentoDebito write fdocumentoDebito;
@@ -1719,7 +1780,7 @@ type
     fcontaCorrenteCredito: Integer;
     fcontaCorrenteDebito: Integer;
     fcontaPagamentoCredito: String;
-    fcpfCnpjBeneficiario: Int64;
+    fcpfCnpjBeneficiario: String;
     fdataTransferencia: TDateTime;
     fdescricaoTransferencia: String;
     fdigitoVerificadorContaCorrente: String;
@@ -1763,7 +1824,7 @@ type
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
     property contaPagamentoCredito: String read fcontaPagamentoCredito write fcontaPagamentoCredito;
     property tipoBeneficiario: TACBrPagamentosBBTipoBeneficiario read ftipoBeneficiario write ftipoBeneficiario;
-    property cpfCnpjBeneficiario: Int64 read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
+    property cpfCnpjBeneficiario: String read fcpfCnpjBeneficiario write fcpfCnpjBeneficiario;
     property nomeBeneficiario: String read fnomeBeneficiario write fnomeBeneficiario;
     property codigoAutenticacaoPagamento: String read fcodigoAutenticacaoPagamento write fcodigoAutenticacaoPagamento;
     property codigoFinalidadeDOC: String read fcodigoFinalidadeDOC write fcodigoFinalidadeDOC;
@@ -1843,6 +1904,18 @@ type
   function IntegerToPagamentosBBLoteEstado(const aValue: Integer): TACBrPagamentosBBLoteEstado;
 
 implementation
+
+uses
+  ACBrSchemasPagamentosAPI;
+
+function ReadJSONCodigoEstado(aJSon: TACBrJSONObject; const aName: String): Integer;
+var
+  s: String;
+begin
+  s := EmptyStr;
+  aJSon.Value(aName, s);
+  Result := EstadoPagamentoToCodigo(StringToEstadoPagamento(s));
+end;
 
 function PagamentosBBTipoContaToInteger(const aValue: TACBrPagamentosBBTipoConta): Integer;
 begin
@@ -3154,31 +3227,35 @@ function PagamentosBBEstadoToInteger(const aValue: TACBrPagamentosBBEstado): Int
 begin
   Result := 0;
   case aValue of
-    pgeAgendado: Result := 1;
-    pgeCancelado: Result := 2;
-    pgeConsistente: Result := 3;
-    pgeDevolvido: Result := 4;
-    pgeInconsistente: Result := 5;
-    pgePago: Result := 6;
-    pgePendente: Result := 7;
-    pgeRejeitado: Result := 8;
-    pgeVencido: Result := 9;
+    pgeConsistente: Result := 1;
+    pgeInconsistente: Result := 2;
+    pgePendente: Result := 3;
+    pgeAgendado: Result := 4;
+    pgePago: Result := 5;
+    pgeRejeitado: Result := 6;
+    pgeDevolvido: Result := 7;
+    pgeCancelado: Result := 8;
+    pgeDebitado: Result := 9;
+    pgeBloqueado: Result := 10;
+    pgeAguardandoDebito: Result := 11;
   end;
 end;
 
 function IntegerToPagamentosBBEstado(const aValue: Integer): TACBrPagamentosBBEstado;
-begin 
+begin
   Result := pgeNenhum;
   case aValue of
-    1: Result := pgeAgendado;
-    2: Result := pgeCancelado;
-    3: Result := pgeConsistente;
-    4: Result := pgeDevolvido;
-    5: Result := pgeInconsistente;
-    6: Result := pgePago;
-    7: Result := pgePendente;
-    8: Result := pgeRejeitado;
-    9: Result := pgeVencido;
+    1: Result := pgeConsistente;
+    2: Result := pgeInconsistente;
+    3: Result := pgePendente;
+    4: Result := pgeAgendado;
+    5: Result := pgePago;
+    6: Result := pgeRejeitado;
+    7: Result := pgeDevolvido;
+    8: Result := pgeCancelado;
+    9: Result := pgeDebitado;
+    10: Result := pgeBloqueado;
+    11: Result := pgeAguardandoDebito;
   end;
 end;
 
@@ -3802,16 +3879,15 @@ procedure TACBrPagamentosBBBeneficiariosTransferencia.DoReadFromJSon(aJSon: TACB
 var
   i1, i2: Integer;
 begin
+  ReadJSONInteger(aJSon, 'numeroCOMPE', fnumeroCOMPE);
+  ReadJSONInteger(aJSon, 'numeroISPB', fnumeroISPB);
   aJSon
     .Value('identificador', fidentificador)
     .Value('estadoPagamento', festadoPagamento)
     .Value('tipoPagamento', ftipoPagamento)
     .Value('tipoCredito',  i1)
-    //.Value('dataTransferencia', fdataTransferencia)
     .Value('valorTransferencia', fvalorTransferencia)
     .Value('documentoDebito', fdocumentoDebito)
-    .Value('numeroCOMPE', fnumeroCOMPE)
-    .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
     .Value('digitoVerificadorContaCorrente', fdigitoVerificadorContaCorrente)
@@ -3832,6 +3908,8 @@ begin
     .Value('fimCartao', ffimCartao)
     .Value('descricaoTransferencia', fdescricaoTransferencia)
     .Value('formaTransmissao', fformaTransmissao);
+
+  ReadJSONDate(aJSon, 'dataTransferencia', fdataTransferencia);
 
   if NaoEstaZerado(i1) then
     ftipoCredito := IntegerToPagamentosBBTipoCredito(i1);
@@ -3856,7 +3934,7 @@ begin
   fdigitoVerificadorContaCorrente := EmptyStr;
   fcontaPagamentoCredito := EmptyStr;
   ftipoBeneficiario := ptbNenhum;
-  fcpfCnpjBeneficiario := 0;
+  fcpfCnpjBeneficiario := EmptyStr;
   fnomeBeneficiario := EmptyStr;
   fcodigoAutenticacaoPagamento := EmptyStr;
   fcodigoFinalidadeDOC := EmptyStr;
@@ -3890,7 +3968,7 @@ begin
     EstaVazio(fdigitoVerificadorContaCorrente) and
     EstaVazio(fcontaPagamentoCredito) and
     EstaZerado(Ord(ftipoBeneficiario)) and
-    EstaZerado(fcpfCnpjBeneficiario) and
+    EstaVazio(fcpfCnpjBeneficiario) and
     EstaVazio(fnomeBeneficiario) and
     EstaVazio(fcodigoAutenticacaoPagamento) and
     EstaVazio(fcodigoFinalidadeDOC) and
@@ -4007,8 +4085,8 @@ begin
     .Value('numeroContaCorrenteDebito', fnumeroContaCorrenteDebito)
     .Value('digitoVerificadorContaCorrenteDebito', fdigitoVerificadorContaCorrenteDebito)
     .Value('codigoProduto', fcodigoProduto);
-    //.Value('dataOriginalPagamento', fdataOriginalPagamento)
-    //.Value('dataNovoPagamento', fdataNovoPagamento);
+  ReadJSONDate(aJSon, 'dataOriginalPagamento', fdataOriginalPagamento);
+  ReadJSONDate(aJSon, 'dataNovoPagamento', fdataNovoPagamento);
 end;
 
 procedure TACBrPagamentosBBAlteracaoData.Clear;
@@ -4176,17 +4254,16 @@ procedure TACBrPagamentosBBSolicitacaoLotePagamento.DoReadFromJSon(aJSon: TACBrJ
 var
   i: Integer;
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
+  ReadJSONInt64(aJSon, 'numeroISPB', fnumeroISPB);
   aJSon
     .Value('identificadorPagamento', fidentificadorPagamento)
-    .Value('numeroCOMPE', fnumeroCOMPE)
-    .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
     .Value('digitoVerificadorContaCorrente', fdigitoVerificadorContaCorrente)
     .Value('contaPagamentoCredito', fcontaPagamentoCredito)
     .Value('cpfBeneficiario', fcpfBeneficiario)
     .Value('cnpjBeneficiario', fcnpjBeneficiario)
-    //.Value('dataPagamento', fdataPagamento)
     .Value('valorPagamento', fvalorPagamento)
     .Value('documentoDebito', fdocumentoDebito)
     .Value('documentoCredito', fdocumentoCredito)
@@ -4196,6 +4273,8 @@ begin
     .Value('numeroDepositoJudicial', fnumeroDepositoJudicial)
     .Value('descricaoPagamento', fdescricaoPagamento)
     .Value('indicadorAceite', findicadorAceite);
+
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
 
   if NaoEstaZerado(i) then
     ftipoCredito := IntegerToPagamentosBBTipoCredito(i);
@@ -4221,7 +4300,7 @@ begin
   fdigitoVerificadorContaCorrente := EmptyStr;
   fcontaPagamentoCredito := EmptyStr;
   fcpfBeneficiario := 0;
-  fcnpjBeneficiario := 0;
+  fcnpjBeneficiario := EmptyStr;
   fdataPagamento := 0;
   fvalorPagamento := 0;
   fdocumentoDebito := 0;
@@ -4248,7 +4327,7 @@ begin
     EstaVazio(fdigitoVerificadorContaCorrente) and
     EstaVazio(fcontaPagamentoCredito) and
     EstaZerado(fcpfBeneficiario) and
-    EstaZerado(fcnpjBeneficiario) and
+    EstaVazio(fcnpjBeneficiario) and
     EstaZerado(fdataPagamento) and
     EstaZerado(fvalorPagamento) and
     EstaZerado(fdocumentoDebito) and
@@ -4312,6 +4391,7 @@ end;
 
 procedure TACBrPagamentosBBTransferenciaPagamentoEspecificoResposta.DoWriteToJSon(aJSon: TACBrJSONObject);
 begin
+  inherited DoWriteToJSon(aJSon);
   aJSon
     .AddPair('tipoCredito', PagamentosBBTipoCreditoToInteger(ftipoCredito))
     .AddPair('numeroDepositoJudicial', fnumeroDepositoJudicial)
@@ -4329,6 +4409,7 @@ procedure TACBrPagamentosBBTransferenciaPagamentoEspecificoResposta.DoReadFromJS
 var
   i: Integer;
 begin
+  inherited DoReadFromJSon(aJSon);
   aJSon
     .Value('tipoCredito', i)
     .Value('numeroDepositoJudicial', fnumeroDepositoJudicial)
@@ -4421,9 +4502,9 @@ procedure TACBrPagamentosBBTransferenciaPagamentoEspecifico.DoReadFromJSon(aJSon
 var
   i: Integer;
 begin
+  ReadJSONInteger(aJSon, 'numeroCOMPE', fnumeroCOMPE);
+  ReadJSONInteger(aJSon, 'numeroISPB', fnumeroISPB);
   aJSon
-    .Value('numeroCOMPE', fnumeroCOMPE)
-    .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
     .Value('digitoVerificadorContaCorrente', fdigitoVerificadorContaCorrente)
@@ -4447,7 +4528,7 @@ begin
   fdigitoVerificadorContaCorrente := EmptyStr;
   fnumeroContaCredito := EmptyStr;
   ftipoBeneficiario := ptbNenhum;
-  fcpfCnpjBeneficiario := 0;
+  fcpfCnpjBeneficiario := EmptyStr;
   fnomeBeneficiario := EmptyStr;
   fdocumentoCredito := 0;
   ftexto := EmptyStr;
@@ -4463,7 +4544,7 @@ begin
     EstaVazio(fdigitoVerificadorContaCorrente) and
     EstaVazio(fnumeroContaCredito) and
     EstaZerado(Ord(ftipoBeneficiario)) and
-    EstaZerado(fcpfCnpjBeneficiario) and
+    EstaVazio(fcpfCnpjBeneficiario) and
     EstaVazio(fnomeBeneficiario) and
     EstaZerado(fdocumentoCredito) and
     EstaVazio(ftexto);
@@ -4774,16 +4855,15 @@ end;
 
 procedure TACBrPagamentosBBTransferenciaRequisicao.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
+  ReadJSONInt64(aJSon, 'numeroISPB', fnumeroISPB);
   aJSon
-    .Value('numeroCOMPE', fnumeroCOMPE)
-    .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
     .Value('digitoVerificadorContaCorrente', fdigitoVerificadorContaCorrente)
     .Value('contaPagamentoCredito', fcontaPagamentoCredito)
     .Value('cpfBeneficiario', fcpfBeneficiario)
     .Value('cnpjBeneficiario', fcnpjBeneficiario)
-    //.Value('dataTransferencia', fdataTransferencia)
     .Value('valorTransferencia', fvalorTransferencia)
     .Value('documentoDebito', fdocumentoDebito)
     .Value('documentoCredito', fdocumentoCredito)
@@ -4791,6 +4871,7 @@ begin
     .Value('codigoFinalidadeTED', fcodigoFinalidadeTED)
     .Value('numeroDepositoJudicial', fnumeroDepositoJudicial)
     .Value('descricaoTransferencia', fdescricaoTransferencia);
+  ReadJSONDate(aJSon, 'dataTransferencia', fdataTransferencia);
 end;
 
 procedure TACBrPagamentosBBTransferenciaRequisicao.Clear;
@@ -4802,7 +4883,7 @@ begin
   fdigitoVerificadorContaCorrente := EmptyStr;
   fcontaPagamentoCredito := EmptyStr;
   fcpfBeneficiario := 0;
-  fcnpjBeneficiario := 0;
+  fcnpjBeneficiario := EmptyStr;
   fdataTransferencia := 0;
   fvalorTransferencia := 0;
   fdocumentoDebito := 0;
@@ -4823,7 +4904,7 @@ begin
     EstaVazio(fdigitoVerificadorContaCorrente) and
     EstaVazio(fcontaPagamentoCredito) and
     EstaZerado(fcpfBeneficiario) and
-    EstaZerado(fcnpjBeneficiario) and
+    EstaVazio(fcnpjBeneficiario) and
     EstaZerado(fdataTransferencia) and
     EstaZerado(fvalorTransferencia) and
     EstaZerado(fdocumentoDebito) and
@@ -4949,13 +5030,13 @@ begin
     .Value('agenciaDebito', fagenciaDebito)
     .Value('contaCorrenteDebito', fcontaCorrenteDebito)
     .Value('digitoVerificadorContaCorrente', fdigitoVerificadorContaCorrente)
-    //.Value('dataRequisicao', fdataRequisicao)
     .Value('tipoPagamento', i2)
     .Value('identificacaoRequisitante', fidentificacaoRequisitante)
     .Value('quantidadeTransferencias', fquantidadeTransferencias)
     .Value('totalTransferencias', ftotalTransferencias)
     .Value('quantidadeTransferenciasValidas', fquantidadeTransferenciasValidas)
     .Value('totalTransferenciasValidas', ftotalTransferenciasValidas);
+  ReadJSONDate(aJSon, 'dataRequisicao', fdataRequisicao);
 
   if NaoEstaZerado(i1) then
     festadoRequisicao := IntegerToPagamentosBBEstadoRequisicao(i1);
@@ -5045,9 +5126,7 @@ begin
     .Value('numeroDaposicaoDePesquisa', fnumeroDaposicaoDePesquisa)
     .Value('quantidadeOcorrenciasTotal', fquantidadeOcorrenciasTotal)
     .Value('quantidadeOcorrenciasTabeladas', fquantidadeOcorrenciasTabeladas);
-
-  if Assigned(flistaMovimento) then
-    flistaMovimento.ReadFromJSon(aJSon);
+  listaMovimento.ReadFromJSon(aJSon);
 end;
 
 destructor TACBrPagamentosBBLancamentosPeriodoResposta.Destroy;
@@ -5099,7 +5178,7 @@ begin
   aJSon
   .AddPair('numeroRequisicaoPagamento', fnumeroRequisicaoPagamento)
   .AddPair('textoEstadoPagamento', ftextoEstadoPagamento)
-  .AddPair('codigoIdentificadorDoPagamento', fcodigoIdentificadorDoPagamento)
+  .AddPair('codigoIdentificadorPagamento', fcodigoIdentificadorPagamento)
   .AddPair('nomeDoFavorecido', fnomeDoFavorecido)
   .AddPair('codigoDoTipoDePessoa', PagamentosBBTipoBeneficiarioToInteger(fcodigoDoTipoDePessoa))
   .AddPair('numeroCPFouCNPJ', fnumeroCPFouCNPJ)
@@ -5120,18 +5199,19 @@ begin
   aJSon
     .Value('numeroRequisicaoPagamento', fnumeroRequisicaoPagamento)
     .Value('textoEstadoPagamento', ftextoEstadoPagamento)
-    .Value('codigoIdentificadorDoPagamento', fcodigoIdentificadorDoPagamento)
+    .Value('codigoIdentificadorPagamento', fcodigoIdentificadorPagamento)
     .Value('nomeDoFavorecido', fnomeDoFavorecido)
     .Value('codigoDoTipoDePessoa', i1)
     .Value('numeroCPFouCNPJ', fnumeroCPFouCNPJ)
-    //.Value('dataPagamento', fdataPagamento)
     .Value('valorPagamento', fvalorPagamento)
     .Value('numeroDocumentoDebito', fnumeroDocumentoDebito)
     .Value('numeroDocumentoCredito', fnumeroDocumentoCredito)
     .Value('codigoFormaCredito', fcodigoFormaCredito)
     .Value('codigoAutenticacaoPagamento', fcodigoAutenticacaoPagamento)
-    //.Value('dataDebito', fdataDebito)
     .Value('codigoTipoPagamento', i2);
+
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
+  ReadJSONDate(aJSon, 'dataDebito', fdataDebito);
 
   if NaoEstaZerado(i1) then
     fcodigoDoTipoDePessoa := IntegerToPagamentosBBTipoBeneficiario(i1);
@@ -5144,10 +5224,10 @@ procedure TACBrPagamentosBBMovimento.Clear;
 begin
   fnumeroRequisicaoPagamento := 0;
   ftextoEstadoPagamento := EmptyStr;
-  fcodigoIdentificadorDoPagamento := 0;
+  fcodigoIdentificadorPagamento := 0;
   fnomeDoFavorecido := EmptyStr;
   fcodigoDoTipoDePessoa := ptbNenhum;
-  fnumeroCPFouCNPJ := 0;
+  fnumeroCPFouCNPJ := EmptyStr;
   fdataPagamento := 0;
   fvalorPagamento := 0;
   fnumeroDocumentoDebito := 0;
@@ -5163,10 +5243,10 @@ begin
   Result :=
     EstaZerado(fnumeroRequisicaoPagamento) and
     EstaVazio(ftextoEstadoPagamento) and
-    EstaZerado(fcodigoIdentificadorDoPagamento) and
+    EstaZerado(fcodigoIdentificadorPagamento) and
     EstaVazio(fnomeDoFavorecido) and
     EstaZerado(Ord(fcodigoDoTipoDePessoa)) and
-    EstaZerado(fnumeroCPFouCNPJ) and
+    EstaVazio(fnumeroCPFouCNPJ) and
     EstaZerado(fdataPagamento) and
     EstaZerado(fvalorPagamento) and
     EstaZerado(fnumeroDocumentoDebito) and
@@ -5181,7 +5261,7 @@ procedure TACBrPagamentosBBMovimento.Assign(aSource: TACBrPagamentosBBMovimento)
 begin
   fnumeroRequisicaoPagamento := ASource.numeroRequisicaoPagamento;
   ftextoEstadoPagamento := ASource.textoEstadoPagamento;
-  fcodigoIdentificadorDoPagamento := ASource.codigoIdentificadorDoPagamento;
+  fcodigoIdentificadorPagamento := ASource.codigoIdentificadorPagamento;
   fnomeDoFavorecido := ASource.nomeDoFavorecido;
   fcodigoDoTipoDePessoa := ASource.codigoDoTipoDePessoa;
   fnumeroCPFouCNPJ := ASource.numeroCPFouCNPJ;
@@ -5232,9 +5312,9 @@ begin
     .Value('indice', findice)
     .Value('estadoRequisicao', i)
     .Value('tipoPagamento', ftipoPagamento)
-    //.Value('dataRequisicao', fdataRequisicao)
     .Value('quantidadePagamentos', fquantidadePagamentos)
     .Value('valorPagamentos', fvalorPagamentos);
+  ReadJSONDate(aJSon, 'dataRequisicao', fdataRequisicao);
 
   if NaoEstaZerado(i) then
     festadoRequisicao := IntegerToPagamentosBBEstadoRequisicao(i);
@@ -5332,8 +5412,8 @@ begin
     .Value('tipoBeneficiario', i2)
     .Value('cpfCnpjBeneficiario', fcpfCnpjBeneficiario)
     .Value('nomeBeneficiario', fnomeBeneficiario)
-    .Value('estadoPagamento', i3)
     .Value('descricaoPagamento', fdescricaoPagamento);
+  i3 := ReadJSONCodigoEstado(aJSon, 'estadoPagamento');
 
   if NaoEstaZerado(i1) then
     ftipoCredito := IntegerToPagamentosBBTipoCredito(i1);
@@ -5362,7 +5442,7 @@ begin
   fvalorPagamento := 0;
   ftipoCredito := pcrNenhum;
   ftipoBeneficiario := ptbNenhum;
-  fcpfCnpjBeneficiario := 0;
+  fcpfCnpjBeneficiario := EmptyStr;
   fnomeBeneficiario := EmptyStr;
   festadoPagamento := pleNenhum;
   fdescricaoPagamento := EmptyStr;
@@ -5379,13 +5459,13 @@ begin
     EstaZerado(fvalorPagamento) and
     EstaZerado(Ord(ftipoCredito)) and
     EstaZerado(Ord(ftipoBeneficiario)) and
-    EstaZerado(fcpfCnpjBeneficiario) and
+    EstaVazio(fcpfCnpjBeneficiario) and
     EstaVazio(fnomeBeneficiario) and
     EstaZerado(Ord(festadoPagamento)) and
     EstaVazio(fdescricaoPagamento);
 
-    if Assigned(ferros) then
-      ferros.IsEmpty;
+  if Assigned(ferros) then
+    Result := Result and ferros.IsEmpty;
 end;
 
 procedure TACBrPagamentosBBLotePagamento.Assign(aSource: TACBrPagamentosBBLotePagamento);
@@ -5622,13 +5702,12 @@ procedure TACBrPagamentosBBPagamento.DoReadFromJSon(aJSon: TACBrJSONObject);
 var
   i1, i2, i3, i4, i5, i6: Integer;
 begin
+  ReadJSONInteger(aJSon, 'compeCredito', fcompeCredito);
+  ReadJSONInteger(aJSon, 'ispbCredito', fispbCredito);
   aJSon
     .Value('identificadorPagamento', fidentificadorPagamento)
     .Value('tipoPagamento', i1)
     .Value('tipoCredito', i2)
-    //.Value('dataPagamento', fdataPagamento)
-    .Value('compeCredito', fcompeCredito)
-    .Value('ispbCredito', fispbCredito)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCredito', fcontaCredito)
     .Value('digitoVerificadorContaCredito', fdigitoVerificadorContaCredito)
@@ -5657,6 +5736,7 @@ begin
     .Value('telefone', ftelefone)
     .Value('email', femail)
     .Value('identificacaoAleatoria', fidentificacaoAleatoria);
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
 
   if NaoEstaZerado(i1) then
     ftipoPagamento := IntegerToPagamentosBBTipoPagamento(i1);
@@ -5690,7 +5770,7 @@ begin
   fdigitoVerificadorContaCredito := EmptyStr;
   fcontaPagamentoCredito := EmptyStr;
   ftipoBeneficiario := ptbNenhum;
-  fcpfCnpj := 0;
+  fcpfCnpj := EmptyStr;
   fnome := EmptyStr;
   fvalorPagamento := 0;
   fcodigoBarrasBoleto := EmptyStr;
@@ -5729,7 +5809,7 @@ begin
     EstaVazio(fdigitoVerificadorContaCredito) and
     EstaVazio(fcontaPagamentoCredito) and
     EstaZerado(Ord(ftipoBeneficiario)) and
-    EstaZerado(fcpfCnpj) and
+    EstaVazio(fcpfCnpj) and
     EstaVazio(fnome) and
     EstaZerado(fvalorPagamento) and
     EstaVazio(fcodigoBarrasBoleto) and
@@ -5821,18 +5901,18 @@ procedure TACBrPagamentosBBConsultaRespostaBase.DoReadFromJSon(aJSon: TACBrJSONO
 var
   i: Integer;
 begin
+  i := ReadJSONCodigoEstado(aJSon, 'estadoPagamento');
   aJSon
     .Value('id', fid)
-    .Value('estadoPagamento', i)
     .Value('agenciaDebito', fagenciaDebito)
     .Value('contaCorrenteDebito', fcontaCorrenteDebito)
     .Value('digitoVerificadorContaCorrenteDebito', fdigitoVerificadorContaCorrenteDebito)
     .Value('inicioCartaoCredito', finicioCartaoCredito)
     .Value('fimCartaoCredito', ffimCartaoCredito)
-    //.Value('dataPagamento', fdataPagamento)
     .Value('valorPagamento', fvalorPagamento)
     .Value('documentoDebito', fdocumentoDebito)
     .Value('codigoAutenticacaoPagamento', fcodigoAutenticacaoPagamento);
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
 
   if NaoEstaZerado(i) then
     festadoPagamento := IntegerToPagamentosBBEstado(i);
@@ -5937,8 +6017,8 @@ procedure TACBrPagamentosBBDevolucao.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin 
   aJSon
     .Value('codigoMotivo', fcodigoMotivo)
-    //.Value('dataDevolucao', fdataDevolucao)
     .Value('valorDevolucao', fvalorDevolucao);
+  ReadJSONDate(aJSon, 'dataDevolucao', fdataDevolucao);
 end;
 
 procedure TACBrPagamentosBBDevolucao.Clear;
@@ -5994,6 +6074,70 @@ end;
 procedure TACBrPagamentosBBDevolucaoBase.Assign(aSource: TACBrPagamentosBBDevolucaoBase);
 begin
   fcodigoMotivo := aSource.codigoMotivo;
+end;
+
+{ TACBrPagamentosBBLiberarPagamentosResposta }
+
+procedure TACBrPagamentosBBLiberarPagamentosResposta.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrPagamentosBBLiberarPagamentosResposta) then
+    Assign(TACBrPagamentosBBLiberarPagamentosResposta(ASource));
+end;
+
+procedure TACBrPagamentosBBLiberarPagamentosResposta.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon.AddPair('mensagemRetorno', fmensagemRetorno);
+end;
+
+procedure TACBrPagamentosBBLiberarPagamentosResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon.Value('mensagemRetorno', fmensagemRetorno);
+end;
+
+procedure TACBrPagamentosBBLiberarPagamentosResposta.Clear;
+begin
+  fmensagemRetorno := EmptyStr;
+end;
+
+function TACBrPagamentosBBLiberarPagamentosResposta.IsEmpty: Boolean;
+begin
+  Result := EstaVazio(fmensagemRetorno);
+end;
+
+procedure TACBrPagamentosBBLiberarPagamentosResposta.Assign(aSource: TACBrPagamentosBBLiberarPagamentosResposta);
+begin
+  fmensagemRetorno := ASource.mensagemRetorno;
+end;
+
+{ TACBrPagamentosBBLancamentosPeriodoParametros }
+
+procedure TACBrPagamentosBBLancamentosPeriodoParametros.Clear;
+begin
+  fcodigoClienteConveniado := 0;
+  fnumeroAgenciaDebito := 0;
+  fnumeroContaCorrenteDebito := 0;
+  fdigitoVerificadorContaCorrenteDebito := EmptyStr;
+  fdataInicialdeEnviodaRequisicao := 0;
+  fdataFinaldeEnviodaRequisicao := 0;
+  fcodigodoEstadodoPagamento := 0;
+  fcodigoProduto := 0;
+  fnumeroDaPosicaoDePesquisa := 0;
+end;
+
+procedure TACBrPagamentosBBLancamentosPeriodoParametros.Assign(aSource: TACBrPagamentosBBLancamentosPeriodoParametros);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+
+  fcodigoClienteConveniado := aSource.codigoClienteConveniado;
+  fnumeroAgenciaDebito := aSource.numeroAgenciaDebito;
+  fnumeroContaCorrenteDebito := aSource.numeroContaCorrenteDebito;
+  fdigitoVerificadorContaCorrenteDebito := aSource.digitoVerificadorContaCorrenteDebito;
+  fdataInicialdeEnviodaRequisicao := aSource.dataInicialdeEnviodaRequisicao;
+  fdataFinaldeEnviodaRequisicao := aSource.dataFinaldeEnviodaRequisicao;
+  fcodigodoEstadodoPagamento := aSource.codigodoEstadodoPagamento;
+  fcodigoProduto := aSource.codigoProduto;
+  fnumeroDaPosicaoDePesquisa := aSource.numeroDaPosicaoDePesquisa;
 end;
 
 end.

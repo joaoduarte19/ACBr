@@ -37,6 +37,26 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+15/12/2026
+-- ACBrPagamentosAPI / ACBrPagamentosAPIBB / Schemas --
+[*] Códigos de estado do pagamento alinhados ao OpenAPI do BB (1 a 11).
+[+] Leitura dos erros nos formatos "errors" e 422/500 do BB (bbMsg).
+[-] Acentos em UTF-8 nas respostas e requisições (Delphi).
+[-] Respostas com campos vazios, texto, datas inválidas ou erro em HTML levantavam exceção.
+    por: Elias Cesar
+
+-- ACBrPagamentosAPIBB / Schemas --
+[+] Pagamento de QR Code Pix em lote (API pagbb/v1).
+[+] LiberarPagamentos e LancamentosPeriodoConsultar.
+[*] Campos de CPF/CNPJ passam a String e codigoIdentificadorDoPagamento foi renomeado 
+    para codigoIdentificadorPagamento.
+    por: Renato Rubinho
+
+-- ACBrSchemasPagamentosAPI / ACBrSchemasTransferenciasAPIBB --
+[+] Estados Aguardando Débito, Bloqueado e Debitado.
+[*] ATENÇÃO: numeroISPB, identificadorTransferencia e identificadorPagamento passam a String.
+    por: arielseta
+
 12/11/2026
 -- ACBrExtratoAPIBB --
 [*] ATENÇÃO: A propriedade numeroCpfCnpjContrapartida de TACBrExtratoBBLancamento

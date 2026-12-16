@@ -39,6 +39,7 @@ interface
 
 uses
   Classes, SysUtils, ACBrAPIBase, ACBrJSON,
+  ACBrSchemasPagamentosAPIBB,
   ACBrSchemasPagamentosAPI;
 
 type
@@ -55,7 +56,16 @@ type
     tfiEmail,           // 2 - Chave Pix tipo Email
     tfiCpfCnpj,         // 3 - Chave Pix tipo CPF/CNPJ
     tfiAleatoria,       // 4 - Chave Aleatoria
-    tfiDadosBancarios   // 5 - Dados Bancarios
+    tfiDadosBancarios,  // 5 - Dados Bancarios
+    tfiUrl,             // 6 - URL
+    tfiCopiaCola        // 7 - Pix Copia e Cola
+  );
+
+  TACBrTransferenciaPixBBTipoConta = (
+    ttcNenhum,
+    ttcContaCorrente,  // 1 - Conta Corrente
+    ttcContaPoupanca,  // 2 - Conta Poupança
+    ttcContaPagamento  // 3 - Conta Pagamento
   );
 
   TACBrTransferenciaBBRequisicao = class;
@@ -66,6 +76,7 @@ type
   TACBrTransferenciaPixBBResposta = class;
   TACBrPixPagamentoBBEspecifico = class;
   TACBrPagamentoLoteBBConsulta = class;
+  TACBrLancamentoBBRequisicao = class;
 
   TACBrTransferenciasBBRequisicao = class(TACBrAPISchemaArray)
   private
@@ -187,7 +198,7 @@ type
     fdocumentoDebito: Int64;
     fnumeroCOMPE: Int64;
     fnumeroDepositoJudicial: String;
-    fnumeroISPB: Int64;
+    fnumeroISPB: String;
     fvalorTransferencia: Double;
   protected
     procedure AssignSchema(aSource: TACBrAPISchema); override;
@@ -199,7 +210,7 @@ type
     procedure Assign(aSource: TACBrTransferenciaBBBase); virtual;
 
     property numeroCOMPE: Int64 read fnumeroCOMPE write fnumeroCOMPE;
-    property numeroISPB: Int64 read fnumeroISPB write fnumeroISPB;
+    property numeroISPB: String read fnumeroISPB write fnumeroISPB;
     property agenciaCredito: Int64 read fagenciaCredito write fagenciaCredito;
     property contaCorrenteCredito: Int64 read fcontaCorrenteCredito write fcontaCorrenteCredito;
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
@@ -222,7 +233,7 @@ type
   TACBrTransferenciaBBResposta = class(TACBrTransferenciaBBBase)
   private
     ferros: TACBrTransferenciaErros;
-    fidentificadorTransferencia: Int64;
+    fidentificadorTransferencia: String;
     findicadorAceite: String;
     ftipoCredito: Integer;
     function Geterros: TACBrTransferenciaErros;
@@ -236,7 +247,7 @@ type
     function IsEmpty: Boolean; override;
     procedure Assign(aSource: TACBrTransferenciaBBResposta); reintroduce; virtual;
 
-    property identificadorTransferencia: Int64 read fidentificadorTransferencia write fidentificadorTransferencia;
+    property identificadorTransferencia: String read fidentificadorTransferencia write fidentificadorTransferencia;
     property tipoCredito: Integer read ftipoCredito write ftipoCredito;
     property indicadorAceite: String read findicadorAceite write findicadorAceite;
     property erros: TACBrTransferenciaErros read Geterros write ferros;
@@ -354,7 +365,7 @@ type
     findicadorAceite: String;
     fnumeroCOMPE: Int64;
     fnumeroDepositoJudicial: String;
-    fnumeroISPB: Int64;
+    fnumeroISPB: String;
     ftipoCredito: Integer;
     fvalorPagamento: Double;
     function Geterros: TACBrTransferenciaErros;
@@ -370,7 +381,7 @@ type
 
     property identificadorPagamento: Int64 read fidentificadorPagamento write fidentificadorPagamento;
     property numeroCOMPE: Int64 read fnumeroCOMPE write fnumeroCOMPE;
-    property numeroISPB: Int64 read fnumeroISPB write fnumeroISPB;
+    property numeroISPB: String read fnumeroISPB write fnumeroISPB;
     property agenciaCredito: Int64 read fagenciaCredito write fagenciaCredito;
     property contaCorrenteCredito: Int64 read fcontaCorrenteCredito write fcontaCorrenteCredito;
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
@@ -427,7 +438,7 @@ type
     fnomeBeneficiario: String;
     fnumeroCOMPE: Int64;
     fnumeroContaCredito: String;
-    fnumeroISPB: Int64;
+    fnumeroISPB: String;
     ftexto: String;
     ftipoBeneficiario: Integer;
   protected
@@ -440,7 +451,7 @@ type
     procedure Assign(aSource: TACBrTransferenciaBBPagamentoEspecifico);
 
     property numeroCOMPE: Int64 read fnumeroCOMPE write fnumeroCOMPE;
-    property numeroISPB: Int64 read fnumeroISPB write fnumeroISPB;
+    property numeroISPB: String read fnumeroISPB write fnumeroISPB;
     property agenciaCredito: Int64 read fagenciaCredito write fagenciaCredito;
     property contaCorrenteCredito: Int64 read fcontaCorrenteCredito write fcontaCorrenteCredito;
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
@@ -520,7 +531,7 @@ type
     fformaIdentificacao: TACBrTransferenciaPixBBFormaIdentificacao;
     fidentificacaoAleatoria: String;
     fnumeroCOMPE: Int64;
-    fnumeroISPB: Int64;
+    fnumeroISPB: String;
     ftelefone: Int64;
     ftipoConta: Integer;
     fvalorTransferencia: Double;
@@ -547,7 +558,7 @@ type
     property cnpj: String read fcnpj write fcnpj;
     property identificacaoAleatoria: String read fidentificacaoAleatoria write fidentificacaoAleatoria;
     property numeroCOMPE: Int64 read fnumeroCOMPE write fnumeroCOMPE;
-    property numeroISPB: Int64 read fnumeroISPB write fnumeroISPB;
+    property numeroISPB: String read fnumeroISPB write fnumeroISPB;
     property tipoConta: Integer read ftipoConta write ftipoConta;
     property agencia: Int64 read fagencia write fagencia;
     property conta: Int64 read fconta write fconta;
@@ -561,7 +572,7 @@ type
   TACBrTransferenciaPixBBResposta = class(TACBrTransferenciaPixBase)
   private
     ferros: TACBrTransferenciaErros;
-    fidentificadorPagamento: Int64;
+    fidentificadorPagamento: String;
     findicadorMovimentoAceito: String;
     function Geterros: TACBrTransferenciaErros;
   protected
@@ -574,7 +585,7 @@ type
     function IsEmpty: Boolean; override;
     procedure Assign(aSource: TACBrTransferenciaPixBBResposta); reintroduce; virtual;
 
-    property identificadorPagamento: Int64 read fidentificadorPagamento write fidentificadorPagamento;
+    property identificadorPagamento: String read fidentificadorPagamento write fidentificadorPagamento;
     property indicadorMovimentoAceito: String read findicadorMovimentoAceito write findicadorMovimentoAceito;
     property erros: TACBrTransferenciaErros read Geterros write ferros;
   end;
@@ -652,7 +663,7 @@ type
     fnomeBeneficiario: String;
     fnumeroCOMPE: Int64;
     fnumeroContaPagamentoCredito: String;
-    fnumeroISPB: Int64;
+    fnumeroISPB: String;
     ftelefone: Int64;
     ftextoPix: String;
     ftipoBeneficiario: Integer;
@@ -667,7 +678,7 @@ type
     procedure Assign(aSource: TACBrPixPagamentoBBEspecifico);
 
     property numeroCOMPE: Int64 read fnumeroCOMPE write fnumeroCOMPE;
-    property numeroISPB: Int64 read fnumeroISPB write fnumeroISPB;
+    property numeroISPB: String read fnumeroISPB write fnumeroISPB;
     property agenciaCredito: Int64 read fagenciaCredito write fagenciaCredito;
     property contaCorrenteCredito: Int64 read fcontaCorrenteCredito write fcontaCorrenteCredito;
     property digitoVerificadorContaCorrente: String read fdigitoVerificadorContaCorrente write fdigitoVerificadorContaCorrente;
@@ -736,10 +747,357 @@ type
     property listaDevolucao: TACBrPagamentoDevolucoes read GetlistaDevolucao write flistaDevolucao;
   end;
 
+  TACBrLancamentoBBRequisicao = class(TACBrAPISchema)
+  private
+    fidLancamento: Int64;
+    fcodigoIspb: String;
+    fcodigoCompe: Int64;
+    fnumeroCpfCnpjBeneficiario: String;
+    fcodigoTipoPessoaBeneficiario: TACBrPagamentosBBTipoBeneficiario;
+    fnumeroAgenciaBeneficiario: String;
+    fnumeroContaBeneficiario: Int64;
+    fdigitoVerificadorContaBeneficiario: String;
+    fvalorLancamento: double;
+    fdataPagamento: TDateTime;
+    ftipoChavePix: TACBrTransferenciaPixBBFormaIdentificacao;
+    fchavePIX: String;
+    ftipoContaBeneficiario: TACBrTransferenciaPixBBTipoConta;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrLancamentoBBRequisicao); virtual;
+
+    property idLancamento: Int64 read fidLancamento write fidLancamento;
+    property codigoIspb: String read fcodigoIspb write fcodigoIspb;
+    property codigoCompe: Int64 read fcodigoCompe write fcodigoCompe;
+    property numeroCpfCnpjBeneficiario: String read fnumeroCpfCnpjBeneficiario write fnumeroCpfCnpjBeneficiario;
+    property codigoTipoPessoaBeneficiario: TACBrPagamentosBBTipoBeneficiario read fcodigoTipoPessoaBeneficiario write fcodigoTipoPessoaBeneficiario;
+    property numeroAgenciaBeneficiario: String read fnumeroAgenciaBeneficiario write fnumeroAgenciaBeneficiario;
+    property numeroContaBeneficiario: Int64 read fnumeroContaBeneficiario write fnumeroContaBeneficiario;
+    property digitoVerificadorContaBeneficiario: String read fdigitoVerificadorContaBeneficiario write fdigitoVerificadorContaBeneficiario;
+    property valorLancamento: double read fvalorLancamento write fvalorLancamento;
+    property dataPagamento: TDateTime read fdataPagamento write fdataPagamento;
+    property tipoChavePix: TACBrTransferenciaPixBBFormaIdentificacao read ftipoChavePix write ftipoChavePix;
+    property chavePIX: String read fchavePIX write fchavePIX;
+    property tipoContaBeneficiario: TACBrTransferenciaPixBBTipoConta read ftipoContaBeneficiario write ftipoContaBeneficiario;
+  end;
+
+  TACBrLancamentosBBRequisicao = class(TACBrAPISchemaArray)
+  private
+    function GetItem(aIndex: Integer): TACBrLancamentoBBRequisicao;
+    procedure SetItem(aIndex: Integer; aValue: TACBrLancamentoBBRequisicao);
+  protected
+    function NewSchema: TACBrAPISchema; override;
+  public
+    function Add(aItem: TACBrLancamentoBBRequisicao): Integer;
+    procedure Insert(aIndex: Integer; aItem: TACBrLancamentoBBRequisicao);
+    function New: TACBrLancamentoBBRequisicao;
+    property Items[aIndex: Integer]: TACBrLancamentoBBRequisicao read GetItem write SetItem; default;
+  end;
+
+  TACBrLoteQrCodePixRequisicao = class(TACBrAPISchema)
+  private
+    fidLote: Int64;
+    fnumeroAgenciaDebito: Int64;
+    fnumeroContaDebito: Int64;
+    fnumeroContrato: Int64;
+    flistaLancamentos: TACBrLancamentosBBRequisicao;
+    function GetlistaLancamentos: TACBrLancamentosBBRequisicao;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    destructor Destroy; override;
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrLoteQrCodePixRequisicao);
+
+    property idLote: Int64 read fidLote write fidLote;
+    property numeroAgenciaDebito: Int64 read fnumeroAgenciaDebito write fnumeroAgenciaDebito;
+    property numeroContaDebito: Int64 read fnumeroContaDebito write fnumeroContaDebito;
+    property numeroContrato: Int64 read fnumeroContrato write fnumeroContrato;
+    property listaLancamentos: TACBrLancamentosBBRequisicao read GetlistaLancamentos write flistaLancamentos;
+  end;
+
+  { TACBrLoteQrCodePixResposta }
+  TACBrLoteQrCodePixResposta = class(TACBrAPISchema)
+  private
+    fidLote: Int64;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrLoteQrCodePixResposta);
+
+    property idLote: Int64 read fidLote write fidLote;
+  end;
+
+  { TACBrQrCodePixLancamentoErro }
+  TACBrQrCodePixLancamentoErro = class(TACBrAPISchema)
+  private
+    ftextoOcorrenciaErroLancamento: String;
+    fcodigoOcorrenciaErroLancamento: Integer;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrQrCodePixLancamentoErro);
+
+    property textoOcorrenciaErroLancamento: String read ftextoOcorrenciaErroLancamento write ftextoOcorrenciaErroLancamento;
+    property codigoOcorrenciaErroLancamento: Integer read fcodigoOcorrenciaErroLancamento write fcodigoOcorrenciaErroLancamento;
+  end;
+
+  TACBrQrCodePixLancamentoErros = class(TACBrAPISchemaArray)
+  private
+    function GetItem(aIndex: Integer): TACBrQrCodePixLancamentoErro;
+    procedure SetItem(aIndex: Integer; aValue: TACBrQrCodePixLancamentoErro);
+  protected
+    function NewSchema: TACBrAPISchema; override;
+  public
+    function Add(aItem: TACBrQrCodePixLancamentoErro): Integer;
+    procedure Insert(aIndex: Integer; aItem: TACBrQrCodePixLancamentoErro);
+    function New: TACBrQrCodePixLancamentoErro;
+    property Items[aIndex: Integer]: TACBrQrCodePixLancamentoErro read GetItem write SetItem; default;
+  end;
+
+  { TACBrQrCodePixErroLote }
+  TACBrQrCodePixErroLote = class(TACBrAPISchema)
+  private
+    ftextoOcorrenciaErroLote: String;
+    fcodigoOcorrenciaErroLote: Integer;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrQrCodePixErroLote);
+
+    property textoOcorrenciaErroLote: String read ftextoOcorrenciaErroLote write ftextoOcorrenciaErroLote;
+    property codigoOcorrenciaErroLote: Integer read fcodigoOcorrenciaErroLote write fcodigoOcorrenciaErroLote;
+  end;
+
+  TACBrQrCodePixErrosLote = class(TACBrAPISchemaArray)
+  private
+    function GetItem(aIndex: Integer): TACBrQrCodePixErroLote;
+    procedure SetItem(aIndex: Integer; aValue: TACBrQrCodePixErroLote);
+  protected
+    function NewSchema: TACBrAPISchema; override;
+  public
+    function Add(aItem: TACBrQrCodePixErroLote): Integer;
+    procedure Insert(aIndex: Integer; aItem: TACBrQrCodePixErroLote);
+    function New: TACBrQrCodePixErroLote;
+    property Items[aIndex: Integer]: TACBrQrCodePixErroLote read GetItem write SetItem; default;
+  end;
+
+  { TACBrQrCodePixLancamentoConsulta }
+  TACBrQrCodePixLancamentoConsulta = class(TACBrAPISchema)
+  private
+    fidLancamento: Int64;
+    festadoLancamento: String;
+    ftipoChavePix: Integer;
+    fchavePIX: String;
+    fvalorLancamento: Double;
+    fdataPagamento: TDateTime;
+    fcodigoIspb: String;
+    fcodigoCompe: Integer;
+    ftipoContaBeneficiario: Integer;
+    fnumeroAgenciaBeneficiario: String;
+    fnumeroContaBeneficiario: String;
+    fdigitoVerificadorContaBeneficiario: String;
+    fdigitoVerificadorAgenciaBeneficiario: String;
+    flistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+    function GetlistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    destructor Destroy; override;
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrQrCodePixLancamentoConsulta);
+
+    property idLancamento: Int64 read fidLancamento write fidLancamento;
+    property estadoLancamento: String read festadoLancamento write festadoLancamento;
+    property tipoChavePix: Integer read ftipoChavePix write ftipoChavePix;
+    property chavePIX: String read fchavePIX write fchavePIX;
+    property valorLancamento: Double read fvalorLancamento write fvalorLancamento;
+    property dataPagamento: TDateTime read fdataPagamento write fdataPagamento;
+    property codigoIspb: String read fcodigoIspb write fcodigoIspb;
+    property codigoCompe: Integer read fcodigoCompe write fcodigoCompe;
+    property tipoContaBeneficiario: Integer read ftipoContaBeneficiario write ftipoContaBeneficiario;
+    property numeroAgenciaBeneficiario: String read fnumeroAgenciaBeneficiario write fnumeroAgenciaBeneficiario;
+    property numeroContaBeneficiario: String read fnumeroContaBeneficiario write fnumeroContaBeneficiario;
+    property digitoVerificadorContaBeneficiario: String read fdigitoVerificadorContaBeneficiario write fdigitoVerificadorContaBeneficiario;
+    property digitoVerificadorAgenciaBeneficiario: String read fdigitoVerificadorAgenciaBeneficiario write fdigitoVerificadorAgenciaBeneficiario;
+    property listaErrosLancamento: TACBrQrCodePixLancamentoErros read GetlistaErrosLancamento write flistaErrosLancamento;
+  end;
+
+  TACBrQrCodePixLancamentosConsulta = class(TACBrAPISchemaArray)
+  private
+    function GetItem(aIndex: Integer): TACBrQrCodePixLancamentoConsulta;
+    procedure SetItem(aIndex: Integer; aValue: TACBrQrCodePixLancamentoConsulta);
+  protected
+    function NewSchema: TACBrAPISchema; override;
+  public
+    function Add(aItem: TACBrQrCodePixLancamentoConsulta): Integer;
+    procedure Insert(aIndex: Integer; aItem: TACBrQrCodePixLancamentoConsulta);
+    function New: TACBrQrCodePixLancamentoConsulta;
+    property Items[aIndex: Integer]: TACBrQrCodePixLancamentoConsulta read GetItem write SetItem; default;
+  end;
+
+  { TACBrLoteQrCodePixConsultado }
+  TACBrLoteQrCodePixConsultado = class(TACBrAPISchema)
+  private
+    fidLote: Int64;
+    festadoLote: String;
+    fnumeroAgenciaDebito: String;
+    fnumeroContaDebito: String;
+    fdigitoVerificadorContaDebito: String;
+    fquantidadeTotalLancamentos: Integer;
+    fvalorTotalLancamentos: Double;
+    fquantidadeTotalLancamentosValidos: Integer;
+    fvalorTotalLancamentosValidos: Double;
+    fdataInclusaoLote: TDateTime;
+    fdataLiberacaoLote: TDateTime;
+    fquantidadeOcorrenciaListaLancamentos: Integer;
+    flistaLancamentos: TACBrQrCodePixLancamentosConsulta;
+    fquantidadeOcorrenciaListaErrosLote: Integer;
+    flistaErrosLote: TACBrQrCodePixErrosLote;
+    function GetlistaLancamentos: TACBrQrCodePixLancamentosConsulta;
+    function GetlistaErrosLote: TACBrQrCodePixErrosLote;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    destructor Destroy; override;
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrLoteQrCodePixConsultado);
+
+    property idLote: Int64 read fidLote write fidLote;
+    property estadoLote: String read festadoLote write festadoLote;
+    property numeroAgenciaDebito: String read fnumeroAgenciaDebito write fnumeroAgenciaDebito;
+    property numeroContaDebito: String read fnumeroContaDebito write fnumeroContaDebito;
+    property digitoVerificadorContaDebito: String read fdigitoVerificadorContaDebito write fdigitoVerificadorContaDebito;
+    property quantidadeTotalLancamentos: Integer read fquantidadeTotalLancamentos write fquantidadeTotalLancamentos;
+    property valorTotalLancamentos: Double read fvalorTotalLancamentos write fvalorTotalLancamentos;
+    property quantidadeTotalLancamentosValidos: Integer read fquantidadeTotalLancamentosValidos write fquantidadeTotalLancamentosValidos;
+    property valorTotalLancamentosValidos: Double read fvalorTotalLancamentosValidos write fvalorTotalLancamentosValidos;
+    property dataInclusaoLote: TDateTime read fdataInclusaoLote write fdataInclusaoLote;
+    property dataLiberacaoLote: TDateTime read fdataLiberacaoLote write fdataLiberacaoLote;
+    property quantidadeOcorrenciaListaLancamentos: Integer read fquantidadeOcorrenciaListaLancamentos write fquantidadeOcorrenciaListaLancamentos;
+    property listaLancamentos: TACBrQrCodePixLancamentosConsulta read GetlistaLancamentos write flistaLancamentos;
+    property quantidadeOcorrenciaListaErrosLote: Integer read fquantidadeOcorrenciaListaErrosLote write fquantidadeOcorrenciaListaErrosLote;
+    property listaErrosLote: TACBrQrCodePixErrosLote read GetlistaErrosLote write flistaErrosLote;
+  end;
+
+  { TACBrPagamentoEspecificoQrCodePixResposta }
+  TACBrPagamentoEspecificoQrCodePixResposta = class(TACBrAPISchema)
+  private
+    fidLancamento: Int64;
+    fidLote: Int64;
+    festadoLancamento: String;
+    fnumeroAgenciaDebito: String;
+    fnumeroContaDebito: String;
+    fdigitoVerificadorContaDebito: String;
+    fdataPagamento: TDateTime;
+    fdataEfetivacaoPagamento: String;
+    fvalorLancamento: Double;
+    fcodigoIdentificacaoPagamentoInstantaneo: String;
+    ftipoChavePix: Integer;
+    fchavePIX: String;
+    fcodigoIspb: String;
+    fcodigoCompe: Integer;
+    ftipoContaBeneficiario: Integer;
+    fnumeroAgenciaBeneficiario: String;
+    fnumeroContaBeneficiario: String;
+    fdigitoVerificadorContaBeneficiario: String;
+    fdigitoVerificadorAgenciaBeneficiario: String;
+    fnomeBeneficiario: String;
+    fcodigoTipoPessoaBeneficiario: Integer;
+    fnumeroCpfCnpjBeneficiario: String;
+    ftipoServico: String;
+    fcodigoAutenticacaoPagamento: String;
+    fquantidadeOcorrenciaListaErrosLancamento: Integer;
+    flistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+    function GetlistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    destructor Destroy; override;
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrPagamentoEspecificoQrCodePixResposta);
+
+    property idLancamento: Int64 read fidLancamento write fidLancamento;
+    property idLote: Int64 read fidLote write fidLote;
+    property estadoLancamento: String read festadoLancamento write festadoLancamento;
+    property numeroAgenciaDebito: String read fnumeroAgenciaDebito write fnumeroAgenciaDebito;
+    property numeroContaDebito: String read fnumeroContaDebito write fnumeroContaDebito;
+    property digitoVerificadorContaDebito: String read fdigitoVerificadorContaDebito write fdigitoVerificadorContaDebito;
+    property dataPagamento: TDateTime read fdataPagamento write fdataPagamento;
+    property dataEfetivacaoPagamento: String read fdataEfetivacaoPagamento write fdataEfetivacaoPagamento;
+    property valorLancamento: Double read fvalorLancamento write fvalorLancamento;
+    property codigoIdentificacaoPagamentoInstantaneo: String read fcodigoIdentificacaoPagamentoInstantaneo write fcodigoIdentificacaoPagamentoInstantaneo;
+    property tipoChavePix: Integer read ftipoChavePix write ftipoChavePix;
+    property chavePIX: String read fchavePIX write fchavePIX;
+    property codigoIspb: String read fcodigoIspb write fcodigoIspb;
+    property codigoCompe: Integer read fcodigoCompe write fcodigoCompe;
+    property tipoContaBeneficiario: Integer read ftipoContaBeneficiario write ftipoContaBeneficiario;
+    property numeroAgenciaBeneficiario: String read fnumeroAgenciaBeneficiario write fnumeroAgenciaBeneficiario;
+    property numeroContaBeneficiario: String read fnumeroContaBeneficiario write fnumeroContaBeneficiario;
+    property digitoVerificadorContaBeneficiario: String read fdigitoVerificadorContaBeneficiario write fdigitoVerificadorContaBeneficiario;
+    property digitoVerificadorAgenciaBeneficiario: String read fdigitoVerificadorAgenciaBeneficiario write fdigitoVerificadorAgenciaBeneficiario;
+    property nomeBeneficiario: String read fnomeBeneficiario write fnomeBeneficiario;
+    property codigoTipoPessoaBeneficiario: Integer read fcodigoTipoPessoaBeneficiario write fcodigoTipoPessoaBeneficiario;
+    property numeroCpfCnpjBeneficiario: String read fnumeroCpfCnpjBeneficiario write fnumeroCpfCnpjBeneficiario;
+    property tipoServico: String read ftipoServico write ftipoServico;
+    property codigoAutenticacaoPagamento: String read fcodigoAutenticacaoPagamento write fcodigoAutenticacaoPagamento;
+    property quantidadeOcorrenciaListaErrosLancamento: Integer read fquantidadeOcorrenciaListaErrosLancamento write fquantidadeOcorrenciaListaErrosLancamento;
+    property listaErrosLancamento: TACBrQrCodePixLancamentoErros read GetlistaErrosLancamento write flistaErrosLancamento;
+  end;
+
+  { TACBrQrCodePixCancelarResposta }
+  TACBrQrCodePixCancelarResposta = class(TACBrAPISchema)
+  private
+    fidLote: Int64;
+    fcodigoLancamento: Int64;
+  protected
+    procedure AssignSchema(aSource: TACBrAPISchema); override;
+    procedure DoWriteToJSon(aJSon: TACBrJSONObject); override;
+    procedure DoReadFromJSon(aJSon: TACBrJSONObject); override;
+  public
+    procedure Clear; override;
+    function IsEmpty: Boolean; override;
+    procedure Assign(aSource: TACBrQrCodePixCancelarResposta);
+
+    property idLote: Int64 read fidLote write fidLote;
+    property codigoLancamento: Int64 read fcodigoLancamento write fcodigoLancamento;
+  end;
+
 function TransferenciaPixTipoPagamentoToInteger(const aValue: TACBrTransferenciaPixBBTipoPagamento): Integer;
 function IntegerToTransferenciaPixTipoPagamento(const aValue: Integer): TACBrTransferenciaPixBBTipoPagamento;
 function TransferenciaPixFormaIdentificacaoToInteger(const aValue: TACBrTransferenciaPixBBFormaIdentificacao): Integer;
 function IntegerToTransferenciaPixFormaIdentificacao(const aValue: Integer): TACBrTransferenciaPixBBFormaIdentificacao;
+function TransferenciaPixBBTipoContaToInteger(const aValue: TACBrTransferenciaPixBBTipoConta): Integer;
+function IntegerToTransferenciaPixBBTipoConta(const aValue: Integer): TACBrTransferenciaPixBBTipoConta;
 
 implementation
 
@@ -775,6 +1133,8 @@ begin
     tfiCpfCnpj: Result := 3;
     tfiAleatoria: Result := 4;
     tfiDadosBancarios: Result := 5;
+    tfiUrl: Result := 6;
+    tfiCopiaCola: Result := 7;
   end;
 end;
 
@@ -787,90 +1147,29 @@ begin
     3: Result := tfiCpfCnpj;
     4: Result := tfiAleatoria;
     5: Result := tfiDadosBancarios;
+    6: Result := tfiUrl;
+    7: Result := tfiCopiaCola;
   end;
 end;
 
-function DateToJSONInt(const aValue: TDateTime): Int64;
+function TransferenciaPixBBTipoContaToInteger(const aValue: TACBrTransferenciaPixBBTipoConta): Integer;
 begin
   Result := 0;
-  if NaoEstaZerado(aValue) then
-    Result := StrToIntDef(FormatDateTime('DDMMYYYY', aValue), 0);
+  case aValue of
+    ttcContaCorrente: Result := 1;
+    ttcContaPoupanca: Result := 2;
+    ttcContaPagamento: Result := 3;
+  end;
 end;
 
-function DecodeDateInt(aValue: Int64): TDateTime;
-var
-  S: String;
-  D, M, Y: Word;
+function IntegerToTransferenciaPixBBTipoConta(const aValue: Integer): TACBrTransferenciaPixBBTipoConta;
 begin
-  Result := 0;
-  if EstaZerado(aValue) then
-    Exit;
-
-  S := Format('%.8d', [aValue]);
-  D := StrToIntDef(Copy(S, 1, 2), 0);
-  M := StrToIntDef(Copy(S, 3, 2), 0);
-  Y := StrToIntDef(Copy(S, 5, 4), 0);
-
-  if (Y > 0) and (M in [1..12]) and (D in [1..31]) then
-    Result := EncodeDate(Y, M, D);
-end;
-
-function DecodeDateStr(const aValue: String): TDateTime;
-var
-  S: String;
-  D, M, Y: Word;
-begin
-  Result := 0;
-  S := Trim(aValue);
-  if EstaVazio(S) then
-    Exit;
-
-  if (Length(S) >= 10) and (S[5] = '-') and (S[8] = '-') then
-  begin
-    Y := StrToIntDef(Copy(S, 1, 4), 0);
-    M := StrToIntDef(Copy(S, 6, 2), 0);
-    D := StrToIntDef(Copy(S, 9, 2), 0);
-    if (Y > 0) and (M in [1..12]) and (D in [1..31]) then
-    begin
-      Result := EncodeDate(Y, M, D);
-      Exit;
-    end;
+  Result := ttcNenhum;
+  case aValue of
+    1: Result := ttcContaCorrente;
+    2: Result := ttcContaPoupanca;
+    3: Result := ttcContaPagamento;
   end;
-
-  if (Length(S) >= 10) and (S[3] = '/') and (S[6] = '/') then
-  begin
-    D := StrToIntDef(Copy(S, 1, 2), 0);
-    M := StrToIntDef(Copy(S, 4, 2), 0);
-    Y := StrToIntDef(Copy(S, 7, 4), 0);
-    if (Y > 0) and (M in [1..12]) and (D in [1..31]) then
-    begin
-      Result := EncodeDate(Y, M, D);
-      Exit;
-    end;
-  end;
-
-  Result := DecodeDateInt(StrToIntDef(S, 0));
-end;
-
-procedure ReadJSONDate(aJSon: TACBrJSONObject; const aName: String; out aValue: TDateTime);
-var
-  I: Int64;
-  S: String;
-begin
-  I := 0;
-  S := EmptyStr;
-  aValue := 0;
-
-  aJSon.Value(aName, I);
-  if NaoEstaZerado(I) then
-  begin
-    aValue := DecodeDateInt(I);
-    Exit;
-  end;
-
-  aJSon.Value(aName, S);
-  if NaoEstaVazio(S) then
-    aValue := DecodeDateStr(S);
 end;
 
 { TACBrTransferenciaBBBase }
@@ -904,8 +1203,8 @@ end;
 
 procedure TACBrTransferenciaBBBase.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
   aJSon
-    .Value('numeroCOMPE', fnumeroCOMPE)
     .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
@@ -926,7 +1225,7 @@ end;
 procedure TACBrTransferenciaBBBase.Clear;
 begin
   fnumeroCOMPE := 0;
-  fnumeroISPB := 0;
+  fnumeroISPB := EmptyStr;
   fagenciaCredito := 0;
   fcontaCorrenteCredito := 0;
   fdigitoVerificadorContaCorrente := EmptyStr;
@@ -947,7 +1246,7 @@ function TACBrTransferenciaBBBase.IsEmpty: Boolean;
 begin
   Result :=
     EstaZerado(fnumeroCOMPE) and
-    EstaZerado(fnumeroISPB) and
+    EstaVazio(fnumeroISPB) and
     EstaZerado(fagenciaCredito) and
     EstaZerado(fcontaCorrenteCredito) and
     EstaVazio(fdigitoVerificadorContaCorrente) and
@@ -1018,8 +1317,8 @@ end;
 procedure TACBrTransferenciaBBResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
   inherited DoReadFromJSon(aJSon);
+  ReadJSONIdentificador(aJSon, 'identificadorTransferencia', fidentificadorTransferencia);
   aJSon
-    .Value('identificadorTransferencia', fidentificadorTransferencia)
     .Value('tipoCredito', ftipoCredito)
     .Value('indicadorAceite', findicadorAceite);
   erros.ReadFromJSon(aJSon);
@@ -1035,7 +1334,7 @@ end;
 procedure TACBrTransferenciaBBResposta.Clear;
 begin
   inherited Clear;
-  fidentificadorTransferencia := 0;
+  fidentificadorTransferencia := EmptyStr;
   ftipoCredito := 0;
   findicadorAceite := EmptyStr;
   if Assigned(ferros) then
@@ -1045,7 +1344,7 @@ end;
 function TACBrTransferenciaBBResposta.IsEmpty: Boolean;
 begin
   Result := inherited IsEmpty and
-    EstaZerado(fidentificadorTransferencia) and
+    EstaVazio(fidentificadorTransferencia) and
     EstaZerado(ftipoCredito) and
     EstaVazio(findicadorAceite);
   if Assigned(ferros) then
@@ -1061,6 +1360,82 @@ begin
   ftipoCredito := aSource.tipoCredito;
   findicadorAceite := aSource.indicadorAceite;
   erros.Assign(aSource.erros);
+end;
+
+{ TACBrLoteQrCodePixRequisicao }
+
+function TACBrLoteQrCodePixRequisicao.GetlistaLancamentos: TACBrLancamentosBBRequisicao;
+begin
+  if not Assigned(flistaLancamentos) then
+    flistaLancamentos := TACBrLancamentosBBRequisicao.Create('lancamentos');
+  Result := flistaLancamentos;
+end;
+
+procedure TACBrLoteQrCodePixRequisicao.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrLoteQrCodePixRequisicao) then
+    Assign(TACBrLoteQrCodePixRequisicao(aSource));
+end;
+
+procedure TACBrLoteQrCodePixRequisicao.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLote', fidLote, False)
+    .AddPair('numeroAgenciaDebito', fnumeroAgenciaDebito, False)
+    .AddPair('numeroContaDebito', fnumeroContaDebito, False)
+    .AddPair('numeroContrato', fnumeroContrato, False);
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.WriteToJSon(aJSon);
+end;
+
+procedure TACBrLoteQrCodePixRequisicao.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('idLote', fidLote)
+    .Value('numeroAgenciaDebito', fnumeroAgenciaDebito)
+    .Value('numeroContaDebito', fnumeroContaDebito)
+    .Value('numeroContrato', fnumeroContrato);
+  listaLancamentos.ReadFromJSon(aJSon);
+end;
+
+destructor TACBrLoteQrCodePixRequisicao.Destroy;
+begin
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.Free;
+  inherited Destroy;
+end;
+
+procedure TACBrLoteQrCodePixRequisicao.Clear;
+begin
+  fidLote := 0;
+  fnumeroAgenciaDebito := 0;
+  fnumeroContaDebito := 0;
+  fnumeroContrato := 0;
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.Clear;
+end;
+
+function TACBrLoteQrCodePixRequisicao.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaZerado(fidLote) and
+    EstaZerado(fnumeroAgenciaDebito) and
+    EstaZerado(fnumeroContaDebito) and
+    EstaZerado(fnumeroContrato);
+  if Assigned(flistaLancamentos) then
+    Result := Result and flistaLancamentos.IsEmpty;
+end;
+
+procedure TACBrLoteQrCodePixRequisicao.Assign(aSource: TACBrLoteQrCodePixRequisicao);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+
+  fidLote := aSource.idLote;
+  fnumeroAgenciaDebito := aSource.numeroAgenciaDebito;
+  fnumeroContaDebito := aSource.numeroContaDebito;
+  fnumeroContrato := aSource.numeroContrato;
+  listaLancamentos.Assign(aSource.listaLancamentos);
 end;
 
 { TACBrLoteTransferenciasRequisicao }
@@ -1362,9 +1737,9 @@ end;
 
 procedure TACBrPagamentoLoteBBConsulta.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
   aJSon
     .Value('identificadorPagamento', fidentificadorPagamento)
-    .Value('numeroCOMPE', fnumeroCOMPE)
     .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
@@ -1396,7 +1771,7 @@ procedure TACBrPagamentoLoteBBConsulta.Clear;
 begin
   fidentificadorPagamento := 0;
   fnumeroCOMPE := 0;
-  fnumeroISPB := 0;
+  fnumeroISPB := EmptyStr;
   fagenciaCredito := 0;
   fcontaCorrenteCredito := 0;
   fdigitoVerificadorContaCorrente := EmptyStr;
@@ -1422,7 +1797,7 @@ begin
   Result :=
     EstaZerado(fidentificadorPagamento) and
     EstaZerado(fnumeroCOMPE) and
-    EstaZerado(fnumeroISPB) and
+    EstaVazio(fnumeroISPB) and
     EstaZerado(fagenciaCredito) and
     EstaZerado(fcontaCorrenteCredito) and
     EstaVazio(fdigitoVerificadorContaCorrente) and
@@ -1575,8 +1950,8 @@ end;
 
 procedure TACBrTransferenciaBBPagamentoEspecifico.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
   aJSon
-    .Value('numeroCOMPE', fnumeroCOMPE)
     .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
@@ -1592,7 +1967,7 @@ end;
 procedure TACBrTransferenciaBBPagamentoEspecifico.Clear;
 begin
   fnumeroCOMPE := 0;
-  fnumeroISPB := 0;
+  fnumeroISPB := EmptyStr;
   fagenciaCredito := 0;
   fcontaCorrenteCredito := 0;
   fdigitoVerificadorContaCorrente := EmptyStr;
@@ -1608,7 +1983,7 @@ function TACBrTransferenciaBBPagamentoEspecifico.IsEmpty: Boolean;
 begin
   Result :=
     EstaZerado(fnumeroCOMPE) and
-    EstaZerado(fnumeroISPB) and
+    EstaVazio(fnumeroISPB) and
     EstaZerado(fagenciaCredito) and
     EstaZerado(fcontaCorrenteCredito) and
     EstaVazio(fdigitoVerificadorContaCorrente) and
@@ -1840,13 +2215,13 @@ begin
     .Value('cpf', fcpf)
     .Value('cnpj', fcnpj)
     .Value('identificacaoAleatoria', fidentificacaoAleatoria)
-    .Value('numeroCOMPE', fnumeroCOMPE)
     .Value('numeroISPB', fnumeroISPB)
     .Value('tipoConta', ftipoConta)
     .Value('agencia', fagencia)
     .Value('conta', fconta)
     .Value('digitoVerificadorConta', fdigitoVerificadorConta)
     .Value('contaPagamento', fcontaPagamento);
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
   if NaoEstaZerado(iFormaIdentificacao) then
     fformaIdentificacao := IntegerToTransferenciaPixFormaIdentificacao(iFormaIdentificacao);
   ReadJSONDate(aJSon, 'data', fdataTransferencia);
@@ -1868,7 +2243,7 @@ begin
   fcnpj := EmptyStr;
   fidentificacaoAleatoria := EmptyStr;
   fnumeroCOMPE := 0;
-  fnumeroISPB := 0;
+  fnumeroISPB := EmptyStr;
   ftipoConta := 0;
   fagencia := 0;
   fconta := 0;
@@ -1893,7 +2268,7 @@ begin
     EstaVazio(fcnpj) and
     EstaVazio(fidentificacaoAleatoria) and
     EstaZerado(fnumeroCOMPE) and
-    EstaZerado(fnumeroISPB) and
+    EstaVazio(fnumeroISPB) and
     EstaZerado(ftipoConta) and
     EstaZerado(fagencia) and
     EstaZerado(fconta) and
@@ -1957,8 +2332,8 @@ end;
 procedure TACBrTransferenciaPixBBResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
   inherited DoReadFromJSon(aJSon);
+  ReadJSONIdentificador(aJSon, 'identificadorPagamento', fidentificadorPagamento);
   aJSon
-    .Value('identificadorPagamento', fidentificadorPagamento)
     .Value('indicadorMovimentoAceito', findicadorMovimentoAceito);
   erros.ReadFromJSon(aJSon);
 end;
@@ -1973,7 +2348,7 @@ end;
 procedure TACBrTransferenciaPixBBResposta.Clear;
 begin
   inherited Clear;
-  fidentificadorPagamento := 0;
+  fidentificadorPagamento := EmptyStr;
   findicadorMovimentoAceito := EmptyStr;
   if Assigned(ferros) then
     ferros.Clear;
@@ -1982,7 +2357,7 @@ end;
 function TACBrTransferenciaPixBBResposta.IsEmpty: Boolean;
 begin
   Result := inherited IsEmpty and
-    EstaZerado(fidentificadorPagamento) and
+    EstaVazio(fidentificadorPagamento) and
     EstaVazio(findicadorMovimentoAceito);
   if Assigned(ferros) then
     Result := Result and ferros.IsEmpty;
@@ -2204,8 +2579,8 @@ end;
 
 procedure TACBrPixPagamentoBBEspecifico.DoReadFromJSon(aJSon: TACBrJSONObject);
 begin
+  ReadJSONInt64(aJSon, 'numeroCOMPE', fnumeroCOMPE);
   aJSon
-    .Value('numeroCOMPE', fnumeroCOMPE)
     .Value('numeroISPB', fnumeroISPB)
     .Value('agenciaCredito', fagenciaCredito)
     .Value('contaCorrenteCredito', fcontaCorrenteCredito)
@@ -2228,7 +2603,7 @@ end;
 procedure TACBrPixPagamentoBBEspecifico.Clear;
 begin
   fnumeroCOMPE := 0;
-  fnumeroISPB := 0;
+  fnumeroISPB := EmptyStr;
   fagenciaCredito := 0;
   fcontaCorrenteCredito := 0;
   fdigitoVerificadorContaCorrente := EmptyStr;
@@ -2251,7 +2626,7 @@ function TACBrPixPagamentoBBEspecifico.IsEmpty: Boolean;
 begin
   Result :=
     EstaZerado(fnumeroCOMPE) and
-    EstaZerado(fnumeroISPB) and
+    EstaVazio(fnumeroISPB) and
     EstaZerado(fagenciaCredito) and
     EstaZerado(fcontaCorrenteCredito) and
     EstaVazio(fdigitoVerificadorContaCorrente) and
@@ -2690,6 +3065,847 @@ function TACBrPixBBPagamentosEspecificos.New: TACBrPixPagamentoBBEspecifico;
 begin
   Result := TACBrPixPagamentoBBEspecifico.Create;
   Self.Add(Result);
+end;
+
+{ TACBrLancamentoBBRequisicao }
+
+procedure TACBrLancamentoBBRequisicao.Assign(aSource: TACBrLancamentoBBRequisicao);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+
+  fidLancamento := aSource.idLancamento;
+  fcodigoIspb := aSource.codigoIspb;
+  fcodigoCompe := aSource.codigoCompe;
+  fnumeroCpfCnpjBeneficiario := aSource.numeroCpfCnpjBeneficiario;
+  fcodigoTipoPessoaBeneficiario := aSource.codigoTipoPessoaBeneficiario;
+  fnumeroAgenciaBeneficiario := aSource.numeroAgenciaBeneficiario;
+  fnumeroContaBeneficiario := aSource.numeroContaBeneficiario;
+  fdigitoVerificadorContaBeneficiario := aSource.digitoVerificadorContaBeneficiario;
+  fvalorLancamento := aSource.valorLancamento;
+  fdataPagamento := aSource.dataPagamento;
+  ftipoChavePix := aSource.tipoChavePix;
+  fchavePIX := aSource.chavePIX;
+  ftipoContaBeneficiario := aSource.tipoContaBeneficiario;
+end;
+
+procedure TACBrLancamentoBBRequisicao.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrLancamentoBBRequisicao) then
+    Assign(TACBrLancamentoBBRequisicao(aSource));
+end;
+
+procedure TACBrLancamentoBBRequisicao.Clear;
+begin
+  fidLancamento := 0;
+  fcodigoIspb := EmptyStr;
+  fcodigoCompe := 0;
+  fnumeroCpfCnpjBeneficiario := EmptyStr;
+  fcodigoTipoPessoaBeneficiario := ptbNenhum;
+  fnumeroAgenciaBeneficiario := EmptyStr;
+  fnumeroContaBeneficiario := 0;
+  fdigitoVerificadorContaBeneficiario := EmptyStr;
+  fvalorLancamento := 0;
+  fdataPagamento := 0;
+  ftipoChavePix := tfiNenhuma;
+  fchavePIX := EmptyStr;
+  ftipoContaBeneficiario := ttcNenhum;
+end;
+
+procedure TACBrLancamentoBBRequisicao.DoReadFromJSon(aJSon: TACBrJSONObject);
+var
+  i1, i2, i3: Integer;
+begin
+  aJSon
+    .Value('idLancamento', fidLancamento)
+    .Value('codigoIspb', fcodigoIspb)
+    .Value('codigoCompe', fcodigoCompe)
+    .Value('numeroCpfCnpjBeneficiario', fnumeroCpfCnpjBeneficiario)
+    .Value('codigoTipoPessoaBeneficiario', i1)
+    .Value('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario)
+    .Value('numeroContaBeneficiario', fnumeroContaBeneficiario)
+    .Value('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario)
+    .Value('valorLancamento', fvalorLancamento)
+    .Value('tipoChavePix', i2)
+    .Value('chavePIX', fchavePIX)
+    .Value('tipoContaBeneficiario', i3);
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
+
+  if NaoEstaZerado(i1) then
+    fcodigoTipoPessoaBeneficiario := IntegerToPagamentosBBTipoBeneficiario(i1);
+
+  if NaoEstaZerado(i2) then
+    ftipoChavePix := IntegerToTransferenciaPixFormaIdentificacao(i2);
+
+  if NaoEstaZerado(i3) then
+    ftipoContaBeneficiario := IntegerToTransferenciaPixBBTipoConta(i3);
+end;
+
+procedure TACBrLancamentoBBRequisicao.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLancamento', fidLancamento, False)
+    .AddPair('codigoIspb', fcodigoIspb, False)
+    .AddPair('codigoCompe', fcodigoCompe, False)
+    .AddPair('numeroCpfCnpjBeneficiario', fnumeroCpfCnpjBeneficiario, False)
+    .AddPair('codigoTipoPessoaBeneficiario', PagamentosBBTipoBeneficiarioToInteger(fcodigoTipoPessoaBeneficiario), False)
+    .AddPair('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario, False)
+    .AddPair('numeroContaBeneficiario', fnumeroContaBeneficiario, False)
+    .AddPair('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario, False)
+    .AddPair('valorLancamento', fvalorLancamento, False)
+    .AddPair('dataPagamento', DateToJSONFmt(fdataPagamento, 'DD-MM-YYYY'), False)
+    .AddPair('tipoChavePix', TransferenciaPixFormaIdentificacaoToInteger(ftipoChavePix), False)
+    .AddPair('chavePIX', fchavePIX, False)
+    .AddPair('tipoContaBeneficiario', TransferenciaPixBBTipoContaToInteger(ftipoContaBeneficiario), False);
+end;
+
+function TACBrLancamentoBBRequisicao.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaZerado(fidLancamento) and
+    EstaVazio(fcodigoIspb) and
+    EstaZerado(fcodigoCompe) and
+    EstaVazio(fnumeroCpfCnpjBeneficiario) and
+    EstaZerado(Ord(fcodigoTipoPessoaBeneficiario)) and
+    EstaVazio(fnumeroAgenciaBeneficiario) and
+    EstaZerado(fnumeroContaBeneficiario) and
+    EstaVazio(fdigitoVerificadorContaBeneficiario) and
+    EstaZerado(fvalorLancamento) and
+    EstaZerado(fdataPagamento) and
+    EstaZerado(Ord(ftipoChavePix)) and
+    EstaVazio(fchavePIX) and
+    EstaZerado(Ord(ftipoContaBeneficiario));
+end;
+
+{ TACBrLancamentosBBRequisicao }
+
+function TACBrLancamentosBBRequisicao.Add(aItem: TACBrLancamentoBBRequisicao): Integer;
+begin
+  Result := inherited Add(aItem);
+end;
+
+function TACBrLancamentosBBRequisicao.GetItem(aIndex: Integer): TACBrLancamentoBBRequisicao;
+begin
+  Result := TACBrLancamentoBBRequisicao(inherited Items[aIndex]);
+end;
+
+procedure TACBrLancamentosBBRequisicao.Insert(aIndex: Integer; aItem: TACBrLancamentoBBRequisicao);
+begin
+  inherited Insert(aIndex, aItem);
+end;
+
+function TACBrLancamentosBBRequisicao.New: TACBrLancamentoBBRequisicao;
+begin
+  Result := TACBrLancamentoBBRequisicao.Create;
+  Self.Add(Result);
+end;
+
+function TACBrLancamentosBBRequisicao.NewSchema: TACBrAPISchema;
+begin
+  Result := New;
+end;
+
+procedure TACBrLancamentosBBRequisicao.SetItem(aIndex: Integer; aValue: TACBrLancamentoBBRequisicao);
+begin
+  inherited Items[aIndex] := aValue;
+end;
+
+{ TACBrLoteQrCodePixResposta }
+
+procedure TACBrLoteQrCodePixResposta.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrLoteQrCodePixResposta) then
+    Assign(TACBrLoteQrCodePixResposta(aSource));
+end;
+
+procedure TACBrLoteQrCodePixResposta.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon.AddPair('idLote', fidLote, False);
+end;
+
+procedure TACBrLoteQrCodePixResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon.Value('idLote', fidLote);
+end;
+
+procedure TACBrLoteQrCodePixResposta.Clear;
+begin
+  fidLote := 0;
+end;
+
+function TACBrLoteQrCodePixResposta.IsEmpty: Boolean;
+begin
+  Result := EstaZerado(fidLote);
+end;
+
+procedure TACBrLoteQrCodePixResposta.Assign(aSource: TACBrLoteQrCodePixResposta);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  fidLote := aSource.idLote;
+end;
+
+{ TACBrQrCodePixLancamentoErro }
+
+procedure TACBrQrCodePixLancamentoErro.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrQrCodePixLancamentoErro) then
+    Assign(TACBrQrCodePixLancamentoErro(aSource));
+end;
+
+procedure TACBrQrCodePixLancamentoErro.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('textoOcorrenciaErroLancamento', ftextoOcorrenciaErroLancamento, False)
+    .AddPair('codigoOcorrenciaErroLancamento', fcodigoOcorrenciaErroLancamento, False);
+end;
+
+procedure TACBrQrCodePixLancamentoErro.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('textoOcorrenciaErroLancamento', ftextoOcorrenciaErroLancamento)
+    .Value('codigoOcorrenciaErroLancamento', fcodigoOcorrenciaErroLancamento);
+end;
+
+procedure TACBrQrCodePixLancamentoErro.Clear;
+begin
+  ftextoOcorrenciaErroLancamento := EmptyStr;
+  fcodigoOcorrenciaErroLancamento := 0;
+end;
+
+function TACBrQrCodePixLancamentoErro.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaVazio(ftextoOcorrenciaErroLancamento) and
+    EstaZerado(fcodigoOcorrenciaErroLancamento);
+end;
+
+procedure TACBrQrCodePixLancamentoErro.Assign(aSource: TACBrQrCodePixLancamentoErro);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  ftextoOcorrenciaErroLancamento := aSource.textoOcorrenciaErroLancamento;
+  fcodigoOcorrenciaErroLancamento := aSource.codigoOcorrenciaErroLancamento;
+end;
+
+{ TACBrQrCodePixLancamentoErros }
+
+function TACBrQrCodePixLancamentoErros.GetItem(aIndex: Integer): TACBrQrCodePixLancamentoErro;
+begin
+  Result := TACBrQrCodePixLancamentoErro(inherited Items[aIndex]);
+end;
+
+procedure TACBrQrCodePixLancamentoErros.SetItem(aIndex: Integer; aValue: TACBrQrCodePixLancamentoErro);
+begin
+  inherited Items[aIndex] := aValue;
+end;
+
+function TACBrQrCodePixLancamentoErros.NewSchema: TACBrAPISchema;
+begin
+  Result := New;
+end;
+
+function TACBrQrCodePixLancamentoErros.Add(aItem: TACBrQrCodePixLancamentoErro): Integer;
+begin
+  Result := inherited Add(aItem);
+end;
+
+procedure TACBrQrCodePixLancamentoErros.Insert(aIndex: Integer; aItem: TACBrQrCodePixLancamentoErro);
+begin
+  inherited Insert(aIndex, aItem);
+end;
+
+function TACBrQrCodePixLancamentoErros.New: TACBrQrCodePixLancamentoErro;
+begin
+  Result := TACBrQrCodePixLancamentoErro.Create;
+  Self.Add(Result);
+end;
+
+{ TACBrQrCodePixErroLote }
+
+procedure TACBrQrCodePixErroLote.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrQrCodePixErroLote) then
+    Assign(TACBrQrCodePixErroLote(aSource));
+end;
+
+procedure TACBrQrCodePixErroLote.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('textoOcorrenciaErroLote', ftextoOcorrenciaErroLote, False)
+    .AddPair('codigoOcorrenciaErroLote', fcodigoOcorrenciaErroLote, False);
+end;
+
+procedure TACBrQrCodePixErroLote.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('textoOcorrenciaErroLote', ftextoOcorrenciaErroLote)
+    .Value('codigoOcorrenciaErroLote', fcodigoOcorrenciaErroLote);
+end;
+
+procedure TACBrQrCodePixErroLote.Clear;
+begin
+  ftextoOcorrenciaErroLote := EmptyStr;
+  fcodigoOcorrenciaErroLote := 0;
+end;
+
+function TACBrQrCodePixErroLote.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaVazio(ftextoOcorrenciaErroLote) and
+    EstaZerado(fcodigoOcorrenciaErroLote);
+end;
+
+procedure TACBrQrCodePixErroLote.Assign(aSource: TACBrQrCodePixErroLote);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  ftextoOcorrenciaErroLote := aSource.textoOcorrenciaErroLote;
+  fcodigoOcorrenciaErroLote := aSource.codigoOcorrenciaErroLote;
+end;
+
+{ TACBrQrCodePixErrosLote }
+
+function TACBrQrCodePixErrosLote.GetItem(aIndex: Integer): TACBrQrCodePixErroLote;
+begin
+  Result := TACBrQrCodePixErroLote(inherited Items[aIndex]);
+end;
+
+procedure TACBrQrCodePixErrosLote.SetItem(aIndex: Integer; aValue: TACBrQrCodePixErroLote);
+begin
+  inherited Items[aIndex] := aValue;
+end;
+
+function TACBrQrCodePixErrosLote.NewSchema: TACBrAPISchema;
+begin
+  Result := New;
+end;
+
+function TACBrQrCodePixErrosLote.Add(aItem: TACBrQrCodePixErroLote): Integer;
+begin
+  Result := inherited Add(aItem);
+end;
+
+procedure TACBrQrCodePixErrosLote.Insert(aIndex: Integer; aItem: TACBrQrCodePixErroLote);
+begin
+  inherited Insert(aIndex, aItem);
+end;
+
+function TACBrQrCodePixErrosLote.New: TACBrQrCodePixErroLote;
+begin
+  Result := TACBrQrCodePixErroLote.Create;
+  Self.Add(Result);
+end;
+
+{ TACBrQrCodePixLancamentoConsulta }
+
+function TACBrQrCodePixLancamentoConsulta.GetlistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+begin
+  if not Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento := TACBrQrCodePixLancamentoErros.Create('listaErrosLancamento');
+  Result := flistaErrosLancamento;
+end;
+
+procedure TACBrQrCodePixLancamentoConsulta.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrQrCodePixLancamentoConsulta) then
+    Assign(TACBrQrCodePixLancamentoConsulta(aSource));
+end;
+
+procedure TACBrQrCodePixLancamentoConsulta.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLancamento', fidLancamento, False)
+    .AddPair('estadoLancamento', festadoLancamento, False)
+    .AddPair('tipoChavePix', ftipoChavePix, False)
+    .AddPair('chavePIX', fchavePIX, False)
+    .AddPair('valorLancamento', fvalorLancamento, False)
+    .AddPair('dataPagamento', DateToJSONFmt(fdataPagamento, 'DD-MM-YYYY'), False)
+    .AddPair('codigoIspb', fcodigoIspb, False)
+    .AddPair('codigoCompe', fcodigoCompe, False)
+    .AddPair('tipoContaBeneficiario', ftipoContaBeneficiario, False)
+    .AddPair('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario, False)
+    .AddPair('numeroContaBeneficiario', fnumeroContaBeneficiario, False)
+    .AddPair('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario, False)
+    .AddPair('digitoVerificadorAgenciaBeneficiario', fdigitoVerificadorAgenciaBeneficiario, False);
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.WriteToJSon(aJSon);
+end;
+
+procedure TACBrQrCodePixLancamentoConsulta.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('idLancamento', fidLancamento)
+    .Value('estadoLancamento', festadoLancamento)
+    .Value('tipoChavePix', ftipoChavePix)
+    .Value('chavePIX', fchavePIX)
+    .Value('valorLancamento', fvalorLancamento)
+    .Value('codigoIspb', fcodigoIspb)
+    .Value('codigoCompe', fcodigoCompe)
+    .Value('tipoContaBeneficiario', ftipoContaBeneficiario)
+    .Value('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario)
+    .Value('numeroContaBeneficiario', fnumeroContaBeneficiario)
+    .Value('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario)
+    .Value('digitoVerificadorAgenciaBeneficiario', fdigitoVerificadorAgenciaBeneficiario);
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
+  listaErrosLancamento.ReadFromJSon(aJSon);
+end;
+
+destructor TACBrQrCodePixLancamentoConsulta.Destroy;
+begin
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.Free;
+  inherited Destroy;
+end;
+
+procedure TACBrQrCodePixLancamentoConsulta.Clear;
+begin
+  fidLancamento := 0;
+  festadoLancamento := EmptyStr;
+  ftipoChavePix := 0;
+  fchavePIX := EmptyStr;
+  fvalorLancamento := 0;
+  fdataPagamento := 0;
+  fcodigoIspb := EmptyStr;
+  fcodigoCompe := 0;
+  ftipoContaBeneficiario := 0;
+  fnumeroAgenciaBeneficiario := EmptyStr;
+  fnumeroContaBeneficiario := EmptyStr;
+  fdigitoVerificadorContaBeneficiario := EmptyStr;
+  fdigitoVerificadorAgenciaBeneficiario := EmptyStr;
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.Clear;
+end;
+
+function TACBrQrCodePixLancamentoConsulta.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaZerado(fidLancamento) and
+    EstaVazio(festadoLancamento) and
+    EstaZerado(ftipoChavePix) and
+    EstaVazio(fchavePIX) and
+    EstaZerado(fvalorLancamento) and
+    EstaZerado(fdataPagamento) and
+    EstaVazio(fcodigoIspb) and
+    EstaZerado(fcodigoCompe) and
+    EstaZerado(ftipoContaBeneficiario) and
+    EstaVazio(fnumeroAgenciaBeneficiario) and
+    EstaVazio(fnumeroContaBeneficiario) and
+    EstaVazio(fdigitoVerificadorContaBeneficiario) and
+    EstaVazio(fdigitoVerificadorAgenciaBeneficiario);
+  if Assigned(flistaErrosLancamento) then
+    Result := Result and flistaErrosLancamento.IsEmpty;
+end;
+
+procedure TACBrQrCodePixLancamentoConsulta.Assign(aSource: TACBrQrCodePixLancamentoConsulta);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  fidLancamento := aSource.idLancamento;
+  festadoLancamento := aSource.estadoLancamento;
+  ftipoChavePix := aSource.tipoChavePix;
+  fchavePIX := aSource.chavePIX;
+  fvalorLancamento := aSource.valorLancamento;
+  fdataPagamento := aSource.dataPagamento;
+  fcodigoIspb := aSource.codigoIspb;
+  fcodigoCompe := aSource.codigoCompe;
+  ftipoContaBeneficiario := aSource.tipoContaBeneficiario;
+  fnumeroAgenciaBeneficiario := aSource.numeroAgenciaBeneficiario;
+  fnumeroContaBeneficiario := aSource.numeroContaBeneficiario;
+  fdigitoVerificadorContaBeneficiario := aSource.digitoVerificadorContaBeneficiario;
+  fdigitoVerificadorAgenciaBeneficiario := aSource.digitoVerificadorAgenciaBeneficiario;
+  listaErrosLancamento.Assign(aSource.listaErrosLancamento);
+end;
+
+{ TACBrQrCodePixLancamentosConsulta }
+
+function TACBrQrCodePixLancamentosConsulta.GetItem(aIndex: Integer): TACBrQrCodePixLancamentoConsulta;
+begin
+  Result := TACBrQrCodePixLancamentoConsulta(inherited Items[aIndex]);
+end;
+
+procedure TACBrQrCodePixLancamentosConsulta.SetItem(aIndex: Integer; aValue: TACBrQrCodePixLancamentoConsulta);
+begin
+  inherited Items[aIndex] := aValue;
+end;
+
+function TACBrQrCodePixLancamentosConsulta.NewSchema: TACBrAPISchema;
+begin
+  Result := New;
+end;
+
+function TACBrQrCodePixLancamentosConsulta.Add(aItem: TACBrQrCodePixLancamentoConsulta): Integer;
+begin
+  Result := inherited Add(aItem);
+end;
+
+procedure TACBrQrCodePixLancamentosConsulta.Insert(aIndex: Integer; aItem: TACBrQrCodePixLancamentoConsulta);
+begin
+  inherited Insert(aIndex, aItem);
+end;
+
+function TACBrQrCodePixLancamentosConsulta.New: TACBrQrCodePixLancamentoConsulta;
+begin
+  Result := TACBrQrCodePixLancamentoConsulta.Create;
+  Self.Add(Result);
+end;
+
+{ TACBrLoteQrCodePixConsultado }
+
+function TACBrLoteQrCodePixConsultado.GetlistaLancamentos: TACBrQrCodePixLancamentosConsulta;
+begin
+  if not Assigned(flistaLancamentos) then
+    flistaLancamentos := TACBrQrCodePixLancamentosConsulta.Create('listaLancamentos');
+  Result := flistaLancamentos;
+end;
+
+function TACBrLoteQrCodePixConsultado.GetlistaErrosLote: TACBrQrCodePixErrosLote;
+begin
+  if not Assigned(flistaErrosLote) then
+    flistaErrosLote := TACBrQrCodePixErrosLote.Create('listaErrosLote');
+  Result := flistaErrosLote;
+end;
+
+procedure TACBrLoteQrCodePixConsultado.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrLoteQrCodePixConsultado) then
+    Assign(TACBrLoteQrCodePixConsultado(aSource));
+end;
+
+procedure TACBrLoteQrCodePixConsultado.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLote', fidLote, False)
+    .AddPair('estadoLote', festadoLote, False)
+    .AddPair('numeroAgenciaDebito', fnumeroAgenciaDebito, False)
+    .AddPair('numeroContaDebito', fnumeroContaDebito, False)
+    .AddPair('digitoVerificadorContaDebito', fdigitoVerificadorContaDebito, False)
+    .AddPair('quantidadeTotalLancamentos', fquantidadeTotalLancamentos, False)
+    .AddPair('valorTotalLancamentos', fvalorTotalLancamentos, False)
+    .AddPair('quantidadeTotalLancamentosValidos', fquantidadeTotalLancamentosValidos, False)
+    .AddPair('valorTotalLancamentosValidos', fvalorTotalLancamentosValidos, False)
+    .AddPair('dataInclusaoLote', DateToJSONFmt(fdataInclusaoLote, 'DD-MM-YYYY'), False)
+    .AddPair('dataLiberacaoLote', DateToJSONFmt(fdataLiberacaoLote, 'DD-MM-YYYY'), False)
+    .AddPair('quantidadeOcorrenciaListaLancamentos', fquantidadeOcorrenciaListaLancamentos, False)
+    .AddPair('quantidadeOcorrenciaListaErrosLote', fquantidadeOcorrenciaListaErrosLote, False);
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.WriteToJSon(aJSon);
+  if Assigned(flistaErrosLote) then
+    flistaErrosLote.WriteToJSon(aJSon);
+end;
+
+procedure TACBrLoteQrCodePixConsultado.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('idLote', fidLote)
+    .Value('estadoLote', festadoLote)
+    .Value('numeroAgenciaDebito', fnumeroAgenciaDebito)
+    .Value('numeroContaDebito', fnumeroContaDebito)
+    .Value('digitoVerificadorContaDebito', fdigitoVerificadorContaDebito)
+    .Value('quantidadeTotalLancamentos', fquantidadeTotalLancamentos)
+    .Value('valorTotalLancamentos', fvalorTotalLancamentos)
+    .Value('quantidadeTotalLancamentosValidos', fquantidadeTotalLancamentosValidos)
+    .Value('valorTotalLancamentosValidos', fvalorTotalLancamentosValidos)
+    .Value('quantidadeOcorrenciaListaLancamentos', fquantidadeOcorrenciaListaLancamentos)
+    .Value('quantidadeOcorrenciaListaErrosLote', fquantidadeOcorrenciaListaErrosLote);
+  ReadJSONDate(aJSon, 'dataInclusaoLote', fdataInclusaoLote);
+  ReadJSONDate(aJSon, 'dataLiberacaoLote', fdataLiberacaoLote);
+  listaLancamentos.ReadFromJSon(aJSon);
+  listaErrosLote.ReadFromJSon(aJSon);
+end;
+
+destructor TACBrLoteQrCodePixConsultado.Destroy;
+begin
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.Free;
+  if Assigned(flistaErrosLote) then
+    flistaErrosLote.Free;
+  inherited Destroy;
+end;
+
+procedure TACBrLoteQrCodePixConsultado.Clear;
+begin
+  fidLote := 0;
+  festadoLote := EmptyStr;
+  fnumeroAgenciaDebito := EmptyStr;
+  fnumeroContaDebito := EmptyStr;
+  fdigitoVerificadorContaDebito := EmptyStr;
+  fquantidadeTotalLancamentos := 0;
+  fvalorTotalLancamentos := 0;
+  fquantidadeTotalLancamentosValidos := 0;
+  fvalorTotalLancamentosValidos := 0;
+  fdataInclusaoLote := 0;
+  fdataLiberacaoLote := 0;
+  fquantidadeOcorrenciaListaLancamentos := 0;
+  fquantidadeOcorrenciaListaErrosLote := 0;
+  if Assigned(flistaLancamentos) then
+    flistaLancamentos.Clear;
+  if Assigned(flistaErrosLote) then
+    flistaErrosLote.Clear;
+end;
+
+function TACBrLoteQrCodePixConsultado.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaZerado(fidLote) and
+    EstaVazio(festadoLote) and
+    EstaVazio(fnumeroAgenciaDebito) and
+    EstaVazio(fnumeroContaDebito) and
+    EstaVazio(fdigitoVerificadorContaDebito) and
+    EstaZerado(fquantidadeTotalLancamentos) and
+    EstaZerado(fvalorTotalLancamentos) and
+    EstaZerado(fquantidadeTotalLancamentosValidos) and
+    EstaZerado(fvalorTotalLancamentosValidos) and
+    EstaZerado(fdataInclusaoLote) and
+    EstaZerado(fdataLiberacaoLote) and
+    EstaZerado(fquantidadeOcorrenciaListaLancamentos) and
+    EstaZerado(fquantidadeOcorrenciaListaErrosLote);
+  if Assigned(flistaLancamentos) then
+    Result := Result and flistaLancamentos.IsEmpty;
+  if Assigned(flistaErrosLote) then
+    Result := Result and flistaErrosLote.IsEmpty;
+end;
+
+procedure TACBrLoteQrCodePixConsultado.Assign(aSource: TACBrLoteQrCodePixConsultado);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  fidLote := aSource.idLote;
+  festadoLote := aSource.estadoLote;
+  fnumeroAgenciaDebito := aSource.numeroAgenciaDebito;
+  fnumeroContaDebito := aSource.numeroContaDebito;
+  fdigitoVerificadorContaDebito := aSource.digitoVerificadorContaDebito;
+  fquantidadeTotalLancamentos := aSource.quantidadeTotalLancamentos;
+  fvalorTotalLancamentos := aSource.valorTotalLancamentos;
+  fquantidadeTotalLancamentosValidos := aSource.quantidadeTotalLancamentosValidos;
+  fvalorTotalLancamentosValidos := aSource.valorTotalLancamentosValidos;
+  fdataInclusaoLote := aSource.dataInclusaoLote;
+  fdataLiberacaoLote := aSource.dataLiberacaoLote;
+  fquantidadeOcorrenciaListaLancamentos := aSource.quantidadeOcorrenciaListaLancamentos;
+  fquantidadeOcorrenciaListaErrosLote := aSource.quantidadeOcorrenciaListaErrosLote;
+  listaLancamentos.Assign(aSource.listaLancamentos);
+  listaErrosLote.Assign(aSource.listaErrosLote);
+end;
+
+{ TACBrPagamentoEspecificoQrCodePixResposta }
+
+function TACBrPagamentoEspecificoQrCodePixResposta.GetlistaErrosLancamento: TACBrQrCodePixLancamentoErros;
+begin
+  if not Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento := TACBrQrCodePixLancamentoErros.Create('listaErrosLancamento');
+  Result := flistaErrosLancamento;
+end;
+
+procedure TACBrPagamentoEspecificoQrCodePixResposta.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrPagamentoEspecificoQrCodePixResposta) then
+    Assign(TACBrPagamentoEspecificoQrCodePixResposta(aSource));
+end;
+
+procedure TACBrPagamentoEspecificoQrCodePixResposta.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLancamento', fidLancamento, False)
+    .AddPair('idLote', fidLote, False)
+    .AddPair('estadoLancamento', festadoLancamento, False)
+    .AddPair('numeroAgenciaDebito', fnumeroAgenciaDebito, False)
+    .AddPair('numeroContaDebito', fnumeroContaDebito, False)
+    .AddPair('digitoVerificadorContaDebito', fdigitoVerificadorContaDebito, False)
+    .AddPair('dataPagamento', DateToJSONFmt(fdataPagamento, 'DD-MM-YYYY'), False)
+    .AddPair('dataEfetivacaoPagamento', fdataEfetivacaoPagamento, False)
+    .AddPair('valorLancamento', fvalorLancamento, False)
+    .AddPair('codigoIdentificacaoPagamentoInstantaneo', fcodigoIdentificacaoPagamentoInstantaneo, False)
+    .AddPair('tipoChavePix', ftipoChavePix, False)
+    .AddPair('chavePIX', fchavePIX, False)
+    .AddPair('codigoIspb', fcodigoIspb, False)
+    .AddPair('codigoCompe', fcodigoCompe, False)
+    .AddPair('tipoContaBeneficiario', ftipoContaBeneficiario, False)
+    .AddPair('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario, False)
+    .AddPair('numeroContaBeneficiario', fnumeroContaBeneficiario, False)
+    .AddPair('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario, False)
+    .AddPair('digitoVerificadorAgenciaBeneficiario', fdigitoVerificadorAgenciaBeneficiario, False)
+    .AddPair('nomeBeneficiario', fnomeBeneficiario, False)
+    .AddPair('codigoTipoPessoaBeneficiario', fcodigoTipoPessoaBeneficiario, False)
+    .AddPair('numeroCpfCnpjBeneficiario', fnumeroCpfCnpjBeneficiario, False)
+    .AddPair('tipoServico', ftipoServico, False)
+    .AddPair('codigoAutenticacaoPagamento', fcodigoAutenticacaoPagamento, False)
+    .AddPair('quantidadeOcorrenciaListaErrosLancamento', fquantidadeOcorrenciaListaErrosLancamento, False);
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.WriteToJSon(aJSon);
+end;
+
+procedure TACBrPagamentoEspecificoQrCodePixResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('idLancamento', fidLancamento)
+    .Value('idLote', fidLote)
+    .Value('estadoLancamento', festadoLancamento)
+    .Value('numeroAgenciaDebito', fnumeroAgenciaDebito)
+    .Value('numeroContaDebito', fnumeroContaDebito)
+    .Value('digitoVerificadorContaDebito', fdigitoVerificadorContaDebito)
+    .Value('dataEfetivacaoPagamento', fdataEfetivacaoPagamento)
+    .Value('valorLancamento', fvalorLancamento)
+    .Value('codigoIdentificacaoPagamentoInstantaneo', fcodigoIdentificacaoPagamentoInstantaneo)
+    .Value('tipoChavePix', ftipoChavePix)
+    .Value('chavePIX', fchavePIX)
+    .Value('codigoIspb', fcodigoIspb)
+    .Value('codigoCompe', fcodigoCompe)
+    .Value('tipoContaBeneficiario', ftipoContaBeneficiario)
+    .Value('numeroAgenciaBeneficiario', fnumeroAgenciaBeneficiario)
+    .Value('numeroContaBeneficiario', fnumeroContaBeneficiario)
+    .Value('digitoVerificadorContaBeneficiario', fdigitoVerificadorContaBeneficiario)
+    .Value('digitoVerificadorAgenciaBeneficiario', fdigitoVerificadorAgenciaBeneficiario)
+    .Value('nomeBeneficiario', fnomeBeneficiario)
+    .Value('codigoTipoPessoaBeneficiario', fcodigoTipoPessoaBeneficiario)
+    .Value('numeroCpfCnpjBeneficiario', fnumeroCpfCnpjBeneficiario)
+    .Value('tipoServico', ftipoServico)
+    .Value('codigoAutenticacaoPagamento', fcodigoAutenticacaoPagamento)
+    .Value('quantidadeOcorrenciaListaErrosLancamento', fquantidadeOcorrenciaListaErrosLancamento);
+  ReadJSONDate(aJSon, 'dataPagamento', fdataPagamento);
+  listaErrosLancamento.ReadFromJSon(aJSon);
+end;
+
+destructor TACBrPagamentoEspecificoQrCodePixResposta.Destroy;
+begin
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.Free;
+  inherited Destroy;
+end;
+
+procedure TACBrPagamentoEspecificoQrCodePixResposta.Clear;
+begin
+  fidLancamento := 0;
+  fidLote := 0;
+  festadoLancamento := EmptyStr;
+  fnumeroAgenciaDebito := EmptyStr;
+  fnumeroContaDebito := EmptyStr;
+  fdigitoVerificadorContaDebito := EmptyStr;
+  fdataPagamento := 0;
+  fdataEfetivacaoPagamento := EmptyStr;
+  fvalorLancamento := 0;
+  fcodigoIdentificacaoPagamentoInstantaneo := EmptyStr;
+  ftipoChavePix := 0;
+  fchavePIX := EmptyStr;
+  fcodigoIspb := EmptyStr;
+  fcodigoCompe := 0;
+  ftipoContaBeneficiario := 0;
+  fnumeroAgenciaBeneficiario := EmptyStr;
+  fnumeroContaBeneficiario := EmptyStr;
+  fdigitoVerificadorContaBeneficiario := EmptyStr;
+  fdigitoVerificadorAgenciaBeneficiario := EmptyStr;
+  fnomeBeneficiario := EmptyStr;
+  fcodigoTipoPessoaBeneficiario := 0;
+  fnumeroCpfCnpjBeneficiario := EmptyStr;
+  ftipoServico := EmptyStr;
+  fcodigoAutenticacaoPagamento := EmptyStr;
+  fquantidadeOcorrenciaListaErrosLancamento := 0;
+  if Assigned(flistaErrosLancamento) then
+    flistaErrosLancamento.Clear;
+end;
+
+function TACBrPagamentoEspecificoQrCodePixResposta.IsEmpty: Boolean;
+begin
+  Result :=
+    EstaZerado(fidLancamento) and
+    EstaZerado(fidLote) and
+    EstaVazio(festadoLancamento) and
+    EstaVazio(fnumeroAgenciaDebito) and
+    EstaVazio(fnumeroContaDebito) and
+    EstaVazio(fdigitoVerificadorContaDebito) and
+    EstaZerado(fdataPagamento) and
+    EstaVazio(fdataEfetivacaoPagamento) and
+    EstaZerado(fvalorLancamento) and
+    EstaVazio(fcodigoIdentificacaoPagamentoInstantaneo) and
+    EstaZerado(ftipoChavePix) and
+    EstaVazio(fchavePIX) and
+    EstaVazio(fcodigoIspb) and
+    EstaZerado(fcodigoCompe) and
+    EstaZerado(ftipoContaBeneficiario) and
+    EstaVazio(fnumeroAgenciaBeneficiario) and
+    EstaVazio(fnumeroContaBeneficiario) and
+    EstaVazio(fdigitoVerificadorContaBeneficiario) and
+    EstaVazio(fdigitoVerificadorAgenciaBeneficiario) and
+    EstaVazio(fnomeBeneficiario) and
+    EstaZerado(fcodigoTipoPessoaBeneficiario) and
+    EstaVazio(fnumeroCpfCnpjBeneficiario) and
+    EstaVazio(ftipoServico) and
+    EstaVazio(fcodigoAutenticacaoPagamento) and
+    EstaZerado(fquantidadeOcorrenciaListaErrosLancamento);
+  if Assigned(flistaErrosLancamento) then
+    Result := Result and flistaErrosLancamento.IsEmpty;
+end;
+
+procedure TACBrPagamentoEspecificoQrCodePixResposta.Assign(aSource: TACBrPagamentoEspecificoQrCodePixResposta);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  fidLancamento := aSource.idLancamento;
+  fidLote := aSource.idLote;
+  festadoLancamento := aSource.estadoLancamento;
+  fnumeroAgenciaDebito := aSource.numeroAgenciaDebito;
+  fnumeroContaDebito := aSource.numeroContaDebito;
+  fdigitoVerificadorContaDebito := aSource.digitoVerificadorContaDebito;
+  fdataPagamento := aSource.dataPagamento;
+  fdataEfetivacaoPagamento := aSource.dataEfetivacaoPagamento;
+  fvalorLancamento := aSource.valorLancamento;
+  fcodigoIdentificacaoPagamentoInstantaneo := aSource.codigoIdentificacaoPagamentoInstantaneo;
+  ftipoChavePix := aSource.tipoChavePix;
+  fchavePIX := aSource.chavePIX;
+  fcodigoIspb := aSource.codigoIspb;
+  fcodigoCompe := aSource.codigoCompe;
+  ftipoContaBeneficiario := aSource.tipoContaBeneficiario;
+  fnumeroAgenciaBeneficiario := aSource.numeroAgenciaBeneficiario;
+  fnumeroContaBeneficiario := aSource.numeroContaBeneficiario;
+  fdigitoVerificadorContaBeneficiario := aSource.digitoVerificadorContaBeneficiario;
+  fdigitoVerificadorAgenciaBeneficiario := aSource.digitoVerificadorAgenciaBeneficiario;
+  fnomeBeneficiario := aSource.nomeBeneficiario;
+  fcodigoTipoPessoaBeneficiario := aSource.codigoTipoPessoaBeneficiario;
+  fnumeroCpfCnpjBeneficiario := aSource.numeroCpfCnpjBeneficiario;
+  ftipoServico := aSource.tipoServico;
+  fcodigoAutenticacaoPagamento := aSource.codigoAutenticacaoPagamento;
+  fquantidadeOcorrenciaListaErrosLancamento := aSource.quantidadeOcorrenciaListaErrosLancamento;
+  listaErrosLancamento.Assign(aSource.listaErrosLancamento);
+end;
+
+{ TACBrQrCodePixCancelarResposta }
+
+procedure TACBrQrCodePixCancelarResposta.AssignSchema(aSource: TACBrAPISchema);
+begin
+  if (aSource is TACBrQrCodePixCancelarResposta) then
+    Assign(TACBrQrCodePixCancelarResposta(aSource));
+end;
+
+procedure TACBrQrCodePixCancelarResposta.DoWriteToJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .AddPair('idLote', fidLote, False)
+    .AddPair('codigoLancamento', fcodigoLancamento, False);
+end;
+
+procedure TACBrQrCodePixCancelarResposta.DoReadFromJSon(aJSon: TACBrJSONObject);
+begin
+  aJSon
+    .Value('idLote', fidLote)
+    .Value('codigoLancamento', fcodigoLancamento);
+end;
+
+procedure TACBrQrCodePixCancelarResposta.Clear;
+begin
+  fidLote := 0;
+  fcodigoLancamento := 0;
+end;
+
+function TACBrQrCodePixCancelarResposta.IsEmpty: Boolean;
+begin
+  Result := EstaZerado(fidLote) and EstaZerado(fcodigoLancamento);
+end;
+
+procedure TACBrQrCodePixCancelarResposta.Assign(aSource: TACBrQrCodePixCancelarResposta);
+begin
+  if (not Assigned(aSource)) then
+    Exit;
+  fidLote := aSource.idLote;
+  fcodigoLancamento := aSource.codigoLancamento;
 end;
 
 end.

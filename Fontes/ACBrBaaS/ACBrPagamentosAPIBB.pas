@@ -32,6 +32,10 @@
 {       Rua Coronel Aureliano de Camargo, 963 - Tatuí - SP - 18270-170         }
 {******************************************************************************}
 
+// Documentação APIs BB:
+// - https://apoio.developers.bb.com.br/apis/23
+// - https://apoio.developers.bb.com.br/apis/53
+
 {$I ACBr.inc}
 
 unit ACBrPagamentosAPIBB;
@@ -45,7 +49,8 @@ uses
   ACBrAPIBase,
   ACBrPagamentosAPI,
   ACBrSchemasPagamentosAPI,
-  ACBrSchemasPagamentosAPIBB;
+  ACBrSchemasPagamentosAPIBB,
+  ACBrSchemasTransferenciasAPIBB;
 
 const
   cPagamentoBBParamDevAppKey = 'gw-dev-app-key';
@@ -55,6 +60,8 @@ const
   cPagamentoConsultaBBURLProducao = 'https://api-ip.bb.com.br/pagamentos-lote/v1';
   cPagamentoConsultaIDBBURLSandbox = 'https://api.hm.bb.com.br/pagamentos-lote/v1';
   cPagamentoConsultaIDBBURLProducao = 'https://api-ip.bb.com.br/pagamentos-lote/v1';
+  cPagamentoSolicitacaoQrCodeBBURLSandbox = 'https://api.extranet.hm.bb.com.br/pagbb/v1';
+  cPagamentoSolicitacaoQrCodeBBURLProducao = 'https://api.extranet.bb.com.br/pagbb/v1';
   cPagamentoBBURLAuthSandbox = 'https://oauth.hm.bb.com.br/oauth/token';
   cPagamentoBBURLAuthProducao = 'https://oauth.bb.com.br/oauth/token';
   cPagamentoBBPathLotesTransferencias = 'lotes-transferencias';
@@ -73,8 +80,14 @@ const
   cPagamentoBBPathDARFPreto = 'darf-preto';
   cPagamentoBBPathBoletos = 'boletos';
   cPagamentoBBPathTransferencias = 'transferencias';
+  cPagamentoBBPathLiberarPagamentos = 'liberar-pagamentos';
+  cPagamentoBBPathLancamentosPeriodo = 'lancamentos-periodo';
   cPagamentoBBPathCancelarPagtos = 'cancelar-pagamentos';
   cPagamentoBBPathPix = 'pix';
+  cPagamentoBBPathLotesQrCodePix = 'lotes';
+  cPagamentoBBPathQrCodePix = 'lancamentos';
+  cPagamentoBBPathQrCodePixLiberacoes = 'liberacoes';
+  cPagamentoBBPathQrCodePixCancelamentos = 'cancelamentos';
 
 type
 
@@ -85,6 +98,9 @@ type
   TACBrPagamentosAPIBBPagamentos = class(TACBrPagamentosAPIClass)
   private
     function BB: TACBrPagamentosAPIBB;
+    function RespostaHTTP: String;
+    procedure GravarBodyHTTP(const aBody: String);
+    procedure GravarResponseHTTP;
   public
     function TransferenciaSolicitarLote: Boolean; override;
     function TransferenciaConsultarLote(const aId: String): Boolean; override;
@@ -93,6 +109,12 @@ type
     function TransferenciaPixSolicitarLote: Boolean; override;
     function TransferenciaPixConsultarLote(const aId: String): Boolean; override;
     function TransferenciaPixConsultar(const aId: String): Boolean; override;
+
+    function QrCodePixSolicitarLote: Boolean; override;
+    function QrCodePixConsultarLote(const aId: String): Boolean; override;
+    function QrCodePixConsultar(const aLote, aId: String): Boolean; override;
+    function QrCodePixLiberarLote(const aId, aContrato: String): Boolean; override;
+    function QrCodePixCancelar(const aLote, aId, aContrato: String): Boolean; override;
 
     function BoletoSolicitarLotePagamentos: Boolean; override;
     function BoletoConsultarLotePagamentos(const aId: String): Boolean; override;
@@ -114,6 +136,9 @@ type
     function GPSConsultarLotePagamentos(const aId: String): Boolean; override;
     function GPSConsultarPagamentoEspecifico(const aId: String): Boolean; override;
 
+    function LiberarPagamentos: Boolean; override;
+    function LancamentosPeriodoConsultar: Boolean; override;
+
     function PagamentosCancelar: Boolean; override;
   end;
 
@@ -130,6 +155,7 @@ type
     function ScopesToString(aScopes: TACBrPagamentosBBScopes): String;
   protected
     function CalcularURL: String; override;
+    function CalcularURLQrCode: String;
     function GetPagamentos: TACBrPagamentosAPIClass; override;
 
     procedure Autenticar; override;
@@ -156,9 +182,22 @@ begin
   Result := TACBrPagamentosAPIBB(fpBanco);
 end;
 
+function TACBrPagamentosAPIBBPagamentos.RespostaHTTP: String;
+begin
+  Result := UTF8ToNativeString(BB.HTTPResponse);
+  if EstaVazio(Result) and (BB.HTTPResponse <> '') then
+    Result := String(BB.HTTPResponse);
+end;
+
+procedure TACBrPagamentosAPIBBPagamentos.GravarBodyHTTP(const aBody: String);
+begin
+  WriteStrToStream(BB.HTTPSend.Document, NativeStringToUTF8(aBody));
+end;
+
 function TACBrPagamentosAPIBBPagamentos.TransferenciaSolicitarLote: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('TransferenciaSolicitarLote');
 
@@ -169,36 +208,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteTransferenciasSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesTransferencias);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteTransferenciasCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteTransferenciasCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.TransferenciaConsultarLote(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('TransferenciaConsultarLote(' + aId + ')');
 
@@ -210,29 +252,31 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteTransferenciasConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteTransferenciasConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.TransferenciaConsultar(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('TransferenciaConsultar(' + aId + ')');
 
@@ -244,31 +288,32 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: TransferenciaConsultada.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: TransferenciaConsultada.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.TransferenciaPixSolicitarLote: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('TransferenciaPixSolicitarLote');
 
@@ -279,36 +324,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteTransferenciaPixSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesPix);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteTransferenciaPixCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteTransferenciaPixCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.TransferenciaPixConsultarLote(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('TransferenciaPixConsultarLote(' + aId + ')');
 
@@ -321,29 +369,31 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteTransferenciaPixConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteTransferenciaPixConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.TransferenciaPixConsultar(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('TransferenciaPixConsultar(' + aId + ')');
 
@@ -355,32 +405,234 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: TransferenciaPixConsultada.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: TransferenciaPixConsultada.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.QrCodePixSolicitarLote: Boolean;
+var
+  Body: String;
+  LURL: String;
+begin
+  RegistrarLog('QrCodePixSolicitarLote');
+
+  BB.Scopes := [pscQrCodePixRequisicao];
+
+  Body := Trim(LoteQrCodePixSolicitado.AsJSON);
+  if EstaVazio(Body) then
+    raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteQrCodePixSolicitado']);
+
+  BB.PrepararHTTP;
+  GravarBodyHTTP(Body);
+  BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+  BB.URLPathParams.Add(cPagamentoBBPathLotesQrCodePix);
+  BB.URLPathParams.Add(cPagamentoBBPathPix);
+
+  LURL := BB.CalcularURLQrCode;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
+  case BB.HTTPResultCode of
+    HTTP_OK,
+    HTTP_CREATED: LoteQrCodePixCriado.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.QrCodePixConsultarLote(const aId: String): Boolean;
+var
+  LURL: String;
+begin
+  RegistrarLog('QrCodePixConsultarLote(' + aId + ')');
+
+  BB.Scopes := [pscQrCodePixInfo,pscLotesQrCodePixInfo];
+
+  BB.PrepararHTTP;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLPathParams.Add(cPagamentoBBPathLotesQrCodePix);
+  BB.URLPathParams.Add(aId);
+  BB.URLPathParams.Add(cPagamentoBBPathPix);
+  BB.URLPathParams.Add(cPagamentoBBPathQrCodePix);
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  LURL := BB.CalcularURLQrCode;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode = HTTP_OK);
+  case BB.HTTPResultCode of
+    HTTP_OK: LoteQrCodePixConsultado.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.QrCodePixConsultar(const aLote, aId: String): Boolean;
+var
+  LURL: String;
+begin
+  RegistrarLog('QrCodePixConsultar(' + aId + ')');
+
+  BB.Scopes := [pscQrCodePixInfo];
+
+  BB.PrepararHTTP;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLPathParams.Add(cPagamentoBBPathLotesQrCodePix);
+  BB.URLPathParams.Add(aLote);
+  BB.URLPathParams.Add(cPagamentoBBPathPix);
+  BB.URLPathParams.Add(cPagamentoBBPathQrCodePix);
+  BB.URLPathParams.Add(aId);
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  LURL := BB.CalcularURLQrCode;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode = HTTP_OK);
+  case BB.HTTPResultCode of
+    HTTP_OK: QrCodePixConsultada.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.QrCodePixLiberarLote(const aId, aContrato: String): Boolean;
+var
+  LURL: String;
+begin
+  RegistrarLog('QrCodePixLiberarLote');
+
+  BB.Scopes := [pscLoteQrCodePixRequisicao];
+
+  BB.PrepararHTTP;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLPathParams.Add(cPagamentoBBPathLotesQrCodePix);
+  BB.URLPathParams.Add(aId);
+  BB.URLPathParams.Add(cPagamentoBBPathQrCodePixLiberacoes);
+  BB.URLQueryParams.Values['contrato'] := aContrato;
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  LURL := BB.CalcularURLQrCode;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodPUT, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
+  case BB.HTTPResultCode of
+    HTTP_OK,
+    HTTP_CREATED: LoteQrCodePixCriado.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.QrCodePixCancelar(const aLote, aId, aContrato: String): Boolean;
+var
+  LURL: String;
+begin
+  RegistrarLog('QrCodePixCancelar');
+
+  BB.Scopes := [pscQrCodePixRequisicao, pscLoteQrCodePixRequisicao];
+
+  BB.PrepararHTTP;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLPathParams.Add(cPagamentoBBPathLotesQrCodePix);
+  BB.URLPathParams.Add(aLote);
+  BB.URLPathParams.Add(cPagamentoBBPathQrCodePixCancelamentos);
+  BB.URLPathParams.Add(cPagamentoBBPathQrCodePix);
+  BB.URLPathParams.Add(aId);
+  BB.URLQueryParams.Values['contrato'] := aContrato;
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  LURL := BB.CalcularURLQrCode;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodPUT, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode = HTTP_OK);
+  case BB.HTTPResultCode of
+    HTTP_OK: QrCodePixCancelarResposta.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.BoletoSolicitarLotePagamentos: Boolean;
 var
   Body: String;
-begin 
+  LURL: String;
+begin
   RegistrarLog('BoletoSolicitarLotePagamentos');
 
   BB.Scopes := [pscBoletosRequisicao];
@@ -390,37 +642,41 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteBoletosSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesBoletos);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
+
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteBoletosCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteBoletosCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.BoletoConsultarPagamentoEspecifico(
   const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('BoletoConsultarPagamentoEspecifico(' + aId + ')');
 
@@ -432,31 +688,33 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
+
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentoBoletoConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentoBoletoConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GuiaCodigoBarrasSolicitarLotePagamentos: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('GuiaCodigoBarrasSolicitarLotePagamentos');
 
@@ -467,36 +725,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteGuiasCodigoBarrasSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesGuias);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteGuiasCodigoBarrasCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteGuiasCodigoBarrasCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GuiaCodigoBarrasConsultarLotePagamentos(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GuiaCodigoBarrasConsultarLotePagamentos(' + aId + ')');
 
@@ -509,29 +770,31 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
-    if (not (e is EACBrHTTPError)) then
+    if not (e is EACBrHTTPError) then
       raise e;
   end;
                                                        
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteGuiasCodigoBarrasConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteGuiasCodigoBarrasConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GuiaCodigoBarrasConsultarPagamentoEspecifico(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GuiaCodigoBarrasConsultarPagamentoEspecifico(' + aId + ')');
 
@@ -543,31 +806,32 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentoGuiaCodigoBarrasConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentoGuiaCodigoBarrasConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GRUSolicitarPagamentos: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('GRUSolicitarPagamentos');
 
@@ -578,36 +842,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteGRUSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathPagamentosGRU);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteGRUCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteGRUCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GRUConsultarLotePagamentos(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GRUConsultarLotePagamentos(' + aId + ')');
 
@@ -620,29 +887,31 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
-    if (not (e is EACBrHTTPError)) then
+    if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteGRUConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteGRUConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GRUConsultarPagamentoEspecifico(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GRUConsultarPagamentoEspecifico(' + aId + ')');
 
@@ -654,31 +923,32 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentoGRUConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentoGRUConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.DARFSolicitarPagamentos: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('DARFSolicitarPagamentos');
 
@@ -689,36 +959,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteDARFSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesDARF);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteDARFCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteDARFCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.DARFConsultarLotePagamentos(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('DARFConsultarLotePagamentos(' + aId + ')');
 
@@ -731,29 +1004,31 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
-    if (not (e is EACBrHTTPError)) then
+    if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteDARFConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteDARFConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.DARFConsultarPagamentoEspecifico(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('DARFConsultarPagamentoEspecifico(' + aId + ')');
 
@@ -765,31 +1040,32 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentoDARFConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentoDARFConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GPSSolicitarPagamentos: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('GPSSolicitarPagamentos');
 
@@ -800,36 +1076,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LoteGPSSSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathLotesGPS);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
-  Result := (BB.HTTPResultCode = HTTP_CREATED);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode in [HTTP_OK,HTTP_CREATED]);
   case BB.HTTPResultCode of
-    HTTP_CREATED: LoteGPSCriado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK,
+    HTTP_CREATED: LoteGPSCriado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GPSConsultarLotePagamentos(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GPSConsultarLotePagamentos(' + aId + ')');
 
@@ -841,29 +1120,32 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
-    if (not (e is EACBrHTTPError)) then
+    if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: LoteGPSConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteGPSConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.GPSConsultarPagamentoEspecifico(const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('GPSConsultarPagamentoEspecifico(' + aId + ')');
 
@@ -875,31 +1157,139 @@ begin
   BB.URLPathParams.Add(aId);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentoGPSConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentoGPSConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.LiberarPagamentos: Boolean;
+var
+  Body: String;
+  LURL: String;
+begin
+  RegistrarLog('LiberarPagamentos');
+
+  BB.Scopes := [pscLotesRequisicao];
+
+  Body := Trim(LiberarPagamentosSolicitado.AsJSON);
+  if EstaVazio(Body) then
+    raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LiberarPagamentosSolicitado']);
+
+  BB.PrepararHTTP;
+  GravarBodyHTTP(Body);
+  BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+  BB.URLPathParams.Add(cPagamentoBBPathLiberarPagamentos);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode = HTTP_OK);
+  case BB.HTTPResultCode of
+    HTTP_OK: LiberarPagamentosResposta.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
+  end;
+end;
+
+function TACBrPagamentosAPIBBPagamentos.LancamentosPeriodoConsultar: Boolean;
+var
+  LURL: String;
+begin
+  RegistrarLog('LancamentosPeriodoConsultar');
+
+  if EstaZerado(LancamentosPeriodoParametros.dataInicialdeEnviodaRequisicao) then
+    raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['LancamentosPeriodoParametros.dataInicialdeEnviodaRequisicao']);
+
+  BB.Scopes := [pscLancamentosInfo];
+
+  BB.PrepararHTTP;
+  BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
+  BB.URLPathParams.Add(cPagamentoBBPathLancamentosPeriodo);
+  BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
+
+  if (LancamentosPeriodoParametros.codigoClienteConveniado <> 0) then
+    BB.URLQueryParams.Values['codigoClienteConveniado'] := IntToStr(LancamentosPeriodoParametros.codigoClienteConveniado);
+
+  if (LancamentosPeriodoParametros.numeroAgenciaDebito <> 0) then
+    BB.URLQueryParams.Values['numeroAgenciaDebito'] := IntToStr(LancamentosPeriodoParametros.numeroAgenciaDebito);
+
+  if (LancamentosPeriodoParametros.numeroContaCorrenteDebito <> 0) then
+    BB.URLQueryParams.Values['numeroContaCorrenteDebito'] := IntToStr(LancamentosPeriodoParametros.numeroContaCorrenteDebito);
+
+  if NaoEstaVazio(LancamentosPeriodoParametros.digitoVerificadorContaCorrenteDebito) then
+    BB.URLQueryParams.Values['digitoVerificadorContaCorrenteDebito'] := LancamentosPeriodoParametros.digitoVerificadorContaCorrenteDebito;
+
+  BB.URLQueryParams.Values['dataInicialdeEnviodaRequisicao'] := IntToStr(DateToJSONInt(LancamentosPeriodoParametros.dataInicialdeEnviodaRequisicao));
+
+  if (LancamentosPeriodoParametros.dataFinaldeEnviodaRequisicao <> 0) then
+    BB.URLQueryParams.Values['dataFinaldeEnviodaRequisicao'] := IntToStr(DateToJSONInt(LancamentosPeriodoParametros.dataFinaldeEnviodaRequisicao));
+
+  if (LancamentosPeriodoParametros.codigodoEstadodoPagamento <> 0) then
+    BB.URLQueryParams.Values['codigodoEstadodoPagamento'] := IntToStr(LancamentosPeriodoParametros.codigodoEstadodoPagamento);
+
+  if (LancamentosPeriodoParametros.codigoProduto <> 0) then
+    BB.URLQueryParams.Values['codigoProduto'] := IntToStr(LancamentosPeriodoParametros.codigoProduto);
+
+  if (LancamentosPeriodoParametros.numeroDaPosicaoDePesquisa > 0) then
+    BB.URLQueryParams.Values['numeroDaPosicaoDePesquisa'] := IntToStr(LancamentosPeriodoParametros.numeroDaPosicaoDePesquisa);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
+  try
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
+  except
+    on e: Exception do
+    if not (e is EACBrHTTPError) then
+      raise e;
+  end;
+
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
+  Result := (BB.HTTPResultCode = HTTP_OK);
+  case BB.HTTPResultCode of
+    HTTP_OK: LancamentosPeriodoConsultado.AsJSON := RespostaHTTP;
+  else
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.PagamentosCancelar: Boolean;
 var
   Body: String;
+  LURL: String;
 begin
   RegistrarLog('PagamentosCancelar');
 
@@ -910,37 +1300,39 @@ begin
     raise EACBrPagamentosAPIException.CreateFmt(ACBrStr(sErroObjetoNaoPrenchido), ['PagamentosCancelarSolicitado']);
 
   BB.PrepararHTTP;
-  WriteStrToStream(BB.HTTPSend.Document, Body);
+  GravarBodyHTTP(Body);
   BB.HTTPSend.MimeType := CContentTypeApplicationJSon;
   BB.HTTPSend.Headers.Insert(0, ChttpHeaderAuthorization + cHTTPAuthorizationBearer +' '+ Token);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
   BB.URLPathParams.Add(cPagamentoBBPathCancelarPagtos);
+
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
   RegistrarLog('  Req.Body: ' + sLineBreak + Body, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
 
   try
-    BB.HTTPMethod(cHTTPMethodPOST, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodPOST, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
   case BB.HTTPResultCode of
-    HTTP_OK: PagamentosCancelarResposta.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: PagamentosCancelarResposta.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
   end;
 end;
 
 function TACBrPagamentosAPIBBPagamentos.BoletoConsultarLotePagamentos(
   const aId: String): Boolean;
+var
+  LURL: String;
 begin
   RegistrarLog('BoletoConsultarLotePagamentos(' + aId + ')');
 
@@ -953,25 +1345,54 @@ begin
   BB.URLPathParams.Add(cPagamentoBBPathsolicitacao);
   BB.URLQueryParams.Values['gw-dev-app-key'] := BB.developerApplicationKey;
 
+  LURL := BB.CalcularURL;
+  RegistrarLog('  Req.URL: ' + LURL, 3);
+  RegistrarLog('  Req.Params: ' + BB.URLPathParams.CommaText, 3);
+  RegistrarLog('  Query.Params: ' + BB.URLQueryParams.CommaText, 3);
+
   try
-    BB.HTTPMethod(cHTTPMethodGET, BB.CalcularURL);
+    BB.HTTPMethod(cHTTPMethodGET, LURL);
   except
     on e: Exception do
     if not (e is EACBrHTTPError) then
       raise e;
   end;
 
-  RegistrarLog('  Response: ' + sLineBreak + BB.HTTPResponse, 3);
+  RegistrarLog('  Response: ' + IntToStr(BB.HTTPResultCode) + sLineBreak + BB.HTTPResponse, 3);
   Result := (BB.HTTPResultCode = HTTP_OK);
+
   case BB.HTTPResultCode of
-    HTTP_OK: LoteBoletosConsultado.AsJSON := BB.HTTPResponse;
-    HTTP_UNAUTHORIZED: RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
+    HTTP_OK: LoteBoletosConsultado.AsJSON := RespostaHTTP;
   else
-    begin
-      RespostaErros.AsJSON := BB.HTTPResponse;
-      if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
-        RespostaErros.OAuthError.AsJSON := BB.HTTPResponse;
-    end;
+    GravarResponseHTTP;
+  end;
+end;
+
+procedure TACBrPagamentosAPIBBPagamentos.GravarResponseHTTP;
+var
+  LResposta: String;
+  LErro: TACBrPagamentosAPIErro;
+begin
+  LResposta := Trim(RespostaHTTP);
+
+  if (BB.HTTPResultCode = HTTP_UNAUTHORIZED) then
+  begin
+    RespostaErros.OAuthError.AsJSON := LResposta;
+    Exit;
+  end;
+
+  if (Pos(Copy(LResposta, 1, 1), '[{') > 0) then
+  begin
+    RespostaErros.AsJSON := LResposta;
+    if (RespostaErros.Count = 0) and (BB.HTTPResultCode >= 400) then
+      RespostaErros.OAuthError.AsJSON := LResposta;
+  end
+  else
+  begin
+    RespostaErros.Clear;
+    LErro := RespostaErros.New;
+    LErro.codigo := IntToStr(BB.HTTPResultCode);
+    LErro.mensagem := LResposta;
   end;
 end;
 
@@ -996,6 +1417,10 @@ begin
     pscGuiasCodigoBarrasRequisicao: Result := 'pagamentos-lote.guias-codigo-barras-requisicao';
     pscTransferenciasPixInfo: Result := 'pagamentos-lote.transferencias-pix-info';
     pscTransferenciasPixRequisicao: Result := 'pagamentos-lote.transferencias-pix-requisicao';
+    pscLoteQrCodePixRequisicao: Result := 'pagbb.requisicao';
+    pscQrCodePixRequisicao: Result := 'pagbb.pix-requisicao';
+    pscLotesQrCodePixInfo: Result := 'pagbb.info';
+    pscQrCodePixInfo: Result := 'pagbb.pix-info';
     pscPixInfo: Result := 'pagamentos-lote.pix-info';
     pscBoletosInfo: Result := 'pagamentos-lote.boletos-info';
     pscLancamentosInfo: Result := 'pagamentos-lote.lancamentos-info';
@@ -1024,6 +1449,18 @@ begin
     Result := cPagamentoSolicitacaoBBURLSandbox;
 end;
 
+function TACBrPagamentosAPIBB.CalcularURLQrCode: String;
+begin
+  Result := EmptyStr;
+  if (not Assigned(fpPagamentosAPI)) then
+    Exit;
+
+  if (fpPagamentosAPI.Ambiente = eamProducao) then
+    Result := cPagamentoSolicitacaoQrCodeBBURLProducao
+  else if (fpPagamentosAPI.Ambiente = eamHomologacao) then
+    Result := cPagamentoSolicitacaoQrCodeBBURLSandbox;
+end;
+
 function TACBrPagamentosAPIBB.GetPagamentos: TACBrPagamentosAPIClass;
 begin
   if (not Assigned(fpPagamentos)) then
@@ -1036,6 +1473,7 @@ var
   wURL, Body, BasicAutentication: String;
   js: TACBrJSONObject;
   qp: TACBrHTTPQueryParams;
+  LScopes: string;
 begin
   LimparHTTP;
 
@@ -1043,14 +1481,17 @@ begin
     wURL := cPagamentoBBURLAuthProducao
   else
     wURL := cPagamentoBBURLAuthSandbox;
+  RegistrarLog('  Auth.URL: ' + wURL, 3);
 
   qp := TACBrHTTPQueryParams.Create;
   try
     qp.Values['grant_type'] := 'client_credentials';
-    qp.Values['scope'] := ScopesToString(Scopes);
+    LScopes := ScopesToString(Scopes);
+    qp.Values['scope'] := LScopes;
     Body := qp.AsURL;
     WriteStrToStream(HTTPSend.Document, Body);
     HttpSend.MimeType := cContentTypeApplicationWwwFormUrlEncoded;
+    RegistrarLog('  Auth.Params: ' + qp.CommaText, 3);
   finally
     qp.Free;
   end;
