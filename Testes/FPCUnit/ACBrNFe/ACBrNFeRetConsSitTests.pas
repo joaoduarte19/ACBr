@@ -64,7 +64,7 @@ begin
 
   // Leitura do grupo <retConsSitNFe>
   CheckEquals('4.00', FRetConsSitNFe.versao, 'Versao valor incorreto');
-  CheckEquals('2', tpAmbToStr(FRetConsSitNFe.tpAmb), 'tpAmb valor incorreto');
+  CheckEquals('2', TipoAmbienteToStr(FRetConsSitNFe.tpAmb), 'tpAmb valor incorreto');
   CheckEquals('SP_NFE_PL_006e', FRetConsSitNFe.verAplic, 'verAplic valor incorreto');
   CheckEquals(100, FRetConsSitNFe.cStat, 'cStat valor incorreto');
   CheckEquals('Autorizado o uso da NF-e', FRetConsSitNFe.xMotivo, 'xMotivo valor incorreto');
@@ -72,7 +72,7 @@ begin
   CheckEquals('35100804550110000188550010000000101204117493', FRetConsSitNFe.chNFe, 'chNFe valor incorreto');
 
   // Leitura do grupo <infProt> que esta dentro do grupo <protNFe>
-  CheckEquals('2', tpAmbToStr(FRetConsSitNFe.protNFe.tpAmb), 'tpAmb valor incorreto');
+  CheckEquals('2', TipoAmbienteToStr(FRetConsSitNFe.protNFe.tpAmb), 'tpAmb valor incorreto');
   CheckEquals('SP_NFE_PL_006e', FRetConsSitNFe.protNFe.verAplic, 'verAplic valor incorreto');
   CheckEquals('35100804550110000188550010000000101204117493', FRetConsSitNFe.protNFe.chDFe, 'chNFe valor incorreto');
   CheckEquals(EncodeDataHora('2010-08-31T19:20:22'), FRetConsSitNFe.protNFe.dhRecbto, 'dhRecbto valor incorreto');
@@ -90,7 +90,7 @@ begin
 
     // Leitura do grupo <infEvento> que esta dentro do grupo <evento>
     CheckEquals(35, FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.cOrgao, 'cOrgao valor incorreto');
-    CheckEquals('1', tpAmbToStr(FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.tpAmb), 'tpAmb valor incorreto');
+    CheckEquals('1', TipoAmbienteToStr(FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.tpAmb), 'tpAmb valor incorreto');
     CheckEquals('05694537000112', FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.CNPJ, 'CNPJ valor incorreto');
     CheckEquals('35180905694537000112550010001449721001449725', FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.chNFe, 'chNFe valor incorreto');
     CheckEquals(EncodeDataHora('2018-09-18T16:07:56-03:00'), FRetConsSitNFe.procEventoNFe[i].RetEventoNFe.InfEvento.dhEvento, 'dhEvento valor incorreto');

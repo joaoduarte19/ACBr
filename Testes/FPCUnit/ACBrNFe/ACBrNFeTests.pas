@@ -181,7 +181,7 @@ type
 implementation
 
 uses
-  ACBrConsts, ACBrUtil.Strings, ACBrDFeSSL, ACBrDFeUtil
+  ACBrConsts, ACBrUtil.Strings, ACBrDFeSSL, ACBrDFeUtil,
   ACBrXmlDocument, ACBrNFe.XmlReader;
 
 { ACBrNFeBaseTest }

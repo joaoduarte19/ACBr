@@ -382,8 +382,7 @@ end;
 
 procedure ACBrNFeEnvEventoTest.LerArquivoINI_Evento;
 const
-//  SArquivo = '..\..\..\Recursos\NFe\EventoComprovanteEntrega.txt';
-  SArquivo = 'C:\ACBr\trunk2\Testes\Recursos\NFe\EventoComprovanteEntrega.txt';
+  SArquivo = '..\..\..\..\Recursos\NFe\EventoComprovanteEntrega.txt';
 begin
   FEnvEvento_New.LerFromIni(SArquivo, False);
 

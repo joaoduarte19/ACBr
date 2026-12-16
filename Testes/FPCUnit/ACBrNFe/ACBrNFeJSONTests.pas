@@ -16,7 +16,6 @@ uses
   ACBrDFe.RTC.Classes,
   ACBrNFe.Conversao,
   ACBrDFe.Conversao,
-  ACBrDFe.RTC.Classes,
   ACBrUtil.Strings,
   ACBrJSON;
 
@@ -907,9 +906,9 @@ begin
   CheckEquals(DestinoOperacaoToStr(AIdeBase.idDest), DestinoOperacaoToStr(AIdeCompara.idDest), 'ide.idDest difere do esperado');
   CheckEquals(AIdeBase.cMunFG, AIdeCompara.cMunFG, 'ide.cMunFG difere do esperado');
   CheckEquals(TpImpToStr(AIdeBase.tpImp), TpImpToStr(AIdeCompara.tpImp), 'ide.tpImp difere do esperado');
-  CheckEquals(TpEmisToStr(AIdeBase.tpEmis), TpEmisToStr(AIdeCompara.tpEmis), 'ide.tpEmis difere do esperado');
+  CheckEquals(TipoEmissaoToStr(AIdeBase.tpEmis), TipoEmissaoToStr(AIdeCompara.tpEmis), 'ide.tpEmis difere do esperado');
   CheckEquals(AIdeBase.cDV, AIdeCompara.cDV, 'ide.cDV difere do esperado');
-  CheckEquals(TpAmbToStr(AIdeBase.tpAmb), TpAmbToStr(AIdeCompara.tpAmb), 'ide.tpAmb difere do esperado');
+  CheckEquals(TipoAmbienteToStr(AIdeBase.tpAmb), TipoAmbienteToStr(AIdeCompara.tpAmb), 'ide.tpAmb difere do esperado');
   CheckEquals(FinNFeToStr(AIdeBase.finNFe), FinNFeToStr(AIdeCompara.finNFe), 'ide.finNFe difere do esperado');
   CheckEquals(ConsumidorFinalToStr(AIdeBase.indFinal), ConsumidorFinalToStr(AIdeCompara.indFinal), 'ide.indFinal difere do esperado');
   CheckEquals(PresencaCompradorToStr(AIdeBase.indPres), PresencaCompradorToStr(AIdeCompara.indPres), 'ide.indPres difere do esperado');
