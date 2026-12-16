@@ -199,7 +199,11 @@ begin
     ((Pos('NFe.Ide.NFref[', C) = 1) and (Pos('.refNFe', C) = 0)) or
     // gIBSCredPres/gCBSCredPres: vCredPres e vCredPresCondSus são choice no schema (TCredPres);
     // a cobertura preenche só vCredPres (ACBR-10380)
-    ((Pos('.gCredPresOper.g', C) > 0) and (Pos('CredPres.vCredPresCondSus', C) > 0));
+    ((Pos('.gCredPresOper.g', C) > 0) and (Pos('CredPres.vCredPresCondSus', C) > 0)) or
+    // PISST/COFINSST: vBC + alíquota ou qBCProd + vAliqProd são choice no schema;
+    // a cobertura preenche só o cálculo por alíquota (ACBR-10381)
+    (((Pos('.Imposto.PISST.', C) > 0) or (Pos('.Imposto.COFINSST.', C) > 0)) and
+     ((Pos('.qBCProd', C) > 0) or (Pos('.vAliqProd', C) > 0)));
 end;
 
 procedure TTestNFeCoberturaPropriedades.CoberturaNFe(const ACenario, AFormato: string);

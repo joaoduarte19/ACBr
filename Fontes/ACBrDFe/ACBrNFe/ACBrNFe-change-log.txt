@@ -45,6 +45,41 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 16/12/2026
+-- ACBrNFe.JSONWriter/ACBrNFe.JSONReader --
+[+] ACBR-10381 - GerarJSON/LoadFromJSON passam a gravar e ler os grupos gPgtoVinc (pagamentos
+    vinculados), IBSCBS.gEstornoCred, IBSCBS.gCredPresOper (com gIBSCredPres/gCBSCredPres) e
+    IBSCBSTot.gEstornoCred, com as mesmas condições do XML (gPgtoVinc é um array de pagamentos).
+  Por: Elton Barbosa
+
+-- ACBrNFe.JSONWriter/ACBrNFe.JSONReader --
+[-] ACBR-10381 - GerarJSON/LoadFromJSON: corrigida a troca entre pCredPresumido e vCredPresumido na
+    leitura; PIS Outr passa a gravar os valores (antes só o CST), como o XmlWriter; PIS Qtde grava a
+    chave vAliqProd (antes "vAlidProd", ainda aceita na leitura); exporta passa a gravar e ler as
+    tags do leiaute 3.10+ (UFSaidaPais, xLocExporta, xLocDespacho); passam a ser gravados e lidos
+    ide.dPrevEntrega, prod.tpCredPresIBSZFM e IBSCBS.indDoacao.
+  Por: Elton Barbosa
+
+-- ACBrNFe.IniWriter --
+[-] ACBR-10380 - GerarNFeIni: Retirada passa a gravar xNome, CEP, cPais, xPais, fone, email e IE
+    (como a Entrega), e DI.vAFRMM passa a ser gravado também fora da via marítima quando > 0.
+    O INI também passa a ter refDFeAnt, gTribCompraGov e gMono (ver ACBrDFe-change-log, ACBR-10380).
+  Por: Elton Barbosa
+
+-- ACBrNFe.XmlReader/ACBrNFe.IniReader --
+[-] ACBR-10382 - NFref: a leitura do XML preserva o modelo da NF de produtor (refNFP/mod "04", antes
+    lido como "4"), e a leitura do INI do cupom fiscal referenciado (RefECF) passa a aceitar também
+    a chave "modelo", gravada pelo IniWriter ("mod" e "ModECF" continuam com precedência).
+  Por: Elton Barbosa
+
+-- ACBrNFe --
+[-] ACBR-10383 - GravarStream (anexo do EnviarEmailEvento) passa a gerar o evento com as opções do
+    componente (RetirarAcentos, RetirarEspacos, IdentarXML, FormatoAlerta, QuebradeLinha) e a versão
+    do serviço de evento (que também passa a ser usada em verEvento, como no envio), e grava o XML
+    em UTF-8. Antes saía versao="", os acentos eram removidos e, no Delphi, o XML declarado UTF-8
+    era gravado em ANSI.
+  Por: Elton Barbosa
+
+16/12/2026
 -- ACBrNFeReportData --
 [+] Nova unit com a classe TACBrNFeReportData, que centraliza as regras de negócio da impressão do
     DANFE (NF-e e NFC-e): totais, valores dos itens, troco e os tributos da Reforma Tributária

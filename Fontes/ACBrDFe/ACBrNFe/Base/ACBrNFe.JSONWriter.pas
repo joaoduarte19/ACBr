@@ -114,6 +114,7 @@ type
     procedure GerarInfAdic_procRef(const AProcRef: TprocRefCollection; AJSONObject: TACBrJSONObject);
     procedure GerarExporta(const AExporta: TExporta; AJSONObject: TACBrJSONObject);
     procedure GerarCompra(const ACompra: TCompra; AJSONObject: TACBrJSONObject);
+    procedure GerarPgtoVinc(const APgtoVinc: TpgtoVinc; AJSONObject: TACBrJSONObject);
     procedure GerarCana(const ACana: Tcana; AJSONObject: TACBrJSONObject);
     procedure GerarCana_fordia(const AForDia: TForDiaCollection; AJSONObject: TACBrJSONObject);
     procedure GerarCana_deduc(const ADeduc: TDeducCollection; AJSONObject: TACBrJSONObject);
@@ -147,10 +148,13 @@ type
     procedure Gerar_IBSCBS_gIBSCBS_gTribRegular(const AGTribRegular: TgTribRegular; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBS_gIBSCBS_gIBSCBSCredPres(const AGIBSCredPres: TgIBSCBSCredPres; const AKeyName: String; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBS_gIBSCBS_gTribCompraGov(const AGTribCompraGov: TgTribCompraGov; AJSONObject: TACBrJSONObject);
+    procedure Gerar_IBSCBS_gEstornoCred(const AGEstornoCred: TgEstornoCred; AJSONObject: TACBrJSONObject);
+    procedure Gerar_IBSCBS_gCredPresOper(const AGCredPresOper: TgCredPresOper; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBS_gIBSCBS_gALCZFMCBS(const AgALCZFMCBS: TgALCZFMCBS; AJSONObject: TACBrJSONObject);
     procedure Gerar_Det_DFeReferenciado(const ADFeReferenciado: TDFeReferenciadoCollection; AJSONObject: TACBrJSONObject);
     procedure Gerar_ISTot(const AISTot: TISTot; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot(const AIBSCBSTot: TIBSCBSTot; AJSONObject: TACBrJSONObject);
+    procedure Gerar_IBSCBSTot_gEstornoCred(const AGEstornoCred: TgEstornoCred; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot_gIBS(const AGIBS: TgIBS; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot_gIBS_gIBSUFTot(const AGIBSUFTot: TgIBSUFTot; AJSONObject: TACBrJSONObject);
     procedure Gerar_IBSCBSTot_gIBS_gIBSMunTot(const AGIBSMunTot: TgIBSMunTot; AJSONObject: TACBrJSONObject);
@@ -229,6 +233,7 @@ begin
   GerarCana(FNFe.cana, lInfNFeJSONObj);
   GerarInfRespTec(FNFe.infRespTec, lInfNFeJSONObj);
   GerarAgropecuario(FNFe.agropecuario, lInfNFeJSONObj);
+  GerarPgtoVinc(FNFe.pgtoVinc, lInfNFeJSONObj);
 
   AJSONObject.AddPair('infNFe', lInfNFeJSONObj);
 end;
@@ -248,6 +253,8 @@ begin
   lIdeJSONObj.AddPair('nNF', AIde.nNF);
   lIdeJSONObj.AddPairISODateTime('dhEmi', AIde.dEmi);
   lIdeJSONObj.AddPairISODateTime('dhSaiEnt', AIde.dSaiEnt);
+  if AIde.dPrevEntrega > 0 then
+    lIdeJSONObj.AddPairISODate('dPrevEntrega', AIde.dPrevEntrega);
   lIdeJSONObj.AddPair('tpNF', tpNFToStr(AIde.tpNF));
   lIdeJSONObj.AddPair('idDest', DestinoOperacaoToStr(AIde.idDest));
   lIdeJSONObj.AddPair('cMunFG', AIde.cMunFG);
@@ -674,6 +681,8 @@ begin
   lProdJSONObj.AddPair('nFCI', AProd.nFCI);
   // Reforma Tributria
   lProdJSONObj.AddPair('indBemMovelUsado', indBemMovelUsadoToStr(AProd.indBemMovelUsado));
+  if AProd.tpCredPresIBSZFM <> tcpNenhum then
+    lProdJSONObj.AddPair('tpCredPresIBSZFM', tpCredPresIBSZFMToStr(AProd.tpCredPresIBSZFM));
   lProdJSONObj.AddPair('cAtivSN', cAtivSNToStr(AProd.cAtivSN));
 
   GerarDetProd_CredPresumido(AProd.CredPresumido, lProdJSONObj);
@@ -1685,7 +1694,7 @@ begin
     pis03:
       begin
         lPISCSTJSONObj.AddPair('qBCProd', APIS.qBCProd);
-        lPISCSTJSONObj.AddPair('vAlidProd', APIS.vAliqProd);
+        lPISCSTJSONObj.AddPair('vAliqProd', APIS.vAliqProd);
         lPISCSTJSONObj.AddPair('vPIS', APIS.vPIS);
         lPISJSONObj.AddPair('PISQtde', lPISCSTJSONObj);
       end;
@@ -1693,18 +1702,23 @@ begin
       begin
         lPISJSONObj.AddPair('PISNT', lPISCSTJSONObj);
       end;
-    pis50:
-      begin
-        lPISCSTJSONObj.AddPair('vBC', APIS.vBC);
-        lPISCSTJSONObj.AddPair('pPIS', APIS.pPIS);
-        lPISCSTJSONObj.AddPair('vPIS', APIS.vPIS);
-        lPISJSONObj.AddPair('PISOutr', lPISCSTJSONObj);
-      end;
-    pis49, pis51, pis52, pis53, pis54, pis55, pis56,
+    pis49, pis50, pis51, pis52, pis53, pis54, pis55, pis56,
     pis60, pis61, pis62, pis63, pis64, pis65, pis66, pis67,
     pis70, pis71, pis72, pis73, pis74, pis75,
     pis98, pis99:
       begin
+        // Como no XmlWriter: cálculo por quantidade ou por alíquota (choice no schema)
+        if (APIS.qBCProd + APIS.vAliqProd > 0) then
+        begin
+          lPISCSTJSONObj.AddPair('qBCProd', APIS.qBCProd);
+          lPISCSTJSONObj.AddPair('vAliqProd', APIS.vAliqProd);
+        end
+        else
+        begin
+          lPISCSTJSONObj.AddPair('vBC', APIS.vBC);
+          lPISCSTJSONObj.AddPair('pPIS', APIS.pPIS);
+        end;
+        lPISCSTJSONObj.AddPair('vPIS', APIS.vPIS);
         lPISJSONObj.AddPair('PISOutr', lPISCSTJSONObj);
       end;
   end;
@@ -2346,14 +2360,50 @@ procedure TNFeJSONWriter.GerarExporta(const AExporta: TExporta; AJSONObject: TAC
 var
   lExportaJSONObj: TACBrJSONObject;
 begin
-  if Trim(AExporta.UFembarq) = '' then
+  if (Trim(AExporta.UFembarq) = '') and (Trim(AExporta.UFSaidaPais) + Trim(AExporta.xLocExporta) = '') then
     exit;
 
   lExportaJSONObj := TACBrJSONObject.Create;
-  lExportaJSONObj.AddPair('UFEmbarq', AExporta.UFembarq);
-  lExportaJSONObj.AddPair('xLocEmbarq', AExporta.xLocEmbarq);
+  // Leiaute 2.00
+  if Trim(AExporta.UFembarq) <> '' then
+  begin
+    lExportaJSONObj.AddPair('UFEmbarq', AExporta.UFembarq);
+    lExportaJSONObj.AddPair('xLocEmbarq', AExporta.xLocEmbarq);
+  end;
+  // Leiaute 3.10 em diante
+  if Trim(AExporta.UFSaidaPais) + Trim(AExporta.xLocExporta) <> '' then
+  begin
+    lExportaJSONObj.AddPair('UFSaidaPais', AExporta.UFSaidaPais);
+    lExportaJSONObj.AddPair('xLocExporta', AExporta.xLocExporta);
+    lExportaJSONObj.AddPair('xLocDespacho', AExporta.xLocDespacho);
+  end;
 
   AJSONObject.AddPair('exporta', lExportaJSONObj);
+end;
+
+procedure TNFeJSONWriter.GerarPgtoVinc(const APgtoVinc: TpgtoVinc; AJSONObject: TACBrJSONObject);
+var
+  i: Integer;
+  lPgtoJSONArray: TACBrJSONArray;
+  lPgtoJSONObj: TACBrJSONObject;
+begin
+  if APgtoVinc.pgto.Count = 0 then
+    exit;
+
+  // Array 'gPgtoVinc' com um objeto por pagamento (no XML: gPgtoVinc/gPgto, com nPag e idTransacao como atributos)
+  lPgtoJSONArray := TACBrJSONArray.Create;
+  for i := 0 to APgtoVinc.pgto.Count - 1 do
+  begin
+    lPgtoJSONObj := TACBrJSONObject.Create;
+    lPgtoJSONObj.AddPair('nPag', APgtoVinc.pgto[i].nPag);
+    lPgtoJSONObj.AddPair('idTransacao', APgtoVinc.pgto[i].idTransacao);
+    lPgtoJSONObj.AddPair('tpMeioPgto', APgtoVinc.pgto[i].tpMeioPgto);
+    lPgtoJSONObj.AddPair('CNPJReceb', APgtoVinc.pgto[i].CNPJReceb);
+    lPgtoJSONObj.AddPair('CNPJBasePSP', APgtoVinc.pgto[i].CNPJBasePSP);
+    lPgtoJSONArray.AddElementJSON(lPgtoJSONObj);  // o array passa a ser o owner
+  end;
+
+  AJSONObject.AddPair('gPgtoVinc', lPgtoJSONArray);
 end;
 
 procedure TNFeJSONWriter.GerarCompra(const ACompra: TCompra; AJSONObject: TACBrJSONObject);
@@ -2618,6 +2668,8 @@ begin
   lIBSCBSJSONObj := TACBrJSONObject.Create;
   lIBSCBSJSONObj.AddPair('CST', CSTIBSCBSToStr(AIBSCBS.CST));
   lIBSCBSJSONObj.AddPair('cClassTrib', AIBSCBS.cClassTrib);
+  if AIBSCBS.indDoacao = tieSim then
+    lIBSCBSJSONObj.AddPair('indDoacao', TIndicadorExToStr(AIBSCBS.indDoacao));
   case AIBSCBS.CST of
     cst000, cst200, cst220, cst510:
       Gerar_IBSCBS_gIBSCBS(AIBSCBS.gIBSCBS, lIBSCBSJSONObj);
@@ -2637,6 +2689,11 @@ begin
 //      if (NFe.Ide.modelo = 55) and (AIBSCBS.gCredPresIBSZFM.tpCredPresIBSZFM <> tcpNenhum) then
 //        Gerar_IBSCBS_gCredPresIBSZFM(AIBSCBS.gCredPresIBSZFM, lIBSCBSJSONObj);
   end;
+
+  // Como no XmlWriter (ACBrDFe.RTC.XmlWriter.Gerar_IBSCBS)
+  Gerar_IBSCBS_gEstornoCred(AIBSCBS.gEstornoCred, lIBSCBSJSONObj);
+  if NFe.Ide.modelo = 55 then
+    Gerar_IBSCBS_gCredPresOper(AIBSCBS.gCredPresOper, lIBSCBSJSONObj);
 
   AJSONObject.AddPair('IBSCBS', lIBSCBSJSONObj);
 end;
@@ -2923,20 +2980,48 @@ procedure TNFeJSONWriter.Gerar_IBSCBS_gIBSCBS_gIBSCBSCredPres(const AGIBSCredPre
 var
   lGIBSCredPresJSONObj: TACBrJSONObject;
 begin
-{
-  if AGIBSCredPres.cCredPres = cpNenhum then
+  if AGIBSCredPres.pCredPres <= 0 then
     exit;
 
   lGIBSCredPresJSONObj := TACBrJSONObject.Create;
-  lGIBSCredPresJSONObj.AddPair('cCredPres', cCredPresToStr(AGIBSCredPres.cCredPres));
   lGIBSCredPresJSONObj.AddPair('pCredPres', AGIBSCredPres.pCredPres);
-  if AGIBSCredPres.vCredPres > 0 then
-    lGIBSCredPresJSONObj.AddPair('vCredPres', AGIBSCredPres.vCredPres)
+  // vCredPres e vCredPresCondSus são choice; mesma prioridade do XmlWriter
+  if AGIBSCredPres.vCredPresCondSus > 0 then
+    lGIBSCredPresJSONObj.AddPair('vCredPresCondSus', AGIBSCredPres.vCredPresCondSus)
   else
-    lGIBSCredPresJSONObj.AddPair('vCredPresCondSus', AGIBSCredPres.vCredPresCondSus);
+    lGIBSCredPresJSONObj.AddPair('vCredPres', AGIBSCredPres.vCredPres);
 
   AJSONObject.AddPair(AKeyName, lGIBSCredPresJSONObj);
-  }
+end;
+
+procedure TNFeJSONWriter.Gerar_IBSCBS_gEstornoCred(const AGEstornoCred: TgEstornoCred; AJSONObject: TACBrJSONObject);
+var
+  lGEstornoCredJSONObj: TACBrJSONObject;
+begin
+  if (AGEstornoCred.vIBSEstCred <= 0) and (AGEstornoCred.vCBSEstCred <= 0) then
+    exit;
+
+  lGEstornoCredJSONObj := TACBrJSONObject.Create;
+  lGEstornoCredJSONObj.AddPair('vIBSEstCred', AGEstornoCred.vIBSEstCred);
+  lGEstornoCredJSONObj.AddPair('vCBSEstCred', AGEstornoCred.vCBSEstCred);
+
+  AJSONObject.AddPair('gEstornoCred', lGEstornoCredJSONObj);
+end;
+
+procedure TNFeJSONWriter.Gerar_IBSCBS_gCredPresOper(const AGCredPresOper: TgCredPresOper; AJSONObject: TACBrJSONObject);
+var
+  lGCredPresOperJSONObj: TACBrJSONObject;
+begin
+  if AGCredPresOper.cCredPres = cpNenhum then
+    exit;
+
+  lGCredPresOperJSONObj := TACBrJSONObject.Create;
+  lGCredPresOperJSONObj.AddPair('vBCCredPres', AGCredPresOper.vBCCredPres);
+  lGCredPresOperJSONObj.AddPair('cCredPres', cCredPresToStr(AGCredPresOper.cCredPres));
+  Gerar_IBSCBS_gIBSCBS_gIBSCBSCredPres(AGCredPresOper.gIBSCredPres, 'gIBSCredPres', lGCredPresOperJSONObj);
+  Gerar_IBSCBS_gIBSCBS_gIBSCBSCredPres(AGCredPresOper.gCBSCredPres, 'gCBSCredPres', lGCredPresOperJSONObj);
+
+  AJSONObject.AddPair('gCredPresOper', lGCredPresOperJSONObj);
 end;
 
 procedure TNFeJSONWriter.Gerar_IBSCBS_gIBSCBS_gTribCompraGov(const AGTribCompraGov: TgTribCompraGov; AJSONObject: TACBrJSONObject);
@@ -3020,8 +3105,23 @@ begin
   Gerar_IBSCBSTot_gIBS(AIBSCBSTot.gIBS, lIBSCBSTotJSONObj);
   Gerar_IBSCBSTot_gCBS(AIBSCBSTot.gCBS, lIBSCBSTotJSONObj);
   Gerar_IBSCBSTot_gMono(AIBSCBSTot.gMono, lIBSCBSTotJSONObj);
+  Gerar_IBSCBSTot_gEstornoCred(AIBSCBSTot.gEstornoCred, lIBSCBSTotJSONObj);
 
   AJSONObject.AddPair('IBSCBSTot', lIBSCBSTotJSONObj);
+end;
+
+procedure TNFeJSONWriter.Gerar_IBSCBSTot_gEstornoCred(const AGEstornoCred: TgEstornoCred; AJSONObject: TACBrJSONObject);
+var
+  lGEstornoCredJSONObj: TACBrJSONObject;
+begin
+  if (AGEstornoCred.vIBSEstCred <= 0) and (AGEstornoCred.vCBSEstCred <= 0) then
+    exit;
+
+  lGEstornoCredJSONObj := TACBrJSONObject.Create;
+  lGEstornoCredJSONObj.AddPair('vIBSEstCred', AGEstornoCred.vIBSEstCred);
+  lGEstornoCredJSONObj.AddPair('vCBSEstCred', AGEstornoCred.vCBSEstCred);
+
+  AJSONObject.AddPair('gEstornoCred', lGEstornoCredJSONObj);
 end;
 
 procedure TNFeJSONWriter.Gerar_IBSCBSTot_gIBS(const AGIBS: TgIBS; AJSONObject: TACBrJSONObject);

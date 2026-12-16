@@ -135,18 +135,23 @@ original, e não apareceu dependência de estado entre testes.
 ## Falhas esperadas
 
 **Defeitos do ACBr já documentados no ROTEIRO.md (§6).** Falham até a correção:
-`GravarStream_Evento`, os 4 testes de
-fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`)
-e `M10`/`M11` (INI perde `Retirada.xNome`).
+Os 4 testes de
+fuso (`Regerar_*`, `Assinar_NotaCarregadaDeOutroFuso_*`, `IdaEVolta_PreservaOffset_INI/JSON`).
 
 `Autorizacao_ComMensagemSEFAZ_Acentuada_120_C`, também listado no ROTEIRO.md,
 já passa: a correção "ACBr 10300" incluiu o cStat 120 em `ACBrNFe.RetConsSit.pas`.
 `DANFE_ManterProtocolo_Contingencia_ImprimeProtocolo_120/150` também passam desde a
 ACBR-10384 (`ManterProtocolo` passou a aceitar os cStat 120 e 150).
+`GravarStream_Evento` passa desde a ACBR-10383 (`GravarStream` aplica as opções e a versão do
+serviço de evento e grava o XML em UTF-8).
+`M10`/`M11` e os 3 `NFe_GerarNFeIni_*` passam desde a ACBR-10380 (INI passou a gravar
+`Retirada` completa, `vAFRMM` fora da via marítima, `refDFeAnt`, `gMono` e `gTribCompraGov`).
 
 **Cobertura RTTI dos dados da NF-e (somente Delphi 2010+).** Os 5 testes
-`NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` falham pelas propriedades perdidas que
-o ROTEIRO.md §6 já lista.
+`NFe_GerarNFeIni_*` e `NFe_GerarJSON_*` passam desde as ACBR-10380 (INI) e ACBR-10381 (JSON).
+A cobertura não preenche os dois lados de um choice do schema: ignora `vCredPresCondSus`
+em `gCredPresOper` (choice com `vCredPres`) e `qBCProd`/`vAliqProd` em `PISST`/`COFINSST`
+(choice com `vBC` + alíquota).
 
 **Defeitos do ACBr no NFref, corrigidos na ACBR-10382.** Ficaram visíveis depois da
 correção do falso positivo, não dependiam do compilador e os 3 testes passam desde então:

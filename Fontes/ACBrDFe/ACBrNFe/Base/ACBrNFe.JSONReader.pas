@@ -110,6 +110,7 @@ type
     procedure LerInfAdic_procRef(const AJSONArray: TACBrJSONArray; AProcRef: TprocRefCollection);
     procedure LerExporta(const AJSONObject: TACBrJSONObject; AExporta: TExporta);
     procedure LerCompra(const AJSONObject: TACBrJSONObject; ACompra: TCompra);
+    procedure LerPgtoVinc(const AJSONArray: TACBrJSONArray; APgtoVinc: TpgtoVinc);
     procedure LerCana(const AJSONObject: TACBrJSONObject; ACana: Tcana);
     procedure LerCana_fordia(const AJSONArray: TACBrJSONArray; AForDia: TForDiaCollection);
     procedure LerCana_deduc(const AJSONArray: TACBrJSONArray; ADeduc: TDeducCollection);
@@ -143,6 +144,8 @@ type
     procedure Ler_IBSCBS_gIBSCBS_gTribRegular(const AJSONObject: TACBrJSONObject; AGTribRegular: TgTribRegular);
     procedure Ler_IBSCBS_gIBSCBS_gIBSCBSCredPres(const AJSONObject: TACBrJSONObject; AGIBSCredPres: TgIBSCBSCredPres);
     procedure Ler_IBSCBS_gIBSCBS_gTribCompraGov(const AJSONObject: TACBrJSONObject; AGTribCompraGov: TgTribCompraGov);
+    procedure Ler_IBSCBS_gEstornoCred(const AJSONObject: TACBrJSONObject; AGEstornoCred: TgEstornoCred);
+    procedure Ler_IBSCBS_gCredPresOper(const AJSONObject: TACBrJSONObject; AGCredPresOper: TgCredPresOper);
     procedure Ler_IBSCBS_gIBSCBS_gALCZFMCBS(const AJSONObject: TACBrJSONObject; AgALCZFMCBS: TgALCZFMCBS);
     procedure Ler_Det_DFeReferenciado(const AJSONObject: TACBrJSONObject; ADFeReferenciado: TDFeReferenciadoCollection);
     procedure Ler_ISTot(const AJSONObject: TACBrJSONObject; AISTot: TISTot);
@@ -152,6 +155,7 @@ type
     procedure Ler_IBSCBSTot_gIBS_gIBSMunTot(const AJSONObject: TACBrJSONObject; AGIBSMunTot: TgIBSMunTot);
     procedure Ler_IBSCBSTot_gCBS(const AJSONObject: TACBrJSONObject; AGCBS: TgCBS);
     procedure Ler_IBSCBSTot_gMono(const AJSONObject: TACBrJSONObject; AGMono: TgMono);
+    procedure Ler_IBSCBSTot_gEstornoCred(const AJSONObject: TACBrJSONObject; AGEstornoCred: TgEstornoCred);
   public
     constructor Create(AOwner: TNFe); reintroduce;
     destructor Destroy; override;
@@ -243,6 +247,7 @@ begin
   LerCana(AJSONObject.AsJSONObject['cana'], FNFe.cana);
   LerInfRespTec(AJSONObject.AsJSONObject['infRespTec'], FNFe.infRespTec);
   LerAgropecuario(AJSONObject.AsJSONObject['agropecuario'], FNFe.agropecuario);
+  LerPgtoVinc(AJSONObject.AsJSONArray['gPgtoVinc'], FNFe.pgtoVinc);
 end;
 
 procedure TNFeJSONReader.LerIde(const AJSONObject: TACBrJSONObject; AIde: TIde);
@@ -263,6 +268,7 @@ begin
   AIde.nNF := AJSONObject.AsInteger['nNF'];
   AIde.dEmi := AJSONObject.AsISODateTime['dhEmi'];
   AIde.dSaiEnt := AJSONObject.AsISODateTime['dhSaiEnt'];
+  AIde.dPrevEntrega := AJSONObject.AsISODate['dPrevEntrega'];
   AIde.tpNF := StrToTpNF(AJSONObject.AsString['tpNF']);
   AIde.idDest := StrToDestinoOperacao(ok, AJSONObject.AsString['idDest']);
   AIde.cMunFG := AJSONObject.AsInteger['cMunFG'];
@@ -645,6 +651,7 @@ begin
   AProd.nFCI     := AJSONObject.AsString['nFCI'];
   // Reforma Tributria
   AProd.indBemMovelUsado := StrToindBemMovelUsado(AJSONObject.AsString['indBemMovelUsado']);
+  AProd.tpCredPresIBSZFM := StrToTpCredPresIBSZFM(AJSONObject.AsString['tpCredPresIBSZFM']);
   AProd.cAtivSN := StrTocAtivSN(AJSONObject.AsString['cAtivSN']);
 
   LerDetProd_CredPresumido(AJSONObject.AsJSONArray['gCred'], AProd.CredPresumido);
@@ -675,8 +682,8 @@ begin
 
     ACredPresumido.New;
     ACredPresumido[i].cCredPresumido := lCredPresumidoJSONObj.AsString['cCredPresumido'];
-    ACredPresumido[i].vCredPresumido := lCredPresumidoJSONObj.AsFloat['pCredPresumido'];
-    ACredPresumido[i].pCredPresumido := lCredPresumidoJSONObj.AsFloat['vCredPresumido'];
+    ACredPresumido[i].pCredPresumido := lCredPresumidoJSONObj.AsFloat['pCredPresumido'];
+    ACredPresumido[i].vCredPresumido := lCredPresumidoJSONObj.AsFloat['vCredPresumido'];
   end;
 end;
 
@@ -1204,6 +1211,8 @@ begin
     APIS.CST := StrToCSTPIS(lPISQtdeJSONObj.AsString['CST']);
     APIS.qBCProd := lPISQtdeJSONObj.AsFloat['qBCProd'];
     APIS.vAliqProd := lPISQtdeJSONObj.AsFloat['vAliqProd'];
+    if APIS.vAliqProd = 0 then  // chave gravada pelo JSONWriter até a ACBR-10381
+      APIS.vAliqProd := lPISQtdeJSONObj.AsFloat['vAlidProd'];
     APIS.vPIS := lPISQtdeJSONObj.AsFloat['vPIS'];
   end;
 
@@ -1656,10 +1665,36 @@ begin
   AExporta.UFembarq   := AJSONObject.AsString['UFEmbarq'];
   AExporta.xLocEmbarq := AJSONObject.AsString['xLocEmbarq'];
 
-  //// Versao 3.10
-  //FNFe.exporta.UFSaidaPais  := AJSONObject.AsString['UFSaidaPais'];
-  //FNFe.exporta.xLocExporta  := AJSONObject.AsString['xLocExporta'];
-  //FNFe.exporta.xLocDespacho := AJSONObject.AsString['xLocDespacho'];
+  // Leiaute 3.10 em diante
+  AExporta.UFSaidaPais  := AJSONObject.AsString['UFSaidaPais'];
+  AExporta.xLocExporta  := AJSONObject.AsString['xLocExporta'];
+  AExporta.xLocDespacho := AJSONObject.AsString['xLocDespacho'];
+end;
+
+procedure TNFeJSONReader.LerPgtoVinc(const AJSONArray: TACBrJSONArray; APgtoVinc: TpgtoVinc);
+var
+  i: Integer;
+  lPgtoJSONObj: TACBrJSONObject;
+begin
+  if not Assigned(AJSONArray) then
+    Exit;
+
+  APgtoVinc.pgto.Clear;
+  for i := 0 to AJSONArray.Count - 1 do
+  begin
+    lPgtoJSONObj := AJSONArray.ItemAsJSONObject[i];
+    if not Assigned(lPgtoJSONObj) then
+      Continue;
+
+    with APgtoVinc.pgto.New do
+    begin
+      nPag        := lPgtoJSONObj.AsInteger['nPag'];
+      idTransacao := lPgtoJSONObj.AsString['idTransacao'];
+      tpMeioPgto  := lPgtoJSONObj.AsString['tpMeioPgto'];
+      CNPJReceb   := lPgtoJSONObj.AsString['CNPJReceb'];
+      CNPJBasePSP := lPgtoJSONObj.AsString['CNPJBasePSP'];
+    end;
+  end;
 end;
 
 procedure TNFeJSONReader.LerCompra(const AJSONObject: TACBrJSONObject; ACompra: TCompra);
@@ -1841,11 +1876,14 @@ begin
 
   AIBSCBS.CST := StrToCSTIBSCBS(AJSONObject.AsString['CST']);
   AIBSCBS.cClassTrib := AJSONObject.AsString['cClassTrib'];
+  AIBSCBS.indDoacao := StrToTIndicadorEx(AJSONObject.AsString['indDoacao']);
 
   Ler_IBSCBS_gIBSCBS(AJSONObject.AsJSONObject['gIBSCBS'], AIBSCBS.gIBSCBS);
   Ler_IBSCBS_gIBSCBSMono(AJSONObject.AsJSONObject['gIBSCBSMono'], AIBSCBS.gIBSCBSMono);
   Ler_IBSCBS_gTransfCred(AJSONObject.AsJSONObject['gTransfCred'], AIBSCBS.gTransfCred);
   Ler_IBSCBS_gCredPresIBSZFM(AJSONObject.AsJSONObject['gCredPresIBSZFM'], AIBSCBS.gCredPresIBSZFM);
+  Ler_IBSCBS_gEstornoCred(AJSONObject.AsJSONObject['gEstornoCred'], AIBSCBS.gEstornoCred);
+  Ler_IBSCBS_gCredPresOper(AJSONObject.AsJSONObject['gCredPresOper'], AIBSCBS.gCredPresOper);
 end;
 
 procedure TNFeJSONReader.Ler_IBSCBS_gIBSCBS(const AJSONObject: TACBrJSONObject; AGIBSCBS: TgIBSCBS);
@@ -2040,6 +2078,26 @@ begin
   AGIBSCredPres.vCredPresCondSus := AJSONObject.AsFloat['vCredPresCondSus'];
 end;
 
+procedure TNFeJSONReader.Ler_IBSCBS_gEstornoCred(const AJSONObject: TACBrJSONObject; AGEstornoCred: TgEstornoCred);
+begin
+  if not Assigned(AJSONObject) then
+    Exit;
+
+  AGEstornoCred.vIBSEstCred := AJSONObject.AsFloat['vIBSEstCred'];
+  AGEstornoCred.vCBSEstCred := AJSONObject.AsFloat['vCBSEstCred'];
+end;
+
+procedure TNFeJSONReader.Ler_IBSCBS_gCredPresOper(const AJSONObject: TACBrJSONObject; AGCredPresOper: TgCredPresOper);
+begin
+  if not Assigned(AJSONObject) then
+    Exit;
+
+  AGCredPresOper.vBCCredPres := AJSONObject.AsFloat['vBCCredPres'];
+  AGCredPresOper.cCredPres := StrTocCredPres(AJSONObject.AsString['cCredPres']);
+  Ler_IBSCBS_gIBSCBS_gIBSCBSCredPres(AJSONObject.AsJSONObject['gIBSCredPres'], AGCredPresOper.gIBSCredPres);
+  Ler_IBSCBS_gIBSCBS_gIBSCBSCredPres(AJSONObject.AsJSONObject['gCBSCredPres'], AGCredPresOper.gCBSCredPres);
+end;
+
 procedure TNFeJSONReader.Ler_IBSCBS_gIBSCBS_gTribCompraGov(const AJSONObject: TACBrJSONObject; AGTribCompraGov: TgTribCompraGov);
 begin
   if not Assigned(AJSONObject) then
@@ -2184,6 +2242,16 @@ begin
   Ler_IBSCBSTot_gIBS(AJSONObject.AsJSONObject['gIBS'], AIBSCBSTot.gIBS);
   Ler_IBSCBSTot_gCBS(AJSONObject.AsJSONObject['gCBS'], AIBSCBSTot.gCBS);
   Ler_IBSCBSTot_gMono(AJSONObject.AsJSONObject['gMono'], AIBSCBSTot.gMono);
+  Ler_IBSCBSTot_gEstornoCred(AJSONObject.AsJSONObject['gEstornoCred'], AIBSCBSTot.gEstornoCred);
+end;
+
+procedure TNFeJSONReader.Ler_IBSCBSTot_gEstornoCred(const AJSONObject: TACBrJSONObject; AGEstornoCred: TgEstornoCred);
+begin
+  if not Assigned(AJSONObject) then
+    Exit;
+
+  AGEstornoCred.vIBSEstCred := AJSONObject.AsFloat['vIBSEstCred'];
+  AGEstornoCred.vCBSEstCred := AJSONObject.AsFloat['vCBSEstCred'];
 end;
 
 procedure TNFeJSONReader.Ler_IBSCBSTot_gIBS(const AJSONObject: TACBrJSONObject; AGIBS: TgIBS);
