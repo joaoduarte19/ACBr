@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- ACBrEPCBloco_D_Class --
+[*] ACBR-9933 - EFDContribuições - Incluídos os modelos 63 (BP-e) e 67 (CT-e OS) na validação do COD_MOD dos registros D100 e D200
+   Por: FabioTellini/Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/94227-ct-e-os-modelo-67/
+
 07/12/2026
 -- Diversos --
 [+] ACBR-10288 - Ajustes do Guia Prático EFD ICMS/IPI 3.2.4: campo IND_BENEFICIO, COD_PROD no C180, leiaute 021, COD_SIT 09/10 e NFGás (76)

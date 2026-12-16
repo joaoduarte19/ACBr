@@ -498,7 +498,7 @@ begin
      begin
         with RegD010.RegistroD100.Items[intFor] do
         begin
-          Check(Pos(COD_MOD, '07 08 8B 09 10 11 26 27 57') > 0, '(D-100) O Modelo do Documento "%s" é inválido!', [COD_MOD]);
+          Check(Pos(COD_MOD, '07 08 8B 09 10 11 26 27 57 63 67') > 0, '(D-100) O Modelo do Documento "%s" é inválido!', [COD_MOD]);
 
 
 //        case IND_OPER of
@@ -739,7 +739,7 @@ begin
      begin
         with RegD010.RegistroD200.Items[intFor] do
         begin
-          Check(Pos(COD_MOD, '07 08 8B 09 10 11 26 27 57') > 0, '(D-200) O Modelo do Documento "%s" é inválido!', [COD_MOD]);
+          Check(Pos(COD_MOD, '07 08 8B 09 10 11 26 27 57 63 67') > 0, '(D-200) O Modelo do Documento "%s" é inválido!', [COD_MOD]);
 
           case COD_SIT of
             sdfRegular         : strCOD_SIT := '00';
