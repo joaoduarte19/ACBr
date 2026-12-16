@@ -588,8 +588,10 @@ namespace ACBrLib.NFe
             Ler(iniData, produto.ICMSUFDEST, $"ICMSUFDEST{i:000}");
             Ler(iniData, produto.IPI, $"IPI{i:000}");
             Ler(iniData, produto.II, $"II{i:000}");
+            produto.PIS.CST = CSTPIS.pisVazio;
             Ler(iniData, produto.PIS, $"PIS{i:000}");
             Ler(iniData, produto.PISST, $"PISST{i:000}");
+            produto.COFINS.CST = CSTCofins.cofVazio;
             Ler(iniData, produto.COFINS, $"COFINS{i:000}");
             Ler(iniData, produto.COFINSST, $"COFINSST{i:000}");
             Ler(iniData, produto.ISSQN, $"ISSQN{i:000}");

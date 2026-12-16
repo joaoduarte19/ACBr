@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- NotaFiscal, CSTCofins, CSTPIS --
+[*] ACBR-10400 - Classes C#: adicionados pisVazio e cofVazio ao CST de PIS/COFINS, retornados na leitura de nota sem esses grupos
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/96416-acbr-10400-atualiza%C3%A7%C3%A3o-do-pacote-nuget-para-ter-o-campo-vprodliq/
+
 15/12/2026
 -- ACBrLibNFe, ACBrLibNFeBase, ACBrLibNFeMT, ACBrLibNFeST, ACBrLibNFeConsts --
 [+] ACBR-10481 - Novo método NFE_SetModeloDF para alterar o modelo do documento (55 = NF-e, 65 = NFC-e).

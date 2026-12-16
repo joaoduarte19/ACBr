@@ -99,6 +99,9 @@
         cof98,
 
         [EnumValue("99")]
-        cof99
+        cof99,
+
+        [EnumValue("")]
+        cofVazio
     }
 }

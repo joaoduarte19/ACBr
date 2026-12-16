@@ -99,6 +99,9 @@
         pis98,
 
         [EnumValue("99")]
-        pis99
+        pis99,
+
+        [EnumValue("")]
+        pisVazio
     }
 }
