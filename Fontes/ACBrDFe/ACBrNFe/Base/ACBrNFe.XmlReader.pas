@@ -44,6 +44,16 @@ uses
   ACBrNFe.Classes;
 
 type
+  { TNFeXmlNos }
+  // Nos de uma NF-e dentro de um documento XML: o elemento NFe e, quando
+  // existir, o protNFe que o acompanha (nfeProc/procNFe).
+  TNFeXmlNos = record
+    NFe: TACBrXmlNode;
+    ProtNFe: TACBrXmlNode;
+  end;
+
+  TNFeXmlNosArray = array of TNFeXmlNos;
+
   { TNFeXmlReader }
   TNFeXmlReader = class(TDFeRTCXmlReader)
   private
@@ -95,6 +105,10 @@ type
     constructor Create(AOwner: TNFe); reintroduce;
 
     function LerXml: Boolean; override;
+    procedure LerNFeNode(const ANFeNode, AProtNFeNode: TACBrXmlNode);
+    // Lista as NF-e de um documento com raiz NFe, nfeProc, procNFe ou enviNFe,
+    // na ordem em que aparecem. Outras raizes resultam numa lista vazia.
+    class function ListarNFe(const ARoot: TACBrXmlNode): TNFeXmlNosArray;
 
     property NFe: TNFe read FNFe write FNFe;
   end;
@@ -120,9 +134,6 @@ begin
 end;
 
 function TNFeXmlReader.LerXml: Boolean;
-var
-  NFeNode, infNFeNode: TACBrXmlNode;
-  att: TACBrXmlAttribute;
 begin
   if not Assigned(FNFe) then
     raise Exception.Create('Destino não informado, informe a classe [TNFe] de destino.');
@@ -134,18 +145,66 @@ begin
   Document.LoadFromXml(Arquivo);
 
   if (Document.Root.Name = 'nfeProc') or (Document.Root.Name = 'procNFe') then
-  begin
-    LerProtNFe(Document.Root.Childrens.Find('protNFe'));
-    NFeNode := Document.Root.Childrens.Find('NFe');
-  end
+    LerNFeNode(Document.Root.Childrens.Find('NFe'), Document.Root.Childrens.Find('protNFe'))
   else
-  begin
-    NFeNode := Document.Root;
-  end;
+    LerNFeNode(Document.Root, nil);
 
-  if NFeNode <> nil then
+  Result := True;
+end;
+
+class function TNFeXmlReader.ListarNFe(const ARoot: TACBrXmlNode): TNFeXmlNosArray;
+var
+  ANodes: TACBrXmlNodeArray;
+  NFeNode: TACBrXmlNode;
+  i: Integer;
+begin
+  Result := nil;
+  SetLength(Result, 0);
+
+  if not Assigned(ARoot) then
+    Exit;
+
+  if ARoot.Name = 'NFe' then
   begin
-    infNFeNode := NFeNode.Childrens.Find('infNFe');
+    SetLength(Result, 1);
+    Result[0].NFe := ARoot;
+    Result[0].ProtNFe := nil;
+  end
+  else if (ARoot.Name = 'nfeProc') or (ARoot.Name = 'procNFe') then
+  begin
+    NFeNode := ARoot.Childrens.Find('NFe');
+    if Assigned(NFeNode) then
+    begin
+      SetLength(Result, 1);
+      Result[0].NFe := NFeNode;
+      Result[0].ProtNFe := ARoot.Childrens.Find('protNFe');
+    end;
+  end
+  else if ARoot.Name = 'enviNFe' then
+  begin
+    ANodes := ARoot.Childrens.FindAll('NFe');
+    SetLength(Result, Length(ANodes));
+    for i := 0 to Length(ANodes) - 1 do
+    begin
+      Result[i].NFe := ANodes[i];
+      Result[i].ProtNFe := nil;
+    end;
+  end;
+end;
+
+procedure TNFeXmlReader.LerNFeNode(const ANFeNode, AProtNFeNode: TACBrXmlNode);
+var
+  infNFeNode: TACBrXmlNode;
+  att: TACBrXmlAttribute;
+begin
+  if not Assigned(FNFe) then
+    raise Exception.Create('Destino não informado, informe a classe [TNFe] de destino.');
+
+  LerProtNFe(AProtNFeNode);
+
+  if ANFeNode <> nil then
+  begin
+    infNFeNode := ANFeNode.Childrens.Find('infNFe');
 
     if infNFeNode = nil then
       raise Exception.Create('Arquivo xml incorreto.');
@@ -163,13 +222,11 @@ begin
     NFe.infNFe.Versao := StringToFloat(att.Content);
 
     LerInfNFe(infNFeNode);
-    LerInfNFeSupl(NFeNode.Childrens.Find('infNFeSupl'));
-    LerInfPAA(NFeNode.Childrens.Find('infPAA'), NFe.infPAA);
+    LerInfNFeSupl(ANFeNode.Childrens.Find('infNFeSupl'));
+    LerInfPAA(ANFeNode.Childrens.Find('infPAA'), NFe.infPAA);
 
-    LerSignature(NFeNode.Childrens.Find('Signature'), NFe.Signature);
+    LerSignature(ANFeNode.Childrens.Find('Signature'), NFe.Signature);
   end;
-
-  Result := True;
 end;
 
 procedure TNFeXmlReader.LerProtNFe(const ANode: TACBrXmlNode);

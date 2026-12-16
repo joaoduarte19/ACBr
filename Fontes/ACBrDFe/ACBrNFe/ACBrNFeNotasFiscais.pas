@@ -42,7 +42,7 @@ uses
   ACBrBase,
   ACBrNFeConfiguracoes, ACBrNFe.Classes,
   {$IfDef USE_ACBr_XMLDOCUMENT}
-    ACBrNFe.XmlReader, ACBrNFe.XmlWriter,
+    ACBrXmlDocument, ACBrNFe.XmlReader, ACBrNFe.XmlWriter,
   {$Else}
     pcnNFeR, pcnNFeW,
   {$EndIf}
@@ -107,6 +107,12 @@ type
     function ValidarRegrasdeNegocios: Boolean;
 
     function LerXML(const AXML: String): Boolean;
+{$IfDef USE_ACBr_XMLDOCUMENT}
+    // Lê a nota a partir dos nós de um documento XML já carregado.
+    // AXML é o trecho do texto original que corresponde à nota; ele se torna
+    // o XMLOriginal, exatamente como na leitura por LerXML.
+    function LerXMLNo(const AXML: String; const ANFeNode, AProtNFeNode: TACBrXmlNode): Boolean;
+{$EndIf}
     function LerArqIni(const AIniString: String): Boolean;
     function GerarNFeIni: String;
     function LerJSON(const AJSONString: String): Boolean;
@@ -524,6 +530,16 @@ begin
   FNFeR.LerXml;
   Result := True;
 end;
+
+{$IfDef USE_ACBr_XMLDOCUMENT}
+function NotaFiscal.LerXMLNo(const AXML: String; const ANFeNode,
+  AProtNFeNode: TACBrXmlNode): Boolean;
+begin
+  XMLOriginal := AXML;  // SetXMLOriginal() irá verificar se AXML está em UTF8
+  FNFeR.LerNFeNode(ANFeNode, AProtNFeNode);
+  Result := True;
+end;
+{$EndIf}
 
 function NotaFiscal.LerArqIni(const AIniString: String): Boolean;
 begin
@@ -1060,6 +1076,161 @@ end;
 
 function TNotasFiscais.LoadFromString(const AXMLString: String;
   AGerarNFe: Boolean): Boolean;
+{$IfDef USE_ACBr_XMLDOCUMENT}
+var
+  XMLStr: AnsiString;
+  Trechos: array of AnsiString;
+  Documento: TACBrXmlDocument;
+  Nos: TNFeXmlNosArray;
+  NomeElemento: String;
+  Nota: NotaFiscal;
+  i, PosInicio, PosNFe: Integer;
+
+  // Nome da tag que começa em APos (logo após "<" ou "</"), com o prefixo de
+  // namespace, se houver.
+  function NomeTagEm(APos: Integer): String;
+  var
+    k: Integer;
+  begin
+    k := APos;
+    while (k <= Length(XMLStr)) and
+          not (XMLStr[k] in [' ', #9, #10, #13, '>', '/']) do
+      Inc(k);
+
+    Result := String(Copy(XMLStr, APos, k - APos));
+  end;
+
+  // Nome da primeira tag de elemento do texto (ignora comentários e instruções)
+  function NomeRaizNoTexto: String;
+  var
+    k: Integer;
+  begin
+    Result := '';
+    k := 1;
+    while k < Length(XMLStr) do
+    begin
+      if (XMLStr[k] = '<') and not (XMLStr[k + 1] in ['!', '?']) then
+      begin
+        Result := NomeTagEm(k + 1);
+        Exit;
+      end;
+
+      Inc(k);
+    end;
+  end;
+
+  // Trecho exato do texto entre a abertura e o fechamento do próximo
+  // elemento ANome (sem prefixo), a partir de AInicio. Atualiza AInicio para
+  // depois dele. Retorna vazio se não encontrar.
+  function ExtrairElemento(const ANome: String; var AInicio: Integer): AnsiString;
+  var
+    k, Abre: Integer;
+  begin
+    Result := '';
+    Abre := 0;
+    k := AInicio;
+    while k < Length(XMLStr) do
+    begin
+      if XMLStr[k] = '<' then
+      begin
+        if Abre = 0 then
+        begin
+          if (XMLStr[k + 1] <> '/') and (NomeTagEm(k + 1) = ANome) then
+            Abre := k;
+        end
+        else if (XMLStr[k + 1] = '/') and (NomeTagEm(k + 2) = ANome) then
+        begin
+          while (k <= Length(XMLStr)) and (XMLStr[k] <> '>') do
+            Inc(k);
+
+          Result := Copy(XMLStr, Abre, k - Abre + 1);
+          AInicio := k + 1;
+          Exit;
+        end;
+      end;
+
+      Inc(k);
+    end;
+  end;
+
+begin
+  // Verifica se precisa Converter de UTF8 para a String nativa da IDE //
+  XMLStr := RemoverUTF8Bom(AXMLString);
+  XMLStr := ConverteXMLtoNativeString(XMLStr);
+  XMLStr := RemoverDeclaracaoXML(XMLStr);
+
+  // Descarta o que estiver antes do primeiro "<". Ex.: LoadFromFile insere a
+  // declaração antes do BOM de um arquivo sem declaração, e o BOM sobra aqui.
+  PosInicio := Pos('<', String(XMLStr));
+  if PosInicio > 1 then
+    System.Delete(XMLStr, 1, PosInicio - 1);
+
+  if Trim(String(XMLStr)) = '' then
+  begin
+    Result := Self.Count > 0;
+    Exit;
+  end;
+
+  Documento := TACBrXmlDocument.Create;
+  try
+    // O documento recebe o XML em UTF8, como o leitor recebia cada nota
+    try
+      Documento.LoadFromXml(AnsiString(ConverteXMLtoUTF8(String(XMLStr))));
+    except
+      on E: Exception do
+        raise EACBrNFeException.Create('Não foi possível carregar o XML: ' + E.Message);
+    end;
+
+    // Somente os leiautes da NF-e são reconhecidos: raiz NFe, nfeProc, procNFe
+    // ou enviNFe. A NF-e não admite prefixo de namespace (Rejeição 404), então
+    // uma raiz com prefixo não é reconhecida.
+    if NomeRaizNoTexto = Documento.Root.Name then
+      Nos := TNFeXmlReader.ListarNFe(Documento.Root)
+    else
+      Nos := nil;
+
+    // O XMLOriginal de cada nota é o trecho exato do texto: o nfeProc/procNFe
+    // inteiro ou cada elemento NFe (avulsa ou de um lote enviNFe).
+    if (Documento.Root.Name = 'nfeProc') or (Documento.Root.Name = 'procNFe') then
+      NomeElemento := Documento.Root.Name
+    else
+      NomeElemento := 'NFe';
+
+    // Localiza todos os trechos antes de carregar qualquer nota. Se algum
+    // elemento NFe só existir com prefixo de namespace, nada é carregado.
+    SetLength(Trechos, Length(Nos));
+    PosInicio := 1;
+    for i := 0 to Length(Nos) - 1 do
+    begin
+      PosNFe := PosInicio;
+      Trechos[i] := ExtrairElemento(NomeElemento, PosInicio);
+
+      if (Trechos[i] <> '') and (NomeElemento <> 'NFe') and
+         ((ExtrairElemento('NFe', PosNFe) = '') or (PosNFe > PosInicio)) then
+        Trechos[i] := '';
+
+      if Trechos[i] = '' then
+      begin
+        Nos := nil;
+        Break;
+      end;
+    end;
+
+    for i := 0 to Length(Nos) - 1 do
+    begin
+      Nota := Self.Add;
+      Nota.LerXMLNo(String(Trechos[i]), Nos[i].NFe, Nos[i].ProtNFe);
+
+      if AGerarNFe then // Recalcula o XML
+        Nota.GerarXML;
+    end;
+  finally
+    Documento.Free;
+  end;
+
+  Result := Self.Count > 0;
+end;
+{$Else}
 var
   ANFeXML, XMLStr: AnsiString;
   P, Abre, Fecha, AbreProc: integer;
@@ -1125,6 +1296,7 @@ begin
 
   Result := Self.Count > 0;
 end;
+{$EndIf}
 
 function TNotasFiscais.LoadFromIni(const AIniString: String): Boolean;
 begin

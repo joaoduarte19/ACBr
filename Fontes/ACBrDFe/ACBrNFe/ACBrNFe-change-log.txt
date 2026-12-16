@@ -43,6 +43,18 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+16/12/2026
+-- ACBrNFeNotasFiscais/ACBrNFe.XmlReader --
+[*] ACBR-8556 - TNotasFiscais.LoadFromString (e LoadFromFile/LoadFromStream) passa a carregar o
+    documento XML inteiro com o leitor de XML (USE_ACBr_XMLDOCUMENT) e a localizar as notas pela
+    estrutura do documento. São aceitos somente os leiautes da NF-e: raiz NFe, nfeProc, procNFe ou
+    lote de envio (enviNFe) com uma ou várias NFe. O XMLOriginal de cada nota continua sendo o
+    trecho exato do XML lido.
+    XML válido fora desses leiautes retorna False sem carregar notas, inclusive quando as notas
+    estão dentro de outra raiz ou usam prefixo de namespace (não permitido pela NF-e, Rejeição 404).
+    XML malformado (truncado, vários documentos concatenados etc.) agora gera EACBrNFeException.
+    Novos métodos: TNFeXmlReader.LerNFeNode, TNFeXmlReader.ListarNFe e NotaFiscal.LerXMLNo.
+  Por: Elton Barbosa
 
 16/12/2026
 -- ACBrNFe.JSONWriter/ACBrNFe.JSONReader --
