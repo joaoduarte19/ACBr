@@ -30,7 +30,7 @@ uses
   ACBrGAVSerialMenno, ACBrLCB, ACBrPosPrinter, ACBrRFD, ACBrSMS, ACBrSMSClass, 
   ACBrSMSDaruma, ACBrSMSZTE, ACBrTER, ACBrTERClass, ACBrTERWilbor, ACBrSIN, 
   ACBrAbecsPinPad, ACBrBALTrentin, ACBrBALWeightechWT3000IR_ABS, 
-  ACBrBALWeightechWT3000IR_ABS_Fm1Fm2Fm9, LazarusPackageIntf;
+  ACBrBALWeightechWT3000IR_ABS_Fm1Fm2Fm9, ACBrBALI9ID12B, LazarusPackageIntf;
 
 implementation
 
