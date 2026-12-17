@@ -1298,11 +1298,9 @@ begin
           ACBrBanco.ACBrBoleto.Cedente.TipoInscricao:= pJuridica;
     end;
 
-   rCNPJCPF := trim( Copy(ARetorno[0],19,14)) ;
-
    if ACBrBanco.ACBrBoleto.Cedente.TipoInscricao = pJuridica then
     begin
-      rCNPJCPF := trim( Copy(ARetorno[1],19,15));
+      rCNPJCPF := trim( Copy(ARetorno[1],19,14));
       rCNPJCPF := RightStr(rCNPJCPF,14) ;
     end
    else

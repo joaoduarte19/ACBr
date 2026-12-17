@@ -48,6 +48,13 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
+17/12/2026
+-- ACBrBancoCaixa.pas --
+[-] Ajustado a leitura da propriedade de leitura do CNPJ no CNAB 240 que estava lendo com 15 posições.
+    https://www.projetoacbr.com.br/forum/topic/96720-cnpj-inv%C3%A1lido-ao-ler-o-arquivo-retornotxt-do-boleto-da-caixa
+	Por: Paulo R Vieira Jr
+
 14/12/2026
 -- ACBrBoletoW_C6_V2.pas, ACBrBoletoRet_C6_V2.pas --
 [+] [ACBR-10462] API V2 (manual v1.2.0): permitir alteração do boleto via tpAltera que não existiam antes na API.
