@@ -48,6 +48,12 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+17/12/2026
+-- ACBrBancoCaixa.pas --
+[-] Ajustado a leitura da propriedade de leitura do CNPJ no CNAB 240 quando CNPJ é devolvido com zeros ou espaco a esqueda no header de lote
+    https://www.projetoacbr.com.br/forum/topic/96751-erro-ao-ler-arquivo-de-retorno-do-banco-caixa-cnab240/
+	Por: Daniel de Morais InfoCotidiano
+
 
 17/12/2026
 -- ACBrBancoCaixa.pas --

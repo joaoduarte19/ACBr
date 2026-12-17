@@ -1300,8 +1300,12 @@ begin
 
    if ACBrBanco.ACBrBoleto.Cedente.TipoInscricao = pJuridica then
     begin
-      rCNPJCPF := trim( Copy(ARetorno[1],19,14));
-      rCNPJCPF := RightStr(rCNPJCPF,14) ;
+      rCNPJCPF := Copy(ARetorno[1],19,15);
+      if (Copy(rCNPJCPF,1,1) = '0') or (Copy(rCNPJCPF,1,1) = ' ') then  //Padrao: 19 a 33 com zero/espaco a esquerda
+        rCNPJCPF := RightStr(rCNPJCPF,14)
+      else                                                               //CNPJ gravado em 19 a 32
+        rCNPJCPF := LeftStr(rCNPJCPF,14);
+      rCNPJCPF := trim(rCNPJCPF);
     end
    else
     begin
