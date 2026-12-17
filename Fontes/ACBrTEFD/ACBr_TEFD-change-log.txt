@@ -45,6 +45,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+16/12/2026
+-- ACBrTEFAPIDestaxa --
+[*] EfetuarPagamento: no pagamento somente voucher, transacao_financiado passa
+    a dxfNenhum, para não enviar financiamento junto com o pagamento à vista
+
 10/12/2026
 -- ACBrTEFDestaxaComum --
 [+] Novo tipo de cartão dtcVoucher em TACBrDestaxaTipoCartao, com conversão
