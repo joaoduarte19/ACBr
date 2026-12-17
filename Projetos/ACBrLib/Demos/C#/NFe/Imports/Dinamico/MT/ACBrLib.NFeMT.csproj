@@ -15,9 +15,9 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AssemblyVersion>1.0.41.0</AssemblyVersion>
-    <FileVersion>1.0.41.0</FileVersion>
-    <Version>1.0.41.0</Version>
+    <AssemblyVersion>1.0.42.0</AssemblyVersion>
+    <FileVersion>1.0.42.0</FileVersion>
+    <Version>1.0.42.0</Version>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>ProJetoACBr.snk</AssemblyOriginatorKeyFile>
     <Platforms>AnyCPU;x86</Platforms>
@@ -73,163 +73,163 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\Shared\ACBrNFeConfig.cs" Link="ACBrNFeConfig.cs" />
-    <Compile Include="..\Shared\DANFeConfig.cs" Link="DANFeConfig.cs" />
-    <Compile Include="..\Shared\DANFeNFCeConfig.cs" Link="DANFeNFCeConfig.cs" />
-    <Compile Include="..\Shared\DANFeNFeConfig.cs" Link="DANFeNFeConfig.cs" />
-    <Compile Include="..\Shared\FonteDANFCeConfig.cs" Link="FonteDANFCeConfig.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ArmaNFe.cs" Link="NotaFiscal\ArmaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\AvulsaNFe.cs" Link="NotaFiscal\AvulsaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\BandeiraCartao.cs" Link="NotaFiscal\BandeiraCartao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CanaNFe.cs" Link="NotaFiscal\CanaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CIDENFe.cs" Link="NotaFiscal\CIDENFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\COFINSProdutoNFe.cs" Link="NotaFiscal\COFINSProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\COFINSSTProdutoNFe.cs" Link="NotaFiscal\COFINSSTProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CombustivelNFe.cs" Link="NotaFiscal\CombustivelNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CompraNFe.cs" Link="NotaFiscal\CompraNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CondicaoVeiculo.cs" Link="NotaFiscal\CondicaoVeiculo.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ConsumidorFinal.cs" Link="NotaFiscal\ConsumidorFinal.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CSTIPI.cs" Link="NotaFiscal\CSTIPI.cs" />
-	<Compile Include="..\Shared\NotaFiscal\CSTIS.cs" Link="NotaFiscal\CSTIS.cs" />
-	<Compile Include="..\Shared\NotaFiscal\TipoClassTribIS.cs" Link="NotaFiscal\TipoClassTribIS.cs" />	  
-    <Compile Include="..\Shared\NotaFiscal\DadosAdicionaisNFe.cs" Link="NotaFiscal\DadosAdicionaisNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DeducNFe.cs" Link="NotaFiscal\DeducNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DestinatarioNFe.cs" Link="NotaFiscal\DestinatarioNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DestinoOperacao.cs" Link="NotaFiscal\DestinoOperacao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DeterminacaoBaseIcms.cs" Link="NotaFiscal\DeterminacaoBaseIcms.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DeterminacaoBaseIcmsST.cs" Link="NotaFiscal\DeterminacaoBaseIcmsST.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DetExport.cs" Link="NotaFiscal\DetExport.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DINFe.cs" Link="NotaFiscal\DINFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\DuplicataNFe.cs" Link="NotaFiscal\DuplicataNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EmitenteNFe.cs" Link="NotaFiscal\EmitenteNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EncerranteNFe.cs" Link="NotaFiscal\EncerranteNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventDEST.cs" Link="NotaFiscal\EventDEST.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoAtorIntNFe.cs" Link="NotaFiscal\EventoAtorIntNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoCancComprovanteEntrega.cs" Link="NotaFiscal\EventoCancComprovanteEntrega.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoCancelamento.cs" Link="NotaFiscal\EventoCancelamento.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoCancSubstituicao.cs" Link="NotaFiscal\EventoCancSubstituicao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoCCe.cs" Link="NotaFiscal\EventoCCe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoComprovanteEntrega.cs" Link="NotaFiscal\EventoComprovanteEntrega.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoEPEC.cs" Link="NotaFiscal\EventoEPEC.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoManifDestCiencia.cs" Link="NotaFiscal\EventoManifDestCiencia.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoManifDestConfirmacao.cs" Link="NotaFiscal\EventoManifDestConfirmacao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoManifDestDesconhecimento.cs" Link="NotaFiscal\EventoManifDestDesconhecimento.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoManifDestOperNaoRealizada.cs" Link="NotaFiscal\EventoManifDestOperNaoRealizada.cs" />
-    <Compile Include="..\Shared\NotaFiscal\EventoNFeBase.cs" Link="NotaFiscal\EventoNFeBase.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ExportaNFe.cs" Link="NotaFiscal\ExportaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\FaturaNFe.cs" Link="NotaFiscal\FaturaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\FinalidadeNFe.cs" Link="NotaFiscal\FinalidadeNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ForDiaNFe.cs" Link="NotaFiscal\ForDiaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\FormaPagamento.cs" Link="NotaFiscal\FormaPagamento.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ICMSProdutoNFe.cs" Link="NotaFiscal\ICMSProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ICMSUFDESTNFe.cs" Link="NotaFiscal\ICMSUFDESTNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IdentificacaoNFe.cs" Link="NotaFiscal\IdentificacaoNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\ISProdutoNFe.cs" Link="NotaFiscal\ISProdutoNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\IBSCBSProdutoNFe.cs" Link="NotaFiscal\IBSCBSProdutoNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\IIProdutoNFe.cs" Link="NotaFiscal\IIProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ImpostoDevolNFe.cs" Link="NotaFiscal\ImpostoDevolNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndEscala.cs" Link="NotaFiscal\IndEscala.cs" />
-	<Compile Include="..\Shared\NotaFiscal\IndBemMovelUsado.cs" Link="NotaFiscal\IndBemMovelUsado.cs" /> 
-    <Compile Include="..\Shared\NotaFiscal\IndicadorPagamento.cs" Link="NotaFiscal\IndicadorPagamento.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndicadorProcesso.cs" Link="NotaFiscal\IndicadorProcesso.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndicadorTotal.cs" Link="NotaFiscal\IndicadorTotal.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndIntermed.cs" Link="NotaFiscal\IndIntermed.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndISS.cs" Link="NotaFiscal\IndISS.cs" />
-    <Compile Include="..\Shared\NotaFiscal\InfIntermedNFe.cs" Link="NotaFiscal\InfIntermedNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\InfNFe.cs" Link="NotaFiscal\InfNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\InfNFeSupl.cs" Link="NotaFiscal\InfNFeSupl.cs" />
-    <Compile Include="..\Shared\NotaFiscal\InfoAdicionalNfe.cs" Link="NotaFiscal\InfoAdicionalNfe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IPIProdutoNFe.cs" Link="NotaFiscal\IPIProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ISSQNcSitTrib.cs" Link="NotaFiscal\ISSQNcSitTrib.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ISSQNtotNFe.cs" Link="NotaFiscal\ISSQNtotNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\LacresNFe.cs" Link="NotaFiscal\LacresNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\LADINFe.cs" Link="NotaFiscal\LADINFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\MedicamentoNFe.cs" Link="NotaFiscal\MedicamentoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ModalidadeFrete.cs" Link="NotaFiscal\ModalidadeFrete.cs" />
-    <Compile Include="..\Shared\NotaFiscal\MotivoDesoneracaoICMS.cs" Link="NotaFiscal\MotivoDesoneracaoICMS.cs" />
-    <Compile Include="..\Shared\NotaFiscal\NFRef.cs" Link="NotaFiscal\NFRef.cs" />
-    <Compile Include="..\Shared\NotaFiscal\NotaFiscal.cs" Link="NotaFiscal\NotaFiscal.cs" />
-    <Compile Include="..\Shared\NotaFiscal\NVENFe.cs" Link="NotaFiscal\NVENFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\origComb.cs" Link="NotaFiscal\origComb.cs" />
-	<Compile Include="..\Shared\NotaFiscal\IndImport.cs" Link="NotaFiscal\IndImport.cs" />
-	<Compile Include="..\Shared\NotaFiscal\PagamentoNFe.cs" Link="NotaFiscal\PagamentoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\PISProdutoNFe.cs" Link="NotaFiscal\PISProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\PISSTProdutoNFe.cs" Link="NotaFiscal\PISSTProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\PresencaComprador.cs" Link="NotaFiscal\PresencaComprador.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ProcNFe.cs" Link="NotaFiscal\ProcNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ProcRefNFe.cs" Link="NotaFiscal\ProcRefNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ProdutoNFe.cs" Link="NotaFiscal\ProdutoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\RastroNFe.cs" Link="NotaFiscal\RastroNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\ReboqueNFe.cs" Link="NotaFiscal\ReboqueNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\RegTribISSQN.cs" Link="NotaFiscal\RegTribISSQN.cs" />
-    <Compile Include="..\Shared\NotaFiscal\RetiradaEntregaNFe.cs" Link="NotaFiscal\RetiradaEntregaNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\RetTribNFe.cs" Link="NotaFiscal\RetTribNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoArma.cs" Link="NotaFiscal\TipoArma.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoAutor.cs" Link="NotaFiscal\TipoAutor.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoAutorizacao.cs" Link="NotaFiscal\TipoAutorizacao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoEventoNFe.cs" Link="NotaFiscal\TipoEventoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoOperacao.cs" Link="NotaFiscal\TipoOperacao.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoRef.cs" Link="NotaFiscal\TipoRef.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoViaTransp.cs" Link="NotaFiscal\TipoViaTransp.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TotalNFe.cs" Link="NotaFiscal\TotalNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\ISTotNFe.cs" Link="NotaFiscal\ISTotNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\IBSCBSTotNFe.cs" Link="NotaFiscal\IBSCBSTotNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\TpIntegra.cs" Link="NotaFiscal\TpIntegra.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TransportadorNFe.cs" Link="NotaFiscal\TransportadorNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\VeiculoNFe.cs" Link="NotaFiscal\VeiculoNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\VolumeNFe.cs" Link="NotaFiscal\VolumeNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\MotRedAdRem.cs" Link="NotaFiscal\MotRedAdRem.cs" />
-	<Compile Include="..\Shared\NotaFiscal\CreditoPresumidoNFe.cs" Link="NotaFiscal\CreditoPresumidoNFe.cs" />
-	<Compile Include="..\Shared\NotaFiscal\DFeReferenciado.cs" Link="NotaFiscal\DFeReferenciado.cs" />
-	<Compile Include="..\Shared\NotaFiscal\Agropecuario.cs" Link="NotaFiscal\Agropecuario.cs" />
-	<Compile Include="..\Shared\NotaFiscal\Defensivo.cs" Link="NotaFiscal\Defensivo.cs" />
-	<Compile Include="..\Shared\NotaFiscal\GuiaTransito.cs" Link="NotaFiscal\GuiaTransito.cs" />
-	<Compile Include="..\Shared\NotaFiscal\tpGuiaTransito.cs" Link="NotaFiscal\tpGuiaTransito.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gCredPresOper.cs" Link="NotaFiscal\gCredPresOper.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gAjusteCompet.cs" Link="NotaFiscal\gAjusteCompet.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gEstornoCred.cs" Link="NotaFiscal\gEstornoCred.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gCompraGovNFe.cs" Link="NotaFiscal\gCompraGovNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoRegimeIBSCBS.cs" Link="NotaFiscal\TipoRegimeIBSCBS.cs" />
-    <Compile Include="..\Shared\NotaFiscal\CAtivSN.cs" Link="NotaFiscal\CAtivSN.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndSomaST.cs" Link="NotaFiscal\IndSomaST.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoAto.cs" Link="NotaFiscal\TipoAto.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gALCZFMCBS.cs" Link="NotaFiscal\gALCZFMCBS.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gTribSN.cs" Link="NotaFiscal\gTribSN.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gMonoIBSCBS.cs" Link="NotaFiscal\gMonoIBSCBS.cs" />
-    <Compile Include="..\Shared\NotaFiscal\PgtoVincNFe.cs" Link="NotaFiscal\PgtoVincNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\TipoIndOpCN.cs" Link="NotaFiscal\TipoIndOpCN.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IndRefPerda.cs" Link="NotaFiscal\IndRefPerda.cs" />
-    <Compile Include="..\Shared\NotaFiscal\IdentProdNFe.cs" Link="NotaFiscal\IdentProdNFe.cs" />
-    <Compile Include="..\Shared\NotaFiscal\gRedBC.cs" Link="NotaFiscal\gRedBC.cs" />
-	<Compile Include="..\Shared\Respostas\CancelamentoResposta.cs" Link="Respostas\CancelamentoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeDetEventoResposta.cs" Link="Respostas\ConsultaNFeDetEventoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeInfCanResposta.cs" Link="Respostas\ConsultaNFeInfCanResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeItemPedidoResposta.cs" Link="Respostas\ConsultaNFeItemPedidoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeProcEventoResposta.cs" Link="Respostas\ConsultaNFeProcEventoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeResposta.cs" Link="Respostas\ConsultaNFeResposta.cs" />
-    <Compile Include="..\Shared\Respostas\ConsultaNFeRetEventoResposta.cs" Link="Respostas\ConsultaNFeRetEventoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\EventoItemResposta.cs" Link="Respostas\EventoItemResposta.cs" />
-    <Compile Include="..\Shared\Respostas\EventoResposta.cs" Link="Respostas\EventoResposta.cs" />
-    <Compile Include="..\Shared\Respostas\InutilizarNFeResposta.cs" Link="Respostas\InutilizarNFeResposta.cs" />
-    <Compile Include="..\Shared\IACBrLibNFe.cs" Link="IACBrLibNFe.cs" />
+    <Compile Include="..\Shared\ACBrNFeConfig.cs" Link="ACBrNFeConfig.cs"/>
+    <Compile Include="..\Shared\DANFeConfig.cs" Link="DANFeConfig.cs"/>
+    <Compile Include="..\Shared\DANFeNFCeConfig.cs" Link="DANFeNFCeConfig.cs"/>
+    <Compile Include="..\Shared\DANFeNFeConfig.cs" Link="DANFeNFeConfig.cs"/>
+    <Compile Include="..\Shared\FonteDANFCeConfig.cs" Link="FonteDANFCeConfig.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ArmaNFe.cs" Link="NotaFiscal\ArmaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\AvulsaNFe.cs" Link="NotaFiscal\AvulsaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\BandeiraCartao.cs" Link="NotaFiscal\BandeiraCartao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CanaNFe.cs" Link="NotaFiscal\CanaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CIDENFe.cs" Link="NotaFiscal\CIDENFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\COFINSProdutoNFe.cs" Link="NotaFiscal\COFINSProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\COFINSSTProdutoNFe.cs" Link="NotaFiscal\COFINSSTProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CombustivelNFe.cs" Link="NotaFiscal\CombustivelNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CompraNFe.cs" Link="NotaFiscal\CompraNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CondicaoVeiculo.cs" Link="NotaFiscal\CondicaoVeiculo.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ConsumidorFinal.cs" Link="NotaFiscal\ConsumidorFinal.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CSTIPI.cs" Link="NotaFiscal\CSTIPI.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\CSTIS.cs" Link="NotaFiscal\CSTIS.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\TipoClassTribIS.cs" Link="NotaFiscal\TipoClassTribIS.cs"/>	  
+    <Compile Include="..\Shared\NotaFiscal\DadosAdicionaisNFe.cs" Link="NotaFiscal\DadosAdicionaisNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DeducNFe.cs" Link="NotaFiscal\DeducNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DestinatarioNFe.cs" Link="NotaFiscal\DestinatarioNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DestinoOperacao.cs" Link="NotaFiscal\DestinoOperacao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DeterminacaoBaseIcms.cs" Link="NotaFiscal\DeterminacaoBaseIcms.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DeterminacaoBaseIcmsST.cs" Link="NotaFiscal\DeterminacaoBaseIcmsST.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DetExport.cs" Link="NotaFiscal\DetExport.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DINFe.cs" Link="NotaFiscal\DINFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\DuplicataNFe.cs" Link="NotaFiscal\DuplicataNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EmitenteNFe.cs" Link="NotaFiscal\EmitenteNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EncerranteNFe.cs" Link="NotaFiscal\EncerranteNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventDEST.cs" Link="NotaFiscal\EventDEST.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoAtorIntNFe.cs" Link="NotaFiscal\EventoAtorIntNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoCancComprovanteEntrega.cs" Link="NotaFiscal\EventoCancComprovanteEntrega.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoCancelamento.cs" Link="NotaFiscal\EventoCancelamento.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoCancSubstituicao.cs" Link="NotaFiscal\EventoCancSubstituicao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoCCe.cs" Link="NotaFiscal\EventoCCe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoComprovanteEntrega.cs" Link="NotaFiscal\EventoComprovanteEntrega.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoEPEC.cs" Link="NotaFiscal\EventoEPEC.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoManifDestCiencia.cs" Link="NotaFiscal\EventoManifDestCiencia.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoManifDestConfirmacao.cs" Link="NotaFiscal\EventoManifDestConfirmacao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoManifDestDesconhecimento.cs" Link="NotaFiscal\EventoManifDestDesconhecimento.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoManifDestOperNaoRealizada.cs" Link="NotaFiscal\EventoManifDestOperNaoRealizada.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\EventoNFeBase.cs" Link="NotaFiscal\EventoNFeBase.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ExportaNFe.cs" Link="NotaFiscal\ExportaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\FaturaNFe.cs" Link="NotaFiscal\FaturaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\FinalidadeNFe.cs" Link="NotaFiscal\FinalidadeNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ForDiaNFe.cs" Link="NotaFiscal\ForDiaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\FormaPagamento.cs" Link="NotaFiscal\FormaPagamento.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ICMSProdutoNFe.cs" Link="NotaFiscal\ICMSProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ICMSUFDESTNFe.cs" Link="NotaFiscal\ICMSUFDESTNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IdentificacaoNFe.cs" Link="NotaFiscal\IdentificacaoNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\ISProdutoNFe.cs" Link="NotaFiscal\ISProdutoNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\IBSCBSProdutoNFe.cs" Link="NotaFiscal\IBSCBSProdutoNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\IIProdutoNFe.cs" Link="NotaFiscal\IIProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ImpostoDevolNFe.cs" Link="NotaFiscal\ImpostoDevolNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndEscala.cs" Link="NotaFiscal\IndEscala.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\IndBemMovelUsado.cs" Link="NotaFiscal\IndBemMovelUsado.cs"/> 
+    <Compile Include="..\Shared\NotaFiscal\IndicadorPagamento.cs" Link="NotaFiscal\IndicadorPagamento.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndicadorProcesso.cs" Link="NotaFiscal\IndicadorProcesso.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndicadorTotal.cs" Link="NotaFiscal\IndicadorTotal.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndIntermed.cs" Link="NotaFiscal\IndIntermed.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndISS.cs" Link="NotaFiscal\IndISS.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\InfIntermedNFe.cs" Link="NotaFiscal\InfIntermedNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\InfNFe.cs" Link="NotaFiscal\InfNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\InfNFeSupl.cs" Link="NotaFiscal\InfNFeSupl.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\InfoAdicionalNfe.cs" Link="NotaFiscal\InfoAdicionalNfe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IPIProdutoNFe.cs" Link="NotaFiscal\IPIProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ISSQNcSitTrib.cs" Link="NotaFiscal\ISSQNcSitTrib.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ISSQNtotNFe.cs" Link="NotaFiscal\ISSQNtotNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\LacresNFe.cs" Link="NotaFiscal\LacresNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\LADINFe.cs" Link="NotaFiscal\LADINFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\MedicamentoNFe.cs" Link="NotaFiscal\MedicamentoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ModalidadeFrete.cs" Link="NotaFiscal\ModalidadeFrete.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\MotivoDesoneracaoICMS.cs" Link="NotaFiscal\MotivoDesoneracaoICMS.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\NFRef.cs" Link="NotaFiscal\NFRef.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\NotaFiscal.cs" Link="NotaFiscal\NotaFiscal.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\NVENFe.cs" Link="NotaFiscal\NVENFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\origComb.cs" Link="NotaFiscal\origComb.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\IndImport.cs" Link="NotaFiscal\IndImport.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\PagamentoNFe.cs" Link="NotaFiscal\PagamentoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\PISProdutoNFe.cs" Link="NotaFiscal\PISProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\PISSTProdutoNFe.cs" Link="NotaFiscal\PISSTProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\PresencaComprador.cs" Link="NotaFiscal\PresencaComprador.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ProcNFe.cs" Link="NotaFiscal\ProcNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ProcRefNFe.cs" Link="NotaFiscal\ProcRefNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ProdutoNFe.cs" Link="NotaFiscal\ProdutoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\RastroNFe.cs" Link="NotaFiscal\RastroNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\ReboqueNFe.cs" Link="NotaFiscal\ReboqueNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\RegTribISSQN.cs" Link="NotaFiscal\RegTribISSQN.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\RetiradaEntregaNFe.cs" Link="NotaFiscal\RetiradaEntregaNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\RetTribNFe.cs" Link="NotaFiscal\RetTribNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoArma.cs" Link="NotaFiscal\TipoArma.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoAutor.cs" Link="NotaFiscal\TipoAutor.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoAutorizacao.cs" Link="NotaFiscal\TipoAutorizacao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoEventoNFe.cs" Link="NotaFiscal\TipoEventoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoOperacao.cs" Link="NotaFiscal\TipoOperacao.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoRef.cs" Link="NotaFiscal\TipoRef.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoViaTransp.cs" Link="NotaFiscal\TipoViaTransp.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TotalNFe.cs" Link="NotaFiscal\TotalNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\ISTotNFe.cs" Link="NotaFiscal\ISTotNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\IBSCBSTotNFe.cs" Link="NotaFiscal\IBSCBSTotNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\TpIntegra.cs" Link="NotaFiscal\TpIntegra.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TransportadorNFe.cs" Link="NotaFiscal\TransportadorNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\VeiculoNFe.cs" Link="NotaFiscal\VeiculoNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\VolumeNFe.cs" Link="NotaFiscal\VolumeNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\MotRedAdRem.cs" Link="NotaFiscal\MotRedAdRem.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\CreditoPresumidoNFe.cs" Link="NotaFiscal\CreditoPresumidoNFe.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\DFeReferenciado.cs" Link="NotaFiscal\DFeReferenciado.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\Agropecuario.cs" Link="NotaFiscal\Agropecuario.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\Defensivo.cs" Link="NotaFiscal\Defensivo.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\GuiaTransito.cs" Link="NotaFiscal\GuiaTransito.cs"/>
+	<Compile Include="..\Shared\NotaFiscal\tpGuiaTransito.cs" Link="NotaFiscal\tpGuiaTransito.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gCredPresOper.cs" Link="NotaFiscal\gCredPresOper.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gAjusteCompet.cs" Link="NotaFiscal\gAjusteCompet.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gEstornoCred.cs" Link="NotaFiscal\gEstornoCred.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gCompraGovNFe.cs" Link="NotaFiscal\gCompraGovNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoRegimeIBSCBS.cs" Link="NotaFiscal\TipoRegimeIBSCBS.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\CAtivSN.cs" Link="NotaFiscal\CAtivSN.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndSomaST.cs" Link="NotaFiscal\IndSomaST.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoAto.cs" Link="NotaFiscal\TipoAto.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gALCZFMCBS.cs" Link="NotaFiscal\gALCZFMCBS.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gTribSN.cs" Link="NotaFiscal\gTribSN.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gMonoIBSCBS.cs" Link="NotaFiscal\gMonoIBSCBS.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\PgtoVincNFe.cs" Link="NotaFiscal\PgtoVincNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\TipoIndOpCN.cs" Link="NotaFiscal\TipoIndOpCN.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IndRefPerda.cs" Link="NotaFiscal\IndRefPerda.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\IdentProdNFe.cs" Link="NotaFiscal\IdentProdNFe.cs"/>
+    <Compile Include="..\Shared\NotaFiscal\gRedBC.cs" Link="NotaFiscal\gRedBC.cs"/>
+	<Compile Include="..\Shared\Respostas\CancelamentoResposta.cs" Link="Respostas\CancelamentoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeDetEventoResposta.cs" Link="Respostas\ConsultaNFeDetEventoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeInfCanResposta.cs" Link="Respostas\ConsultaNFeInfCanResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeItemPedidoResposta.cs" Link="Respostas\ConsultaNFeItemPedidoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeProcEventoResposta.cs" Link="Respostas\ConsultaNFeProcEventoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeResposta.cs" Link="Respostas\ConsultaNFeResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\ConsultaNFeRetEventoResposta.cs" Link="Respostas\ConsultaNFeRetEventoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\EventoItemResposta.cs" Link="Respostas\EventoItemResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\EventoResposta.cs" Link="Respostas\EventoResposta.cs"/>
+    <Compile Include="..\Shared\Respostas\InutilizarNFeResposta.cs" Link="Respostas\InutilizarNFeResposta.cs"/>
+    <Compile Include="..\Shared\IACBrLibNFe.cs" Link="IACBrLibNFe.cs"/>
   </ItemGroup>
 
    <Choose>
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.54,)"/>
       </ItemGroup>
     </When>
     <Otherwise>
       <ItemGroup>
-        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj" />
+        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj"/>
       </ItemGroup>
     </Otherwise>
   </Choose>
 
   <ItemGroup>
-    <Folder Include="Respostas\" />
+    <Folder Include="Respostas\"/>
   </ItemGroup>
 
 </Project>

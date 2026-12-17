@@ -15,9 +15,9 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AssemblyVersion>1.0.22.0</AssemblyVersion>
-    <FileVersion>1.0.22.0</FileVersion>
-    <Version>1.0.22.0</Version>
+    <AssemblyVersion>1.0.23.0</AssemblyVersion>
+    <FileVersion>1.0.23.0</FileVersion>
+    <Version>1.0.23.0</Version>
     <Platforms>AnyCPU</Platforms>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
@@ -51,38 +51,38 @@
   </PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="..\Shared\SicrediConfig.cs" Link="SicrediConfig.cs" />
-		<Compile Include="..\Shared\SicoobConfig.cs" Link="SicoobConfig.cs" />
-		<Compile Include="..\Shared\ShipayConfig.cs" Link="ShipayConfig.cs" />
-		<Compile Include="..\Shared\SantanderConfig.cs" Link="SantanderConfig.cs" />
-		<Compile Include="..\Shared\PixPDVConfig.cs" Link="PixPDVConfig.cs" />
-		<Compile Include="..\Shared\PagSeguroConfig.cs" Link="PagSeguroConfig.cs" />
-		<Compile Include="..\Shared\MercadoPagoConfig.cs" Link="MercadoPagoConfig.cs" />
-		<Compile Include="..\Shared\MateraConfig.cs" Link="MateraConfig.cs" />
-		<Compile Include="..\Shared\ItauConfig.cs" Link="ItauConfig.cs" />
-		<Compile Include="..\Shared\InterConfig.cs" Link="InterConfig.cs" />
-		<Compile Include="..\Shared\GerenciaNetConfig.cs" Link="GerenciaNetConfig.cs" />
-		<Compile Include="..\Shared\CieloConfig.cs" Link="CieloConfig.cs" />
-		<Compile Include="..\Shared\BradescoConfig.cs" Link="BradescoConfig.cs" />
-		<Compile Include="..\Shared\BancoBrasilConfig.cs" Link="BancoBrasilConfig.cs" />
-		<Compile Include="..\Shared\AilosConfig.cs" Link="AilosConfig.cs" />
-		<Compile Include="..\Shared\C6BankConfig.cs" Link="C6BankConfig.cs" />
-		<Compile Include="..\Shared\AppLessConfig.cs" Link="AppLessConfig.cs" />
-		<Compile Include="..\Shared\QQPagConfig.cs" Link="QQPagConfig.cs" />
-		<Compile Include="..\Shared\ACBrPIXCDConfig.cs" Link="ACBrPIXCDConfig.cs" />
-    <Compile Include="..\Shared\IACBrLibPIXCD.cs" Link="IACBrLibPIXCD.cs" />
+		<Compile Include="..\Shared\SicrediConfig.cs" Link="SicrediConfig.cs"/>
+		<Compile Include="..\Shared\SicoobConfig.cs" Link="SicoobConfig.cs"/>
+		<Compile Include="..\Shared\ShipayConfig.cs" Link="ShipayConfig.cs"/>
+		<Compile Include="..\Shared\SantanderConfig.cs" Link="SantanderConfig.cs"/>
+		<Compile Include="..\Shared\PixPDVConfig.cs" Link="PixPDVConfig.cs"/>
+		<Compile Include="..\Shared\PagSeguroConfig.cs" Link="PagSeguroConfig.cs"/>
+		<Compile Include="..\Shared\MercadoPagoConfig.cs" Link="MercadoPagoConfig.cs"/>
+		<Compile Include="..\Shared\MateraConfig.cs" Link="MateraConfig.cs"/>
+		<Compile Include="..\Shared\ItauConfig.cs" Link="ItauConfig.cs"/>
+		<Compile Include="..\Shared\InterConfig.cs" Link="InterConfig.cs"/>
+		<Compile Include="..\Shared\GerenciaNetConfig.cs" Link="GerenciaNetConfig.cs"/>
+		<Compile Include="..\Shared\CieloConfig.cs" Link="CieloConfig.cs"/>
+		<Compile Include="..\Shared\BradescoConfig.cs" Link="BradescoConfig.cs"/>
+		<Compile Include="..\Shared\BancoBrasilConfig.cs" Link="BancoBrasilConfig.cs"/>
+		<Compile Include="..\Shared\AilosConfig.cs" Link="AilosConfig.cs"/>
+		<Compile Include="..\Shared\C6BankConfig.cs" Link="C6BankConfig.cs"/>
+		<Compile Include="..\Shared\AppLessConfig.cs" Link="AppLessConfig.cs"/>
+		<Compile Include="..\Shared\QQPagConfig.cs" Link="QQPagConfig.cs"/>
+		<Compile Include="..\Shared\ACBrPIXCDConfig.cs" Link="ACBrPIXCDConfig.cs"/>
+    <Compile Include="..\Shared\IACBrLibPIXCD.cs" Link="IACBrLibPIXCD.cs"/>
 	</ItemGroup>
 	
    <Choose>
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.54,)"/>
       </ItemGroup>
     </When>
     <Otherwise>
       <ItemGroup>
-        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj" />
+        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj"/>
       </ItemGroup>
     </Otherwise>
   </Choose>

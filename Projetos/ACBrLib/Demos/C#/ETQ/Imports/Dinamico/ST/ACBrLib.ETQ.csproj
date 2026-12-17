@@ -15,9 +15,9 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AssemblyVersion>1.0.9.0</AssemblyVersion>
-    <FileVersion>1.0.9.0</FileVersion>
-    <Version>1.0.9.0</Version>
+    <AssemblyVersion>1.0.10.0</AssemblyVersion>
+    <FileVersion>1.0.10.0</FileVersion>
+    <Version>1.0.10.0</Version>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
 
@@ -50,20 +50,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\Shared\ACBrETQConfig.cs" Link="ACBrETQConfig.cs" />
-    <Compile Include="..\Shared\IACBrLibETQ.cs" Link="IACBrLibETQ.cs" />
+    <Compile Include="..\Shared\ACBrETQConfig.cs" Link="ACBrETQConfig.cs"/>
+    <Compile Include="..\Shared\IACBrLibETQ.cs" Link="IACBrLibETQ.cs"/>
   </ItemGroup>
   
    <Choose>
     <When Condition=" '$(IsPacking)' == 'true' ">
 
       <ItemGroup>
-        <PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
+        <PackageReference Include="ACBrLib.Core" Version="[1.2.54,)"/>
       </ItemGroup>
     </When>
     <Otherwise>
       <ItemGroup>
-        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj" />
+        <ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj"/>
       </ItemGroup>
     </Otherwise>
   </Choose>

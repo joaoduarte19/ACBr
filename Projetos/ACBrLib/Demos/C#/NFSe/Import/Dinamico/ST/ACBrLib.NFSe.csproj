@@ -15,9 +15,9 @@
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<AssemblyVersion>1.0.22.0</AssemblyVersion>
-		<FileVersion>1.0.22.0</FileVersion>
-		<Version>1.0.22.0</Version>
+		<AssemblyVersion>1.0.23.0</AssemblyVersion>
+		<FileVersion>1.0.23.0</FileVersion>
+		<Version>1.0.23.0</Version>
 		<Platforms>AnyCPU;x86</Platforms>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 	</PropertyGroup>
@@ -30,46 +30,42 @@
 		<DefineConstants>NET45;NETFULL</DefineConstants>
 	</PropertyGroup>
 
-	<PropertyGroup
-	  Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net452|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net452|AnyCPU'">
 		<OutputPath>..\..\bin\Debug\</OutputPath>
 		<DocumentationFile>..\..\bin\Debug\net452\ACBrLib.NFSe.xml</DocumentationFile>
 	</PropertyGroup>
 
-	<PropertyGroup
-	  Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net452|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net452|AnyCPU'">
 		<OutputPath>..\..\bin\Release\</OutputPath>
 		<DocumentationFile>..\..\bin\Release\net452\ACBrLib.NFSe.xml</DocumentationFile>
 	</PropertyGroup>
 
-	<PropertyGroup
-	  Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard2.0|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard2.0|AnyCPU'">
 		<OutputPath>..\..\bin\Debug\</OutputPath>
 		<DocumentationFile>..\..\bin\Debug\netstandard2.0\ACBrLib.NFSe.xml</DocumentationFile>
 	</PropertyGroup>
 
-	<PropertyGroup
-	  Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.0|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.0|AnyCPU'">
 		<OutputPath>..\..\bin\Release\</OutputPath>
 		<DocumentationFile>..\..\bin\Release\netstandard2.0\ACBrLib.NFSe.xml</DocumentationFile>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="..\Shared\DANFSeConfig.cs" Link="DANFSeConfig.cs" />
-		<Compile Include="..\Shared\ACBrNFSeConfig.cs" Link="ACBrNFSeConfig.cs" />
-		<Compile Include="..\Shared\IACBrLibNFSe.cs" Link="IACBrLibNFSe.cs" />
+		<Compile Include="..\Shared\DANFSeConfig.cs" Link="DANFSeConfig.cs"/>
+		<Compile Include="..\Shared\ACBrNFSeConfig.cs" Link="ACBrNFSeConfig.cs"/>
+		<Compile Include="..\Shared\IACBrLibNFSe.cs" Link="IACBrLibNFSe.cs"/>
 	</ItemGroup>
 
 	 <Choose>
 		<When Condition=" '$(IsPacking)' == 'true' ">
 
 			<ItemGroup>
-				<PackageReference Include="ACBrLib.Core" Version="[1.2.53,)" />
+				<PackageReference Include="ACBrLib.Core" Version="[1.2.54,)"/>
 			</ItemGroup>
 		</When>
 		<Otherwise>
 			<ItemGroup>
-				<ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj" />
+				<ProjectReference Include="..\..\..\..\Shared\ACBrLib.Core\ACBrLib.Core.csproj"/>
 			</ItemGroup>
 		</Otherwise>
 	</Choose>
