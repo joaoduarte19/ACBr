@@ -21,7 +21,7 @@
     <Description Value="ACBr - Boleto - (http://www.projetoacbr.com.br/)"/>
     <License Value="LGPL"/>
     <Version Minor="1"/>
-    <Files Count="110">
+    <Files Count="111">
       <Item1>
         <Filename Value="..\..\..\Fontes\ACBrBoleto\ACBrBoleto.pas"/>
         <UnitName Value="ACBrBoleto"/>
@@ -463,6 +463,10 @@
         <Filename Value="..\..\..\Fontes\ACBrBoleto\WS\ACBrBoletoRet_Bradesco.pas"/>
         <UnitName Value="ACBrBoletoRet_Bradesco"/>
       </Item110>
+      <Item111>
+        <Filename Value="..\..\..\Fontes\ACBrBoleto\ACBrBancoDelFinance.pas"/>
+        <UnitName Value="ACBrBancoDelFinance"/>
+      </Item111>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="2">

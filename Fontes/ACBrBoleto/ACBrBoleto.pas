@@ -154,7 +154,8 @@ type
     cobBancoAsaas,
     cobBancoMultiplicaBradesco,
     cobBancoPetraBradesco,
-    cobBancoSisprimeAPI
+    cobBancoSisprimeAPI,
+    cobBancoDelFinance
     );
 
   TACBrTitulo = class;
@@ -2173,7 +2174,8 @@ Uses {$IFNDEF NOGUI}Forms,{$ENDIF}
      ACBrBancoVortx,
      ACBrBancoAsaas,
      ACBrBancoMultiplicaBradesco,
-     ACBrBancoPetraBradesco;
+     ACBrBancoPetraBradesco,
+     ACBrBancoDelFinance;
 
 {$IFNDEF FPC}
    {$R ACBrBoleto.dcr}
@@ -4016,6 +4018,7 @@ begin
     399: Result := cobHSBC;
     403: Result := cobBancoCora;
     422: Result := cobBancoSafra;
+    435: Result := cobBancoDelFinance;
     457: Result := cobBancoUY3;
     461: Result := cobBancoAsaas;
     604: Result := cobBancoIndustrialBrasil;
@@ -4996,6 +4999,7 @@ begin
      cobBancoAsaas           : fBancoClass := TACBrBancoAsaas.Create(Self);             {461}
      cobBancoMultiplicaBradesco : fBancoClass := TACBrBancoMultiplicaBradesco.Create(Self);    {237} //Lucas 19-01-2026
      cobBancoPetraBradesco : fBancoClass := TACBrBancoPetraBradesco.Create(Self);    {237}
+     cobBancoDelFinance      : fBancoClass := TACBrBancoDelFinance.Create(Self);        {435}
    else
      fBancoClass := TACBrBancoClass.create(Self);
    end;

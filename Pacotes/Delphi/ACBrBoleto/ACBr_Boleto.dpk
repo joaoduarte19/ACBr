@@ -151,6 +151,7 @@ contains
   ACBrBancoMultiplicaBradesco in '..\..\..\Fontes\ACBrBoleto\ACBrBancoMultiplicaBradesco.pas',
   ACBrBancoPetraBradesco in '..\..\..\Fontes\ACBrBoleto\ACBrBancoPetraBradesco.pas',
   ACBrBoletoW_Sisprime_API in '..\..\..\Fontes\ACBrBoleto\WS\ACBrBoletoW_Sisprime_API.pas',
+  ACBrBancoDelFinance in '..\..\..\Fontes\ACBrBoleto\ACBrBancoDelFinance.pas',
   ACBrBoletoRet_Sisprime_API in '..\..\..\Fontes\ACBrBoleto\WS\ACBrBoletoRet_Sisprime_API.pas';
 
 end.

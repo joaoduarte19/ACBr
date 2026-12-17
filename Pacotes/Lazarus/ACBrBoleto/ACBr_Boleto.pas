@@ -43,7 +43,7 @@ uses
   ACBrBoletoW_Asaas, ACBrBoletoRet_Asaas, ACBrBancoAsaas, 
   ACBrBancoMultiplicaBradesco, ACBrBancoPetraBradesco, 
   ACBrBoletoRet_Sisprime_API, ACBrBoletoW_Sisprime_API, ACBrBoletoW_Bradesco, 
-  ACBrBoletoRet_Bradesco, LazarusPackageIntf;
+  ACBrBoletoRet_Bradesco, ACBrBancoDelFinance, LazarusPackageIntf;
 
 implementation
 
