@@ -43,6 +43,16 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+17/12/2026
+-- ACBrNFeReportData --
+[+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), colunas dos itens:
+    - Novo método ItemMonofasico (item 4.4): base, alíquota e valor do IBS e da CBS dos itens com
+      tributação monofásica (gIBSCBSMono). Ad Valorem: base em valor e alíquota em %, com IBS UF e
+      IBS Município separados; Ad Rem: base em quantidade e alíquota por unidade, sem "%".
+    - Novo método ItemIS (item 4.5): identifica a parcela Ad Rem do Imposto Seletivo (adRemIS, uTrib
+      e qTrib), que pode coexistir com a Ad Valorem no mesmo item.
+  Por: Daniel de Morais InfoCodidiano
+
 16/12/2026
 -- ACBrNFeNotasFiscais/ACBrNFe.XmlReader --
 [*] ACBR-8556 - TNotasFiscais.LoadFromString (e LoadFromFile/LoadFromStream) passa a carregar o
