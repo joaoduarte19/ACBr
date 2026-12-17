@@ -43,6 +43,13 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
+17/12/2026
+-- ACBrNFe.ValidarRegrasdeNegocio --
+[-] ACBR-10417 - Corrigidas as regras 865, 866 e 869 para usar o vNFTot quando informado, conforme NT 2025.002 v1.60
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/96489-acbr-10417identifiquei-que-a-valida%C3%A7%C3%A3o-da-regra-866-est%C3%A1-utilizando-a-seguinte-compara%C3%A7%C3%A3o/
+
 17/12/2026
 -- ACBrNFeReportData --
 [+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), item 4.6:

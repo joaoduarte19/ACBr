@@ -474,7 +474,7 @@ var
   fsvTotTrib, fsvBC, fsvICMS, fsvICMSDeson, fsvBCST, fsvST, fsvProd, fsvFrete,
   fsvSeg, fsvDesc, fsvII, fsvIPI, fsvPIS, fsvCOFINS, fsvOutro, fsvServ, fsvNF,
   fsvTotPag, fsvPISST, fsvCOFINSST, fsvFCP, fsvFCPST, fsvFCPSTRet, fsvIPIDevol,
-  fsvPISServico, fsvCOFINSServico, fsvICMSMonoReten: Currency;
+  fsvPISServico, fsvCOFINSServico, fsvICMSMonoReten, LTotalNota: Currency;
   FaturamentoDireto, NFImportacao, UFCons, bServico, PagPosterior : Boolean;
 begin
   FpAgora := Agora;
@@ -1155,6 +1155,11 @@ begin
             PagPosterior := True;
         end;
 
+        if NFe.Total.vNFTot > 0 then
+          LTotalNota := NFe.Total.vNFTot
+        else
+          LTotalNota := NFe.Total.ICMSTot.vNF;
+
         {
           ** Validação removida na NT 2016.002 v1.10
         GravaLog('Validar: 767-Soma dos pagamentos');
@@ -1176,16 +1181,16 @@ begin
 
           GravaLog('Validar: 865-Total dos pagamentos NFCe');
           if not PagPosterior and
-             (ComparaValor(fsvTotPag, NFe.Total.ICMSTot.vNF, TOLERANCIA_COMPARACAO_001) < 0) then
+             (ComparaValor(fsvTotPag, LTotalNota, TOLERANCIA_COMPARACAO_001) < 0) then
             AdicionaErro('865-Rejeição: Total dos pagamentos menor que o total da nota');
         end;
 
         GravaLog('Validar: 866-Ausência de troco');
-        if (ComparaValor(NFe.pag.vTroco, 0, TOLERANCIA_COMPARACAO_001) = 0) and (ComparaValor(fsvTotPag, NFe.Total.ICMSTot.vNF, TOLERANCIA_COMPARACAO_001) > 0) then
+        if (ComparaValor(NFe.pag.vTroco, 0, TOLERANCIA_COMPARACAO_001) = 0) and (ComparaValor(fsvTotPag, LTotalNota, TOLERANCIA_COMPARACAO_001) > 0) then
           AdicionaErro('866-Rejeição: Ausência de troco quando o valor dos pagamentos informados for maior que o total da nota');
 
         GravaLog('Validar: 869-Valor do troco');
-        if (ComparaValor(NFe.pag.vTroco, 0, TOLERANCIA_COMPARACAO_001) > 0) and (ComparaValor(NFe.Total.ICMSTot.vNF, (fsvTotPag - NFe.pag.vTroco), TOLERANCIA_COMPARACAO_001) <> 0) then
+        if (ComparaValor(NFe.pag.vTroco, 0, TOLERANCIA_COMPARACAO_001) > 0) and (ComparaValor(LTotalNota, (fsvTotPag - NFe.pag.vTroco), TOLERANCIA_COMPARACAO_001) <> 0) then
           AdicionaErro('869-Rejeição: Valor do troco incorreto');
 
       end;
