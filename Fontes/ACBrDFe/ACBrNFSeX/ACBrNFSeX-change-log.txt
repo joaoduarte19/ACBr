@@ -42,7 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
-16/12/2026/
+17/12/2026
+[*] ACBR-10491 - O município de Mairipora/SP aderiu ao Padrão Nacional
+	Por: Eduardo Zanon
+	
+16/12/2026
 [*] ACBR-10480 - O município de Lindoia/SP aderiu ao Padrão Nacional
 	Por: Larissa Santos
 [*] ACBR-10468 - Alteração de provedor para o município de Alto Bela Vista/SC, agora é IPM
