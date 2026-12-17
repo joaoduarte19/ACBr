@@ -45,6 +45,17 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 17/12/2026
 -- ACBrNFeReportData --
+[+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), valores comerciais:
+    - Novo método ValorUnitarioTributavel (item 4.8): valor unitário na unidade tributável, calculado
+      a partir do valor total comercial do item quando os valores comerciais se aplicam.
+    - Novo método TotaisComerciaisNFe (itens 4.10 e 4.11): totais comerciais do quadro de totais
+      (produtos, frete, seguro, desconto, outras despesas e total da nota). Seguro e outras despesas
+      separados; desconto sem o ICMS desonerado. Retorna False quando os valores comerciais não se
+      aplicam, e nesse caso são impressos os valores do XML.
+  Por: Daniel de Morais InfoCodidiano
+
+17/12/2026
+-- ACBrNFeReportData --
 [+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), colunas dos itens:
     - Novo método ItemMonofasico (item 4.4): base, alíquota e valor do IBS e da CBS dos itens com
       tributação monofásica (gIBSCBSMono). Ad Valorem: base em valor e alíquota em %, com IBS UF e

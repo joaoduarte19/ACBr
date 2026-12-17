@@ -123,6 +123,17 @@ type
     adRemIS: Double;
   end;
 
+  // NT 2026.010 itens 4.10 e 4.11: quadro de totais do DANFE modelo 55 com os valores
+  // comerciais. Seguro e outras despesas separados; desconto sem o ICMS desonerado
+  TACBrNFeReportDataTotaisNFe = record
+    ValorProdutos: Currency;
+    Frete: Currency;
+    Seguro: Currency;
+    Desconto: Currency;
+    Outras: Currency;
+    ValorNota: Currency;
+  end;
+
   { TACBrNFeReportData }
 
   TACBrNFeReportData = class
@@ -157,8 +168,13 @@ type
     // estão no vProd. Compara com o vNFTot; se não informado, com os pagamentos
     function TributosPorFora: Boolean;
     function Totais: TACBrNFeReportDataTotais;
+    // NT 2026.010 itens 4.10 e 4.11: valores comerciais do quadro de totais do modelo 55.
+    // False: sem valores comerciais, imprimir os campos do XML
+    function TotaisComerciaisNFe(out ATotais: TACBrNFeReportDataTotaisNFe): Boolean;
     function QuantidadeItens: Integer;
     function Item(AIndex: Integer): TACBrNFeReportDataItem;
+    // Valor unitário na unidade tributável, comercial quando Item usa os valores comerciais
+    function ValorUnitarioTributavel(AIndex: Integer): Double;
     // Colunas do item monofásico no DANFE modelo 55. Monofasico = False: usar o gIBSCBS
     function ItemMonofasico(AIndex: Integer): TACBrNFeReportDataItemMono;
     function ItemIS(AIndex: Integer): TACBrNFeReportDataItemIS;
@@ -674,6 +690,65 @@ begin
   Result.uTrib := Trim(LIS.uTrib);
   Result.qTrib := LIS.qTrib;
   Result.adRemIS := LIS.adRemIS;
+end;
+
+// NT 2026.010 item 4.8: com os valores comerciais, o unitário tributável sai do total comercial
+function TACBrNFeReportData.ValorUnitarioTributavel(AIndex: Integer): Double;
+var
+  LProd: TProd;
+begin
+  LProd := FNFe.Det[AIndex].Prod;
+  Result := LProd.vUnTrib;
+
+  if UsaValorComercial and (LProd.qTrib > 0) then
+    Result := Item(AIndex).ValorTotal / LProd.qTrib;
+end;
+
+function TACBrNFeReportData.TotaisComerciaisNFe(out ATotais: TACBrNFeReportDataTotaisNFe): Boolean;
+var
+  LTot: TICMSTot;
+  LProd: TProd;
+  LTotais: TACBrNFeReportDataTotais;
+  LXML, LComercial: TACBrNFeReportDataItem;
+  LAjuste, LSeguro: Currency;
+  I: Integer;
+begin
+  FillChar(ATotais, SizeOf(ATotais), 0);
+  Result := UsaValorComercial;
+  if not Result then
+    Exit;
+
+  // frete e valor a pagar já são calculados por Totais
+  LTotais := Totais;
+  ATotais.Frete := LTotais.Frete;
+  ATotais.ValorNota := LTotais.ValorAPagar;
+
+  // os demais partem do XML e somam a diferença comercial de cada item. O acréscimo é
+  // dividido entre seguro e outras despesas na proporção do XML; as outras ficam com o
+  // arredondamento. O desconto não inclui o ICMS desonerado, como o quadro do DANFE
+  LTot := FNFe.Total.ICMSTot;
+  ATotais.ValorProdutos := LTot.vProd;
+  ATotais.Desconto := LTot.vDesc;
+  ATotais.Seguro := LTot.vSeg;
+  ATotais.Outras := LTot.vOutro;
+
+  for I := 0 to QuantidadeItens - 1 do
+  begin
+    LXML := ItemXML(I);
+    LComercial := ItemComercial(I);
+    LProd := FNFe.Det[I].Prod;
+
+    ATotais.ValorProdutos := ATotais.ValorProdutos + LComercial.ValorTotal - LXML.ValorTotal;
+    ATotais.Desconto := ATotais.Desconto + LComercial.Desconto - LXML.Desconto;
+
+    LAjuste := LComercial.Acrescimo - LXML.Acrescimo;
+    LSeguro := 0;
+    if (LProd.vSeg + LProd.vOutro) > 0 then
+      LSeguro := RoundABNT(LAjuste * LProd.vSeg / (LProd.vSeg + LProd.vOutro), 2);
+
+    ATotais.Seguro := ATotais.Seguro + LSeguro;
+    ATotais.Outras := ATotais.Outras + LAjuste - LSeguro;
+  end;
 end;
 
 end.
