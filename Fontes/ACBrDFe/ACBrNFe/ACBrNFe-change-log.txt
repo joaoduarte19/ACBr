@@ -45,6 +45,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 17/12/2026
 -- ACBrNFeReportData --
+[+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), item 4.6:
+    - Novos métodos ExibeICMSMonoReten e ExibeIBSCBSMonoReten: indicam se há retenção monofásica
+      (ICMS e IBS/CBS). Sem retenção, os campos de retenção dos quadros de totais ficam em branco.
+  Por: Daniel de Morais InfoCodidiano
+  
+17/12/2026
+-- ACBrNFeReportData --
 [+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), valores comerciais:
     - Novo método ValorUnitarioTributavel (item 4.8): valor unitário na unidade tributável, calculado
       a partir do valor total comercial do item quando os valores comerciais se aplicam.

@@ -171,6 +171,10 @@ type
     // NT 2026.010 itens 4.10 e 4.11: valores comerciais do quadro de totais do modelo 55.
     // False: sem valores comerciais, imprimir os campos do XML
     function TotaisComerciaisNFe(out ATotais: TACBrNFeReportDataTotaisNFe): Boolean;
+    // NT 2026.010 item 4.6: os campos de retenção monofásica só são preenchidos quando houver
+    // retenção; sem ela, o DANFE deixa os campos em branco
+    function ExibeICMSMonoReten: Boolean;
+    function ExibeIBSCBSMonoReten: Boolean;
     function QuantidadeItens: Integer;
     function Item(AIndex: Integer): TACBrNFeReportDataItem;
     // Valor unitário na unidade tributável, comercial quando Item usa os valores comerciais
@@ -749,6 +753,18 @@ begin
     ATotais.Seguro := ATotais.Seguro + LSeguro;
     ATotais.Outras := ATotais.Outras + LAjuste - LSeguro;
   end;
+end;
+
+function TACBrNFeReportData.ExibeICMSMonoReten: Boolean;
+begin
+  Result := (FNFe.Total.ICMSTot.qBCMonoReten > 0) or
+            (FNFe.Total.ICMSTot.vICMSMonoReten > 0);
+end;
+
+function TACBrNFeReportData.ExibeIBSCBSMonoReten: Boolean;
+begin
+  Result := (FNFe.Total.IBSCBSTot.gMono.vIBSMonoReten > 0) or
+            (FNFe.Total.IBSCBSTot.gMono.vCBSMonoReten > 0);
 end;
 
 end.
