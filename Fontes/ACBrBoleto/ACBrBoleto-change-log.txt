@@ -49,6 +49,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+18/12/2026
+-- ACBrBancoDelFinance --
+[-] ACBR-8123 - Corrigidos juros por taxa diária/valor mensal no CNAB240, espécie não mapeada no CNAB400 e operação no código de barras
+   Por: Renato Rubinho
+
 17/12/2026
 -- ACBrBancoDelFinance, ACBrBoleto --
 [+] ACBR-8123 - Implementado o banco 435 DelFinance (CNAB240 e CNAB400), com logos e documentação da ACBrLib e do Monitor

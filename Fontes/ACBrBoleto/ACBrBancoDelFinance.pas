@@ -121,7 +121,7 @@ begin
   begin
     Result := PadLeft(OnlyNumber(Cedente.Agencia), fpTamanhoAgencia, '0') +              // 01-04 Código da Agência (Sem DV)
               PadLeft(ACBrTitulo.Carteira, 3, '0') +                                     // 05-07 Número da Carteira do Título
-              Copy(Cedente.CodigoCedente, 4, 7) +                                        // 08-14 Número da Operação
+              PadLeft(OnlyNumber(Copy(Cedente.CodigoCedente, 4, 7)), 7, '0') +          // 08-14 Número da Operação
               PadLeft(ACBrTitulo.NossoNumero, fpTamanhoMaximoNossoNum, '0') +            // 15-24 Nosso Número
               CalcularDigitoVerificador(ACBrTitulo);                                     // 25-25 DV do Nosso Número
   end;
@@ -244,6 +244,7 @@ var
   LTextos: TStrings;
   LIndex, LIndexNFe: Integer;
   LLinha: String;
+  LValorMoraJuros: Double;
 begin
   //Caracteristica Título
   FcodCarteira := DefineCaracTitulo(ACBrTitulo);
@@ -268,6 +269,15 @@ begin
 
   {Código Mora}
   ACodigoMoraJuros := DefineCodigoMoraJuros(ACBrTitulo);
+
+  {Taxa diária e valor mensal: enviados como valor por dia (C018 = '1')}
+  LValorMoraJuros := ACBrTitulo.ValorMoraJuros;
+  if (ACBrTitulo.CodigoMora = '') and (ACBrTitulo.ValorMoraJuros > 0) and
+     (ACBrTitulo.CodigoMoraJuros in [cjTaxaDiaria, cjValorMensal]) then
+  begin
+    ACodigoMoraJuros := '1';
+    LValorMoraJuros  := ConverterJurosValorDiario(ACBrTitulo);
+  end;
 
   {Data Mora}
   ADataMoraJuros := DefineDataMoraJuros(ACBrTitulo);
@@ -330,7 +340,7 @@ begin
         FormatDateTime('ddmmyyyy', DataDocumento)            + //Data da Emissão do Título 110 117 8 - Num C017
         ACodigoMoraJuros                                     + //Código do Juros de Mora 118 118 1 - Num *C018  '1' = Valor por Dia'2' = Taxa Mensal '3' = Isento
         ADataMoraJuros                                       + //Data do Juros de Mora 119 126 8 - Num *C019
-        IfThen(ValorMoraJuros > 0, IntToStrZero(round(ValorMoraJuros * 100), 15),PadRight('', 15, '0')) + //juros de Mora por Dia/Taxa 127 141 13 2 Num C020
+        IfThen(LValorMoraJuros > 0, IntToStrZero(round(LValorMoraJuros * 100), 15),PadRight('', 15, '0')) + //juros de Mora por Dia/Taxa 127 141 13 2 Num C020
         ACodigoDesconto                                      + //Código do Desconto 1 142 142 1 - Num *C021
         ADataDesconto                                        + //Data do Desconto 1 143 150 8 - Num C022
         IfThen(ValorDesconto > 0, IntToStrZero(
@@ -760,7 +770,7 @@ begin
     7 : LEspecieDoc := '31'; //CC Cartão de Crédito
     8 : LEspecieDoc := '99'; //OUT Outros
   else
-    LEspecieDoc := ACBrTitulo.EspecieDoc; //Outros
+    LEspecieDoc := '99'; //Outros
   end;
 
   {Instrução01 157-158}
