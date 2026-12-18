@@ -47,7 +47,6 @@ uses
   ACBrUtil.Strings,
   ACBrUtil.DateTime,
   ACBrCTeConstantesTests,
-  pcteEventoCTe,
   ACBrCTe.EventoClass,
   pcteConversaoCTe;
 
@@ -352,8 +351,7 @@ end;
 
 procedure ACBrCTeEnvEventoTest.LerArquivoINI_Evento;
 const
-//  SArquivo = '..\..\..\Recursos\CTe\EventoComprovanteEntrega.txt';
-  SArquivo = 'C:\ACBr\trunk2\Testes\Recursos\CTe\EventoComprovanteEntrega.txt';
+  SArquivo = '..\..\Recursos\CTe\EventoComprovanteEntrega.txt';
 var
   i: Integer;
 begin

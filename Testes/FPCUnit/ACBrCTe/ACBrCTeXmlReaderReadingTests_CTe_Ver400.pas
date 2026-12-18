@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, SysUtils, ACBrCTeXmlHandler, ACBrTests.Util, ACBrCTe.Classes;
+  Classes, SysUtils, ACBrCTe.XmlReader, ACBrTests.Util, ACBrCTe.Classes;
 
 type
 
@@ -523,16 +523,16 @@ begin
      AssertEquals('CTe.infCteNorm.aereo.tarifa.cTar', '123', FCTe.infCteNorm.aereo.tarifa.cTar);
      AssertEquals('CTe.infCteNorm.aereo.tarifa.vTar', 10.00, FCTe.infCteNorm.aereo.tarifa.vTar);
 
-     AssertEquals('CTe.infCteNorm.peri.Count', 2, FCTe.infCteNorm.peri.Count);
-     AssertEquals('CTe.infCteNorm.peri[0].nONU', '1234', FCTe.infCteNorm.peri[0].nONU);
-     AssertEquals('CTe.infCteNorm.peri[0].qTotEmb', '1', FCTe.infCteNorm.peri[0].qTotEmb);
-     AssertEquals('CTe.infCteNorm.peri[0].qTotProd', '1', FCTe.infCteNorm.peri[0].qTotProd);
-     AssertEquals('CTe.infCteNorm.peri[0].uniAP', '1', UniMedToStr(FCTe.infCteNorm.peri[0].uniAP));
+     AssertEquals('CTe.infCteNorm.aereo.peri.Count', 2, FCTe.infCteNorm.aereo.peri.Count);
+     AssertEquals('CTe.infCteNorm.aereo.peri[0].nONU', '1234', FCTe.infCteNorm.aereo.peri[0].nONU);
+     AssertEquals('CTe.infCteNorm.aereo.peri[0].qTotEmb', '1', FCTe.infCteNorm.aereo.peri[0].qTotEmb);
+     AssertEquals('CTe.infCteNorm.aereo.peri[0].qTotProd', '1', FCTe.infCteNorm.aereo.peri[0].qTotProd);
+     AssertEquals('CTe.infCteNorm.aereo.peri[0].uniAP', '1', UniMedToStr(FCTe.infCteNorm.aereo.peri[0].uniAP));
 
-     AssertEquals('CTe.infCteNorm.peri[1].nONU', '5678', FCTe.infCteNorm.peri[1].nONU);
-     AssertEquals('CTe.infCteNorm.peri[1].qTotEmb', '2', FCTe.infCteNorm.peri[1].qTotEmb);
-     AssertEquals('CTe.infCteNorm.peri[1].qTotProd', '2', FCTe.infCteNorm.peri[1].qTotProd);
-     AssertEquals('CTe.infCteNorm.peri[1].uniAP', '1', UniMedToStr(FCTe.infCteNorm.peri[1].uniAP));
+     AssertEquals('CTe.infCteNorm.aereo.peri[1].nONU', '5678', FCTe.infCteNorm.aereo.peri[1].nONU);
+     AssertEquals('CTe.infCteNorm.aereo.peri[1].qTotEmb', '2', FCTe.infCteNorm.aereo.peri[1].qTotEmb);
+     AssertEquals('CTe.infCteNorm.aereo.peri[1].qTotProd', '2', FCTe.infCteNorm.aereo.peri[1].qTotProd);
+     AssertEquals('CTe.infCteNorm.aereo.peri[1].uniAP', '1', UniMedToStr(FCTe.infCteNorm.aereo.peri[1].uniAP));
 
   finally
     FCTe.Free;
@@ -555,7 +555,7 @@ begin
      AssertEquals('CTe.infCTeNorm.ferrov.trafMut.respFat', '1', TrafegoMutuoToStr(FCTe.infCTeNorm.ferrov.trafMut.respFat));
      AssertEquals('CTe.infCTeNorm.ferrov.trafMut.ferrEmi', '1', TrafegoMutuoToStr(FCTe.infCTeNorm.ferrov.trafMut.ferrEmi));
      AssertEquals('CTe.infCTeNorm.ferrov.trafMut.chCTeFerroOrigem', '33240118760500000000570000000005051984519606', FCTe.infCTeNorm.ferrov.trafMut.chCTeFerroOrigem);
-     AssertEquals('CTe.infCTeNorm.ferrov.vFrete', 10.00, FCTe.infCTeNorm.ferrov.vFrete);
+     AssertEquals('CTe.infCTeNorm.ferrov.trafMut.vFrete', 10.00, FCTe.infCTeNorm.ferrov.trafMut.vFrete);
      AssertEquals('CTe.infCTeNorm.ferrov.Count', 2, FCTe.infCTeNorm.ferrov.ferroEnv.Count);
      AssertEquals('CTe.infCTeNorm.ferrov.ferroEnv[0].CNPJ', '11111111111111', FCTe.infCTeNorm.ferrov.ferroEnv[0].CNPJ);
      AssertEquals('CTe.infCTeNorm.ferrov.ferroEnv[0].cInt', '1', FCTe.infCTeNorm.ferrov.ferroEnv[0].cInt);
@@ -738,7 +738,7 @@ begin
   AssertEquals('Cte.ide.tpEmis', '1', TpEmisToStr(FCTe.ide.tpEmis));
   AssertEquals('CTe.ide.cDV', 0, FCTe.ide.cDV);
   AssertEquals('CTe.ide.tpAmb', '2', TpAmbToStr(FCTe.ide.tpAmb));
-  AssertEquals('CTe.ide.tpCTe', '0', tpCTePagToStr(FCTe.ide.tpCte));
+  AssertEquals('CTe.ide.tpCTe', '0', tpCTeToStr(FCTe.ide.tpCte));
   AssertEquals('CTe.ide.procEmi', '0', procEmiToStr(FCTe.ide.procEmi));
   AssertEquals('CTe.ide.verProc', '3.0', FCTe.ide.verProc);
   AssertEquals('CTe.ide.indGlobalizado', '0', TIndicadorToStr(FCTe.ide.indGlobalizado));//0-Não 1-Sim

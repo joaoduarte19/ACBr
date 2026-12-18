@@ -5,7 +5,7 @@ unit ACBrCTeXmlReaderReadingTests_GTVe_Ver400;
 interface
 
 uses
-  Classes, SysUtils, ACBrCTeXmlHandler, ACBrTests.Util, ACBrCTe.Classes;
+  Classes, SysUtils, ACBrCTe.XmlReader, ACBrTests.Util, ACBrCTe.Classes;
 
 type
 
@@ -77,7 +77,7 @@ begin
   AssertEquals('CTe.ide.tpEmis', '1', TpEmisToStr(FCTe.ide.tpEmis));
   AssertEquals('CTe.ide.cDV', 9, FCTe.ide.cDV);
   AssertEquals('CTe.ide.tpAmb', '2', TpAmbToStr(FCTe.ide.tpAmb));
-  AssertEquals('CTe.ide.tpCTe', '4', tpCTePagToStr(FCTe.ide.tpCte));
+  AssertEquals('CTe.ide.tpCTe', '4', tpCTeToStr(FCTe.ide.tpCte));
   AssertEquals('CTe.ide.verProc', '3.0', FCTe.ide.verProc);
   AssertEquals('CTe.ide.cMunEnv', 3554003, FCTe.ide.cMunEnv);
   AssertEquals('CTe.ide.xMunEnv', 'TATUI', FCTe.ide.xMunEnv);

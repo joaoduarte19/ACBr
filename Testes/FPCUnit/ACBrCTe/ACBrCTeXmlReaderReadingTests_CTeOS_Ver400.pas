@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, SysUtils, ACBrCTeXmlHandler, ACBrTests.Util, ACBrCTe.Classes;
+  Classes, SysUtils, ACBrCTe.XmlReader, ACBrTests.Util, ACBrCTe.Classes;
 
 type
 
@@ -79,7 +79,7 @@ begin
   AssertEquals('Cte.ide.tpEmis', '1', TpEmisToStr(FCTe.ide.tpEmis));
   AssertEquals('CTe.ide.cDV', 0, FCTe.ide.cDV);
   AssertEquals('CTe.ide.tpAmb', '2', TpAmbToStr(FCTe.ide.tpAmb));
-  AssertEquals('CTe.ide.tpCTe', '0', tpCTePagToStr(FCTe.ide.tpCte));
+  AssertEquals('CTe.ide.tpCTe', '0', tpCTeToStr(FCTe.ide.tpCte));
   AssertEquals('CTe.ide.procEmi', '0', procEmiToStr(FCTe.ide.procEmi));
   AssertEquals('CTe.ide.verProc', '3.0', FCTe.ide.verProc);
   AssertEquals('CTe.ide.indGlobalizado', '0', TIndicadorToStr(FCTe.ide.indGlobalizado));//0-Não 1-Sim

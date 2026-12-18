@@ -5,7 +5,7 @@
 interface
 
 uses
-  Classes, SysUtils, ACBrCTeXmlHandler, ACBrTests.Util, ACBrCTe.Classes;
+  Classes, SysUtils, ACBrCTe.XmlReader, ACBrTests.Util, ACBrCTe.Classes;
 
 type
 
