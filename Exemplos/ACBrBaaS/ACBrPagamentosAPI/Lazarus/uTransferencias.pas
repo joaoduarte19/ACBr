@@ -398,7 +398,7 @@ begin
   with ACBrPagamentosAPI.Banco.Pagamentos.LoteTransferenciasSolicitado.listaTransferencias.New do
   begin
     numeroCOMPE := StrToInt64Def(edTransfNumeroCOMPE.Text, 0);
-    numeroISPB := StrToInt64Def(edTransfNumeroISPB.Text, 0);
+    numeroISPB := edTransfNumeroISPB.Text;
     agenciaCredito := StrToInt64Def(edTransfAgenciaCredito.Text, 0);
     contaCorrenteCredito := StrToInt64Def(edTransfContaCorrenteCredito.Text, 0);
     digitoVerificadorContaCorrente := edTransfDigitoVerificadorCC.Text;
@@ -474,12 +474,15 @@ begin
     end;
 
     numeroCOMPE := StrToInt64Def(edPixNumeroCOMPE.Text, 0);
-    numeroISPB := StrToInt64Def(edPixNumeroISPB.Text, 0);
+    numeroISPB := edPixNumeroISPB.Text;
 
-    if (cbPixTipoConta.ItemIndex >= 0) then
-      tipoConta := cbPixTipoConta.ItemIndex + 1
+    case cbPixTipoConta.ItemIndex of
+      0: tipoConta := 1;
+      1: tipoConta := 3;
+      2: tipoConta := 2;
     else
       tipoConta := 0;
+    end;
 
     agencia := StrToInt64Def(edPixAgencia.Text, 0);
     conta := StrToInt64Def(edPixConta.Text, 0);
@@ -501,7 +504,7 @@ end;
 procedure TfrmTransferencias.PreencherCamposTransferencia;
 begin
   edTransfNumeroCOMPE.Text := '1';
-  edTransfNumeroISPB.Text := '0';
+  edTransfNumeroISPB.Text := EmptyStr;
   edTransfAgenciaCredito.Text := '1234';
   edTransfContaCorrenteCredito.Text := '12345678';
   edTransfDigitoVerificadorCC.Text := '1';

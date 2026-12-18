@@ -675,6 +675,10 @@ object frPagamentosAPITeste: TfrPagamentosAPITeste
           Caption = 'Pagamentos'
           ImageIndex = 29
         end
+        object tbTransferencias: TTabSheet
+          Caption = 'Transferencias'
+          ImageIndex = 33
+        end
       end
     end
   end

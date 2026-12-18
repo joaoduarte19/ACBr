@@ -3,7 +3,8 @@ program ACBrPagamentosAPITeste;
 uses
   Forms,
   udemobaas in 'udemobaas.pas' {Form1},
-  uPagamentos in 'uPagamentos.pas' {frmPagamentos};
+  uPagamentos in 'uPagamentos.pas' {frmPagamentos},
+  uTransferencias in 'uTransferencias.pas' {frmTransferencias};
 
 {$R *.res}
 

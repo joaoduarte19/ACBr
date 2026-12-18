@@ -39,22 +39,33 @@ Símbolo : Significado
 
 15/12/2026
 -- ACBrPagamentosAPI / ACBrPagamentosAPIBB / Schemas --
-[*] Códigos de estado do pagamento alinhados ao OpenAPI do BB (1 a 11).
+[*] ATENÇÃO: códigos de estado do pagamento alinhados ao OpenAPI do BB (1 a 11).
+    PagamentosBBEstadoToInteger e IntegerToPagamentosBBEstado passam a usar esses códigos.
+    Ex.: Pago era 6 e passa a 5; o 6 agora é Rejeitado.
 [+] Leitura dos erros nos formatos "errors" e 422/500 do BB (bbMsg).
 [-] Acentos em UTF-8 nas respostas e requisições (Delphi).
 [-] Respostas com campos vazios, texto, datas inválidas ou erro em HTML levantavam exceção.
+[*] ACBrSchemasPagamentosAPIBB, ACBrSchemasTransferenciasAPIBB e ACBrExtratoAPISicoob
+    incluídas no ACBrBaaS.dpk.
+[-] Demo Lazarus: tipoConta do Pix enviava Poupança e Conta Pagamento invertidos.
+    O correto é 1 Conta Corrente, 2 Conta Pagamento e 3 Conta Poupança.
     por: Elias Cesar
 
 -- ACBrPagamentosAPIBB / Schemas --
 [+] Pagamento de QR Code Pix em lote (API pagbb/v1).
 [+] LiberarPagamentos e LancamentosPeriodoConsultar.
-[*] Campos de CPF/CNPJ passam a String e codigoIdentificadorDoPagamento foi renomeado 
-    para codigoIdentificadorPagamento.
+[*] ATENÇÃO: CPF/CNPJ passam de número para String: cpfCnpj (TACBrPagamentosBBPagamento),
+    numeroCPFouCNPJ (TACBrPagamentosBBMovimento), cnpjBeneficiario e cpfCnpjBeneficiario
+    (nas classes TACBrPagamentosBB*).
+[*] ATENÇÃO: codigoIdentificadorDoPagamento de TACBrPagamentosBBMovimento renomeado para
+    codigoIdentificadorPagamento, nome usado pelo BB. O nome antigo nunca era preenchido.
     por: Renato Rubinho
 
 -- ACBrSchemasPagamentosAPI / ACBrSchemasTransferenciasAPIBB --
 [+] Estados Aguardando Débito, Bloqueado e Debitado.
-[*] ATENÇÃO: numeroISPB, identificadorTransferencia e identificadorPagamento passam a String.
+[*] ATENÇÃO: numeroISPB passa a String. identificadorTransferencia (TACBrTransferenciaBBResposta)
+    e identificadorPagamento (TACBrTransferenciaPixBBResposta) também; nas demais classes
+    identificadorPagamento continua Int64, como no OpenAPI.
     por: arielseta
 
 12/11/2026
