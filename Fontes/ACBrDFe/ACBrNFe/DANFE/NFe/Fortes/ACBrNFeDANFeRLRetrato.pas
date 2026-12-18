@@ -764,6 +764,8 @@ uses
 {$EndIf}
 
 procedure TfrlDANFeRLRetrato.RLNFeBeforePrint(Sender: TObject; var PrintIt: Boolean);
+var
+  LMaxChars: Integer;
 begin
   InicializarDados;
 
@@ -787,6 +789,12 @@ begin
       rlmEndereco.Left := 8;
       rlmEndereco.Height := 25;
       rlmEndereco.Width := 255;
+
+      if (fpDANFe.Fonte.Nome = nfCourierNew) and (rlmEndereco.Lines.Count > 0) then
+      begin
+        LMaxChars := Trunc(rlmEndereco.Width / (0.6 * rlmEndereco.Font.Size * Screen.PixelsPerInch / 72));
+        rlmEndereco.Lines.Strings[0] := WrapText(rlmEndereco.Lines.Strings[0], sLineBreak, [' '], LMaxChars);
+      end;
     end;
   end;
 end;
@@ -2249,8 +2257,8 @@ begin
   RLBarraBarcode.Top            := rlBarraiCanhoto1.Top + 3;
 
   rlBarraiCanhoto1.Width        := rlBarraiCanhoto.Width;
-  rlBarraiCanhoto2.Top          := RLBarraResumo.top + 10;
-  rlBarraiCanhoto4.Top          := RLBarraResumo.top + 10;
+  rlBarraiCanhoto2.Top          := rlBarraiCanhoto1.Top;
+  rlBarraiCanhoto4.Top          := rlBarraiCanhoto1.Top;
   rlBarraiCanhoto2.Height       := (rlBarraiCanhoto.Top + rlBarraiCanhoto.Height) - rlBarraiCanhoto1.Top;
   rlBarraiCanhoto4.Height       := (rlBarraiCanhoto.Top + rlBarraiCanhoto.Height) - rlBarraiCanhoto1.Top;
   rlBarraiCanhoto3.Height       := rlBarraiCanhoto1.Top ;//(rlBarraiCanhoto.Top + rlBarraiCanhoto.Height) - rlBarraiCanhoto3.Top;
@@ -2275,6 +2283,9 @@ begin
   rlBarraSERIE0.Alignment       := taLeftJustify;
   rlBarraSERIE0.Font            := rllBarraNFe.Font;
   rlBarraSERIE0.Caption         := rllSERIE0.Caption;
+
+  if (fpDANFe.Fonte.Nome = nfCourierNew) then
+    rlBarraSERIE0.Left          := lIAlibarra + 80;
 
   rlBarraiCanhoto3.Left         := rllBarraNFe.Left - 3;
 

@@ -45,6 +45,7 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
 18/12/2026
 -- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [+] #ACBR-10413 - DANFE RTC adequado à NT 2026.010 v1.10 (regras transitórias do DANFE com os
@@ -63,6 +64,10 @@ Símbolo : Significado
       01/01/2027. 
   Por: Daniel de Morais InfoCotidiano
   Veja: https://www.projetoacbr.com.br/forum/topic/96466-publicada-nota-t%C3%A9cnica-trazendo-regras-transit%C3%B3rias-para-o-danfe-com-os-campos-da-reforma-tribut%C3%A1ria-nota-t%C3%A9cnica-2026010-v110/#comment-631006
+-- ACBrNFeDANFeRLRetrato --
+[-] ACBR-10055 - ACBrNFeDANFeRL - Corrigidas as barras verticais do canhoto com código de barras e as sobreposições do endereço e série em Courier New
+   Por: RonBrisola/Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/95406-acbr-10055-danfe-corre%C3%A7%C3%A3o-no-canhoto-fortes-retrato/
 
 14/12/2026
 -- ACBrNFeDANFeRLEtiqueta, ACBrNFeDANFeRLSimplificado --
