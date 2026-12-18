@@ -769,6 +769,7 @@ var
   LTotais: TACBrNFeReportDataTotais;
   LXML, LComercial: TACBrNFeReportDataItem;
   LAjuste, LSeguro: Currency;
+  LvSeg, LvOutro: Double;
   I: Integer;
 begin
   FillChar(ATotais, SizeOf(ATotais), 0);
@@ -801,8 +802,10 @@ begin
 
     LAjuste := LComercial.Acrescimo - LXML.Acrescimo;
     LSeguro := 0;
-    if (LProd.vSeg + LProd.vOutro) > 0 then
-      LSeguro := RoundABNT(LAjuste * LProd.vSeg / (LProd.vSeg + LProd.vOutro), 2);
+    LvSeg := LProd.vSeg;
+    LvOutro := LProd.vOutro;
+    if (LvSeg + LvOutro) > 0 then
+      LSeguro := RoundABNT(LAjuste * LvSeg / (LvSeg + LvOutro), 2);
 
     ATotais.Seguro := ATotais.Seguro + LSeguro;
     ATotais.Outras := ATotais.Outras + LAjuste - LSeguro;

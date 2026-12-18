@@ -45,6 +45,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 18/12/2026
+-- ACBrNFeReportData --
+[-] Corrigido erro de compilação no FPC para ARM 32 bits (arm-android): "Incompatible type
+    for arg no. 1: Got Currency, expected Int64" no rateio do acréscimo comercial entre seguro
+    e outras despesas (TotaisComerciaisNFe). O cálculo passa a ser feito em Double.
+  Por: Daniel de Morais InfoCodidiano
+
+18/12/2026
 -- ACBrNFeWebServices --
 [-] ACBR-10319 - Realizadas alterações visando enviar os eventos e a consulta quando se tratar de 
     um Contribuinte Exclusivo do IBS/CBS.
