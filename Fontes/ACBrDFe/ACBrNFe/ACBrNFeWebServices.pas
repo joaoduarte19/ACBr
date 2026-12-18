@@ -466,6 +466,7 @@ type
     FTpAmb: TACBrTipoAmbiente;
     FCNPJ: String;
     FIE: String;
+    FNotasFiscais: TNotasFiscais;
 
     FEventoRetorno: TRetEventoNFe;
 
@@ -480,7 +481,8 @@ type
     function GerarMsgLog: String; override;
     function GerarPrefixoArquivo: String; override;
   public
-    constructor Create(AOwner: TACBrDFe; AEvento: TEventoNFe); reintroduce; overload;
+    constructor Create(AOwner: TACBrDFe; AEvento: TEventoNFe;
+      ANotasFiscais: TNotasFiscais); reintroduce; overload;
     destructor Destroy; override;
     procedure Clear; override;
 
@@ -1120,6 +1122,7 @@ begin
     xUF := CodigoUFparaUF(FcUF);
   end;
 
+  // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
   if FNotasFiscais.Count > 0 then
     if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
       xUF := 'SVRS';
@@ -2147,6 +2150,11 @@ begin
     xUF := CodigoUFparaUF(FcUF);
   end;
 
+  // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
+  if FNotasFiscais.Count > 0 then
+    if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
+      xUF := 'SVRS';
+
   TACBrNFe(FPDFeOwner).LerServicoDeParams(
     Modelo,
     xUF,
@@ -3076,11 +3084,13 @@ end;
 
 { TNFeEnvEvento }
 
-constructor TNFeEnvEvento.Create(AOwner: TACBrDFe; AEvento: TEventoNFe);
+constructor TNFeEnvEvento.Create(AOwner: TACBrDFe; AEvento: TEventoNFe;
+  ANotasFiscais: TNotasFiscais);
 begin
   inherited Create(AOwner);
 
   FEvento := AEvento;
+  FNotasFiscais := ANotasFiscais;
 end;
 
 destructor TNFeEnvEvento.Destroy;
@@ -3157,7 +3167,7 @@ begin
   begin
     if not (FEvento.Evento.Items[0].InfEvento.tpEvento in [teCCe,
             teCancelamento, teCancSubst, tePedProrrog1, tePedProrrog2,
-            teCanPedProrrog1, teCanPedProrrog2]) then
+            teCanPedProrrog1, teCanPedProrrog2, teVinculoPgto, teCancVinculoPgto]) then
     begin
       FPLayout := LayNFeEventoAN;
       UF       := 'AN';
@@ -3185,7 +3195,7 @@ begin
         teSolicApropCredPres, teDestItemConsPessoal, tePerecPerdaRouboFurtoTranspContratAqu,
         teAceiteDebitoApuracaoNotaCredito, teImobilizacaoItem, teSolicApropCredCombustivel,
         teSolicApropCredBensServicos, teManifPedTransfCredIBSSucessao, teManifPedTransfCredCBSSucessao,
-        teAtualizacaoDataPrevisaoEntrega:
+        teAtualizacaoDataPrevisaoEntrega, teVinculoPgto, teCancVinculoPgto:
         begin
           FPLayout := LayNFeEvento;
           UF := 'SVRS';
@@ -3194,6 +3204,11 @@ begin
   end;
 
   FPURL := '';
+
+  // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
+  if FNotasFiscais.Count > 0 then
+    if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
+      UF := 'SVRS';
 
   TACBrNFe(FPDFeOwner).LerServicoDeParams(
     Modelo,
@@ -4586,7 +4601,8 @@ begin
   FConsulta := TNFeConsulta.Create(FACBrNFe, TACBrNFe(FACBrNFe).NotasFiscais);
   FInutilizacao := TNFeInutilizacao.Create(FACBrNFe);
   FConsultaCadastro := TNFeConsultaCadastro.Create(FACBrNFe);
-  FEnvEvento := TNFeEnvEvento.Create(FACBrNFe, TACBrNFe(FACBrNFe).EventoNFe);
+  FEnvEvento := TNFeEnvEvento.Create(FACBrNFe, TACBrNFe(FACBrNFe).EventoNFe,
+                TACBrNFe(FACBrNFe).NotasFiscais);
   FAdministrarCSCNFCe := TAdministrarCSCNFCe.Create(FACBrNFe);
   FDistribuicaoDFe := TDistribuicaoDFe.Create(FACBrNFe);
   FObterDFe := TNFeObterDFe.Create(FACBrNFe);

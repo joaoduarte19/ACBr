@@ -43,7 +43,14 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
 18/12/2026
+-- ACBrNFeWebServices --
+[-] ACBR-10319 - Realizadas alterações visando enviar os eventos e a consulta quando se tratar de 
+    um Contribuinte Exclusivo do IBS/CBS.
+[-] Realizadas alterações visando enviar os eventos de Vinculação de Pagamento e seu Cancelamento para
+    a SEFAZ-Virtual do RS.
+   Por: Italo Giurizzato Junior
 -- ACBrNFCeDANFeFPDF --
 [+] ACBR-10414 - DANFE NFC-e em FPDF adequado às propostas da versão 6.1 do Manual de
     Especificações Técnicas do DANFE NFC-e QR Code, para a Reforma Tributária:
