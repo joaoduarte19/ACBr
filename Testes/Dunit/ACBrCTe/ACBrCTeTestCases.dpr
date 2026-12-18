@@ -40,7 +40,8 @@ uses
   ACBrCTeConsSitTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeConsSitTests.pas',
   ACBrCTeEnvEventoTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeEnvEventoTests.pas',
   ACBrCTeRetConsSitTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeRetConsSitTests.pas',
-  ACBrCTeRetEnvEventoTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeRetEnvEventoTests.pas';
+  ACBrCTeRetEnvEventoTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeRetEnvEventoTests.pas',
+  ACBrCTeIniReaderAmbienteTests in '..\..\FPCUnit\ACBrCTe\ACBrCTeIniReaderAmbienteTests.pas';
 
 begin
   ACBrRunTests;

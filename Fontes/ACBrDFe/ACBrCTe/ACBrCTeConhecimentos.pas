@@ -897,7 +897,7 @@ end;
 function Conhecimento.LerArqIni(const AIniString: String): Boolean;
 begin
   FCTeIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FCTeIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FCTeIniR.Ambiente := StrToInt(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente));
   FCTeIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FCTeIniR.LerIni(AIniString);

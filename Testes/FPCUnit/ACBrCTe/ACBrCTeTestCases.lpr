@@ -8,7 +8,8 @@ uses
   ACBrCTeXmlReaderReadingTests_CTe_Ver400,
   ACBrCTeXmlReaderReadingTests_GTVe_Ver400,
   ACBrCTeXmlReaderReadingTests_CTeOS_Ver400,
-  ACBrCTeXmlReaderReadingTests_CTe_Ver300;
+  ACBrCTeXmlReaderReadingTests_CTe_Ver300,
+  ACBrCTeIniReaderAmbienteTests;
 
 {$R *.res}
 

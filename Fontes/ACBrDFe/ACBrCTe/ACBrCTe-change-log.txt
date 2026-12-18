@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+18/12/2026
+-- ACBrCTeConhecimentos --
+Tarefa: ACBR-10502
+[-] Ao ler um INI sem tpAmb, o CT-e passa a assumir o ambiente definido na configuração. Antes gerava a exceção "Valor string inválido para TACBrTipoAmbiente: 0" em Produção e usava Produção quando configurado em Homologação.
+   Por: Elton Barbosa
+
 11/12/2026
 -- Diversos --
 Tarefa: ACBR-10367
