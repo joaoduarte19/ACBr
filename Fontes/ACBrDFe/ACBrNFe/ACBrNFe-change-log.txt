@@ -43,7 +43,13 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
-
+18/12/2026
+-- ACBrNFeReportData --
+[+] DANFE NF-e modelo 55 no leiaute da Reforma Tributária (NT 2026.010 v1.10), item 4.6:
+    - Novo método ExibeCampoFacultativo: indica se um campo de exibição condicionada tem valor.
+      Sem valor no XML, o campo fica em branco (ex.: FCP, FCP ST, DIFAL e FCP na UF de destino).
+  Por: Daniel de Morais InfoCodidiano
+  
 17/12/2026
 -- ACBrNFe.ValidarRegrasdeNegocio --
 [-] ACBR-10417 - Corrigidas as regras 865, 866 e 869 para usar o vNFTot quando informado, conforme NT 2025.002 v1.60

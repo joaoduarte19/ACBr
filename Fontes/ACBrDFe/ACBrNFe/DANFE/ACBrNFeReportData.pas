@@ -175,6 +175,8 @@ type
     // retenção; sem ela, o DANFE deixa os campos em branco
     function ExibeICMSMonoReten: Boolean;
     function ExibeIBSCBSMonoReten: Boolean;
+    // NT 2026.010 item 4.6: campo de exibição condicionada só é preenchido quando houver valor
+    function ExibeCampoFacultativo(const AValor: Double): Boolean;
     function QuantidadeItens: Integer;
     function Item(AIndex: Integer): TACBrNFeReportDataItem;
     // Valor unitário na unidade tributável, comercial quando Item usa os valores comerciais
@@ -765,6 +767,11 @@ function TACBrNFeReportData.ExibeIBSCBSMonoReten: Boolean;
 begin
   Result := (FNFe.Total.IBSCBSTot.gMono.vIBSMonoReten > 0) or
             (FNFe.Total.IBSCBSTot.gMono.vCBSMonoReten > 0);
+end;
+
+function TACBrNFeReportData.ExibeCampoFacultativo(const AValor: Double): Boolean;
+begin
+  Result := (AValor > 0);
 end;
 
 end.
