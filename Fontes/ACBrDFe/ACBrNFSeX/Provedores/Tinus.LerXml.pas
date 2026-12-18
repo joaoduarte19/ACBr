@@ -70,6 +70,7 @@ type
 implementation
 
 uses
+  ACBrUtil.Base,
   ACBrUtil.FilesIO,
   ACBrNFSeXConversao;
 
@@ -97,6 +98,9 @@ begin
       LerIniNfse(INIRec)
     else
       LerIniRps(INIRec);
+
+    if INIRec.ValueExists('Servico', 'CodigoCnae') then
+      NFSE.Servico.CodigoCnae := INIRec.ReadString('Servico', 'CodigoCnae', '');
 
   finally
     INIRec.Free;
@@ -183,6 +187,8 @@ begin
 end;
 
 procedure TNFSeR_Tinus203.LerIniRps(AINIRec: TMemIniFile);
+var
+  Ok: Boolean;
 begin
   NFSe.tpXML := txmlRPS;
 
@@ -190,9 +196,23 @@ begin
   LerINIIdentificacaoRps(AINIRec);
   LerININFSeSubstituicao(AINIRec);
   LerINIDadosPrestador(AINIRec);
+
+  if AINIRec.ValueExists('Prestador', 'OptanteSN') then
+    NFSe.OptanteSimplesNacional := FpAOwner.StrToSimNao(Ok,
+      AINIRec.ReadString('Prestador', 'OptanteSN', ''));
+
   LerINIDadosTomador(AINIRec);
   LerINIDadosIntermediario(AINIRec);
   LerINIDadosServico(AINIRec);
+
+  if AINIRec.ValueExists('Servico', 'ExigibilidadeISS') then
+    NFSe.Servico.ExigibilidadeISS := FpAOwner.StrToExigibilidadeISS(Ok,
+      AINIRec.ReadString('Servico', 'ExigibilidadeISS', '1'));
+
+  if AINIRec.ValueExists('Servico', 'MunicipioIncidencia') then
+    NFSe.Servico.MunicipioIncidencia := AINIRec.ReadInteger(
+      'Servico', 'MunicipioIncidencia', 0);
+
   LerINIComercioExterior(AINIRec);
   LerINILocacaoSubLocacao(AINIRec);
   LerINIConstrucaoCivil(AINIRec);
@@ -201,6 +221,20 @@ begin
   LerINIInformacoesComplementares(AINIRec);
   LerINIInformacoesComplementaresgItemPed(AINIRec);
   LerINIValores(AINIRec);
+
+  if AINIRec.ValueExists('Valores', 'ISSRetido') then
+    NFSe.Servico.Valores.IssRetido := FpAOwner.StrToSituacaoTributaria(Ok, AINIRec.ReadString('Valores', 'ISSRetido', ''));
+  if AINIRec.ValueExists('Valores', 'BaseCalculo') then
+    NFSe.Servico.Valores.BaseCalculo := StringToFloatDef(AINIRec.ReadString('Valores', 'BaseCalculo', ''), 0);
+  if AINIRec.ValueExists('Valores', 'Aliquota') then
+    NFSe.Servico.Valores.Aliquota := StringToFloatDef(AINIRec.ReadString('Valores', 'Aliquota', ''), 0);
+  if AINIRec.ValueExists('Valores', 'ValorIss') then
+    NFSe.Servico.Valores.ValorIss := StringToFloatDef(AINIRec.ReadString('Valores', 'ValorIss', ''), 0);
+  if AINIRec.ValueExists('Valores', 'ValorIssRetido') then
+    NFSe.Servico.Valores.ValorIssRetido := StringToFloatDef(AINIRec.ReadString('Valores', 'ValorIssRetido', ''), 0);
+  if AINIRec.ValueExists('Valores', 'ValorLiquidoNfse') then
+    NFSe.Servico.Valores.ValorLiquidoNfse := StringToFloatDef(AINIRec.ReadString('Valores', 'ValorLiquidoNfse', ''), 0);
+
   LerINIValoresNFSe(AINIRec);
   LerINIDocumentosDeducoes(AINIRec);
   LerINIValoresTribMun(AINIRec);

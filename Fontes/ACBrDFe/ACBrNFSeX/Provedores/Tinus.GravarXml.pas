@@ -274,7 +274,8 @@ begin
   NFSeNode.AppendChild(xmlNode);
 
   // Reforma Tributária
-  if NFSe.infNFSe.IBSCBS.cLocalidadeIncid > 0 then
+  if (NFSe.infNFSe.IBSCBS.cLocalidadeIncid > 0) and
+    Assigned(xmlNode.Childrens.FindAnyNs('IBSCBS')) then
     NFSeNode.AppendChild(GerarXMLIBSCBSNFSe);
 
   Result := True;
