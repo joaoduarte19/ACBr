@@ -59,7 +59,8 @@ uses
   ACBrUtil.FilesIO,
   ACBrUtil.Base,
   ACBrDFeUtil,
-  ACBrNFeUtilsFPDF, ACBrNFeDANFEClass, ACBrNFe, ACBrBase, ACBrDFeDANFeReport;
+  ACBrNFeUtilsFPDF, ACBrNFeDANFEClass, ACBrNFe, ACBrBase, ACBrDFeDANFeReport,
+  ACBrNFeReportData;
 
 type
   TACBrNFCeItem = record
@@ -78,6 +79,7 @@ type
     FNFe: TNFe;
     FNFeUtils: TNFeUtilsFPDF;
     FDANFEClassOwner : TACBrNFeDANFCEClass;
+    FReportData: TACBrNFeReportData;
     FCancelada: boolean;
     FInitialized: boolean;
     FFontFamily: string;
@@ -101,6 +103,7 @@ type
     function GetTextoBlocoConsumidor: string;
     function GetNFCeItem(Det: TDetCollectionItem; ADescriptionWidth: double; PDF: IFPDF): TACBrNFCeItem;
     function EhSimplificadoTipo2: Boolean;
+    function GetTextoTributosItem(const AItem: TACBrNFeReportDataItem): string;
     procedure BlocoCabecalho(Args: TFPDFBandDrawArgs);
     procedure BlocoMensagemFiscal(Args: TFPDFBandDrawArgs);
     procedure BlocoItens(Args: TFPDFBandDrawArgs);
@@ -115,6 +118,7 @@ type
     procedure BlocoRodape(Args: TFPDFBandDrawArgs);
     procedure BlocoLinha(Args: TFPDFBandDrawArgs);
     procedure BlocoInformacoesIBSCBS(Args: TFPDFBandDrawArgs);
+    procedure BlocoTributos(Args: TFPDFBandDrawArgs);
 
   protected
     procedure OnStartReport(Args: TFPDFReportEventArgs); override;
@@ -1923,8 +1927,17 @@ var
   y, fsize, x, x1, x2, x3, x4, x5, y1, y2: double;
   texto: string;
   Prod: TProd;
+  LItem: TACBrNFeReportDataItem;
   NFCeItem: TACBrNFCeItem;
   I: Integer;
+
+  // desconto, frete e acréscimo do item: rótulo na descrição e valor na última coluna
+  procedure LinhaItem(const ARotulo, AValor: string);
+  begin
+    PDF.TextBox(x1, y2, (Args.Band.Width * matrix[1]), 3, ARotulo, 'T', 'L', 0, '', False);
+    y2 := y2 + PDF.TextBox(x5, y2, (Args.Band.Width * matrix[5]), 3, AValor, 'T', 'R', 0, '', False);
+  end;
+
 begin
   Args.Band.AutoHeight := True;
   PDF := Args.PDF;
@@ -1976,6 +1989,7 @@ begin
   for I := 0 to NFe.Det.Count - 1 do
   begin
     Prod := NFe.Det[I].Prod;
+    LItem := FReportData.Item(I);
     NFCeItem := GetNFCeItem(NFe.Det[I], Args.Band.Width * matrix[1], PDF);
 
     PDF.TextBox(x, y2, (Args.Band.Width * matrix[0]), NFCeItem.Height,
@@ -1991,12 +2005,32 @@ begin
       Copy(Prod.uCom, 1, 2), 'T', 'C', 0, '', False);
 
     PDF.TextBox(x4, y2, (Args.Band.Width * matrix[4]), NFCeItem.Height,
-      FormatFloat('#,0.00', Prod.vUnCom, FNFeUtils.FormatSettings), 'T', 'R', 0, '', False);
+      FormatFloat('#,0.00', LItem.ValorUnitario, FNFeUtils.FormatSettings), 'T', 'R', 0, '', False);
 
     PDF.TextBox(x5, y2, (Args.Band.Width * matrix[5]), NFCeItem.Height,
-      FormatFloat('#,0.00', Prod.vProd, FNFeUtils.FormatSettings), 'T', 'R', 0, '', False);
+      FormatFloat('#,0.00', LItem.ValorTotal, FNFeUtils.FormatSettings), 'T', 'R', 0, '', False);
 
     y2 := y2 + NFCeItem.Height;
+
+    PDF.SetFont(fsize, 'I');
+    if FDANFEClassOwner.ImprimeDescAcrescItem then
+    begin
+      if LItem.Desconto > 0 then
+        LinhaItem('Desconto', FormatFloat('-#,0.00', LItem.Desconto, FNFeUtils.FormatSettings));
+      if LItem.Frete > 0 then
+        LinhaItem('Frete', FormatFloat('#,0.00', LItem.Frete, FNFeUtils.FormatSettings));
+      if LItem.Acrescimo > 0 then
+        LinhaItem('Acréscimo', FormatFloat('#,0.00', LItem.Acrescimo, FNFeUtils.FormatSettings));
+    end;
+
+    // no Simplificado Tipo 2 os tributos são somados ao total, não são meramente informativos
+    if FDANFEClassOwner.ExibeTotalTributosItem and not EhSimplificadoTipo2 then
+    begin
+      texto := GetTextoTributosItem(LItem);
+      if texto <> '' then
+        y2 := y2 + PDF.TextBox(0, y2, Args.Band.Width, 0, texto, 'T', 'R', 0, '', False);
+    end;
+    PDF.SetFont(fsize, '');
   end;
   y := y2 + 1;
 
@@ -2108,10 +2142,12 @@ var
   y1, y2, z: double;
   I, fsize: Integer;
   y: double;
+  LTotais: TACBrNFeReportDataTotais;
 begin
   y := 0;
   Args.Band.AutoHeight := True;
   PDF := Args.PDF;
+  LTotais := FReportData.Totais;
 
   if EhSimplificadoTipo2 then
   begin
@@ -2132,7 +2168,7 @@ begin
         '',
         false
     );
-    texto := FormatFloat('#,0.00', NFe.Total.ICMSTot.vNF, FNFeUtils.FormatSettings);
+    texto := FormatFloat('#,0.00', LTotais.ValorAPagar, FNFeUtils.FormatSettings);
     PDF.TextBox(
         0 + Args.Band.Width / 2,
         y,
@@ -2167,10 +2203,50 @@ begin
 
   texto := 'Troco R$';
   PDF.TextBox(0, z, Args.Band.Width, 3, texto, 'T', 'L', 0, '', false);
-  texto := FormatFloat('#,0.00', NFe.pag.vTroco, FNFeUtils.FormatSettings);
+  texto := FormatFloat('#,0.00', LTotais.Troco, FNFeUtils.FormatSettings);
   PDF.TextBox(0, z, Args.Band.Width, 3, texto, 'T', 'R', 0, '', false);
 
   y := z + 3;
+
+  PDF.DashedLine(0, y, 0 + Args.Band.Width, y, FDashWidth);
+end;
+
+procedure TNFCeDANFeFPDF.BlocoTributos(Args: TFPDFBandDrawArgs);
+var
+  PDF: IFPDF;
+  LTributo: TACBrNFeReportDataTributo;
+  y: double;
+  I: Integer;
+begin
+  y := 0.5;
+  Args.Band.AutoHeight := True;
+  PDF := Args.PDF;
+
+  // altura 0: o texto quebra em quantas linhas precisar (bobina de 58 mm)
+  // ACBrStrToAnsi: o relatório usa SetUTF8(false), e no Lazarus os textos vêm em UTF-8
+  PDF.SetFont(8, 'B');
+  y := y + PDF.TextBox(0, y, Args.Band.Width, 0, ACBrStrToAnsi(FReportData.TituloTributos),
+    'T', 'C', 0, '', false);
+
+  PDF.SetFont(7, '');
+  if FReportData.SubtituloTributos <> '' then
+    y := y + PDF.TextBox(0, y, Args.Band.Width, 0, ACBrStrToAnsi(FReportData.SubtituloTributos),
+      'T', 'C', 0, '', false);
+
+  for I := 0 to FReportData.QuantidadeTributos - 1 do
+  begin
+    LTributo := FReportData.Tributo(I);
+    PDF.TextBox(0, y, Args.Band.Width, 3, LTributo.Rotulo + ' R$', 'T', 'L', 0, '', false);
+    y := y + PDF.TextBox(0, y, Args.Band.Width, 3,
+      FormatFloat('#,0.00', LTributo.Valor, FNFeUtils.FormatSettings),
+      'T', 'R', 0, '', false);
+  end;
+
+  PDF.SetFont(6, '');
+  y := y + 0.5;
+  y := y + PDF.TextBox(0, y, Args.Band.Width, 0, ACBrStrToAnsi(FReportData.LegendaTributos),
+    'T', 'C', 0, '', false);
+  y := y + 0.5;
 
   PDF.DashedLine(0, y, 0 + Args.Band.Width, y, FDashWidth);
 end;
@@ -2251,109 +2327,46 @@ end;
 procedure TNFCeDANFeFPDF.BlocoTotais(Args: TFPDFBandDrawArgs);
 var
   PDF: IFPDF;
-  y, y1, y2, y3, y4: double;
-  texto: string;
-  valor, desconto, frete, bruto: double;
-  fsize: double;
+  y, fsize: double;
+  LTotais: TACBrNFeReportDataTotais;
+
+  procedure Linha(const ARotulo, AValor: string);
+  begin
+    PDF.TextBox(0, y, Args.Band.Width / 2, 3, ARotulo, 'T', 'L', 0, '', false);
+    y := y + PDF.TextBox(0 + Args.Band.Width / 2, y, Args.Band.Width / 2, 3, AValor,
+      'T', 'R', 0, '', false);
+  end;
+
+  function Formatar(const AValor: Currency): string;
+  begin
+    Result := FormatFloat('#,0.00', AValor, FNFeUtils.FormatSettings);
+  end;
+
 begin
   Args.Band.AutoHeight := True;
   PDF := Args.PDF;
 
   y := 0;
 
-  valor := NFe.Total.ICMSTot.vNF;
-  desconto := NFe.Total.ICMSTot.vDesc;
-  frete := NFe.Total.ICMSTot.vFrete;
-  bruto := valor + desconto - frete;
+  LTotais := FReportData.Totais;
+  if EhSimplificadoTipo2 then
+  begin
+    // sem linha de acréscimo: seguro, outras despesas, IPI e ST ficam no valor total
+    LTotais.ValorTotal := NFe.Total.ICMSTot.vNF + LTotais.Desconto - LTotais.Frete;
+    LTotais.Acrescimo := 0;
+  end;
 
   PDF.SetFont(8, '');
-  texto := 'Qtd. Total de Itens';
-  PDF.TextBox(0, y, Args.Band.Width / 2, 3, texto, 'T', 'L', 0, '', false);
-  y1 := PDF.TextBox(0 + Args.Band.Width / 2, y, Args.Band.Width / 2, 3,
-      FormatFloat('#,0', NFe.Det.Count, FNFeUtils.FormatSettings),
-      'T', 'R', 0, '', false);
+  Linha('Qtd. Total de Itens', FormatFloat('#,0', LTotais.QtdItens, FNFeUtils.FormatSettings));
+  Linha('Valor Total R$', Formatar(LTotais.ValorTotal));
+  if LTotais.Desconto > 0 then
+    Linha('Desconto R$', Formatar(LTotais.Desconto));
+  if LTotais.Frete > 0 then
+    Linha('Frete R$', Formatar(LTotais.Frete));
+  if LTotais.Acrescimo > 0 then
+    Linha('Acréscimo R$', Formatar(LTotais.Acrescimo));
 
-  texto := 'Valor Total R$';
-  PDF.TextBox(
-      0,
-      y + y1,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'L',
-      0,
-      '',
-      false
-  );
-  texto := FormatFloat('#,0.00', bruto, FNFeUtils.FormatSettings);
-  y2 := PDF.TextBox(
-      0 + Args.Band.Width / 2,
-      y + y1,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'R',
-      0,
-      '',
-      false
-  );
-
-  texto := 'Desconto R$';
-  PDF.TextBox(
-      0,
-      y + y1 + y2,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'L',
-      0,
-      '',
-      false
-  );
-  texto := FormatFloat('#,0.00', desconto, FNFeUtils.FormatSettings);
-  y3 := PDF.TextBox(
-      0 + Args.Band.Width / 2,
-      y + y1 + y2,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'R',
-      0,
-      '',
-      false
-  );
-
-  texto := 'Frete R$';
-  PDF.TextBox(
-      0,
-      y + y1 + y2 + y3,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'L',
-      0,
-      '',
-      false
-  );
-  texto := FormatFloat('#,0.00', frete, FNFeUtils.FormatSettings);
-  y4 := PDF.TextBox(
-      0 + Args.Band.Width / 2,
-      y + y1 + y2 + y3,
-      Args.Band.Width / 2,
-      3,
-      texto,
-      'T',
-      'R',
-      0,
-      '',
-      false
-  );
-  y := y + PDF.GetStringHeight(texto, Args.Band.Width);
+  y := y + PDF.GetStringHeight('0', Args.Band.Width);
 
   if not(EhSimplificadoTipo2) then
   begin
@@ -2361,35 +2374,11 @@ begin
     if FPaperWidth < 70 then
       fsize := 8;
     PDF.SetFont(fsize, 'B');
-    texto := 'Valor a Pagar R$';
-    PDF.TextBox(
-        0,
-        y + y1 + y2 + y3 + y4,
-        Args.Band.Width / 2,
-        3,
-        texto,
-        'T',
-        'L',
-        0,
-        '',
-        false
-    );
-    texto := FormatFloat('#,0.00', valor, FNFeUtils.FormatSettings);
-    PDF.TextBox(
-        0 + Args.Band.Width / 2,
-        y + y1 + y2 + y3 + y4,
-        Args.Band.Width / 2,
-        3,
-        texto,
-        'T',
-        'R',
-        0,
-        '',
-        false
-    );
+    Linha('Valor a Pagar R$', Formatar(LTotais.ValorAPagar));
   end;
 
-  PDF.DashedLine(0, Args.Band.Height + y, 0 + Args.Band.Width, Args.Band.Height + y, FDashWidth);
+  y := y + 1;
+  PDF.DashedLine(0, y, 0 + Args.Band.Width, y, FDashWidth);
 end;
 
 constructor TNFCeDANFeFPDF.Create(ANFe: TNFe; AACBrNFeDANFCEClass : TACBrNFeDANFCEClass);
@@ -2400,6 +2389,7 @@ begin
   FNFe := ANFe;
   FNFeUtils := TNFeUtilsFPDF.Create(ANFe, AACBrNFeDANFCEClass);
   Self.FDANFEClassOwner := AACBrNFeDANFCEClass;
+  FReportData := TACBrNFeReportData.Create(AACBrNFeDANFCEClass, ANFe);
   FImageUtils := TImageUtils.Create;
   {$IFDEF HAS_FORMATSETTINGS}
     LFormatSettings := CreateFormatSettings;
@@ -2427,6 +2417,7 @@ end;
 
 destructor TNFCeDANFeFPDF.Destroy;
 begin
+  FReportData.Free;
   FNFeUtils.Free;
   FImageUtils.Free;
   inherited;
@@ -2436,6 +2427,28 @@ function TNFCeDANFeFPDF.EhSimplificadoTipo2: Boolean;
 begin
   Result := (NFe.Ide.tpImp = tiSimplificadoTipo2) or
             (FDANFEClassOwner.TipoDANFE = tiSimplificadoTipo2);
+end;
+
+function TNFCeDANFeFPDF.GetTextoTributosItem(const AItem: TACBrNFeReportDataItem): string;
+var
+  LTributos: string;
+
+  procedure Adicionar(const ATributo: TACBrNFeReportDataTributo);
+  begin
+    if ATributo.Valor > 0 then
+      LTributos := LTributos + '  ' + ATributo.Rotulo + ' R$ ' +
+        FormatFloat('#,0.00', ATributo.Valor, FNFeUtils.FormatSettings);
+  end;
+
+begin
+  LTributos := '';
+  Adicionar(AItem.CBS);
+  Adicionar(AItem.IBS);
+  Adicionar(AItem.ISel);
+
+  Result := '';
+  if LTributos <> '' then
+    Result := ACBrStrToAnsi(FReportData.TituloTributosItem) + LTributos;
 end;
 
 function TNFCeDANFeFPDF.GetNFCeItem(Det: TDetCollectionItem;
@@ -2581,6 +2594,8 @@ begin
         AddBand(btData, 10, BlocoItens);
       AddBand(btData, 16, BlocoTotais);
       AddBand(btData, 10, BlocoPagamentos);
+      if FReportData.QuantidadeTributos > 0 then
+        AddBand(btData, 10, BlocoTributos);
       AddBand(btData, 10, BlocoChaveAcesso);
       AddBand(btData, 10, BlocoQRCodeCentralizadoOuLateral);
       AddBand(btData, 2, BlocoLinha);
