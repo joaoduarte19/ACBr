@@ -48,7 +48,8 @@ uses
   ACBrDFe.Conversao,
   pcnConversaoNFe,
   ACBrNFeDANFEClass,
-  ACBrNFeDANFeRTC;
+  ACBrNFeDANFeRTC,
+  ACBrNFeReportData;
 
 type
   { TNFeDANFeFPDFRTC }
@@ -58,6 +59,7 @@ type
     FDANFEClassOwner: TACBrNFeDANFEClass;
     FNFeUtils: TNFeUtilsFPDF;
     FRTC: TACBrNFeDANFeRTC;
+    FReportData: TACBrNFeReportData;
     FLogo: TMemoryStream;
     FInicializado: Boolean;
     FMensagemRodape: String;
@@ -86,6 +88,7 @@ type
     property DANFEClassOwner: TACBrNFeDANFEClass read FDANFEClassOwner;
     property NFeUtils: TNFeUtilsFPDF read FNFeUtils;
     property RTC: TACBrNFeDANFeRTC read FRTC;
+    property ReportData: TACBrNFeReportData read FReportData;
     property Logo: TMemoryStream read FLogo;
     property MensagemRodape: String read FMensagemRodape write FMensagemRodape;
     property ExibeEAN: Boolean read FExibeEAN write FExibeEAN;
@@ -129,6 +132,15 @@ type
     ValorTotal: String;
     Altura: Double;
   end;
+
+  // Texto de uma posição das colunas de tributos do item. Rotulo vazio: posição sem conteúdo
+  TTextoTributoRTC = record
+    Rotulo: String;
+    Valor: String;
+  end;
+
+  TTextosBasesRTC = array[0..3] of TTextoTributoRTC;
+  TTextosParesRTC = array[0..2, 0..1] of TTextoTributoRTC;
 
   { TBlocoRTC }
 
@@ -294,7 +306,7 @@ type
     procedure PrepararItem(const APDF: IFPDF; AIndex: Integer; out AItem: TItemDesenhoRTC);
     procedure DesenharItem(const APDF: IFPDF; AIndex: Integer; const AItem: TItemDesenhoRTC; AY: Double);
     procedure DesenharPares(const APDF: IFPDF; AColuna: Integer; AY, AAlturaLinha: Double;
-      const APares: TACBrNFeDANFeRTCPares; AAliquota: Boolean);
+      const APares: TTextosParesRTC);
   protected
     procedure OnInit(Args: TFPDFBandInitArgs); override;
     procedure OnDraw(Args: TFPDFBandDrawArgs); override;
@@ -396,6 +408,38 @@ begin
   for I := 0 to High(ALinhas) do
     APDF.TextBox(AX, AY + (I * AAlturaLinha), AW, AAlturaLinha, ALinhas[I], 'T', AAlinhamento,
       False, False, False);
+end;
+
+function NovoTextoTributo(const ARotulo, AValor: String): TTextoTributoRTC;
+begin
+  Result.Rotulo := ARotulo;
+  Result.Valor := AValor;
+end;
+
+function TextoTributo(const APDF: IFPDF; const ATributo: TTextoTributoRTC; AW: Double): String;
+begin
+  // posição sem conteúdo: sem rótulo e sem pontilhado
+  if (ATributo.Rotulo = '') then
+    Result := ATributo.Valor
+  else
+    Result := Pontilhado(APDF, ATributo.Rotulo, ATributo.Valor, AW);
+end;
+
+// NT 2026.010 item 4.4: Ad Rem com alíquota por unidade, sem "%"
+function TextoTributoMono(const ATributo: TACBrNFeReportDataMonoTributo;
+  AAliquota: Boolean): TTextoTributoRTC;
+begin
+  Result.Rotulo := ATributo.Rotulo;
+  Result.Valor := '';
+  if (ATributo.Rotulo = '') then
+    Exit;
+
+  if not AAliquota then
+    Result.Valor := TACBrNFeDANFeRTC.FormatarValor(ATributo.Valor)
+  else if ATributo.AdRem then
+    Result.Valor := FormatFloatBr(ATributo.Aliquota, ',0.00##')
+  else
+    Result.Valor := TACBrNFeDANFeRTC.FormatarAliquota(ATributo.Aliquota);
 end;
 
 { TBlocoRTC }
@@ -1103,11 +1147,23 @@ var
   LPDF: IFPDF;
   LY: Double;
   LTotal: TACBrNFeDANFeRTCTotalNota;
+  LComercial: TACBrNFeReportDataTotaisNFe;
   LRTC: TACBrNFeDANFeRTC;
 begin
   LPDF := Args.PDF;
   LRTC := Report.RTC;
   LTotal := LRTC.TotalNota;
+
+  // NT 2026.010 itens 4.10 e 4.11: valores comerciais, já com IBS, CBS e IS
+  if Report.ReportData.TotaisComerciaisNFe(LComercial) then
+  begin
+    LTotal.vProd := LComercial.ValorProdutos;
+    LTotal.vFrete := LComercial.Frete;
+    LTotal.vSeg := LComercial.Seguro;
+    LTotal.vDesc := LComercial.Desconto;
+    LTotal.vOutro := LComercial.Outras;
+    LTotal.vNF := LComercial.ValorNota;
+  end;
 
   LY := 1;
   Titulo(LPDF, 0, LY, Width, 'TOTAL DOS PRODUTOS E TOTAL DA NOTA');
@@ -1143,9 +1199,11 @@ var
   LPDF: IFPDF;
   LY: Double;
   LRTC: TACBrNFeDANFeRTC;
+  LReportData: TACBrNFeReportData;
 begin
   LPDF := Args.PDF;
   LRTC := Report.RTC;
+  LReportData := Report.ReportData;
 
   LY := 1;
   Titulo(LPDF, 0, LY, Width, 'TOTAL DO ICMS / IPI');
@@ -1161,21 +1219,26 @@ begin
   if FTotal.ExibeFCPDifal then
   begin
     LY := LY + Report.AlturaLinha;
+    // NT 2026.010 item 4.6: sem a informação no XML, o campo fica em branco
     Linha(LPDF, LY, Width, [0.25, 0.25, 0.25],
       ['VALOR DO FCP', 'VALOR DO FCP RETIDO POR ST', 'VALOR DO DIFAL NA UF DE DESTINO',
        'VALOR DO FCP NA UF DE DESTINO'],
-      [LRTC.FormatarValor(FTotal.vFCP), LRTC.FormatarValor(FTotal.vFCPST),
-       LRTC.FormatarValor(FTotal.vICMSUFDest), LRTC.FormatarValor(FTotal.vFCPUFDest)], 'RRRR');
+      [IfThen(LReportData.ExibeCampoFacultativo(FTotal.vFCP), LRTC.FormatarValor(FTotal.vFCP)),
+       IfThen(LReportData.ExibeCampoFacultativo(FTotal.vFCPST), LRTC.FormatarValor(FTotal.vFCPST)),
+       IfThen(LReportData.ExibeCampoFacultativo(FTotal.vICMSUFDest), LRTC.FormatarValor(FTotal.vICMSUFDest)),
+       IfThen(LReportData.ExibeCampoFacultativo(FTotal.vFCPUFDest), LRTC.FormatarValor(FTotal.vFCPUFDest))], 'RRRR');
   end;
 
   if FTotal.ExibeMonofasico then
   begin
     LY := LY + Report.AlturaLinha;
+    // NT 2026.010 item 4.6: sem retenção, os campos ficam em branco
     Linha(LPDF, LY, Width, [0.25, 0.25, 0.25],
       ['BC DO ICMS MONOFÁSICO', 'VALOR DO ICMS MONOFÁSICO', 'BC DO ICMS MONOFÁSICO POR RETENÇÃO',
        'VALOR DO ICMS MONOFÁSICO POR RETENÇÃO'],
       [LRTC.FormatarValor(FTotal.qBCMono), LRTC.FormatarValor(FTotal.vICMSMono),
-       LRTC.FormatarValor(FTotal.qBCMonoReten), LRTC.FormatarValor(FTotal.vICMSMonoReten)], 'RRRR');
+       IfThen(LReportData.ExibeICMSMonoReten, LRTC.FormatarValor(FTotal.qBCMonoReten)),
+       IfThen(LReportData.ExibeICMSMonoReten, LRTC.FormatarValor(FTotal.vICMSMonoReten))], 'RRRR');
   end;
 end;
 
@@ -1213,11 +1276,13 @@ begin
   if FTotal.ExibeMonofasico then
   begin
     LY := LY + Report.AlturaLinha;
+    // NT 2026.010 item 4.6: sem retenção, os campos ficam em branco
     Linha(LPDF, LY, Width, [0.25, 0.25, 0.25],
       ['VALOR DO IBS MONOFÁSICO', 'VALOR DA CBS MONOFÁSICA', 'VALOR DO IBS MONOFÁSICO POR RETENÇÃO',
        'VALOR DA CBS MONOFÁSICA POR RETENÇÃO'],
       [LRTC.FormatarValor(FTotal.vIBSMono), LRTC.FormatarValor(FTotal.vCBSMono),
-       LRTC.FormatarValor(FTotal.vIBSMonoReten), LRTC.FormatarValor(FTotal.vCBSMonoReten)], 'RRRR');
+       IfThen(Report.ReportData.ExibeIBSCBSMonoReten, LRTC.FormatarValor(FTotal.vIBSMonoReten)),
+       IfThen(Report.ReportData.ExibeIBSCBSMonoReten, LRTC.FormatarValor(FTotal.vCBSMonoReten))], 'RRRR');
   end;
 end;
 
@@ -1367,6 +1432,8 @@ procedure TBlocoItensRTC.PrepararItem(const APDF: IFPDF; AIndex: Integer; out AI
 var
   LDet: TDetCollectionItem;
   LOwner: TACBrNFeDANFEClass;
+  LValores: TACBrNFeReportDataItem;
+  LIS: TACBrNFeReportDataItemIS;
   LAdicional, LQuantidades, LUnidades, LValoresUnitarios, LDescricao, LEAN: String;
   LWDescricao, LAltura7, LAltura6, LAltura55: Double;
   LAlturaDescricao, LAlturaQuantidade, LAlturaTributos: Double;
@@ -1388,35 +1455,52 @@ begin
   if Copy(LAdicional, 1, 1) = '-' then
     LAdicional := Trim(Copy(LAdicional, 2, MaxInt));
 
+  // NT 2026.010 item 4.5: o Ad Rem identifica a unidade tributável
+  LIS := Report.ReportData.ItemIS(AIndex);
+  if LIS.AdRem then
+    LAdicional := Trim(LAdicional + sLineBreak + '[IS Ad Rem ' + LOwner.FormatarQuantidade(LIS.qTrib) +
+      ' ' + LIS.uTrib + ' x ' + FormatFloatBr(LIS.adRemIS, ',0.00##') + ']');
+
   LAltura6 := AlturaLinhaTexto(APDF, 6);
   AItem.Adicional := LinhasTexto(APDF, NativeStringToAnsi(LAdicional), LWDescricao);
   AItem.Classificacao := Report.RTC.ClassificacaoItem(AIndex);
+
+  // NT 2026.010 itens 4.8 e 4.9: valores comerciais, já com IBS, CBS e IS
+  LValores := Report.ReportData.Item(AIndex);
 
   case LOwner.ImprimeValor of
     iuTributavel:
       begin
         LQuantidades := LOwner.FormatarQuantidade(LDet.Prod.qTrib);
         LUnidades := LDet.Prod.uTrib;
-        LValoresUnitarios := LOwner.FormatarValorUnitario(LDet.Prod.vUnTrib);
+        LValoresUnitarios := LOwner.FormatarValorUnitario(Report.ReportData.ValorUnitarioTributavel(AIndex));
       end;
 
     iuComercialETributavel:
+      if (LDet.Prod.uCom <> LDet.Prod.uTrib) then
       begin
         LQuantidades := LOwner.ManterQuantidades(LDet.Prod.qCom, LDet.Prod.qTrib);
         LUnidades := LOwner.ManterUnidades(LDet.Prod.uCom, LDet.Prod.uTrib);
-        LValoresUnitarios := LOwner.ManterValoresUnitarios(LDet.Prod.vUnCom, LDet.Prod.vUnTrib);
+        LValoresUnitarios := LOwner.ManterValoresUnitarios(LValores.ValorUnitario,
+          Report.ReportData.ValorUnitarioTributavel(AIndex));
+      end
+      else
+      begin
+        LQuantidades := LOwner.FormatarQuantidade(LDet.Prod.qCom);
+        LUnidades := LDet.Prod.uCom;
+        LValoresUnitarios := LOwner.FormatarValorUnitario(LValores.ValorUnitario);
       end;
   else
     LQuantidades := LOwner.FormatarQuantidade(LDet.Prod.qCom);
     LUnidades := LDet.Prod.uCom;
-    LValoresUnitarios := LOwner.FormatarValorUnitario(LDet.Prod.vUnCom);
+    LValoresUnitarios := LOwner.FormatarValorUnitario(LValores.ValorUnitario);
   end;
 
   AItem.Quantidades := ACBr_fpdf.Split(LQuantidades, sLineBreak);
   AItem.Unidades := ACBr_fpdf.Split('[' + StringReplace(Trim(LUnidades), sLineBreak, ']' + sLineBreak + '[',
     [rfReplaceAll]) + ']', sLineBreak);
   AItem.ValoresUnitarios := ACBr_fpdf.Split(LValoresUnitarios, sLineBreak);
-  AItem.ValorTotal := Report.RTC.FormatarValor(LDet.Prod.vProd);
+  AItem.ValorTotal := Report.RTC.FormatarValor(LValores.ValorTotal);
 
   LAltura55 := AlturaLinhaTexto(APDF, 5.5);
   LAlturaDescricao := (Length(AItem.Descricao) * LAltura7) +
@@ -1428,43 +1512,43 @@ begin
 end;
 
 procedure TBlocoItensRTC.DesenharPares(const APDF: IFPDF; AColuna: Integer; AY, AAlturaLinha: Double;
-  const APares: TACBrNFeDANFeRTCPares; AAliquota: Boolean);
+  const APares: TTextosParesRTC);
 const
   cSeparador = ' / ';
 var
-  I, J: Integer;
+  I: Integer;
   LW, LWPar: Double;
-  LTexto: String;
-  LValores: array[0..1] of String;
+  LEsquerda, LDireita: String;
 begin
   LW := FX[AColuna + 1] - FX[AColuna] - 1;
   LWPar := (LW - APDF.GetStringWidth(cSeparador)) / 2;
 
   for I := Low(APares) to High(APares) do
   begin
-    for J := 0 to 1 do
-    begin
-      if AAliquota then
-        LValores[J] := Report.RTC.FormatarAliquota(APares[I, J].Valor)
-      else
-        LValores[J] := Report.RTC.FormatarValor(APares[I, J].Valor);
+    LEsquerda := TextoTributo(APDF, APares[I, 0], LWPar);
+    LDireita := TextoTributo(APDF, APares[I, 1], LWPar);
 
-      LValores[J] := Pontilhado(APDF, APares[I, J].Rotulo, LValores[J], LWPar);
-    end;
-
-    LTexto := LValores[0] + cSeparador + LValores[1];
-    APDF.TextBox(FX[AColuna] + 0.5, AY + (I * AAlturaLinha), LW, AAlturaLinha, LTexto, 'T', 'L',
-      False, False, False);
+    // posição da esquerda sem conteúdo: a da direita mantém o alinhamento da coluna
+    if (LEsquerda = '') then
+      APDF.TextBox(FX[AColuna] + 0.5 + LWPar, AY + (I * AAlturaLinha), LW - LWPar, AAlturaLinha,
+        cSeparador + LDireita, 'T', 'L', False, False, False)
+    else
+      APDF.TextBox(FX[AColuna] + 0.5, AY + (I * AAlturaLinha), LW, AAlturaLinha,
+        LEsquerda + cSeparador + LDireita, 'T', 'L', False, False, False);
   end;
 end;
 
 procedure TBlocoItensRTC.DesenharItem(const APDF: IFPDF; AIndex: Integer; const AItem: TItemDesenhoRTC;
   AY: Double);
 var
-  I: Integer;
+  I, L, C: Integer;
   LY, LW, LAltura: Double;
   LItem: TACBrNFeDANFeRTCItem;
   LRTC: TACBrNFeDANFeRTC;
+  LBases: TTextosBasesRTC;
+  LAliquotas, LValores: TTextosParesRTC;
+  LMono: TACBrNFeReportDataItemMono;
+  LIS: TACBrNFeReportDataItemIS;
 begin
   LRTC := Report.RTC;
   LItem := LRTC.Item(AIndex);
@@ -1497,15 +1581,52 @@ begin
   DesenharLinhas(APDF, FX[3] + 0.5, LY, FX[4] - FX[3] - 1, LAltura, AItem.ValoresUnitarios, 'R');
   APDF.TextBox(FX[4] + 0.5, LY, FX[5] - FX[4] - 1, LAltura, AItem.ValorTotal, 'T', 'R', False, False, False);
 
+  for I := Low(LItem.Bases) to High(LItem.Bases) do
+    LBases[I] := NovoTextoTributo(LItem.Bases[I].Rotulo, LRTC.FormatarValor(LItem.Bases[I].Valor));
+
+  for L := Low(LItem.Aliquotas) to High(LItem.Aliquotas) do
+    for C := 0 to 1 do
+    begin
+      LAliquotas[L, C] := NovoTextoTributo(LItem.Aliquotas[L, C].Rotulo,
+        LRTC.FormatarAliquota(LItem.Aliquotas[L, C].Valor));
+      LValores[L, C] := NovoTextoTributo(LItem.Valores[L, C].Rotulo,
+        LRTC.FormatarValor(LItem.Valores[L, C].Valor));
+    end;
+
+  // NT 2026.010 item 4.4: Ad Rem com base em quantidade e alíquota por unidade, sem "%"
+  LMono := Report.ReportData.ItemMonofasico(AIndex);
+  if LMono.Monofasico then
+  begin
+    if LMono.BaseAdRem then
+      LBases[1].Valor := Report.DANFEClassOwner.FormatarQuantidade(LMono.Base)
+    else
+      LBases[1].Valor := LRTC.FormatarValor(LMono.Base);
+
+    LAliquotas[0, 1] := TextoTributoMono(LMono.CBS, True);
+    LValores[0, 1] := TextoTributoMono(LMono.CBS, False);
+    LAliquotas[1, 0] := TextoTributoMono(LMono.IBSUF, True);
+    LValores[1, 0] := TextoTributoMono(LMono.IBSUF, False);
+    LAliquotas[2, 0] := TextoTributoMono(LMono.IBSMun, True);
+    LValores[2, 0] := TextoTributoMono(LMono.IBSMun, False);
+  end;
+
+  // NT 2026.010 item 4.5: sem Ad Valorem, as colunas do IS mostram a quantidade e a
+  // alíquota por unidade
+  LIS := Report.ReportData.ItemIS(AIndex);
+  if LIS.ColunasAdRem then
+  begin
+    LBases[2].Valor := Report.DANFEClassOwner.FormatarQuantidade(LIS.qTrib);
+    LAliquotas[2, 1].Valor := FormatFloatBr(LIS.adRemIS, ',0.00##');
+  end;
+
   LAltura := AlturaLinhaTexto(APDF, 5.5);
   LW := FX[6] - FX[5] - 1;
-  for I := Low(LItem.Bases) to High(LItem.Bases) do
-    APDF.TextBox(FX[5] + 0.5, LY + (I * LAltura), LW, LAltura,
-      Pontilhado(APDF, LItem.Bases[I].Rotulo, LRTC.FormatarValor(LItem.Bases[I].Valor), LW), 'T', 'L',
+  for I := Low(LBases) to High(LBases) do
+    APDF.TextBox(FX[5] + 0.5, LY + (I * LAltura), LW, LAltura, TextoTributo(APDF, LBases[I], LW), 'T', 'L',
       False, False, False);
 
-  DesenharPares(APDF, 6, LY, LAltura, LItem.Aliquotas, True);
-  DesenharPares(APDF, 7, LY, LAltura, LItem.Valores, False);
+  DesenharPares(APDF, 6, LY, LAltura, LAliquotas);
+  DesenharPares(APDF, 7, LY, LAltura, LValores);
 end;
 
 procedure TBlocoItensRTC.OnInit(Args: TFPDFBandInitArgs);
@@ -1742,6 +1863,7 @@ begin
   inherited Create;
   FDANFEClassOwner := ADANFEClassOwner;
   FRTC := TACBrNFeDANFeRTC.Create(ANFe);
+  FReportData := TACBrNFeReportData.Create(ADANFEClassOwner, ANFe);
   FNFeUtils := TNFeUtilsFPDF.Create(ANFe, ADANFEClassOwner);
   FLogo := TMemoryStream.Create;
 
@@ -1779,6 +1901,7 @@ destructor TNFeDANFeFPDFRTC.Destroy;
 begin
   FLogo.Free;
   FNFeUtils.Free;
+  FReportData.Free;
   FRTC.Free;
   inherited Destroy;
 end;
