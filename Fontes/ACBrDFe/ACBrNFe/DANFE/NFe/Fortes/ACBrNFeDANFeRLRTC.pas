@@ -45,6 +45,7 @@ uses
   Forms,
   ACBrNFe.Classes,
   ACBrNFeDANFeRTC,
+  ACBrNFeReportData,
   ACBrNFeDANFeRLClass,
   RLReport,
   RLPDFFilter,
@@ -67,6 +68,7 @@ type
     fpNFe: TNFe;
     fpDANFe: TACBrNFeDANFeRL;
     fpRTC: TACBrNFeDANFeRTC;
+    fpReportData: TACBrNFeReportData;
   public
     class procedure Imprimir(ADANFe: TACBrNFeDANFeRL; ANotas: array of TNFe);
     class procedure SalvarPDF(ADANFe: TACBrNFeDANFeRL; ANFe: TNFe; const AFile: String); overload;
@@ -97,6 +99,7 @@ begin
     Result.fpNFe := ANFe;
     Result.fpDANFe := ADANFe;
     Result.fpRTC := TACBrNFeDANFeRTC.Create(ANFe);
+    Result.fpReportData := TACBrNFeReportData.Create(ADANFe, ANFe);
     Result.AjustarEscala;
   except
     Result.Free;
@@ -220,6 +223,7 @@ end;
 
 procedure TfrlDANFeRLRTC.FormDestroy(Sender: TObject);
 begin
+  FreeAndNil(fpReportData);
   FreeAndNil(fpRTC);
 end;
 
