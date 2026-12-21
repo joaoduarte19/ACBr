@@ -42,6 +42,18 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+[*] ACBR-10514 - O município de Caieiras/SP aderiu ao Padrão Nacional
+	Por: Eduardo Zanon
+[*] ACBR-10512 - O município de Cajueiro da Praia/PI aderiu ao Padrão Nacional
+	Por: Eduardo Zanon
+[*] ACBR-10483 - Os municípios de Agrolandia/SC e Faxinal dos Guedes/SC aderiram ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/95013-atualiza%C3%A7%C3%A3o-municipios-sc/
+	Por: Diogo Loff
+[*] ACBR-10426 - Alteração na URL de produção para o município de João Pessoa/PB
+	Veja: https://www.projetoacbr.com.br/forum/topic/95166-acbr-10426ajustes-no-acbrnfsexservicosini-para-jo%C3%A3o-pessoapb-e-rio-granders/?_rid=124795#findComment-631324
+	Por: Ehdu
+	
 17/12/2026
 [*] ACBR-10491 - O município de Mairipora/SP aderiu ao Padrão Nacional
 	Por: Eduardo Zanon
