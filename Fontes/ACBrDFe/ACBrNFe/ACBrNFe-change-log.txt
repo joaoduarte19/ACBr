@@ -45,6 +45,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 21/12/2026
+-- ACBrNFeReportData.pas --
+Tarefa: ACBR-10414
+[-] Corrigido o preço de gôndola (valores com IBS, CBS e IS incluídos) em notas com itens de tributação mista: a identificação dos tributos cobrados fora do vProd passa a ser feita por item, com base no vItem. Sem vItem, continua valendo a regra pela nota inteira.
+[*] Totais, valor unitário tributável e totais comerciais do DANFE NF-e passam a aplicar o rateio dos tributos somente aos itens com tributos cobrados por fora.
+[*] Sem vNFTot, o Valor a Pagar passa a incluir os tributos dos itens identificados pelo vItem.
+   Por: Diego Folieni
 -- ACBrNFeDANFeRTC --
 [-] ACBR-10365 - DANFE RTC: item sem grupo ICMS (NF-e de débito/crédito, finNFe 5/6) não imprime mais "0" no CST
    Por: kcaneva
