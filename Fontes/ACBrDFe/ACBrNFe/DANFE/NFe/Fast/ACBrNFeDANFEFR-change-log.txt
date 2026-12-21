@@ -44,6 +44,27 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrNFeDANFEFRDM, DANFeRetrato_RTC.fr3, DANFePaisagem_RTC.fr3 --
+[+] #ACBR-10413 - DANFE RTC adequado à NT 2026.010 v1.10 (regras transitórias do DANFE com os
+    campos da Reforma Tributária), usando os cálculos da ACBrNFeReportData:
+    - Itens com IBS/CBS monofásico (item 4.4): Ad Valorem com base em valor e alíquota em %,
+      com IBS UF e IBS Município separados; Ad Rem com base em quantidade e alíquota por
+      unidade, sem "%".
+    - Imposto Seletivo Ad Rem (item 4.5): colunas do IS com quantidade e valor por unidade, e a
+      linha "[IS Ad Rem qtd un x valor]" na descrição do item, com a unidade tributável.
+    - Valores comerciais (itens 4.8 a 4.11): valor unitário, valor total do item e quadro de
+      totais (produtos, frete, seguro, desconto, outras despesas e total da nota) impressos
+      já com IBS, CBS e IS, quando os tributos não estão no vProd.
+    - Campos de exibição condicionada (item 4.6): FCP, FCP ST, DIFAL, FCP na UF de destino e
+      retenções monofásicas (ICMS e IBS/CBS) ficam em branco quando não há valor no XML.
+    - Os valores comerciais valem em homologação e, em produção, para emissão a partir de
+      01/01/2027.
+    - Novos campos com sufixo RTC em DadosProdutos e CalculoImposto, usados apenas pelos FR3
+      RTC; 
+   Por: Daniel de Morais InfoCotidiano
+   Veja: https://www.projetoacbr.com.br/forum/topic/96466-publicada-nota-t%C3%A9cnica-trazendo-regras-transit%C3%B3rias-para-o-danfe-com-os-campos-da-reforma-tribut%C3%A1ria-nota-t%C3%A9cnica-2026010-v110/#comment-631006
+
 10/12/2026
 -- ACBrNFeDANFEFRDM --
 [+] DANFE Fast: DadosProdutos passa a expor vSegVisivel, vOutroVisivel, vFreteVisivel e ValorDescontosVisivel; CalculoImposto passa a expor vSegVisivel, vOutroVisivel e vFreteVisivel.

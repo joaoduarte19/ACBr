@@ -117,8 +117,10 @@ type
     procedure CarregaEmitente;
     procedure CarregaDestinatario;
     procedure CarregaDadosProdutos;
+    procedure CarregaDadosProdutosRTC;
     procedure CarregaParametros;
     procedure CarregaCalculoImposto;
+    procedure CarregaCalculoImpostoRTC;
     procedure CarregaTransportador;
     procedure CarregaVeiculo;
     procedure CarregaVolumes;
@@ -193,6 +195,7 @@ uses
   ACBrUtil.Math, ACBrUtil.FilesIO, ACBrUtil.Base, ACBrUtil.DateTime, ACBrUtil.XMLHTML,
   ACBrValidador, ACBrImage, ACBrDelphiZXingQRCode,
   ACBrDFe.RTC.Classes,
+  ACBrNFeReportData,
   pcnConversaoNFe;
 
 { TACBrNFeFRClass }
@@ -448,6 +451,27 @@ begin
         FieldDefs.Add('vIS'        , ftString, 18);
         FieldDefs.Add('DescricaoProdutoRTC', ftString, 10000);
 
+        // NT 2026.010 v1.10 itens 4.8 e 4.9: valores comerciais do item
+        FieldDefs.Add('ValorUnitarioRTC', ftString, 50);
+        FieldDefs.Add('VProdRTC'        , ftString, 18);
+
+        // NT 2026.010 v1.10 item 4.4: IBS/CBS monofásico
+        FieldDefs.Add('vBCIBSCBSRTC'    , ftString, 18);
+        FieldDefs.Add('RotuloIBSUFRTC'  , ftString, 10);
+        FieldDefs.Add('pIBSUFRTC'       , ftString, 20);
+        FieldDefs.Add('vIBSUFRTC'       , ftString, 18);
+        FieldDefs.Add('RotuloIBSMunRTC' , ftString, 10);
+        FieldDefs.Add('pIBSMunRTC'      , ftString, 20);
+        FieldDefs.Add('vIBSMunRTC'      , ftString, 18);
+        FieldDefs.Add('RotuloCBSRTC'    , ftString, 10);
+        FieldDefs.Add('pCBSRTC'         , ftString, 20);
+        FieldDefs.Add('vCBSRTC'         , ftString, 18);
+
+        // NT 2026.010 v1.10 item 4.5: Imposto Seletivo Ad Rem
+        FieldDefs.Add('ISAdRemRTC'      , ftString, 100);
+        FieldDefs.Add('vBCISRTC'        , ftString, 18);
+        FieldDefs.Add('pISRTC'          , ftString, 20);
+
         CreateDataSet;
      end;
    end;
@@ -600,6 +624,24 @@ begin
         FieldDefs.Add('vCBSMono'       , ftFloat);
         FieldDefs.Add('vIBSMonoReten'  , ftFloat);
         FieldDefs.Add('vCBSMonoReten'  , ftFloat);
+
+        // NT 2026.010 v1.10 item 4.6: campos de exibição condicionada, em branco sem valor no XML
+        FieldDefs.Add('VFCPRTC'          , ftString, 18);
+        FieldDefs.Add('VFCPSTRTC'        , ftString, 18);
+        FieldDefs.Add('vICMSUFDestRTC'   , ftString, 18);
+        FieldDefs.Add('vFCPUFDestRTC'    , ftString, 18);
+        FieldDefs.Add('qBCMonoRetenRTC'  , ftString, 18);
+        FieldDefs.Add('vICMSMonoRetenRTC', ftString, 18);
+        FieldDefs.Add('vIBSMonoRetenRTC' , ftString, 18);
+        FieldDefs.Add('vCBSMonoRetenRTC' , ftString, 18);
+
+        // NT 2026.010 v1.10 itens 4.10 e 4.11: totais comerciais
+        FieldDefs.Add('VProdRTC'         , ftFloat);
+        FieldDefs.Add('VFreteRTC'        , ftFloat);
+        FieldDefs.Add('VSegRTC'          , ftFloat);
+        FieldDefs.Add('VDescRTC'         , ftFloat);
+        FieldDefs.Add('VOutroRTC'        , ftFloat);
+        FieldDefs.Add('VNFRTC'           , ftFloat);
 
         CreateDataSet;
      end;
@@ -1055,6 +1097,73 @@ begin
 
     Post;
   end;
+
+  CarregaCalculoImpostoRTC;
+end;
+
+procedure TACBrNFeFRClass.CarregaCalculoImpostoRTC;
+var
+  LReportData: TACBrNFeReportData;
+  LComercial: TACBrNFeReportDataTotaisNFe;
+
+  function ValorRTC(AExibe: Boolean; const AValor: Double; const AFormato: String = ',0.00'): String;
+  begin
+    if AExibe then
+      Result := FormatFloatBr(AValor, AFormato)
+    else
+      Result := '';
+  end;
+
+begin
+  LReportData := TACBrNFeReportData.Create(FDANFEClassOwner, FNFe);
+  try
+    with cdsCalculoImposto do
+    begin
+      Edit;
+
+      // NT 2026.010 v1.10 item 4.6: sem a informação no XML, o campo fica em branco
+      with FNFe.Total.ICMSTot do
+      begin
+        FieldByName('VFCPRTC').AsString        := ValorRTC(LReportData.ExibeCampoFacultativo(vFCP), vFCP);
+        FieldByName('VFCPSTRTC').AsString      := ValorRTC(LReportData.ExibeCampoFacultativo(vFCPST), vFCPST);
+        FieldByName('vICMSUFDestRTC').AsString := ValorRTC(LReportData.ExibeCampoFacultativo(vICMSUFDest), vICMSUFDest);
+        FieldByName('vFCPUFDestRTC').AsString  := ValorRTC(LReportData.ExibeCampoFacultativo(vFCPUFDest), vFCPUFDest);
+
+        // sem retenção, os campos ficam em branco
+        FieldByName('qBCMonoRetenRTC').AsString   := ValorRTC(LReportData.ExibeICMSMonoReten, qBCMonoReten, ',0.0000');
+        FieldByName('vICMSMonoRetenRTC').AsString := ValorRTC(LReportData.ExibeICMSMonoReten, vICMSMonoReten);
+      end;
+
+      with FNFe.Total.IBSCBSTot.gMono do
+      begin
+        FieldByName('vIBSMonoRetenRTC').AsString := ValorRTC(LReportData.ExibeIBSCBSMonoReten, vIBSMonoReten);
+        FieldByName('vCBSMonoRetenRTC').AsString := ValorRTC(LReportData.ExibeIBSCBSMonoReten, vCBSMonoReten);
+      end;
+
+      // NT 2026.010 v1.10 itens 4.10 e 4.11: valores comerciais, já com IBS, CBS e IS.
+      // Sem valores comerciais, os mesmos valores do XML
+      FieldByName('VProdRTC').AsFloat  := FieldByName('VProd').AsFloat;
+      FieldByName('VFreteRTC').AsFloat := FieldByName('VFrete').AsFloat;
+      FieldByName('VSegRTC').AsFloat   := FieldByName('VSeg').AsFloat;
+      FieldByName('VDescRTC').AsFloat  := FieldByName('VDesc').AsFloat;
+      FieldByName('VOutroRTC').AsFloat := FieldByName('VOutro').AsFloat;
+      FieldByName('VNFRTC').AsFloat    := FieldByName('VNF').AsFloat;
+
+      if LReportData.TotaisComerciaisNFe(LComercial) then
+      begin
+        FieldByName('VProdRTC').AsFloat  := LComercial.ValorProdutos;
+        FieldByName('VFreteRTC').AsFloat := LComercial.Frete;
+        FieldByName('VSegRTC').AsFloat   := LComercial.Seguro;
+        FieldByName('VDescRTC').AsFloat  := LComercial.Desconto;
+        FieldByName('VOutroRTC').AsFloat := LComercial.Outras;
+        FieldByName('VNFRTC').AsFloat    := LComercial.ValorNota;
+      end;
+
+      Post;
+    end;
+  finally
+    LReportData.Free;
+  end;
 end;
 
 procedure TACBrNFeFRClass.CarregaDadosNFe;
@@ -1242,6 +1351,125 @@ begin
         Post;
       end;
     end;
+  end;
+
+  CarregaDadosProdutosRTC;
+end;
+
+procedure TACBrNFeFRClass.CarregaDadosProdutosRTC;
+var
+  inItem: Integer;
+  LReportData: TACBrNFeReportData;
+  LValores: TACBrNFeReportDataItem;
+  LVUnTrib: Double;
+  LMono: TACBrNFeReportDataItemMono;
+  LIS: TACBrNFeReportDataItemIS;
+
+  // NT 2026.010 v1.10 item 4.4: Ad Rem com alíquota por unidade, sem "%".
+  // Rótulo vazio: posição sem conteúdo
+  procedure DefinirTributoMono(const ATributo: TACBrNFeReportDataMonoTributo; const ACampo: String);
+  var
+    LAliquota, LValor: String;
+  begin
+    LAliquota := '';
+    LValor := '';
+    if (ATributo.Rotulo <> '') then
+    begin
+      LAliquota := FormatFloatBr(ATributo.Aliquota, ',0.00##');
+      if not ATributo.AdRem then
+        LAliquota := LAliquota + '%';
+
+      LValor := FormatFloatBr(ATributo.Valor, ',0.00');
+    end;
+
+    cdsDadosProdutos.FieldByName('Rotulo' + ACampo + 'RTC').AsString := ATributo.Rotulo;
+    cdsDadosProdutos.FieldByName('p' + ACampo + 'RTC').AsString := LAliquota;
+    cdsDadosProdutos.FieldByName('v' + ACampo + 'RTC').AsString := LValor;
+  end;
+
+begin
+  LReportData := TACBrNFeReportData.Create(FDANFEClassOwner, FNFe);
+  try
+    with cdsDadosProdutos do
+    begin
+      First;
+      inItem := 0;
+      while not Eof do
+      begin
+        Edit;
+        with FNFe.Det.Items[inItem] do
+        begin
+          // NT 2026.010 v1.10 itens 4.8 e 4.9: valores comerciais, já com IBS, CBS e IS.
+          // Sem valores comerciais, Item e ValorUnitarioTributavel trazem os valores do XML
+          LValores := LReportData.Item(inItem);
+          LVUnTrib := LReportData.ValorUnitarioTributavel(inItem);
+
+          FieldByName('ValorUnitarioRTC').AsString := FDANFEClassOwner.FormatarValorUnitario(LValores.ValorUnitario);
+          if FDANFEClassOwner is TACBrNFeDANFEClass then
+          begin
+            case TACBrNFeDANFEClass(FDANFEClassOwner).ImprimeValor of
+              iuTributavel:
+                FieldByName('ValorUnitarioRTC').AsString := FDANFEClassOwner.FormatarValorUnitario(LVUnTrib);
+              iuComercialETributavel:
+                if FieldByName('Ucom').AsString <> FieldByName('UTrib').AsString then
+                  FieldByName('ValorUnitarioRTC').AsString := FDANFEClassOwner.ManterValoresUnitarios(LValores.ValorUnitario, LVUnTrib);
+            end;
+          end;
+
+          FieldByName('VProdRTC').AsString := FDANFEClassOwner.ManterVprod(LValores.ValorTotal, Prod.vDesc);
+
+          // NT 2026.010 v1.10 item 4.4: sem monofasia, os mesmos valores do gIBSCBS
+          FieldByName('vBCIBSCBSRTC').AsString    := FieldByName('vBCIBSCBS').AsString;
+          FieldByName('RotuloIBSUFRTC').AsString  := 'IBS UF';
+          FieldByName('pIBSUFRTC').AsString       := FieldByName('pIBSUF').AsString + '%';
+          FieldByName('vIBSUFRTC').AsString       := FieldByName('vIBSUF').AsString;
+          FieldByName('RotuloIBSMunRTC').AsString := 'IBS MUN';
+          FieldByName('pIBSMunRTC').AsString      := FieldByName('pIBSMun').AsString + '%';
+          FieldByName('vIBSMunRTC').AsString      := FieldByName('vIBSMun').AsString;
+          FieldByName('RotuloCBSRTC').AsString    := 'CBS';
+          FieldByName('pCBSRTC').AsString         := FieldByName('pCBS').AsString + '%';
+          FieldByName('vCBSRTC').AsString         := FieldByName('vCBS').AsString;
+
+          // item monofásico: base, alíquota e valor do grupo gIBSCBSMono
+          LMono := LReportData.ItemMonofasico(inItem);
+          if LMono.Monofasico then
+          begin
+            if LMono.BaseAdRem then
+              FieldByName('vBCIBSCBSRTC').AsString := FDANFEClassOwner.FormatarQuantidade(LMono.Base)
+            else
+              FieldByName('vBCIBSCBSRTC').AsString := FormatFloatBr(LMono.Base, ',0.00');
+
+            DefinirTributoMono(LMono.IBSUF, 'IBSUF');
+            DefinirTributoMono(LMono.IBSMun, 'IBSMun');
+            DefinirTributoMono(LMono.CBS, 'CBS');
+          end;
+
+          // NT 2026.010 v1.10 item 4.5: sem IS Ad Rem, os mesmos valores do XML
+          FieldByName('ISAdRemRTC').AsString := '';
+          FieldByName('vBCISRTC').AsString   := FieldByName('vBCIS').AsString;
+          FieldByName('pISRTC').AsString     := FieldByName('pIS').AsString + '%';
+
+          // o Ad Rem identifica a unidade tributável
+          LIS := LReportData.ItemIS(inItem);
+          if LIS.AdRem then
+            FieldByName('ISAdRemRTC').AsString := sLineBreak + '[IS Ad Rem ' +
+              FDANFEClassOwner.FormatarQuantidade(LIS.qTrib) + ' ' + LIS.uTrib + ' x ' +
+              FormatFloatBr(LIS.adRemIS, ',0.00##') + ']';
+
+          // sem Ad Valorem, as colunas do IS mostram a quantidade e o valor por unidade, sem "%"
+          if LIS.ColunasAdRem then
+          begin
+            FieldByName('vBCISRTC').AsString := FDANFEClassOwner.FormatarQuantidade(LIS.qTrib);
+            FieldByName('pISRTC').AsString   := FormatFloatBr(LIS.adRemIS, ',0.00##');
+          end;
+        end;
+        Post;
+        Next;
+        Inc(inItem);
+      end;
+    end;
+  finally
+    LReportData.Free;
   end;
 end;
 
