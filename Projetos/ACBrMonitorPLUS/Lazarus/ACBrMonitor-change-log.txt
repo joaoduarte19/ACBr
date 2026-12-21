@@ -45,6 +45,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 21/12/2026
+-- DoACBrCTeUnit --
+[-] ACBR-10516 - CTe - Corrigido o comando SetFormaEmissao, que sempre retornava o erro "Forma de Emissão Inválida" e não gravava a forma de emissão.
+   Por: Elton Barbosa
+
 -- ACBrMonitorConfig --
 [-] ACBR-10502 - Valores inválidos (ex.: -1) em FormaEmissaoNFe/CTe/MDFe/GNRe/BPe e Ambiente da seção [WebService] do ACBrMonitor.ini passam a usar o padrão (Normal e Homologação). Antes geravam a exceção "Valor string inválido para TACBrTipoEmissao: 0" ao abrir o Monitor e os componentes ficavam sem configuração.
    Por: Elton Barbosa

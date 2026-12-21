@@ -911,7 +911,6 @@ end;
 }
 procedure TMetodoSetformaEmissao.Executar;
 var
-  OK: boolean;
   FormaEmissao: TACBrTipoEmissao;
   NFormaEmissao: Integer;
 begin
@@ -919,11 +918,7 @@ begin
 
   with TACBrObjetoCTe(fpObjetoDono) do
   begin
-    OK := False;
     FormaEmissao := StrToTipoEmissao(IntToStr(NFormaEmissao));
-
-    if not OK then
-      raise Exception.Create('Forma de Emissão Inválida: ' + TipoEmissaoToStr(FormaEmissao));
 
     with MonitorConfig.DFE.WebService do
       FormaEmissaoCTe := StrToInt(TipoEmissaoToStr(FormaEmissao)) - 1;
