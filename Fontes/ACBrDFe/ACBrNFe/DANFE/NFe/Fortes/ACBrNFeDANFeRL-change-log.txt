@@ -46,6 +46,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[-] ACBR-10325 - Corrigido corte dos volumes no DANFE RTC: altura da linha calculada pela fonte do quadro de volumes
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/96259-acbr-10325-danfe-rtc-fortes-%E2%80%93-volumes-cortados-quando-a-nf-e-tem-muitos-grupos/
+
 18/12/2026
 -- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [+] #ACBR-10413 - DANFE RTC adequado à NT 2026.010 v1.10 (regras transitórias do DANFE com os

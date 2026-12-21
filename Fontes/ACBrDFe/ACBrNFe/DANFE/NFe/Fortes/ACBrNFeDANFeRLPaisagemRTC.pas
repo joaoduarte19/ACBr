@@ -560,7 +560,7 @@ uses
 const
   cAlturaCelula = 21;
   cTopoCelulas = 13;
-  cAlturaLinhaVolume = 11;
+  cEspacoEntreLinhasVolume = 3;
   cAlturaMinimaItem = 38;
 
 { TfrlDANFeRLPaisagemRTC }
@@ -1338,7 +1338,7 @@ end;
 
 procedure TfrlDANFeRLPaisagemRTC.DefinirTransporte;
 var
-  I, LLinhas: Integer;
+  I, LLinhas, LAlturaLinha: Integer;
   LOk: Boolean;
   LVol: TVolCollectionItem;
   LPaineis: array[0..5] of TRLPanel;
@@ -1390,9 +1390,10 @@ begin
   end;
 
   LLinhas := Max(1, fpNFe.Transp.Vol.Count);
+  LAlturaLinha := Abs(rlmVolQtde.Font.Height) + cEspacoEntreLinhasVolume;
   for I := 0 to 5 do
   begin
-    LMemos[I].Height := LLinhas * cAlturaLinhaVolume;
+    LMemos[I].Height := LLinhas * LAlturaLinha;
     LPaineis[I].Height := LMemos[I].Top + LMemos[I].Height + 1;
   end;
 
