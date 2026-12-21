@@ -223,6 +223,12 @@ var
 begin
   LICMS := ADet.Imposto.ICMS;
 
+  if (LICMS.CST = cstVazio) and (LICMS.CSOSN = csosnVazio) then
+  begin
+    Result := '';
+    Exit;
+  end;
+
   if (FNFe.Emit.CRT in [crtSimplesNacional, crtMEI]) and
      not (LICMS.CST in [cst02, cst15, cst53, cst61]) then
     Result := OrigToStr(LICMS.orig) + CSOSNIcmsToStr(LICMS.CSOSN)

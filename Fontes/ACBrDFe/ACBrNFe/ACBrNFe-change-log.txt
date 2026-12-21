@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrNFeDANFeRTC --
+[-] ACBR-10365 - DANFE RTC: item sem grupo ICMS (NF-e de débito/crédito, finNFe 5/6) não imprime mais "0" no CST
+   Por: kcaneva
+   Veja: https://www.projetoacbr.com.br/forum/topic/96316-acbr-10365-danfe-rtc-fortes-cst-impresso-como-0-em-item-sem-grupo-icms-nf-e-de-d%C3%A9bito-finnfe-6/
+
 18/12/2026
 -- ACBrNFeDANFeFPDFRTC --
 [+] #ACBR-10413 - DANFE RTC (FPDF) adequado à NT 2026.010 v1.10 (regras transitórias do DANFE com
