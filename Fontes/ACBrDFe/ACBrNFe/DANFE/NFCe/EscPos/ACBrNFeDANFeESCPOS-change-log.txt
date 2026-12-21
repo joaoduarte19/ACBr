@@ -43,6 +43,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrNFeDANFeESCPOS --
+Tarefa: ACBR-10414
+[*] DANFE NFC-e ESC/POS adequado ao Manual de Padrões do DANFE NFC-e e QR Code v6.1 (Reforma Tributária): valores dos itens e totais com IBS, CBS e IS incluídos quando cobrados por fora (preço de gôndola) e Valor a Pagar igual ao vNFTot.
+[+] Adicionado o bloco "TRIBUTOS MERAMENTE INFORMATIVOS" após os pagamentos, também no DANFE resumido.
+[+] Adicionada a linha "Meramente informativo" com CBS, IBS e IS por item (ExibeTotalTributosItem), com quebra de linha que não separa o rótulo do valor.
+[*] A linha "Valor a Pagar" passa a ser exibida sempre que for diferente do Valor total.
+Por: Diego Folieni
+
 21/09/2026
 [+] ACBR-9424 - Disponibiliza o DANFe Simplificado Tipo 2 no motor de impressão EscPos.
    Por: Daniel de Morais InfoCotidiano

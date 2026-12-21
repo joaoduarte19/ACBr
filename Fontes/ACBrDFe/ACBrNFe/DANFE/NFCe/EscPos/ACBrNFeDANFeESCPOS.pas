@@ -43,7 +43,8 @@ uses
   ACBrNFe.EnvEvento,
 //  ACBrNFe.Inut,
   ACBrDFeComum.Inut,
-  ACBrDFeDANFeReport;
+  ACBrDFeDANFeReport,
+  ACBrNFeReportData;
 
 const
   CLarguraRegiaoEsquerda = 270;
@@ -57,10 +58,12 @@ type
   private
     FPosPrinter : TACBrPosPrinter ;
     FSuportaCondensado: Boolean;
+    FReportData: TACBrNFeReportData;
     function TagLigaCondensado: String;
     function ColunasCondensado: Integer;
     function FazerImpressaoLateral: Boolean;
     function EhSimplificadoTipo2: Boolean;
+    function GerarTributosItem(const AItem: TACBrNFeReportDataItem): String;
 
     procedure AjustaStringList(AStringList: TStringList);
     procedure MontarEnviarDANFE(NFE: TNFe; const AResumido: Boolean);
@@ -81,6 +84,7 @@ type
     procedure GerarInformacoesTotais;
     procedure GerarInformacoesTotaisSimplificadoTipo2;
     procedure GerarPagamentos;
+    procedure GerarTributos;
     procedure GerarInformacoesConsultaChaveAcesso;
     function GerarInformacoesConsumidor(Lateral: Boolean = False): String;
     function GerarInformacoesIdentificacaoNFCe(Lateral: Boolean = False): String;
@@ -136,10 +140,12 @@ begin
   inherited Create(AOwner);
   FPosPrinter        := Nil;
   FSuportaCondensado := True;
+  FReportData        := Nil;
 end;
 
 destructor TACBrNFeDANFeESCPOS.Destroy;
 begin
+  FReportData.Free;
   inherited Destroy;
 end;
 
@@ -292,7 +298,7 @@ procedure TACBrNFeDANFeESCPOS.GerarDetalhesProdutosServicos;
 var
   i: Integer;
   nTamDescricao: Integer;
-  VlrAcrescimo, VlrLiquido, LDesconto: Double;
+  LItem: TACBrNFeReportDataItem;
   sItem, sCodigo, sDescricao, sQuantidade, sUnidade, sVlrUnitario, sVlrProduto,
     LinhaCmd: String;
   sDescricaoAd: String;
@@ -309,6 +315,7 @@ begin
 
     for i := 0 to FpNFe.Det.Count - 1 do
     begin
+      LItem := FReportData.Item(i);
       with FpNFe.Det.Items[i] do
       begin
         sItem           :=          IntToStrZero( Prod.nItem, 3);
@@ -316,8 +323,8 @@ begin
         sDescricao      :=           ManterXProd( FpNFe, i );
         sQuantidade     :=    FormatarQuantidade( Prod.QCom, False );
         sUnidade        :=                  Trim( Prod.uCom);
-        sVlrUnitario    := FormatarValorUnitario( Prod.VUnCom );
-        sVlrProduto     :=         FormatFloatBr( Prod.vProd );
+        sVlrUnitario    := FormatarValorUnitario( LItem.ValorUnitario );
+        sVlrProduto     :=         FormatFloatBr( LItem.ValorTotal );
 
         sDescricaoAd    := '';
 
@@ -365,38 +372,43 @@ begin
 
         if ImprimeDescAcrescItem then
         begin
-          VlrAcrescimo := Prod.vSeg + Prod.vOutro;
-          VlrLiquido   := CalcularValorLiquidoItem(FpNFe, i);
-          LDesconto    := CalcularValorDescontoItem(FpNFe, i);
           // desconto
-          if LDesconto > 0 then
+          if LItem.Desconto > 0 then
           begin
             LinhaCmd := '</ae>'+TagLigaCondensado + padSpace(
-                'Desconto ' + padLeft(FormatFloatBr(LDesconto, '-,0.00'), 15, ' ')
-                +IfThen((VlrAcrescimo+Prod.vFrete > 0),'','|' + FormatFloatBr(VlrLiquido)) ,
+                'Desconto ' + padLeft(FormatFloatBr(LItem.Desconto, '-,0.00'), 15, ' ')
+                +IfThen((LItem.Acrescimo+LItem.Frete > 0),'','|' + FormatFloatBr(LItem.ValorLiquido)) ,
                 ColunasCondensado, '|');
             FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado + LinhaCmd);
           end;
 
           // Frete
-          if Prod.vFrete > 0 then
+          if LItem.Frete > 0 then
           begin
             LinhaCmd := '</ae>'+TagLigaCondensado + padSpace(
-                'Frete ' + padLeft(FormatFloatBr(Prod.vFrete, '+,0.00'), 15, ' ')
-                +IfThen((VlrAcrescimo > 0),'','|' + FormatFloatBr(VlrLiquido)) ,
+                'Frete ' + padLeft(FormatFloatBr(LItem.Frete, '+,0.00'), 15, ' ')
+                +IfThen((LItem.Acrescimo > 0),'','|' + FormatFloatBr(LItem.ValorLiquido)) ,
                 ColunasCondensado, '|');
             FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado + LinhaCmd);
           end;
 
           // acrescimo
-          if VlrAcrescimo > 0 then
+          if LItem.Acrescimo > 0 then
           begin
             LinhaCmd := '</ae>'+TagLigaCondensado + ACBrStr(padSpace(
-                'Acréscimo ' + padLeft(FormatFloatBr(VlrAcrescimo, '+,0.00'), 15, ' ')
-                + '|' + FormatFloatBr(VlrLiquido),
+                'Acréscimo ' + padLeft(FormatFloatBr(LItem.Acrescimo, '+,0.00'), 15, ' ')
+                + '|' + FormatFloatBr(LItem.ValorLiquido),
                 ColunasCondensado, '|'));
             FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado + LinhaCmd);
           end;
+        end;
+
+        // no Simplificado Tipo 2 os tributos são somados ao total, não são meramente informativos
+        if ExibeTotalTributosItem and not EhSimplificadoTipo2 then
+        begin
+          LinhaCmd := GerarTributosItem(LItem);
+          if LinhaCmd <> '' then
+            FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado + LinhaCmd);
         end;
 
         if ExibeInforAdicProduto = infSeparadamente then
@@ -416,8 +428,10 @@ var
   SufixoTitulo, TagLigaExpandido, TagDesligaExpandido: String;
   FatorExp: Integer;
   ImprimeTotalNoFinal: Boolean;
-  LValorDesconto : Double;
+  LTotais: TACBrNFeReportDataTotais;
 begin
+  LTotais := FReportData.Totais;
+
   if (ColunasCondensado >= 46) then
   begin
     TagLigaExpandido := '<e>';
@@ -436,45 +450,45 @@ begin
   else
     SufixoTitulo := '';
 
-  ImprimeTotalNoFinal := (FpNFe.Total.ICMSTot.vDesc > 0) or
-                         ((FpNFe.Total.ICMSTot.vICMSDeson > 0) and ExibeICMSDesoneradoComoDesconto) or
-                         ((FpNFe.Total.ICMSTot.vOutro + FpNFe.Total.ICMSTot.vFrete + FpNFe.Total.ICMSTot.vSeg) > 0);
+  // Valor a Pagar diferente do Valor total (IPI, ST, ou tributos que não estão nos itens)
+  // também precisa da linha própria
+  ImprimeTotalNoFinal := (LTotais.Desconto > 0) or
+                         ((LTotais.Acrescimo + LTotais.Frete) > 0) or
+                         (LTotais.ValorAPagar <> LTotais.ValorTotal);
 
   FPosPrinter.Buffer.Add(TagLigaCondensado + PadSpace('Qtde. total de itens|' +
-     IntToStrZero(FpNFe.Det.Count, 3), ColunasCondensado, '|'));
+     IntToStrZero(LTotais.QtdItens, 3), ColunasCondensado, '|'));
 
   if ImprimeTotalNoFinal then  // Se não for reimprimir o Total no Final, use Expandido
     FPosPrinter.Buffer.Add(TagLigaCondensado + PadSpace('Valor total R$|' +
-       FormatFloatBr(FpNFe.Total.ICMSTot.vProd + FpNFe.Total.ISSQNtot.vServ),
+       FormatFloatBr(LTotais.ValorTotal),
        ColunasCondensado, '|'))
   else
     FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado+TagLigaExpandido +
        PadSpace('Valor total R$|' +
-       FormatFloatBr(FpNFe.Total.ICMSTot.vProd + FpNFe.Total.ISSQNtot.vServ),
+       FormatFloatBr(LTotais.ValorTotal),
        ColunasCondensado div FatorExp, '|') + TagDesligaExpandido);
 
-  LValorDesconto := CalcularValorDescontoTotal(FpNFe);
-
-  if (LValorDesconto > 0) then
+  if (LTotais.Desconto > 0) then
     FPosPrinter.Buffer.Add(TagLigaCondensado + PadSpace('Desconto'+SufixoTitulo+'|' +
-       FormatFloatBr(LValorDesconto, '-,0.00'),
+       FormatFloatBr(LTotais.Desconto, '-,0.00'),
        ColunasCondensado, '|'));
 
-  if (FpNFe.Total.ICMSTot.vOutro+FpNFe.Total.ICMSTot.vSeg) > 0 then
+  if (LTotais.Acrescimo > 0) then
     FPosPrinter.Buffer.Add(TagLigaCondensado + ACBrStr(PadSpace('Acréscimo'+SufixoTitulo+'|' +
-       FormatFloatBr(FpNFe.Total.ICMSTot.vOutro+FpNFe.Total.ICMSTot.vSeg, '+,0.00'),
+       FormatFloatBr(LTotais.Acrescimo, '+,0.00'),
        ColunasCondensado, '|')));
 
-  if (FpNFe.Total.ICMSTot.vFrete) > 0 then
+  if (LTotais.Frete > 0) then
     FPosPrinter.Buffer.Add(TagLigaCondensado + ACBrStr(PadSpace('Frete'+SufixoTitulo+'|' +
-       FormatFloatBr(FpNFe.Total.ICMSTot.vFrete, '+,0.00'),
+       FormatFloatBr(LTotais.Frete, '+,0.00'),
        ColunasCondensado, '|')));
 
   if ImprimeTotalNoFinal then
     FPosPrinter.Buffer.Add('</ae>'
                            + TagLigaCondensado
                            + TagLigaExpandido
-                           + PadSpace( 'Valor a Pagar R$|' + FormatFloatBr(FpNFe.Total.ICMSTot.vNF),
+                           + PadSpace( 'Valor a Pagar R$|' + FormatFloatBr(LTotais.ValorAPagar),
                                       ColunasCondensado div FatorExp, '|')
                            + TagDesligaExpandido
                           );
@@ -549,7 +563,7 @@ begin
   FPosPrinter.Buffer.Add('</ae>'
                          + TagLigaCondensado
                          + TagLigaExpandido
-                         + PadSpace('Valor a Pagar R$|' + FormatFloatBr(FpNFe.Total.ICMSTot.vNF),
+                         + PadSpace('Valor a Pagar R$|' + FormatFloatBr(FReportData.Totais.ValorAPagar),
                                     ColunasCondensado div FatorExp, '|')
                          + TagDesligaExpandido
                         );
@@ -558,7 +572,7 @@ end;
 procedure TACBrNFeDANFeESCPOS.GerarPagamentos;
 var
   i: Integer;
-  Troco: Real;
+  Troco: Currency;
 begin
   //Total := 0;
   FPosPrinter.Buffer.Add(TagLigaCondensado + PadSpace('FORMA DE PAGAMENTO | VALOR PAGO R$',
@@ -574,12 +588,113 @@ begin
     end;
   end;
 
-  Troco := IfThen(FpNFe.pag.vTroco > 0,FpNFe.pag.vTroco,vTroco);
+  Troco := FReportData.Totais.Troco;
 
   if Troco > 0 then
     FPosPrinter.Buffer.Add(TagLigaCondensado + PadSpace('Troco R$|' +
        FormatFloatBr(Troco), ColunasCondensado, '|'));
 
+end;
+
+// Bloco "TRIBUTOS MERAMENTE INFORMATIVOS", logo após os pagamentos. Também no resumido
+procedure TACBrNFeDANFeESCPOS.GerarTributos;
+var
+  I: Integer;
+  LTributo: TACBrNFeReportDataTributo;
+begin
+  if EhSimplificadoTipo2 or (FReportData.QuantidadeTributos = 0) then
+    Exit;
+
+  FPosPrinter.Buffer.Add('</linha_simples>');
+  FPosPrinter.Buffer.Add('</ce>'+TagLigaCondensado+'<n>' +
+    QuebraLinhas(FReportData.TituloTributos, ColunasCondensado) + '</n>');
+
+  if FReportData.SubtituloTributos <> '' then
+    FPosPrinter.Buffer.Add('</ce>'+TagLigaCondensado +
+      QuebraLinhas(FReportData.SubtituloTributos, ColunasCondensado));
+
+  for I := 0 to FReportData.QuantidadeTributos - 1 do
+  begin
+    LTributo := FReportData.Tributo(I);
+    FPosPrinter.Buffer.Add('</ae>'+TagLigaCondensado + PadSpace(LTributo.Rotulo + ' R$|' +
+      FormatFloatBr(LTributo.Valor), ColunasCondensado, '|'));
+  end;
+
+  FPosPrinter.Buffer.Add('</ce>'+TagLigaCondensado +
+    QuebraLinhas(FReportData.LegendaTributos, ColunasCondensado));
+  FPosPrinter.Buffer.Add('</linha_simples>');
+end;
+
+{ Linha "Meramente informativo  CBS R$ x  IBS R$ y  IS R$ z", já formatada nas colunas.
+  Cada parte (título ou "rótulo R$ valor") nunca é dividida: a que não cabe vai para a
+  linha seguinte, alinhada à direita. As partes de uma mesma linha são distribuídas com
+  PadSpace, como as demais linhas do DANFE }
+function TACBrNFeDANFeESCPOS.GerarTributosItem(const AItem: TACBrNFeReportDataItem): String;
+var
+  LColunas, LTamanho: Integer;
+  LLinha, LResultado: String;
+  LTemTributo: Boolean;
+
+  procedure FecharLinha;
+  begin
+    if LLinha = '' then
+      Exit;
+
+    // uma parte só, na continuação: "|" no início faz o PadSpace alinhar à direita
+    if (LResultado <> '') and (Pos('|', LLinha) = 0) then
+      LLinha := '|' + LLinha;
+
+    if LResultado <> '' then
+      LResultado := LResultado + sLineBreak;
+    LResultado := LResultado + PadSpace(LLinha, LColunas, '|');
+
+    LLinha := '';
+    LTamanho := 0;
+  end;
+
+  procedure AdicionarParte(const AParte: String);
+  begin
+    // cada separador precisa de ao menos um espaço
+    if (LLinha <> '') and ((LTamanho + 1 + Length(AParte)) > LColunas) then
+      FecharLinha;
+
+    if LLinha = '' then
+    begin
+      LLinha := AParte;
+      LTamanho := Length(AParte);
+    end
+    else
+    begin
+      LLinha := LLinha + '|' + AParte;
+      LTamanho := LTamanho + 1 + Length(AParte);
+    end;
+  end;
+
+  procedure Adicionar(const ATributo: TACBrNFeReportDataTributo);
+  begin
+    if ATributo.Valor <= 0 then
+      Exit;
+
+    if not LTemTributo then
+      AdicionarParte(FReportData.TituloTributosItem);
+
+    LTemTributo := True;
+    AdicionarParte(ATributo.Rotulo + ' R$ ' + FormatFloatBr(ATributo.Valor));
+  end;
+
+begin
+  LResultado := '';
+  LColunas := ColunasCondensado;
+  LLinha := '';
+  LTamanho := 0;
+  LTemTributo := False;
+
+  Adicionar(AItem.CBS);
+  Adicionar(AItem.IBS);
+  Adicionar(AItem.ISel);
+
+  FecharLinha;
+  Result := LResultado;
 end;
 
 procedure TACBrNFeDANFeESCPOS.GerarInformacoesConsultaChaveAcesso;
@@ -987,6 +1102,9 @@ begin
   else
     FpNFe := NFE;
 
+  FReportData.Free;
+  FReportData := TACBrNFeReportData.Create(Self, FpNFe);
+
   GerarCabecalho;
   GerarIdentificacaodoDANFE;
   if not AResumido then
@@ -997,6 +1115,7 @@ begin
   else
     GerarInformacoesTotais;
   GerarPagamentos;
+  GerarTributos;
   GerarInformacoesConsultaChaveAcesso;
 
   DadosQRCode := CalcularDadosQRCode;
