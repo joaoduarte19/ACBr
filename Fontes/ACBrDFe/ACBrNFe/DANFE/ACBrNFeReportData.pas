@@ -167,7 +167,7 @@ type
     constructor Create(ADANFe: TACBrDFeReport; ANFe: TNFe);
 
     function TipoDocumento: TACBrNFeReportDataTipo;
-    // Homologação: sempre. Produção: emissão a partir de 01/01/2027
+    // Homologação: sempre. Produção: emissão a partir de 01/03/2027 (ADI 8053, STF)
     function AplicaRegras2027: Boolean;
     // True quando AplicaRegras2027 e IBS, CBS e IS foram cobrados além do vNF, ou seja, não
     // estão no vProd. Compara com o vNFTot; se não informado, com os pagamentos.
@@ -222,7 +222,10 @@ uses
 
 const
   cToleranciaTotal: Currency = 0.01;
+  // Início das regras em produção: 01/03/2027 (ADI 8053, julgada pelo STF em 21/12/2026)
   cAnoInicioRegras2027 = 2027;
+  cMesInicioRegras2027 = 3;
+  cDiaInicioRegras2027 = 1;
   cRotuloMonoCBS = 'CBS';
   cRotuloMonoIBS = 'IBS';
   cRotuloMonoIBSUF = 'IBS UF';
@@ -340,7 +343,8 @@ end;
 function TACBrNFeReportData.AplicaRegras2027: Boolean;
 begin
   Result := (FNFe.Ide.tpAmb = taHomologacao) or
-            (YearOf(FNFe.Ide.dEmi) >= cAnoInicioRegras2027);
+            (DateOf(FNFe.Ide.dEmi) >= EncodeDate(cAnoInicioRegras2027,
+               cMesInicioRegras2027, cDiaInicioRegras2027));
 end;
 
 { A NT 2025.002 e a NT 2026.008 divergem sobre o vProd conter IBS, CBS e IS. Por isso a
