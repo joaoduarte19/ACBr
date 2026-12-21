@@ -276,7 +276,7 @@ end;
 
 
 implementation
-Uses ACBrUtil.Base, ACBrUtil.FilesIO, ACBrUtil.Math, DateUtils, pcnConversao, utilUnit,
+Uses ACBrUtil.Base, ACBrUtil.FilesIO, ACBrUtil.Math, DateUtils, ACBrDFe.Conversao, utilUnit,
   {$IFDEF MSWINDOWS}sndkey32, Windows,{$ENDIF}
   {$IFNDEF NOGUI}Forms, ACBrMonitor1 {$ELSE}ACBrMonitorConsoleDM {$ENDIF},
   FileUtil, ACBrDFeSSL;
@@ -505,10 +505,10 @@ begin
       if (AAmbiente < 1) or (AAmbiente > 2) then
         raise Exception.Create('Ambiente Inválido: ' + IntToStr(AAmbiente));
 
-      FrmACBrMonitor.ACBrNFe1.Configuracoes.WebServices.Ambiente  := TpcnTipoAmbiente(AAmbiente);
-      FrmACBrMonitor.ACBrCTe1.Configuracoes.WebServices.Ambiente  := TpcnTipoAmbiente(AAmbiente);
-      FrmACBrMonitor.ACBrMDFe1.Configuracoes.WebServices.Ambiente := TpcnTipoAmbiente(AAmbiente);
-      FrmACBrMonitor.ACBrGNRE1.Configuracoes.WebServices.Ambiente := TpcnTipoAmbiente(AAmbiente);
+      FrmACBrMonitor.ACBrNFe1.Configuracoes.WebServices.Ambiente  := StrToTipoAmbiente(IntToStr(AAmbiente));
+      FrmACBrMonitor.ACBrCTe1.Configuracoes.WebServices.Ambiente  := StrToTipoAmbiente(IntToStr(AAmbiente));
+      FrmACBrMonitor.ACBrMDFe1.Configuracoes.WebServices.Ambiente := StrToTipoAmbiente(IntToStr(AAmbiente));
+      FrmACBrMonitor.ACBrGNRE1.Configuracoes.WebServices.Ambiente := StrToTipoAmbiente(IntToStr(AAmbiente));
       FrmACBrMonitor.rgTipoAmb.ItemIndex                          := AAmbiente - 1;
     end;
     FrmACBrMonitor.SalvarIni;

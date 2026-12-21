@@ -45,6 +45,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 21/12/2026
+-- DoACBrUnit --
+[-] ACBR-10519 - Comando SetWebService convertia o ambiente pela posição no enumerado (1-Produção configurava Homologação e 2 gerava valor inválido) nos componentes NFe, CTe, MDFe e GNRe.
+   Por: Elton Barbosa
+
 -- DoACBrCTeUnit --
 [-] ACBR-10516 - CTe - Corrigido o comando SetFormaEmissao, que sempre retornava o erro "Forma de Emissão Inválida" e não gravava a forma de emissão.
    Por: Elton Barbosa
