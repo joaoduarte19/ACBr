@@ -257,6 +257,8 @@ uses
   ACBrBoletoRet_Asaas,
   ACBrBoletoRet_Sisprime_API,
   ACBrBoletoW_Sisprime_API,
+  ACBrBoletoW_Unicred_API,
+  ACBrBoletoRet_Unicred_API,
   ACBrBoletoW_C6_V2,
   ACBrBoletoRet_C6_V2;
 
@@ -525,6 +527,11 @@ begin
       begin
         FBoletoWSClass := TBoletoW_Sisprime_API.Create(Self);
         FRetornoBanco  := TRetornoEnvio_Sisprime_API.Create(FBoleto);
+      end;
+    cobUnicredES:
+      begin
+        FBoletoWSClass := TBoletoW_Unicred_API.Create(Self);
+        FRetornoBanco  := TRetornoEnvio_Unicred_API.Create(FBoleto);
       end;
     else
       FBoletoWSClass := TBoletoWSClass.Create(Self);

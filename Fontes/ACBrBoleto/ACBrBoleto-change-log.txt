@@ -49,6 +49,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrBoletoW_Unicred_API, ACBrBoletoRet_Unicred_API, ACBrBoletoWS, ACBrBoletoWS.Rest.OAuth --
+[+] ACBR-8404 - Implementada a cobrança via API (Cobrança Online v2) do banco Unicred 136: inclusão, consulta, baixa e instruções (vencimento, abatimento, protesto e negativação automáticos)
+[*] ACBrBoletoWS.Rest.OAuth - Adicionadas as propriedades TokenFieldName e ExpireFieldName para APIs cujo token não usa access_token/expires_in
+   Por: Victor H Gonzales - Pandaaa
+   Veja: https://www.projetoacbr.com.br/forum/topic/87329-acbr-8404-desenvolvimento-da-integra%C3%A7%C3%A3o-de-cobran%C3%A7a-via-api-banco-unicred/
+
 18/12/2026
 -- ACBrBancoDelFinance --
 [-] ACBR-8123 - Corrigidos juros por taxa diária/valor mensal no CNAB240, espécie não mapeada no CNAB400 e operação no código de barras

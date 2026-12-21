@@ -77,6 +77,8 @@ type
     FArqLOG           : String;
     FExigirClientSecret : Boolean;
     FForceNewToken    : Boolean;
+    FTokenFieldName   : String;
+    FExpireFieldName  : String;
     procedure setContentType(const AValue: String);
     procedure setGrantType(const AValue: String);
     procedure setPayload(const AValue: Boolean);
@@ -119,6 +121,9 @@ type
     property Payload: Boolean read FPayload write setPayload;
     property AuthorizationType: TpAuthorizationType read FAuthorizationType write SetAuthorizationType;
     property ExigirClientSecret : Boolean read FExigirClientSecret write FExigirClientSecret;
+    // Nome dos campos do JSON de resposta do token (padrao OAuth2: access_token / expires_in)
+    property TokenFieldName  : String read FTokenFieldName  write FTokenFieldName;
+    property ExpireFieldName : String read FExpireFieldName write FExpireFieldName;
     procedure ForceNewToken;
   end;
 implementation
@@ -232,9 +237,9 @@ begin
     try
       if (FHTTPSend.ResultCode in [ 200 .. 205 ]) then
       begin
-        FToken := LJson.AsString[ 'access_token' ];
+        FToken := LJson.AsString[ FTokenFieldName ];
         try
-          FExpire := now + (LJson.AsInteger[ 'expires_in' ] * OneSecond);
+          FExpire := now + (LJson.AsInteger[ FExpireFieldName ] * OneSecond);
           DoLog('Validade: ' + DateTimeToStr(FExpire), logSimples);
         except
           FExpire := 0;
@@ -248,6 +253,8 @@ begin
           LErrorMessage := LJson.AsString[ 'error_description' ];
           if LErrorMessage = '' then
             LErrorMessage  := LJson.AsString[ 'error_title' ];
+          if LErrorMessage = '' then
+            LErrorMessage  := LJson.AsString[ 'message' ];
           FErroComunicacao := FErroComunicacao + ' Erro=' + LErrorMessage;
         end;
         DoLog('Erro: ' + FErroComunicacao, logSimples);
@@ -460,6 +467,8 @@ begin
   FPayload           := False;
   FAuthorizationType := atBearer;
   FExigirClientSecret := True;
+  FTokenFieldName    := 'access_token';
+  FExpireFieldName   := 'expires_in';
 
   if AACBrBoleto.Configuracoes.Arquivos.NomeArquivoLog = '' then
     AACBrBoleto.Configuracoes.Arquivos.NomeArquivoLog := C_ARQBOLETOWS_LOG;
