@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+21/12/2026
+-- ACBrMonitorConfig --
+[-] ACBR-10502 - Valores inválidos (ex.: -1) em FormaEmissaoNFe/CTe/MDFe/GNRe/BPe e Ambiente da seção [WebService] do ACBrMonitor.ini passam a usar o padrão (Normal e Homologação). Antes geravam a exceção "Valor string inválido para TACBrTipoEmissao: 0" ao abrir o Monitor e os componentes ficavam sem configuração.
+   Por: Elton Barbosa
+
 18/12/2026
 -- ACBrCTeConhecimentos --
 [-] ACBR-10502 - Comandos do CTe que recebem INI sem tpAmb passam a usar o ambiente configurado. Antes geravam a exceção "Valor string inválido para TACBrTipoAmbiente: 0" em Produção e geravam o CT-e em Produção quando configurado em Homologação.

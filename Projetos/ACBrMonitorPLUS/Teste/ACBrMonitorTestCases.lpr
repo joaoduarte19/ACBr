@@ -11,7 +11,7 @@ uses
   ACBrLibSATRespostas, ACBrLibConsultaCNPJRespostas,
   ACBrLibConsultaCPFRespostas, CmdUnit, ACBrMonitorConfig, DoACBrNFSeUnit,
   ACBrTests.Util, ACBrMonitorTests, GuiTestRunner, DoACBrNFSeTests, 
-ACBrMonitorTestConsts;
+ACBrMonitorTestConsts, ACBrMonitorConfigTests;
 
 {$R *.res}
 

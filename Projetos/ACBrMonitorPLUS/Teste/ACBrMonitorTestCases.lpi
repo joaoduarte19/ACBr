@@ -141,7 +141,7 @@
         <PackageName Value="FCL"/>
       </Item30>
     </RequiredPackages>
-    <Units Count="26">
+    <Units Count="27">
       <Unit0>
         <Filename Value="ACBrMonitorTestCases.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -247,6 +247,10 @@
         <Filename Value="ACBrMonitorTestConsts.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit25>
+      <Unit26>
+        <Filename Value="ACBrMonitorConfigTests.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit26>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

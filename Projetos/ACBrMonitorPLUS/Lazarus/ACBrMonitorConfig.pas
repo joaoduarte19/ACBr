@@ -927,7 +927,15 @@ type
 implementation
 
 uses
-  UtilUnit, StrUtils, ACBrDeRE.Conversao;
+  UtilUnit, StrUtils, ACBrDFe.Conversao, ACBrDeRE.Conversao;
+
+function ValorNaFaixa(AValor, AMinimo, AMaximo, APadrao: Integer): Integer;
+begin
+  if (AValor < AMinimo) or (AValor > AMaximo) then
+    Result := APadrao
+  else
+    Result := AValor;
+end;
 
 { TMonitorConfig }
 
@@ -2070,6 +2078,13 @@ begin
       FormaEmissaoMDFe          := Ini.ReadInteger( CSecWebService, CKeyFormaEmissaoMDFe, DFe.Impressao.Geral.FormaEmissao );
       FormaEmissaoBPe           := Ini.ReadInteger( CSecWebService, CKeyFormaEmissaoBPe, DFe.Impressao.Geral.FormaEmissao );
       Ambiente                  := Ini.ReadInteger( CSecWebService, CKeyAmbiente, Ambiente);
+      // Valores fora da faixa (ex.: -1 de INIs antigos) geram excecao ao configurar os componentes
+      FormaEmissaoNFe           := ValorNaFaixa(FormaEmissaoNFe, 0, Ord(High(TACBrTipoEmissao)), 0);
+      FormaEmissaoCTe           := ValorNaFaixa(FormaEmissaoCTe, 0, Ord(High(TACBrTipoEmissao)), 0);
+      FormaEmissaoGNRe          := ValorNaFaixa(FormaEmissaoGNRe, 0, Ord(High(TACBrTipoEmissao)), 0);
+      FormaEmissaoMDFe          := ValorNaFaixa(FormaEmissaoMDFe, 0, Ord(High(TACBrTipoEmissao)), 0);
+      FormaEmissaoBPe           := ValorNaFaixa(FormaEmissaoBPe, 0, Ord(High(TACBrTipoEmissao)), 0);
+      Ambiente                  := ValorNaFaixa(Ambiente, 0, 1, 1);
       UF                        := Ini.ReadString( CSecWebService, CKeyUF, UF);
       AjustarAut                := Ini.ReadBool( CSecWebService, CKeyAjustarAut, AjustarAut);
       Aguardar                  := Ini.ReadString( CSecWebService, CKeyAguardar, Aguardar);
