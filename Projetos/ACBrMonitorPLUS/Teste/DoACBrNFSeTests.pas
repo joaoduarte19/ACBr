@@ -18,6 +18,8 @@ private
   FObjetoDono: TACBrObjetoNFSe;
   FACBrNFSeX: TACBrNFSeX;
   FCmd: TACBrCmd;
+  FArquivoConfig: String;
+  procedure CriarArquivoConfig;
 public
   procedure SetUp; override;
   procedure TearDown; override;
@@ -50,7 +52,9 @@ implementation
 procedure TDoACBrNFSeTest.SetUp;
 begin
   inherited SetUp;
-  FMonitorConfig := TMonitorConfig.Create(MONITORINICONFIG);
+  FArquivoConfig := IncludeTrailingPathDelimiter(GetTempDir) + 'DoACBrNFSeTests.ini';
+  CriarArquivoConfig;
+  FMonitorConfig := TMonitorConfig.Create(FArquivoConfig);
   FACBrNFSeX := TACBrNFSeX.Create(nil);
   ConfigurarNFSeX;
   FObjetoDono := TACBrObjetoNFSe.Create(FMonitorConfig, FACBrNFSeX);
@@ -63,18 +67,40 @@ begin
   FreeAndNil(FMonitorConfig);
   FreeAndNil(FACBrNFSeX);
   FreeAndNil(FCmd);
+  if FileExists(FArquivoConfig) then
+    DeleteFile(FArquivoConfig);
 
   inherited TearDown;
+end;
+
+procedure TDoACBrNFSeTest.CriarArquivoConfig;
+var
+  IniConfig: TMemIniFile;
+begin
+  // Dados ficticios: os testes nao acessam webservice. O municipio define o
+  // provedor e deve ser compativel com o Recursos\NFSe.ini
+  IniConfig := TMemIniFile.Create(FArquivoConfig);
+  try
+    IniConfig.Clear;
+    IniConfig.WriteString('NFSe', 'CNPJEmitente', '11111111111111');
+    IniConfig.WriteString('NFSe', 'IMEmitente', '12345678');
+    IniConfig.WriteString('NFSe', 'NomeEmitente', 'RAZAO SOCIAL');
+    IniConfig.WriteInteger('NFSe', 'LayoutProvedor', 0);
+    IniConfig.WriteInteger('NFSe', 'CodigoMunicipio', 3554003);
+    IniConfig.UpdateFile;
+  finally
+    FreeAndNil(IniConfig);
+  end;
 end;
 
 procedure TDoACBrNFSeTest.ConfigurarNFSeX;
 var
   IniConfig: TMemIniFile;
 begin
-  IniConfig := TMemIniFile.Create(MONITORINICONFIG);
+  IniConfig := TMemIniFile.Create(FArquivoConfig);
   try
     if not IniConfig.SectionExists('NFSE') then
-       raise Exception.Create('Arquivo MonitorConfig.ini em branco, preencha o arquivo!');
+       raise Exception.Create('Arquivo de configuracao dos testes sem a secao [NFSe]: ' + FArquivoConfig);
     FACBrNFSeX.Configuracoes.Geral.Emitente.WSUser := IniConfig.ReadString('NFSe', 'Usuario', '');
     FACBrNFSeX.Configuracoes.Geral.Emitente.WSSenha := IniConfig.ReadString('NFSe', 'Senha', '');
     FACBrNFSeX.Configuracoes.Geral.Emitente.WSChaveAcesso := IniConfig.ReadString('NFSe', 'ChaveAutenticacao', '');
