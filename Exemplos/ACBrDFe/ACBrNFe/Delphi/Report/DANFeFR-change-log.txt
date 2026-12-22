@@ -52,6 +52,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+22/12/2026
+-- DANFeNFCe5_00.fr3 --
+Tarefa: ACBR-10414
+[+] Adicionada a linha "Meramente informativo" por item (CBS, IBS e IS), com os valores alinhados à direita e quebra por tributo. Respeita ExibeTotalTributosItem.
+[+] Adicionado o bloco "TRIBUTOS MERAMENTE INFORMATIVOS" após os pagamentos, com título, subtítulo, tributos e legenda. Impresso também no resumido.
+  Por: Diego Folieni
+
 06/05/2022
 -- DANFeNFCe5_00.fr3 --
 [-] TK-2639 Correção de alinhamento do nome do consumidor final, quando nome é grande e utilizado margem no fr3.
