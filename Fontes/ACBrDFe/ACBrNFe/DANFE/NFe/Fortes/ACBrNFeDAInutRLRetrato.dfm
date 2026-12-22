@@ -7,7 +7,6 @@ inherited frmNFeDAInutRLRetrato: TfrmNFeDAInutRLRetrato
   Font.Height = -8
   Font.Name = 'Arial'
   Font.Style = [fsBold]
-  StyleElements = [seFont, seClient, seBorder]
   TextHeight = 10
   inherited RLNFeInut: TRLReport
     Left = 1

@@ -46,6 +46,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+22/12/2026
+-- ACBrNFeDAInutRLRetrato.dfm --
+[*] Removido StyleElements do DFM da inutilização retrato, para o arquivo abrir no Lazarus sem conflito.
+  Por: Juliomar Marchetti
+
 21/12/2026
 -- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [-] ACBR-10325 - Corrigido corte dos volumes no DANFE RTC: altura da linha calculada pela fonte do quadro de volumes
