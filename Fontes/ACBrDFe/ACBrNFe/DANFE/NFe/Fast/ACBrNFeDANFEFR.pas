@@ -572,8 +572,17 @@ begin
 end;
 
 procedure TACBrNFeDANFCEFR.ImprimirDANFEResumido(NFE: TNFe);
+var
+  LImprimeItens: Boolean;
 begin
-  FdmDanfe.ImprimirDANFEResumido(NFE);
+  // resumido: sem os itens, como no Fortes e no ESC/POS
+  LImprimeItens := ImprimeItens;
+  ImprimeItens := False;
+  try
+    FdmDanfe.ImprimirDANFEResumido(NFE);
+  finally
+    ImprimeItens := LImprimeItens;
+  end;
 end;
 
 procedure TACBrNFeDANFCEFR.ImprimirEVENTO(NFE: TNFe);

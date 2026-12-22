@@ -44,6 +44,19 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+22/12/2026
+-- ACBrNFeDANFEFRDM.pas --
+Tarefa: ACBR-10414
+[*] DANFE NFC-e Fast Report adequado ao Manual de Padrões do DANFE NFC-e e QR Code v6.1 (Reforma Tributária): valores dos itens e totais obtidos do TACBrNFeReportData, com IBS, CBS e IS incluídos quando cobrados por fora (preço de gôndola) e Valor a Pagar igual ao vNFTot. Seguro e outras despesas impressos juntos como "Acréscimo" (item) e "Acréscimos R$" (totais).
+[+] Adicionada a linha "Meramente informativo" por item (CBS, IBS e IS), com os valores alinhados à direita e quebra por tributo. Respeita ExibeTotalTributosItem.
+[+] Adicionado o bloco "TRIBUTOS MERAMENTE INFORMATIVOS" após os pagamentos, com título, subtítulo, tributos e legenda. Impresso também no resumido.
+[*] Visibilidade das linhas de desconto, frete e acréscimos e do bloco de tributos definida também no Delphi, sem depender do script do relatório (somente em leiautes com o bloco de tributos).
+  Por: Diego Folieni
+-- ACBrNFeDANFEFR.pas --
+Tarefa: ACBR-10414
+[*] DANFE NFC-e resumido no Fast Report passa a ser impresso sem os itens, como no Fortes e no ESC/POS.
+   Por: Diego Folieni
+
 21/12/2026
 -- ACBrNFeDANFEFRDM, DANFeRetrato_RTC.fr3, DANFePaisagem_RTC.fr3 --
 [+] #ACBR-10413 - DANFE RTC adequado à NT 2026.010 v1.10 (regras transitórias do DANFE com os
