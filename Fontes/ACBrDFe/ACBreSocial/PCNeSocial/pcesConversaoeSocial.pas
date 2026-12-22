@@ -610,7 +610,15 @@ type
                               mtvQualificacaoAfastamentoSuspencaoArt19_MP1116_2022,       // 42
                               mtvLicencaMaternidadeProrrogacao60DiasLei15156_2025,        // 43
                               mtvSuspensaoContratualAjuizamentoRescisaoIndireta,          // 44
-                              mtvSuspensaoContratualAjuizamentoInqueritoFaltaGrave);      // 45
+                              mtvSuspensaoContratualAjuizamentoInqueritoFaltaGrave,       // 45
+                              mtvLicencaPaternidade,                                      // 46
+                              mtvLicencaPaternidadeProrrogacaoEmpresaCidada,              // 47
+                              mtvLicencaPaternidadeResponsavelParentalSobrevivente,       // 48
+                              mtvLicencaPaternidadeAntecipacaoProrrogacao,                // 49
+                              mtvLicencaPaternidadeProrrogacaoCriancaDeficiencia,         // 50
+                              mtvLicencaPaternidadeEquiparacaoMaternidadeAusenciaMaterna, // 51
+                              mtvLicencaPaternidadeEquiparacaoMaternidadeAdocaoPai,       // 52
+                              mtvLicencaMaternidadeAfastamentoAtividadeInsalubre);        // 53
 
   tpTpAcidTransito        = (tpatAtropelamento, tpatColisao, tpatOutros, tpatNao);
 
@@ -1415,7 +1423,7 @@ const
 
   TMotivoAlteracaoCargoFuncao: array[0..3] of string = ('1', '2', '3', '9');
 
-  TMotivoAfastamento: array[1..41] of string = ('01', '03', '05', '06', '07',
+  TMotivoAfastamento: array[1..49] of string = ('01', '03', '05', '06', '07',
                                                 '08', '10', '11', '12', '13',
                                                 '14', '15', '16', '17', '18',
                                                 '19', '20', '21', '22', '23',
@@ -1423,7 +1431,8 @@ const
                                                 '29', '30', '31', '33', '34',
                                                 '35', '36', '37', '38', '39',
                                                 '40', '41', '42', '43', '44',
-                                                '45');
+                                                '45', '46', '47', '48', '49',
+                                                '50', '51', '52', '53');
 
   TGenericosString0_1 : array[0..1] of string = ('0','1' );
   TGenericosString0_2 : array[0..2] of string = ('0','1','2' );
