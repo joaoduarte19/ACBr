@@ -1050,11 +1050,13 @@ function TACBrNFSeXWebserviceEquiplano.ConsultarSituacao(const ACabecalho,
   AMSG: String): string;
 var
   Request: string;
+  Versao:string;
 begin
   FPMsgOrig := AMSG;
+  Versao:='1';
 
   Request := '<ser:esConsultarSituacaoLoteRps>';
-  Request := Request + '<ser:nrVersaoXml>' + ACabecalho + '</ser:nrVersaoXml>';
+  Request := Request + '<ser:nrVersaoXml>' + Versao + '</ser:nrVersaoXml>';
   Request := Request + '<ser:xml>' + XmlToStr(AMSG) + '</ser:xml>';
   Request := Request + '</ser:esConsultarSituacaoLoteRps>';
 
@@ -1067,11 +1069,13 @@ function TACBrNFSeXWebserviceEquiplano.ConsultarLote(const ACabecalho,
   AMSG: String): string;
 var
   Request: string;
+  Versao:string;
 begin
   FPMsgOrig := AMSG;
+  Versao:='1';
 
   Request := '<ser:esConsultarLoteRps>';
-  Request := Request + '<ser:nrVersaoXml>' + ACabecalho + '</ser:nrVersaoXml>';
+  Request := Request + '<ser:nrVersaoXml>' + Versao + '</ser:nrVersaoXml>';
   Request := Request + '<ser:xml>' + XmlToStr(AMSG) + '</ser:xml>';
   Request := Request + '</ser:esConsultarLoteRps>';
 
@@ -1102,11 +1106,13 @@ end;
 function TACBrNFSeXWebserviceEquiplano.ConsultarNFSe(const ACabecalho, AMSG: String): string;
 var
   Request: string;
+  Versao:string;
 begin
   FPMsgOrig := AMSG;
+  Versao:='1';
 
   Request := '<ser:esConsultarNfse>';
-  Request := Request + '<ser:nrVersaoXml>' + ACabecalho + '</ser:nrVersaoXml>';
+  Request := Request + '<ser:nrVersaoXml>' + Versao + '</ser:nrVersaoXml>';
   Request := Request + '<ser:xml>' + XmlToStr(AMSG) + '</ser:xml>';
   Request := Request + '</ser:esConsultarNfse>';
 
@@ -1118,11 +1124,13 @@ end;
 function TACBrNFSeXWebserviceEquiplano.Cancelar(const ACabecalho, AMSG: String): string;
 var
   Request: string;
+  Versao:string;
 begin
   FPMsgOrig := AMSG;
+  Versao:='1';
 
   Request := '<ser:esCancelarNfse>';
-  Request := Request + '<ser:nrVersaoXml>' + ACabecalho + '</ser:nrVersaoXml>';
+  Request := Request + '<ser:nrVersaoXml>' + Versao + '</ser:nrVersaoXml>';
   Request := Request + '<ser:xml>' + XmlToStr(AMSG) + '</ser:xml>';
   Request := Request + '</ser:esCancelarNfse>';
 

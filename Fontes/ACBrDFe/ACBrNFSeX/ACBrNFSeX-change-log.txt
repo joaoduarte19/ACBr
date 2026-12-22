@@ -42,6 +42,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+22/12/2026
+-- ACBrNFSeXProviderBase.pas --
+[-] Removido a condição que atribuía uma mensagem de Tomador não informado quando o
+    campo RazaoSocial do tomador estava vazio.
+   Por: Italo Giurizzato Junior
+-- Equiplano.Provider --
+[-] ACBR-10521 - As consultas e o cancelamento ainda continua na versão 1, somente o 
+    envio do RPS que mudou para versão 2.
+   Por: Elias Cesar Vieira/Italo Giurizzato Junior
+
 21/12/2026
 -- Diversos --
 [*] ACBR-10479/ACBr-10464 - Migração para versão 1.02 ambiente de produção.
