@@ -254,8 +254,6 @@ end;
 
 function TNFSeW_NFOnline203.GerarIntermediarioServico: TACBrXmlNode;
 begin
-  Result := nil;
-
   if (NFSe.Intermediario.RazaoSocial <> '') or
      (NFSe.Intermediario.Identificacao.CpfCnpj <> '') then
   begin
@@ -327,8 +325,6 @@ end;
 
 function TNFSeW_NFOnline203.GerarTomador: TACBrXmlNode;
 begin
-  Result := nil;
-
   if (NFSe.Tomador.IdentificacaoTomador.CpfCnpj <> '') or
      (NFSe.Tomador.RazaoSocial <> '') or
      (NFSe.Tomador.Endereco.Endereco <> '') or

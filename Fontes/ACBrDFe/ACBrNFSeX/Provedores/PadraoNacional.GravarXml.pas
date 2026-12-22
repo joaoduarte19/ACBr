@@ -37,7 +37,7 @@ unit PadraoNacional.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrXmlBase,
   ACBrXmlDocument,
   ACBrNFSeXClass,
@@ -59,7 +59,7 @@ type
 
     function GerarChaveDPS(const AcMun, ACNPJCPF, ASerie, ANumero: string): string;
     function GerarChaveNFSe(const AcMun, AAmbGer, ACNPJCPF,
-      ANumero, AUF: string; ADataEmis: TDateTime; ACodNum: Int64): string;
+      ANumero, AUF: string; ADataEmis: TDateTime; ACodNum, ASerieDPS: Integer): string;
     function CodigoLocalEmissao: Integer;
 
     function GerarXMLNFSe: TACBrXmlNode;
@@ -151,41 +151,8 @@ type
     function GerarXMLTotalTributos: TACBrXmlNode;
     function GerarXMLValorTotalTributos: TACBrXmlNode;
     function GerarXMLPercentualTotalTributos: TACBrXmlNode;
-
-    //====== Gerar o Arquivo INI=========================================
-    procedure GerarINIIdentificacaoNFSe(const AINIRec: TMemIniFile);
-    procedure GerarINIIdentificacaoRps(AINIRec: TMemIniFile);
-    procedure GerarININFSeSubstituicao(AINIRec: TMemIniFile);
-    procedure GerarINIDadosPrestador(AINIRec: TMemIniFile);
-    procedure GerarINIDadosTomador(AINIRec: TMemIniFile);
-    procedure GerarINIDadosIntermediario(AINIRec: TMemIniFile);
-    procedure GerarINIDadosServico(AINIRec: TMemIniFile);
-    procedure GerarINIComercioExterior(AINIRec: TMemIniFile);
-    procedure GerarINILocacaoSubLocacao(AINIRec: TMemIniFile);
-    procedure GerarINIConstrucaoCivil(AINIRec: TMemIniFile);
-    procedure GerarINIEvento(AINIRec: TMemIniFile);
-    procedure GerarINIRodoviaria(AINIRec: TMemIniFile);
-    procedure GerarINIInformacoesComplementares(AINIRec: TMemIniFile);
-    procedure GerarINIInformacoesComplementaresgItemPed(AINIRec: TMemIniFile);
-    procedure GerarINIValores(AINIRec: TMemIniFile);
-    procedure GerarINIDocumentosDeducoes(AINIRec: TMemIniFile);
-    procedure GerarINIDocumentosDeducoesFornecedor(AINIRec: TMemIniFile;
-      fornec: TInfoPessoa; Indice: Integer);
-    procedure GerarINIDocAjusteBC(AINIRec: TMemIniFile);
-    procedure GerarINIDocAjusteBCFornec(AINIRec: TMemIniFile;
-      fornec: TInfoPessoa; Indice: Integer);
-    procedure GerarINIValoresTribMun(AINIRec: TMemIniFile);
-    procedure GerarINIValoresTribFederal(AINIRec: TMemIniFile);
-    procedure GerarINIValoresTotalTrib(AINIRec: TMemIniFile);
-    // NFS-e
-    procedure GerarINIDadosEmitente(const AINIRec: TMemIniFile);
-    procedure GerarINIValoresNFSe(const AINIRec: TMemIniFile);
-
-    procedure GerarIniRps(AINIRec: TMemIniFile);
-    procedure GerarIniNfse(AINIRec: TMemIniFile);
   public
     function GerarXml: Boolean; override;
-    function GerarIni: string; override;
   end;
 
 implementation
@@ -256,18 +223,19 @@ begin
 end;
 
 function TNFSeW_PadraoNacional.GerarChaveNFSe(const AcMun, AAmbGer, ACNPJCPF,
-  ANumero, AUF: string; ADataEmis: TDateTime; ACodNum: Int64): string;
+  ANumero, AUF: string; ADataEmis: TDateTime; ACodNum, ASerieDPS: Integer): string;
 var
-  cMun, vCodNum, vNumero, vCNPJ, tpInsc, vDataEmis: string;
+  cMun, vCodNum, vNumero, vCNPJ, tpInsc, vDataEmis, vSerie: string;
 begin
     {
     A formação do identificador de 53 posições da NFS é:
 
     "NFS" + Cód.Mun. (7) + Amb.Ger. (1) + Tipo de Inscrição Federal (1) +
     Inscrição Federal (14 - CPF completar com 000 à esquerda) +
-    nNFSe (13) + AnoMes Emis. da DPS (4) + Cód.Num. (9) + DV (1)
+    nNFSe (13) + AnoMes Emis. da DPS (4) + ASerie da DPS (5) +
+    Cód.Num. (4) + DV (1)
 
-    Código numérico de 9 Posições numérico, aleatório,
+    Código numérico de 4 Posições alfa-numérico, aleatório,
     gerado automaticamente pelo sistema gerador da NFS-e.
     }
 
@@ -282,9 +250,19 @@ begin
   vCNPJ   := PadLeft(vCNPJ, 14, '0');
   vNumero := Poem_Zeros(ANumero, 13);
   vDataEmis := FormatDateTime('YYMM', AjustarDataHoraParaUf(ADataEmis, AUF));
-  vCodNum  := Poem_Zeros(ACodNum, 9);
 
-  Result := cMun + AAmbGer + tpInsc + vCNPJ + vNumero + vDataEmis + vCodNum;
+  if FpVersaoNT >= ntPN009v101 then
+  begin
+    vSerie  := Poem_Zeros(ASerieDPS, 5);
+    vCodNum  := Poem_Zeros(ACodNum, 4);
+  end
+  else
+  begin
+    vSerie := '';
+    vCodNum  := Poem_Zeros(ACodNum, 9);
+  end;
+
+  Result := cMun + AAmbGer + tpInsc + vCNPJ + vNumero + vDataEmis + vSerie + vCodNum;
   Result := Result + Modulo11(Result);
 end;
 
@@ -448,6 +426,9 @@ begin
     end;
   end;
 
+  Result.AppendChild(AddNode(tcDe2, '#1', 'vCalcAjusteBCISSQN', 1, 15, 0,
+                                  NFSe.infNFSe.Valores.vCalcAjusteBCISSQN, ''));
+
   Result.AppendChild(AddNode(tcDe2, '#1', 'vBC', 1, 15, 0,
                                          NFSe.Servico.Valores.BaseCalculo, ''));
 
@@ -537,7 +518,8 @@ begin
                           NFSe.IdentificacaoRps.Numero,
                           NFSe.Prestador.Endereco.UF,
                           NFSe.DataEmissaoRps,
-                          StrToInt64Def(lnDFSe, 1));
+                          StrToIntDef(lnDFSe, 1),
+                          StrToIntDef(NFSe.IdentificacaoRps.Serie, 1));
 
   chave := 'NFS' + chave;
 
@@ -629,7 +611,7 @@ begin
   Result.AppendChild(xmlNode);
 
   {Uso da Administração Tributária Municipal}
-  if VersaoNFSe = ve101 then
+  if VersaoNFSe >= ve101 then
     Result.AppendChild(AddNode(tcStr, '#1', 'xOutInf', 1, 2000, 0,
                                                    NFSe.OutrasInformacoes, ''));
 
@@ -1177,6 +1159,9 @@ begin
     Result.AppendChild(AddNode(tcStr, '#1', 'regApTribSN', 1, 1, 1,
                              RegimeApuracaoSNToStr(NFSe.RegimeApuracaoSN), ''));
 
+//  Result.AppendChild(AddNode(tcStr, '#1', 'regApIBSCBSSN', 1, 1, 0,
+//                         regApIBSCBSSNToStr(NFSe.Prestador.regApIBSCBSSN), ''));
+
   Result.AppendChild(AddNode(tcStr, '#1', 'regEspTrib', 1, 1, 1,
    FpAOwner.RegimeEspecialTributacaoToStr(NFSe.RegimeEspecialTributacao), DSC_REGISSQN));
 end;
@@ -1421,6 +1406,10 @@ begin
 
   Result.AppendChild(AddNode(tcStr, '#1', 'cNBS', 9, 9, 0,
                                                    NFSe.Servico.CodigoNBS, ''));
+
+  if FpVersaoNT >= ntPN009v102 then
+    Result.AppendChild(AddNode(tcStr, '#1', 'cAtvSN', 2, 2, 0,
+                                         cAtvSNToStr(NFSe.Servico.cAtvSN), ''));
 
   Result.AppendChild(AddNode(tcStr, '#1', 'cIntContrib', 1, 20, 0,
                                             NFSe.Servico.CodigoInterContr, ''));
@@ -2432,8 +2421,8 @@ begin
 
   if FpVersaoNT >= ntPN009v101 then
   begin
-    if VersaoNFSe <> ve101 then
-      raise EACBrNFSeException.Create('NT009 exige a versao XML 1.01 da DPS.');
+    if VersaoNFSe < ve101 then
+      raise EACBrNFSeException.Create('NT009 exige a versao XML 1.01 ou posterior da DPS.');
 
     // O pacote de producao restrita de 20/10/2026 admite apenas finNFSe=0.
     if NFSe.IBSCBS.finNFSe <> fnfsRegular then
@@ -2493,607 +2482,6 @@ begin
   NFSeNode.AppendChild(xmlNode);
 
   Result := True;
-end;
-
-//====== Gerar o Arquivo INI=========================================
-
-function TNFSeW_PadraoNacional.GerarIni: string;
-var
-  INIRec: TMemIniFile;
-  IniNFSe: TStringList;
-begin
-  Result:= '';
-// Usar FpAOwner no lugar de FProvider
-
-  INIRec := TMemIniFile.Create('');
-  try
-    if NFSe.tpXML = txmlRPS then
-      GerarIniRps(INIRec)
-    else
-      GerarIniNfse(INIRec);
-  finally
-    IniNFSe := TStringList.Create;
-    try
-      INIRec.GetStrings(IniNFSe);
-      INIRec.Free;
-
-      Result := StringReplace(IniNFSe.Text, sLineBreak + sLineBreak, sLineBreak, [rfReplaceAll]);
-    finally
-      IniNFSe.Free;
-    end;
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarIniNfse(AINIRec: TMemIniFile);
-begin
-  GerarINIIdentificacaoNFSe(AINIRec);
-  GerarINIDadosEmitente(AINIRec);
-  GerarINIValoresNFSe(AINIRec);
-  // Gerar dados do DPS que esta na NFSe
-  GerarINIIdentificacaoRps(AINIRec);
-  GerarININFSeSubstituicao(AINIRec);
-  GerarINIDadosPrestador(AINIRec);
-  GerarINIDadosTomador(AINIRec);
-  GerarINIDadosIntermediario(AINIRec);
-  GerarINIDadosServico(AINIRec);
-  GerarINIComercioExterior(AINIRec);
-  GerarINILocacaoSubLocacao(AINIRec);
-  GerarINIConstrucaoCivil(AINIRec);
-  GerarINIEvento(AINIRec);
-  GerarINIRodoviaria(AINIRec);
-  GerarINIInformacoesComplementares(AINIRec);
-  GerarINIInformacoesComplementaresgItemPed(AINIRec);
-  GerarINIValores(AINIRec);
-  GerarINIDocumentosDeducoes(AINIRec);
-  GerarINIDocAjusteBC(AINIRec);
-  GerarINIValoresTribMun(AINIRec);
-  GerarINIValoresTribFederal(AINIRec);
-  GerarINIValoresTotalTrib(AINIRec);
-
-  // Reforma Tributária
-  if (FpVersaoNT >= ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
-     (NFSe.IBSCBS.imovel.cCIB <> '') or
-     (NFSe.IBSCBS.imovel.ender.CEP <> '') or
-     (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
-     (NFSe.IBSCBS.imovel.cMun > 0) or
-     (NFSe.IBSCBS.bensMoveis.Count > 0) or
-     (NFSe.IBSCBS.condominios.gCobranca.Count > 0) or
-     (NFSe.IBSCBS.valores.trib.gIBSCBS.CST <> cstNenhum) then
-  begin
-    GerarINIIBSCBS(AINIRec, NFSe.IBSCBS);
-    GerarINIIBSCBSNFSe(AINIRec, NFSe.infNFSe.IBSCBS);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarIniRps(AINIRec: TMemIniFile);
-begin
-  GerarINIIdentificacaoNFSe(AINIRec);
-  GerarINIIdentificacaoRps(AINIRec);
-  GerarININFSeSubstituicao(AINIRec);
-  GerarINIDadosPrestador(AINIRec);
-  GerarINIDadosTomador(AINIRec);
-  GerarINIDadosIntermediario(AINIRec);
-  GerarINIDadosServico(AINIRec);
-  GerarINIComercioExterior(AINIRec);
-  GerarINILocacaoSubLocacao(AINIRec);
-  GerarINIConstrucaoCivil(AINIRec);
-  GerarINIEvento(AINIRec);
-  GerarINIRodoviaria(AINIRec);
-  GerarINIInformacoesComplementares(AINIRec);
-  GerarINIInformacoesComplementaresgItemPed(AINIRec);
-  GerarINIValores(AINIRec);
-  GerarINIDocumentosDeducoes(AINIRec);
-  GerarINIDocAjusteBC(AINIRec);
-  GerarINIValoresTribMun(AINIRec);
-  GerarINIValoresTribFederal(AINIRec);
-  GerarINIValoresTotalTrib(AINIRec);
-
-  // Reforma Tributária
-  if (FpVersaoNT >= ntPN009v101) or (NFSe.IBSCBS.dest.xNome <> '') or
-     (NFSe.IBSCBS.imovel.cCIB <> '') or
-     (NFSe.IBSCBS.imovel.ender.CEP <> '') or
-     (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
-     (NFSe.IBSCBS.imovel.cMun > 0) or
-     (NFSe.IBSCBS.bensMoveis.Count > 0) or
-     (NFSe.IBSCBS.condominios.gCobranca.Count > 0) or
-     (NFSe.IBSCBS.valores.trib.gIBSCBS.CST <> cstNenhum) then
-    GerarINIIBSCBS(AINIRec, NFSe.IBSCBS);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIIdentificacaoNFSe(
-  const AINIRec: TMemIniFile);
-begin
-  LSecao:= 'IdentificacaoNFSe';
-
-  if NFSe.tpXML = txmlRPS then
-    AINIRec.WriteString(LSecao, 'TipoXML', 'RPS')
-  else
-  begin
-    AINIRec.WriteString(LSecao, 'TipoXML', 'NFSE');
-
-    AINIRec.WriteString(LSecao, 'Id', NFSe.infNFSe.ID);
-    AINIRec.WriteString(LSecao, 'xLocEmi', NFSe.infNFSe.xLocEmi);
-    AINIRec.WriteString(LSecao, 'xLocPrestacao', NFSe.infNFSe.xLocPrestacao);
-    AINIRec.WriteString(LSecao, 'nNFSe', NFSe.infNFSe.nNFSe);
-    AINIRec.WriteInteger(LSecao, 'cLocIncid', NFSe.infNFSe.cLocIncid);
-    AINIRec.WriteString(LSecao, 'xLocIncid', NFSe.infNFSe.xLocIncid);
-    AINIRec.WriteString(LSecao, 'xTribNac', NFSe.infNFSe.xTribNac);
-    AINIRec.WriteString(LSecao, 'xTribMun', NFSe.infNFSe.xTribMun);
-    AINIRec.WriteString(LSecao, 'xNBS', NFSe.infNFSe.xNBS);
-    AINIRec.WriteString(LSecao, 'verAplic', NFSe.infNFSe.verAplic);
-    AINIRec.WriteString(LSecao, 'ambGer', ambGerToStr(NFSe.infNFSe.ambGer));
-
-    if NFSe.infNFSe.verCalcIBSCBS <> '' then
-      AINIRec.WriteString(LSecao, 'verCalcIBSCBS', NFSe.infNFSe.verCalcIBSCBS);
-
-    if NFSe.infNFSe.emitRepres.indRepres <> '' then
-    begin
-      AINIRec.WriteString(LSecao, 'indRepres', NFSe.infNFSe.emitRepres.indRepres);
-      AINIRec.WriteString(LSecao, 'CNPJRepres', NFSe.infNFSe.emitRepres.CNPJ);
-      AINIRec.WriteString(LSecao, 'CPFRepres', NFSe.infNFSe.emitRepres.CPF);
-    end;
-
-    AINIRec.WriteString(LSecao, 'tpEmis', tpEmisToStr(NFSe.infNFSe.tpEmis));
-    AINIRec.WriteString(LSecao, 'procEmi', procEmisToStr(NFSe.infNFSe.procEmi));
-    AINIRec.WriteInteger(LSecao, 'cStat', NFSe.infNFSe.cStat);
-    AINIRec.WriteString(LSecao, 'dhProc', DateTimeTodh(NFSe.infNFSe.dhProc));
-    AINIRec.WriteString(LSecao, 'nDFSe', NFSe.infNFSe.nDFSe);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIIdentificacaoRps(AINIRec: TMemIniFile);
-begin
-  LSecao := 'IdentificacaoRps';
-
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.IdentificacaoRps.Numero);
-  AINIRec.WriteString(LSecao, 'Serie', NFSe.IdentificacaoRps.Serie);
-  AINIRec.WriteString(LSecao, 'DataEmissaoRPS', DateTimeToStr(NFSe.DataEmissaoRps));
-  AINIRec.WriteString(LSecao, 'Competencia', DateTimeToStr(NFSe.Competencia));
-  AINIRec.WriteString(LSecao, 'verAplic', NFSe.verAplic);
-  AINIRec.WriteString(LSecao, 'tpEmit', tpEmitToStr(NFSe.tpEmit));
-  AINIRec.WriteString(LSecao, 'cMotivoEmisTI', cMotivoEmisTIToStr(NFSe.cMotivoEmisTI));
-  AINIRec.WriteString(LSecao, 'cLocEmi', NFSe.cLocEmi);
-  AINIRec.WriteString(LSecao, 'chNFSeRej', NFSe.chNFSeRej);
-
-  if FpVersaoNT >= ntPN009v101 then
-    AINIRec.WriteString(LSecao, 'finNFSe', finNFSeToStr(NFSe.IBSCBS.finNFSe));
-end;
-
-procedure TNFSeW_PadraoNacional.GerarININFSeSubstituicao(AINIRec: TMemIniFile);
-begin
-  LSecao := 'NFSeSubstituicao';
-
-  AINIRec.WriteString(LSecao, 'chSubstda', NFSe.subst.chSubstda);
-  AINIRec.WriteString(LSecao, 'cMotivo', cMotivoToStr(NFSe.subst.cMotivo));
-  AINIRec.WriteString(LSecao, 'xMotivo', NFSe.subst.xMotivo);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDadosPrestador(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Prestador';
-
-  AINIRec.WriteString(LSecao, 'CNPJCPF', NFSe.Prestador.IdentificacaoPrestador.CpfCnpj);
-  AINIRec.WriteString(LSecao, 'InscricaoMunicipal', NFSe.Prestador.IdentificacaoPrestador.InscricaoMunicipal);
-  AINIRec.WriteString(LSecao, 'NIF', NFSe.Prestador.IdentificacaoPrestador.NIF);
-  AINIRec.WriteString(LSecao, 'cNaoNIF', NaoNIFToStr(NFSe.Prestador.IdentificacaoPrestador.cNaoNIF));
-  AINIRec.WriteString(LSecao, 'CAEPF', NFSe.Prestador.IdentificacaoPrestador.CAEPF);
-
-  AINIRec.WriteString(LSecao, 'RazaoSocial', NFSe.Prestador.RazaoSocial);
-
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.Prestador.Endereco.CodigoMunicipio);
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.Prestador.Endereco.CEP);
-  AINIRec.WriteInteger(LSecao, 'CodigoPais', NFSe.Prestador.Endereco.CodigoPais);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.Prestador.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.Prestador.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.Prestador.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.Prestador.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.Prestador.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.Prestador.Endereco.Bairro);
-
-  AINIRec.WriteString(LSecao, 'Telefone', NFSe.Prestador.Contato.Telefone);
-  AINIRec.WriteString(LSecao, 'Email', NFSe.Prestador.Contato.Email);
-
-  AINIRec.WriteString(LSecao, 'opSimpNac', OptanteSNToStr(NFSe.OptanteSN));
-  AINIRec.WriteString(LSecao, 'RegimeApuracaoSN', RegimeApuracaoSNToStr(NFSe.RegimeApuracaoSN));
-  AINIRec.WriteString(LSecao, 'RegimeEspTrib', FpAOwner.RegimeEspecialTributacaoToStr(NFSe.RegimeEspecialTributacao));
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDadosTomador(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Tomador';
-
-  AINIRec.WriteString(LSecao, 'CNPJCPF', NFSe.Tomador.IdentificacaoTomador.CpfCnpj);
-  AINIRec.WriteString(LSecao, 'InscricaoMunicipal', NFSe.Tomador.IdentificacaoTomador.InscricaoMunicipal);
-  AINIRec.WriteString(LSecao, 'NIF', NFSe.Tomador.IdentificacaoTomador.NIF);
-  AINIRec.WriteString(LSecao, 'cNaoNIF', NaoNIFToStr(NFSe.Tomador.IdentificacaoTomador.cNaoNIF));
-  AINIRec.WriteString(LSecao, 'CAEPF', NFSe.Tomador.IdentificacaoTomador.CAEPF);
-
-  AINIRec.WriteString(LSecao, 'RazaoSocial', NFSe.Tomador.RazaoSocial);
-
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.Tomador.Endereco.CodigoMunicipio);
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.Tomador.Endereco.CEP);
-  AINIRec.WriteInteger(LSecao, 'CodigoPais', NFSe.Tomador.Endereco.CodigoPais);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.Tomador.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.Tomador.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.Tomador.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.Tomador.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.Tomador.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.Tomador.Endereco.Bairro);
-
-  AINIRec.WriteString(LSecao, 'Telefone', NFSe.Tomador.Contato.Telefone);
-  AINIRec.WriteString(LSecao, 'Email', NFSe.Tomador.Contato.Email);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDadosIntermediario(
-  AINIRec: TMemIniFile);
-begin
-  LSecao := 'Intermediario';
-
-  AINIRec.WriteString(LSecao, 'CNPJCPF', NFSe.Intermediario.Identificacao.CpfCnpj);
-  AINIRec.WriteString(LSecao, 'InscricaoMunicipal', NFSe.Intermediario.Identificacao.InscricaoMunicipal);
-  AINIRec.WriteString(LSecao, 'NIF', NFSe.Intermediario.Identificacao.NIF);
-  AINIRec.WriteString(LSecao, 'cNaoNIF', NaoNIFToStr(NFSe.Intermediario.Identificacao.cNaoNIF));
-  AINIRec.WriteString(LSecao, 'CAEPF', NFSe.Intermediario.Identificacao.CAEPF);
-
-  AINIRec.WriteString(LSecao, 'RazaoSocial', NFSe.Intermediario.RazaoSocial);
-
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.Intermediario.Endereco.CodigoMunicipio);
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.Intermediario.Endereco.CEP);
-  AINIRec.WriteInteger(LSecao, 'CodigoPais', NFSe.Intermediario.Endereco.CodigoPais);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.Intermediario.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.Intermediario.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.Intermediario.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.Intermediario.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.Intermediario.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.Intermediario.Endereco.Bairro);
-
-  AINIRec.WriteString(LSecao, 'Telefone', NFSe.Intermediario.Contato.Telefone);
-  AINIRec.WriteString(LSecao, 'Email', NFSe.Intermediario.Contato.Email);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDadosServico(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Servico';
-
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.Servico.CodigoMunicipio);
-  AINIRec.WriteInteger(LSecao, 'CodigoPais', NFSe.Servico.CodigoPais);
-  AINIRec.WriteString(LSecao, 'ItemListaServico', NFSe.Servico.ItemListaServico);
-  AINIRec.WriteString(LSecao, 'CodigoTributacaoMunicipio', NFSe.Servico.CodigoTributacaoMunicipio);
-  AINIRec.WriteString(LSecao, 'Discriminacao', NFSe.Servico.Discriminacao);
-  AINIRec.WriteString(LSecao, 'CodigoNBS', NFSe.Servico.CodigoNBS);
-  AINIRec.WriteString(LSecao, 'CodigoInterContr', NFSe.Servico.CodigoInterContr);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIComercioExterior(AINIRec: TMemIniFile);
-begin
-  LSecao := 'ComercioExterior';
-
-  AINIRec.WriteString(LSecao, 'mdPrestacao', mdPrestacaoToStr(NFSe.Servico.comExt.mdPrestacao));
-  AINIRec.WriteString(LSecao, 'vincPrest', vincPrestToStr(NFSe.Servico.comExt.vincPrest));
-  AINIRec.WriteInteger(LSecao, 'tpMoeda', NFSe.Servico.comExt.tpMoeda);
-  AINIRec.WriteFloat(LSecao, 'vServMoeda', NFSe.Servico.comExt.vServMoeda);
-  AINIRec.WriteString(LSecao, 'mecAFComexP', mecAFComexPToStr(NFSe.Servico.comExt.mecAFComexP));
-  AINIRec.WriteString(LSecao, 'mecAFComexT', mecAFComexTToStr(NFSe.Servico.comExt.mecAFComexT));
-  AINIRec.WriteString(LSecao, 'movTempBens', MovTempBensToStr(NFSe.Servico.comExt.movTempBens));
-  AINIRec.WriteString(LSecao, 'nDI', NFSe.Servico.comExt.nDI);
-  AINIRec.WriteString(LSecao, 'nRE', NFSe.Servico.comExt.nRE);
-  AINIRec.WriteInteger(LSecao, 'mdic', NFSe.Servico.comExt.mdic);
-  AINIRec.WriteString(LSecao, 'nFatura', NFSe.Servico.comExt.nFatura);
-  AINIRec.WriteFloat(LSecao, 'vFatura', NFSe.Servico.comExt.vFatura);
-  AINIRec.WriteString(LSecao, 'nDUIMP', NFSe.Servico.comExt.nDUIMP);
-  AINIRec.WriteString(LSecao, 'nDUE', NFSe.Servico.comExt.nDUE);
-  AINIRec.WriteString(LSecao, 'nContCambio', NFSe.Servico.comExt.nContCambio);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINILocacaoSubLocacao(AINIRec: TMemIniFile);
-begin
-  LSecao := 'LocacaoSubLocacao';
-
-  AINIRec.WriteString(LSecao, 'categ', categToStr(NFSe.Servico.Locacao.categ));
-  AINIRec.WriteString(LSecao, 'objeto', objetoToStr(NFSe.Servico.Locacao.objeto));
-  AINIRec.WriteString(LSecao, 'extensao', NFSe.Servico.Locacao.extensao);
-  AINIRec.WriteInteger(LSecao, 'nPostes', NFSe.Servico.Locacao.nPostes);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIConstrucaoCivil(AINIRec: TMemIniFile);
-begin
-  LSecao := 'ConstrucaoCivil';
-
-  AINIRec.WriteString(LSecao, 'CodigoObra', NFSe.ConstrucaoCivil.CodigoObra);
-  AINIRec.WriteString(LSecao, 'inscImobFisc', NFSe.ConstrucaoCivil.inscImobFisc);
-  AINIRec.WriteString(LSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
-
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.ConstrucaoCivil.Endereco.CEP);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.ConstrucaoCivil.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.ConstrucaoCivil.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.ConstrucaoCivil.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.ConstrucaoCivil.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.ConstrucaoCivil.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.ConstrucaoCivil.Endereco.Bairro);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIEvento(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Evento';
-
-  AINIRec.WriteString(LSecao, 'xNome', NFSe.Servico.Evento.xNome);
-  AINIRec.WriteString(LSecao, 'dtIni', DateToStr(NFSe.Servico.Evento.dtIni));
-  AINIRec.WriteString(LSecao, 'dtFim', DateToStr(NFSe.Servico.Evento.dtFim));
-  AINIRec.WriteString(LSecao, 'idAtvEvt', NFSe.Servico.Evento.idAtvEvt);
-
-  if NFSe.Servico.Evento.cMun > 0 then
-    AINIRec.WriteInteger(LSecao, 'cMun', NFSe.Servico.Evento.cMun);
-
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.Servico.Evento.Endereco.CEP);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.Servico.Evento.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.Servico.Evento.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.Servico.Evento.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.Servico.Evento.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.Servico.Evento.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.Servico.Evento.Endereco.Bairro);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIRodoviaria(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Rodoviaria';
-
-  AINIRec.WriteString(LSecao, 'categVeic', categVeicToStr(NFSe.Servico.explRod.categVeic));
-  AINIRec.WriteInteger(LSecao, 'nEixos', NFSe.Servico.explRod.nEixos);
-  AINIRec.WriteString(LSecao, 'rodagem', rodagemToStr(NFSe.Servico.explRod.rodagem));
-  AINIRec.WriteString(LSecao, 'sentido', NFSe.Servico.explRod.sentido);
-  AINIRec.WriteString(LSecao, 'placa', NFSe.Servico.explRod.placa);
-  AINIRec.WriteString(LSecao, 'codAcessoPed', NFSe.Servico.explRod.codAcessoPed);
-  AINIRec.WriteString(LSecao, 'codContrato', NFSe.Servico.explRod.codContrato);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIInformacoesComplementares(
-  AINIRec: TMemIniFile);
-begin
-  LSecao := 'InformacoesComplementares';
-
-  AINIRec.WriteString(LSecao, 'idDocTec', NFSe.Servico.infoCompl.idDocTec);
-  AINIRec.WriteString(LSecao, 'docRef', NFSe.Servico.infoCompl.docRef);
-  AINIRec.WriteString(LSecao, 'xPed', NFSe.Servico.infoCompl.xPed);
-  AINIRec.WriteString(LSecao, 'xInfComp', NFSe.Servico.infoCompl.xInfComp);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIInformacoesComplementaresgItemPed(AINIRec: TMemIniFile);
-var
-  i: Integer;
-begin
-  for i := 0 to NFSe.Servico.infoCompl.gItemPed.Count-1 do
-  begin
-    LSecao := 'gItemPed' + IntToStrZero(i+1, 2);
-    AINIRec.WriteString(LSecao, 'xItemPed', NFSe.Servico.infoCompl.gItemPed[i].xItemPed);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIValores(AINIRec: TMemIniFile);
-begin
-  LSecao := 'Valores';
-
-  AINIRec.WriteFloat(LSecao, 'ValorRecebido', NFSe.Servico.Valores.ValorRecebido);
-  AINIRec.WriteFloat(LSecao, 'ValorServicos', NFSe.Servico.Valores.ValorServicos);
-  AINIRec.WriteFloat(LSecao, 'DescontoIncondicionado', NFSe.Servico.Valores.DescontoIncondicionado);
-  AINIRec.WriteFloat(LSecao, 'DescontoCondicionado', NFSe.Servico.Valores.DescontoCondicionado);
-  AINIRec.WriteFloat(LSecao, 'AliquotaDeducoes', NFSe.Servico.Valores.AliquotaDeducoes);
-  AINIRec.WriteFloat(LSecao, 'ValorDeducoes', NFSe.Servico.Valores.ValorDeducoes);
-  AINIRec.WriteFloat(LSecao, 'pAjusteBCISSQN', NFSe.Servico.Valores.pAjusteBCISSQN);
-  AINIRec.WriteFloat(LSecao, 'vAjusteBCISSQN', NFSe.Servico.Valores.vAjusteBCISSQN);
-
-  if NFSe.Servico.Valores.vAjusteBCIBSCBSComExt <> 0 then
-    AINIRec.WriteFloat(LSecao, 'vAjusteBCIBSCBSComExt', NFSe.Servico.Valores.vAjusteBCIBSCBSComExt);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDocumentosDeducoes(
-  AINIRec: TMemIniFile);
-var
-  i: Integer;
-begin
-  for i := 0 to NFSe.Servico.Valores.DocDeducao.Count - 1 do
-  begin
-    LSecao := 'DocumentosDeducoes' + IntToStrZero(i+1, 3);
-
-    AINIRec.WriteString(LSecao, 'chNFSe', NFSe.Servico.Valores.DocDeducao[i].chNFSe);
-    AINIRec.WriteString(LSecao, 'chNFe', NFSe.Servico.Valores.DocDeducao[i].chNFe);
-    AINIRec.WriteString(LSecao, 'nDocFisc', NFSe.Servico.Valores.DocDeducao[i].nDocFisc);
-    AINIRec.WriteString(LSecao, 'nDoc', NFSe.Servico.Valores.DocDeducao[i].nDoc);
-    AINIRec.WriteString(LSecao, 'tpDedRed', FpAOwner.tpDedRedToStr(NFSe.Servico.Valores.DocDeducao[i].tpDedRed));
-    AINIRec.WriteString(LSecao, 'xDescOutDed', NFSe.Servico.Valores.DocDeducao[i].xDescOutDed);
-    AINIRec.WriteString(LSecao, 'dtEmiDoc', DateToStr(NFSe.Servico.Valores.DocDeducao[i].dtEmiDoc));
-    AINIRec.WriteFloat(LSecao, 'vDedutivelRedutivel', NFSe.Servico.Valores.DocDeducao[i].vDedutivelRedutivel);
-    AINIRec.WriteFloat(LSecao, 'vDeducaoReducao', NFSe.Servico.Valores.DocDeducao[i].vDeducaoReducao);
-
-    AINIRec.WriteString(LSecao, 'cMunNFSeMun', NFSe.Servico.Valores.DocDeducao[i].NFSeMun.cMunNFSeMun);
-    AINIRec.WriteString(LSecao, 'nNFSeMun', NFSe.Servico.Valores.DocDeducao[i].NFSeMun.nNFSeMun);
-    AINIRec.WriteString(LSecao, 'cVerifNFSeMun', NFSe.Servico.Valores.DocDeducao[i].NFSeMun.cVerifNFSeMun);
-
-    AINIRec.WriteString(LSecao, 'nNFS', NFSe.Servico.Valores.DocDeducao[i].NFNFS.nNFS);
-    AINIRec.WriteString(LSecao, 'modNFS', NFSe.Servico.Valores.DocDeducao[i].NFNFS.modNFS);
-    AINIRec.WriteString(LSecao, 'serieNFS', NFSe.Servico.Valores.DocDeducao[i].NFNFS.serieNFS);
-
-    GerarINIDocumentosDeducoesFornecedor(AINIRec, NFSe.Servico.Valores.DocDeducao[i].fornec, i);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDocumentosDeducoesFornecedor(
-  AINIRec: TMemIniFile; fornec: TInfoPessoa; Indice: Integer);
-begin
-  LSecao := 'DocumentosDeducoesFornecedor' + IntToStrZero(Indice+1, 3);
-
-  AINIRec.WriteString(LSecao, 'CNPJCPF', fornec.Identificacao.CpfCnpj);
-  AINIRec.WriteString(LSecao, 'InscricaoMunicipal', fornec.Identificacao.InscricaoMunicipal);
-  AINIRec.WriteString(LSecao, 'NIF', fornec.Identificacao.NIF);
-  AINIRec.WriteString(LSecao, 'cNaoNIF', NaoNIFToStr(fornec.Identificacao.cNaoNIF));
-  AINIRec.WriteString(LSecao, 'CAEPF', fornec.Identificacao.CAEPF);
-  AINIRec.WriteString(LSecao, 'RazaoSocial', fornec.RazaoSocial);
-
-  AINIRec.WriteString(LSecao, 'CEP', fornec.Endereco.CEP);
-  AINIRec.WriteString(LSecao, 'xMunicipio', fornec.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', fornec.Endereco.UF);
-  AINIRec.WriteString(LSecao, 'Logradouro', fornec.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', fornec.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', fornec.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', fornec.Endereco.Bairro);
-
-  AINIRec.WriteString(LSecao, 'Telefone', fornec.Contato.Telefone);
-  AINIRec.WriteString(LSecao, 'Email', fornec.Contato.Email);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDocAjusteBC(AINIRec: TMemIniFile);
-var
-  i: Integer;
-begin
-  for i := 0 to NFSe.Servico.Valores.docAjusteBC.Count - 1 do
-  begin
-    if i > 998 then
-      Break;
-
-    LSecao := 'docAjusteBC' + IntToStrZero(i+1, 3);
-
-    AINIRec.WriteString(LSecao, 'tpAjusteBC', tpAjusteBCToStr(NFSe.Servico.Valores.docAjusteBC[i].tpAjusteBC));
-    AINIRec.WriteString(LSecao, 'xTpAjusteBC', NFSe.Servico.Valores.docAjusteBC[i].xTpAjusteBC);
-    AINIRec.WriteFloat(LSecao, 'vTotDoc', NFSe.Servico.Valores.docAjusteBC[i].vTotDoc);
-    AINIRec.WriteFloat(LSecao, 'vAjusteAplic', NFSe.Servico.Valores.docAjusteBC[i].vAjusteAplic);
-
-    if NFSe.Servico.Valores.docAjusteBC[i].dtEmiDoc > 0 then
-      AINIRec.WriteString(LSecao, 'dtEmiDoc', DateToStr(NFSe.Servico.Valores.docAjusteBC[i].dtEmiDoc));
-
-    if NFSe.Servico.Valores.docAjusteBC[i].dtCompDoc > 0 then
-      AINIRec.WriteString(LSecao, 'dtCompDoc', DateToStr(NFSe.Servico.Valores.docAjusteBC[i].dtCompDoc));
-
-    AINIRec.WriteString(LSecao, 'tipoChaveDFe', tipoChaveDFeToStr(NFSe.Servico.Valores.docAjusteBC[i].dFeNacional.tipoChaveDFe));
-    AINIRec.WriteString(LSecao, 'xTipoChaveDFe', NFSe.Servico.Valores.docAjusteBC[i].dFeNacional.xTipoChaveDFe);
-    AINIRec.WriteString(LSecao, 'chaveDFe', NFSe.Servico.Valores.docAjusteBC[i].dFeNacional.chaveDFe);
-
-    AINIRec.WriteInteger(LSecao, 'cMunDocFiscal', NFSe.Servico.Valores.docAjusteBC[i].docFiscalOutro.cMunDocFiscal);
-    AINIRec.WriteString(LSecao, 'nDocFiscal', NFSe.Servico.Valores.docAjusteBC[i].docFiscalOutro.nDocFiscal);
-    AINIRec.WriteString(LSecao, 'xDocFiscal', NFSe.Servico.Valores.docAjusteBC[i].docFiscalOutro.xDocFiscal);
-
-    AINIRec.WriteString(LSecao, 'nDoc', NFSe.Servico.Valores.docAjusteBC[i].docOutro.nDoc);
-    AINIRec.WriteString(LSecao, 'xDoc', NFSe.Servico.Valores.docAjusteBC[i].docOutro.xDoc);
-
-    GerarINIDocAjusteBCFornec(AINIRec, NFSe.Servico.Valores.docAjusteBC[i].fornec, i);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDocAjusteBCFornec(
-  AINIRec: TMemIniFile; fornec: TInfoPessoa; Indice: Integer);
-begin
-  if (fornec.Identificacao.CpfCnpj <> '') or (fornec.Identificacao.Nif <> '') or
-     (fornec.RazaoSocial <> '') then
-  begin
-    LSecao := 'docAjusteBCFornec' + IntToStrZero(Indice+1, 3);
-
-    AINIRec.WriteString(LSecao, 'CNPJCPF', fornec.Identificacao.CpfCnpj);
-    AINIRec.WriteString(LSecao, 'InscricaoMunicipal', fornec.Identificacao.InscricaoMunicipal);
-    AINIRec.WriteString(LSecao, 'NIF', fornec.Identificacao.NIF);
-    AINIRec.WriteString(LSecao, 'cNaoNIF', NaoNIFToStr(fornec.Identificacao.cNaoNIF));
-    AINIRec.WriteString(LSecao, 'CAEPF', fornec.Identificacao.CAEPF);
-    AINIRec.WriteString(LSecao, 'RazaoSocial', fornec.RazaoSocial);
-
-    AINIRec.WriteString(LSecao, 'CodigoMunicipio', fornec.Endereco.CodigoMunicipio);
-    AINIRec.WriteInteger(LSecao, 'CodigoPais', fornec.Endereco.CodigoPais);
-    AINIRec.WriteString(LSecao, 'CEP', fornec.Endereco.CEP);
-    AINIRec.WriteString(LSecao, 'xMunicipio', fornec.Endereco.xMunicipio);
-    AINIRec.WriteString(LSecao, 'UF', fornec.Endereco.UF);
-    AINIRec.WriteString(LSecao, 'Logradouro', fornec.Endereco.Endereco);
-    AINIRec.WriteString(LSecao, 'Numero', fornec.Endereco.Numero);
-    AINIRec.WriteString(LSecao, 'Complemento', fornec.Endereco.Complemento);
-    AINIRec.WriteString(LSecao, 'Bairro', fornec.Endereco.Bairro);
-
-    AINIRec.WriteString(LSecao, 'Telefone', fornec.Contato.Telefone);
-    AINIRec.WriteString(LSecao, 'Email', fornec.Contato.Email);
-  end;
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIValoresTribMun(AINIRec: TMemIniFile);
-begin
-  LSecao := 'tribMun';
-
-  AINIRec.WriteString(LSecao, 'tribISSQN', tribISSQNToStr(NFSe.Servico.Valores.tribMun.tribISSQN));
-  AINIRec.WriteInteger(LSecao, 'cPaisResult', NFSe.Servico.Valores.tribMun.cPaisResult);
-//  AINIRec.WriteString(LSecao, 'tpBM', tpBMToStr(NFSe.Servico.Valores.tribMun.tpBM));
-  AINIRec.WriteString(LSecao, 'nBM', NFSe.Servico.Valores.tribMun.nBM);
-  AINIRec.WriteFloat(LSecao, 'vRedBCBM', NFSe.Servico.Valores.tribMun.vRedBCBM);
-  AINIRec.WriteFloat(LSecao, 'pRedBCBM', NFSe.Servico.Valores.tribMun.pRedBCBM);
-  AINIRec.WriteString(LSecao, 'tpSusp', tpSuspToStr(NFSe.Servico.Valores.tribMun.tpSusp));
-  AINIRec.WriteString(LSecao, 'nProcesso', NFSe.Servico.Valores.tribMun.nProcesso);
-  AINIRec.WriteString(LSecao, 'tpImunidade', tpImunidadeToStr(NFSe.Servico.Valores.tribMun.tpImunidade));
-  AINIRec.WriteFloat(LSecao, 'pAliq', NFSe.Servico.Valores.tribMun.pAliq);
-  AINIRec.WriteString(LSecao, 'tpRetISSQN', tpRetISSQNToStr(NFSe.Servico.Valores.tribMun.tpRetISSQN));
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIValoresTribFederal(
-  AINIRec: TMemIniFile);
-begin
-  LSecao := 'tribFederal';
-
-  AINIRec.WriteString(LSecao, 'CST', CSTToStr(NFSe.Servico.Valores.tribFed.CST));
-  AINIRec.WriteFloat(LSecao, 'vBCPisCofins', NFSe.Servico.Valores.tribFed.vBCPisCofins);
-  AINIRec.WriteFloat(LSecao, 'pAliqPis', NFSe.Servico.Valores.tribFed.pAliqPis);
-  AINIRec.WriteFloat(LSecao, 'pAliqCofins', NFSe.Servico.Valores.tribFed.pAliqCofins);
-  AINIRec.WriteFloat(LSecao, 'vPis', NFSe.Servico.Valores.tribFed.vPis);
-  AINIRec.WriteFloat(LSecao, 'vCofins', NFSe.Servico.Valores.tribFed.vCofins);
-  AINIRec.WriteString(LSecao, 'tpRetPisCofins', tpRetPisCofinsToStr(NFSe.Servico.Valores.tribFed.tpRetPisCofins));
-  AINIRec.WriteFloat(LSecao, 'vRetCP', NFSe.Servico.Valores.tribFed.vRetCP);
-  AINIRec.WriteFloat(LSecao, 'vRetIRRF', NFSe.Servico.Valores.tribFed.vRetIRRF);
-  AINIRec.WriteFloat(LSecao, 'vRetCSLL', NFSe.Servico.Valores.tribFed.vRetCSLL);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIValoresTotalTrib(AINIRec: TMemIniFile);
-begin
-  LSecao := 'totTrib';
-
-  AINIRec.WriteString(LSecao, 'indTotTrib', indTotTribToStr(NFSe.Servico.Valores.totTrib.indTotTrib));
-  AINIRec.WriteFloat(LSecao, 'pTotTribSN', NFSe.Servico.Valores.totTrib.pTotTribSN);
-  AINIRec.WriteFloat(LSecao, 'vTotTribFed', NFSe.Servico.Valores.totTrib.vTotTribFed);
-  AINIRec.WriteFloat(LSecao, 'vTotTribEst', NFSe.Servico.Valores.totTrib.vTotTribEst);
-  AINIRec.WriteFloat(LSecao, 'vTotTribMun', NFSe.Servico.Valores.totTrib.vTotTribMun);
-  AINIRec.WriteFloat(LSecao, 'pTotTribFed', NFSe.Servico.Valores.totTrib.pTotTribFed);
-  AINIRec.WriteFloat(LSecao, 'pTotTribEst', NFSe.Servico.Valores.totTrib.pTotTribEst);
-  AINIRec.WriteFloat(LSecao, 'pTotTribMun', NFSe.Servico.Valores.totTrib.pTotTribMun);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIDadosEmitente(
-  const AINIRec: TMemIniFile);
-begin
-  LSecao := 'Emitente';
-
-  AINIRec.WriteString(LSecao, 'CNPJCPF', NFSe.infNFSe.emit.Identificacao.CpfCnpj);
-  AINIRec.WriteString(LSecao, 'InscricaoMunicipal', NFSe.infNFSe.emit.Identificacao.InscricaoMunicipal);
-
-  AINIRec.WriteString(LSecao, 'RazaoSocial', NFSe.infNFSe.emit.RazaoSocial);
-  AINIRec.WriteString(LSecao, 'NomeFantasia', NFSe.infNFSe.emit.NomeFantasia);
-
-  AINIRec.WriteString(LSecao, 'Logradouro', NFSe.infNFSe.emit.Endereco.Endereco);
-  AINIRec.WriteString(LSecao, 'Numero', NFSe.infNFSe.emit.Endereco.Numero);
-  AINIRec.WriteString(LSecao, 'Complemento', NFSe.infNFSe.emit.Endereco.Complemento);
-  AINIRec.WriteString(LSecao, 'Bairro', NFSe.infNFSe.emit.Endereco.Bairro);
-  AINIRec.WriteString(LSecao, 'CodigoMunicipio', NFSe.infNFSe.emit.Endereco.CodigoMunicipio);
-  AINIRec.WriteString(LSecao, 'CEP', NFSe.infNFSe.emit.Endereco.CEP);
-  AINIRec.WriteString(LSecao, 'xMunicipio', NFSe.infNFSe.emit.Endereco.xMunicipio);
-  AINIRec.WriteString(LSecao, 'UF', NFSe.infNFSe.emit.Endereco.UF);
-
-  AINIRec.WriteString(LSecao, 'Telefone', NFSe.infNFSe.emit.Contato.Telefone);
-  AINIRec.WriteString(LSecao, 'Email', NFSe.infNFSe.emit.Contato.Email);
-end;
-
-procedure TNFSeW_PadraoNacional.GerarINIValoresNFSe(const AINIRec: TMemIniFile);
-begin
-  LSecao := 'ValoresNFSe';
-
-  AINIRec.WriteFloat(LSecao, 'vCalcDR', NFSe.infNFSe.valores.vCalcDR);
-  AINIRec.WriteString(LSecao, 'tpBM', NFSe.infNFSe.valores.tpBM);
-  AINIRec.WriteFloat(LSecao, 'vCalcBM', NFSe.infNFSe.valores.vCalcBM);
-  AINIRec.WriteFloat(LSecao, 'vBC', NFSe.infNFSe.valores.BaseCalculo);
-  AINIRec.WriteFloat(LSecao, 'pAliqAplic', NFSe.infNFSe.valores.Aliquota);
-  AINIRec.WriteFloat(LSecao, 'vISSQN', NFSe.infNFSe.valores.ValorIss);
-  AINIRec.WriteFloat(LSecao, 'vTotalRet', NFSe.infNFSe.valores.vTotalRet);
-  AINIRec.WriteFloat(LSecao, 'vLiq', NFSe.infNFSe.valores.ValorLiquidoNfse);
-
-  AINIRec.WriteString(LSecao, 'xOutInf', NFSe.OutrasInformacoes);
 end;
 
 end.

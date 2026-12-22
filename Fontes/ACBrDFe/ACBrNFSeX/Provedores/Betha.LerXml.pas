@@ -50,12 +50,10 @@ type
 
   TNFSeR_Betha = class(TNFSeR_ABRASFv1)
   private
-    LSecao: string;
+
   protected
     procedure LerCondicaoPagamento(const ANode: TACBrXmlNode); override;
 
-    procedure LerINISecaoCondicaoPagamento(const AINIRec: TMemIniFile); override;
-    procedure LerINISecaoParcelas(const AINIRec: TMemIniFile); override;
   public
     function LerXmlRps(const ANode: TACBrXmlNode): Boolean; override;
 
@@ -75,9 +73,6 @@ type
   TNFSeR_BethaAPIPropria = class(TNFSeR_PadraoNacional)
   protected
 
-    // Reescrito a leitura do grupo IBSCBS do DPS pelo fato do provedor ainda
-    // estar usando o layout definido na NT 003 versão 1.2
-//    procedure LerXMLIBSCBSDPS(const ANode: TACBrXmlNode; IBSCBS: TIBSCBSDPS); override;
   public
 
   end;
@@ -126,43 +121,6 @@ begin
   end;
 end;
 
-procedure TNFSeR_Betha.LerINISecaoCondicaoPagamento(const AINIRec: TMemIniFile);
-var
-  Ok: Boolean;
-begin
-  LSecao := 'CondicaoPagamento';
-
-  if AINIRec.SectionExists(LSecao) then
-  begin
-    NFSe.CondicaoPagamento.QtdParcela := AINIRec.ReadInteger(LSecao, 'QtdParcela', 0);
-    NFSe.CondicaoPagamento.Condicao := FpAOwner.StrToCondicaoPag(Ok, AINIRec.ReadString(LSecao, 'Condicao', 'A_VISTA'));
-  end;
-end;
-
-procedure TNFSeR_Betha.LerINISecaoParcelas(const AINIRec: TMemIniFile);
-var
-  i: Integer;
-  sFim: string;
-  Item: TParcelasCollectionItem;
-begin
-  i := 1;
-  while true do
-  begin
-    LSecao := 'Parcelas' + IntToStrZero(i, 2);
-    sFim := AINIRec.ReadString(LSecao, 'Parcela', 'FIM');
-
-    if (sFim = 'FIM') then
-      break;
-
-    Item := NFSe.CondicaoPagamento.Parcelas.New;
-    Item.Parcela := sFim;
-    Item.DataVencimento := AINIRec.ReadDate(LSecao, 'DataVencimento', Now);
-    Item.Valor := StringToFloatDef(AINIRec.ReadString(LSecao, 'Valor', ''), 0);
-
-    Inc(i);
-  end;
-end;
-
 function TNFSeR_Betha.LerXmlRps(const ANode: TACBrXmlNode): Boolean;
 var
   AuxNode: TACBrXmlNode;
@@ -177,22 +135,4 @@ begin
     LerCondicaoPagamento(AuxNode);
 end;
 
-{ TNFSeR_BethaAPIPropria }
-(*
-procedure TNFSeR_BethaAPIPropria.LerXMLIBSCBSDPS(const ANode: TACBrXmlNode;
-  IBSCBS: TIBSCBSDPS);
-begin
-  if not Assigned(ANode) then Exit;
-
-  IBSCBS.finNFSe := StrTofinNFSe(ObterConteudo(ANode.Childrens.FindAnyNs('finNFSe'), tcStr));
-  IBSCBS.indFinal := StrToindFinal(ObterConteudo(ANode.Childrens.FindAnyNs('indFinal'), tcStr));
-  IBSCBS.cIndOp := ObterConteudo(ANode.Childrens.FindAnyNs('cIndOp'), tcStr);
-  IBSCBS.tpEnteGov := StrTotpEnteGov(ObterConteudo(ANode.Childrens.FindAnyNs('tpEnteGov'), tcStr));
-  IBSCBS.indDest := StrToindDest(ObterConteudo(ANode.Childrens.FindAnyNs('indPessoas'), tcStr));
-
-  LerXMLDestinatario(ANode.Childrens.FindAnyNs('dest'), IBSCBS.dest);
-  LerXMLImovel(ANode.Childrens.FindAnyNs('imovel'), IBSCBS.imovel);
-  LerXMLIBSCBSValores(ANode.Childrens.FindAnyNs('valores'), IBSCBS.valores);
-end;
-*)
 end.

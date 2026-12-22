@@ -37,7 +37,7 @@ unit Tecnos.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrXmlBase,
   ACBrXmlDocument,
   ACBrDFe.Conversao,
@@ -73,14 +73,8 @@ type
 
     procedure Configuracao; override;
     procedure DefinirIDDeclaracao; override;
-
-    //======Arquivo INI===========================================
-    procedure GerarINISecaoConstrucaoCivil(const AINIRec: TMemIniFile); override;
-    procedure GerarINISecaoServico(const AINIRec: TMemIniFile); override;
-    procedure GerarINIIBSCBS(AINIRec: TMemIniFile; IBSCBS: TIBSCBSDPS); override;
-    procedure GerarINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib); override;
   public
-//    function GerarIni: String; override;
+
   end;
 
 implementation
@@ -567,116 +561,6 @@ begin
   Result := CreateElement('tcDeclaracaoPrestacaoServico');
 
   Result.AppendChild(GerarInfDeclaracaoPrestacaoServ);
-end;
-(*
-function TNFSeW_Tecnos201.GerarIni: String;
-var
-  LINIRec: TMemIniFile;
-  LIniNFSe: TStringList;
-begin
-  Result := '';
-  LINIRec := TMemIniFile.Create('');
-  try
-    GerarINISecaoIdentificacaoNFSe(LINIRec);
-    GerarINISecaoIdentificacaoRps(LINIRec);
-    GerarINISecaoRpsSubstituido(LINIRec);
-    GerarINISecaoNFSeCancelamento(LINIRec);
-    GerarINISecaoPrestador(LINIRec);
-    GerarINISecaoTomador(LINIRec);
-    GerarINISecaoIntermediario(LINIRec);
-    GerarINISecaoConstrucaoCivil(LINIRec);
-    GerarINISecaoServico(LINIRec);
-    GerarINISecaoItens(LINIRec);
-    GerarINISecaoEvento(LINIRec);
-    GerarINISecaoInformacoesComplementares(LINIRec);
-    GerarINISecaoValores(LINIRec);
-    GerarINISecaoDocumentosDeducoes(LINIRec);
-    GerarINISecaoCondicaoPagamento(LINIRec);
-    GerarINISecaoOrgaoGerador(LINIRec);
-    GerarINISecaoParcelas(LINIRec);
-    GerarINIIBSCBS(LINIRec, NFSE.IBSCBS);
-  finally
-    LIniNFSe := TStringList.Create;
-    try
-      LINIRec.GetStrings(LIniNFSe);
-      LINIRec.Free;
-
-      Result := StringReplace(LIniNFSe.Text, sLineBreak + sLineBreak, sLineBreak, [rfReplaceAll]);
-    finally
-      LIniNFSe.Free;
-    end;
-  end;
-end;
-*)
-procedure TNFSeW_Tecnos201.GerarINIIBSCBS(AINIRec: TMemIniFile; IBSCBS: TIBSCBSDPS);
-begin
-  GerarINIIBSCBSValores(AINIRec, IBSCBS.valores);
-end;
-
-procedure TNFSeW_Tecnos201.GerarINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib);
-var
-  lSecao: String;
-begin
-  if (NFSe.IBSCBS.valores.IbsMunicipal > 0) or (NFSe.IBSCBS.valores.ValorIbsMunicipal > 0) or
-     (NFSe.IBSCBS.valores.IbsEstadual > 0) or (NFSe.IBSCBS.valores.ValorIbsEstadual > 0) or
-     (NFSe.IBSCBS.valores.Cbs > 0) or (NFSe.IBSCBS.valores.ValorCbs > 0) then
-  begin
-    lSecao := 'IBSCBSValores';
-    AINIRec.WriteFloat(lSecao, 'IbsMunicipal', NFSe.IBSCBS.valores.IbsMunicipal);
-    AINIRec.WriteFloat(lSecao, 'ValorIbsMunicipal', NFSe.IBSCBS.valores.ValorIbsMunicipal);
-    AINIRec.WriteFloat(lSecao, 'IbsEstadual', NFSe.IBSCBS.valores.IbsEstadual);
-    AINIRec.WriteFloat(lSecao, 'ValorIbsEstadual', NFSe.IBSCBS.valores.ValorIbsEstadual);
-    AINIRec.WriteFloat(lSecao, 'Cbs', NFSe.IBSCBS.valores.Cbs);
-    AINIRec.WriteFloat(lSecao, 'ValorCbs', NFSe.IBSCBS.valores.ValorCbs);
-  end;
-end;
-
-procedure TNFSeW_Tecnos201.GerarINISecaoConstrucaoCivil(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-begin
-  if (Trim(NFSe.ConstrucaoCivil.CodigoObra) <> EmptyStr) or
-     (Trim(NFSe.ConstrucaoCivil.Art) <> EmptyStr) or
-     (Trim(NFSe.ConstrucaoCivil.LocalConstrucao) <> EmptyStr) then
-  begin
-    lSecao:= 'ConstrucaoCivil';
-    AINIRec.WriteString(lSecao, 'LocalConstrucao', NFSe.ConstrucaoCivil.LocalConstrucao);
-    AINIRec.WriteString(lSecao, 'CodigoObra', NFSe.ConstrucaoCivil.CodigoObra);
-    AINIRec.WriteString(lSecao, 'Art', NFSe.ConstrucaoCivil.Art);
-    AINIRec.WriteString(lSecao, 'ReformaCivil', FpAOwner.SimNaoToStr(NFSe.ConstrucaoCivil.ReformaCivil));
-    AINIRec.WriteString(lSecao, 'Cib', NFSe.ConstrucaoCivil.Cib);
-    AINIRec.WriteString(lSecao, 'UF', NFSe.ConstrucaoCivil.Endereco.UF);
-    AINIRec.WriteString(lSecao, 'CodigoMunicipio', NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio);
-    AINIRec.WriteString(lSecao, 'Logradouro', NFSe.ConstrucaoCivil.Endereco.Endereco);
-    AINIRec.WriteString(lSecao, 'Numero', NFSe.ConstrucaoCivil.Endereco.Numero);
-    AINIRec.WriteString(lSecao, 'Bairro', NFSe.ConstrucaoCivil.Endereco.Bairro);
-    AINIRec.WriteString(lSecao, 'CEP', NFSe.ConstrucaoCivil.Endereco.CEP);
-    AINIRec.WriteString(lSecao, 'Complemento', NFSe.ConstrucaoCivil.Endereco.Complemento);
-  end;
-end;
-
-procedure TNFSeW_Tecnos201.GerarINISecaoServico(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-begin
-  lSecao := 'Servico';
-  AINIRec.WriteString(lSecao, 'ResponsavelRetencao', FpAOwner.ResponsavelRetencaoToStr(NFSe.Servico.ResponsavelRetencao));
-  AINIRec.WriteString(lSecao, 'ItemListaServico', NFSe.Servico.ItemListaServico);
-  AINIRec.WriteString(lSecao, 'xItemListaServico', NFSe.Servico.xItemListaServico);
-  AINIRec.WriteString(lSecao, 'CodigoCnae', NFSe.Servico.CodigoCnae);
-  AINIRec.WriteString(lSecao, 'CodigoTributacaoMunicipio', NFSe.Servico.CodigoTributacaoMunicipio);
-  AINIRec.WriteString(lSecao, 'xCodigoTributacaoMunicipio', NFSe.Servico.xCodigoTributacaoMunicipio);
-  AINIRec.WriteString(lSecao, 'Discriminacao', NFSe.Servico.Discriminacao);
-  AINIRec.WriteString(lSecao, 'CodigoMunicipio', NFSe.Servico.CodigoMunicipio);
-  AINIRec.WriteInteger(lSecao, 'CodigoPais', NFSe.Servico.CodigoPais);
-  AINIRec.WriteString(lSecao, 'ExigibilidadeISS', FpAOwner.ExigibilidadeISSToStr(NFSe.Servico.ExigibilidadeISS));
-  AINIRec.WriteInteger(lSecao, 'MunicipioIncidencia', NFSe.Servico.MunicipioIncidencia);
-  AINIRec.WriteString(lSecao, 'xMunicipioIncidencia', NFSe.Servico.xMunicipioIncidencia);
-  AINIRec.WriteString(lSecao, 'NumeroProcesso', NFSe.Servico.NumeroProcesso);
-  AINIRec.WriteString(lSecao, 'xPed', NFSe.Servico.xPed);
-  AINIRec.WriteString(lSecao, 'nItemPed', NFSE.Servico.nItemPed);
-  AINIRec.WriteString(lSecao, 'CodigoNBS', NFSe.Servico.CodigoNBS);
-  AINIRec.WriteString(lSecao, 'CodigoServicoNacional', NFSe.Servico.CodigoServicoNacional);
 end;
 
 function TNFSeW_Tecnos201.GerarIntermediarioServico: TACBrXmlNode;

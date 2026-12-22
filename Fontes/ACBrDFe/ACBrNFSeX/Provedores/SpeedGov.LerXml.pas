@@ -37,7 +37,7 @@ unit SpeedGov.LerXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrNFSeXClass,
   ACBrNFSeXConversao,
   ACBrUtil.Base,
@@ -57,10 +57,6 @@ type
     procedure LerDestinatario(const ANode: TACBrXmlNode); override;
     procedure LerControleIBSCBS(const ANode: TACBRXmlNode);
     procedure LerIBSCBS(const ANode: TACBrXmlNode);
-    //======Arquivo INI===========================================
-    procedure LerINISecaoIdentificacaoNFSe(const AINIRec: TMemIniFile); override;
-    procedure LerINISecaoValores(const AINIRec: TMemIniFile); override;
-    procedure LerINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib); override;
   public
 
   end;
@@ -192,52 +188,6 @@ begin
     LerDestinatario(AuxNode.Childrens.FindAnyNs('Destinatario'));
     LerControleIBSCBS(AuxNode.Childrens.FindAnyNs('ControleIBSCBS'));
     LerIBSCBS(AuxNode.Childrens.FindAnyNs('IBSCBS'));
-  end;
-end;
-
-procedure TNFSeR_SpeedGov.LerINIIBSCBSValores(AINIRec: TMemIniFile;
-  Valores: Tvalorestrib);
-var
-  lSecao: String;
-begin
-  lSecao := 'IBSCBSValores';
-  if AINIRec.SectionExists(lSecao) then
-  begin
-    NFSe.IBSCBS.valores.IbsMunicipal := StringToFloatDef(AINIRec.ReadString(lSecao, 'IbsMunicipal', ''), 0);
-    NFSe.IBSCBS.valores.ValorIbsMunicipal := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorIbsMunicipal', ''), 0);
-    NFSe.IBSCBS.valores.IbsEstadual := StringToFloatDef(AINIRec.ReadString(lSecao, 'IbsEstadual', ''), 0);
-    NFSe.IBSCBS.valores.ValorIbsEstadual := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorIbsEstadual', ''), 0);
-    NFSe.IBSCBS.valores.Cbs := StringToFloatDef(AINIRec.ReadString(lSecao, 'Cbs', ''), 0);
-    NFSe.IBSCBS.valores.ValorCbs := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorCbs', ''), 0);
-  end;
-
-  inherited LerINIIBSCBSValores(AINIRec, Valores);
-end;
-
-procedure TNFSeR_SpeedGov.LerINISecaoIdentificacaoNFSe(
-  const AINIRec: TMemIniFile);
-var
-  lSecao: string;
-begin
-  inherited LerINISecaoIdentificacaoNFSe(AINIRec);
-  lSecao := 'IdentificacaoNFSe';
-  NFSe.cLocEmi := AINIRec.ReadString(lSecao, 'cLocEmi', '');
-  NFSe.verAplic := AINIRec.ReadString(lSecao, 'verAplic', '');
-end;
-
-procedure TNFSeR_SpeedGov.LerINISecaoValores(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-  Ok: Boolean;
-begin
-  inherited LerINISecaoValores(AINIRec);
-  lSecao := 'Valores';
-  if AINIRec.SectionExists(lSecao) then
-  begin
-    NFSe.Servico.Valores.BaseCalculoPisCofins := StringToFloatDef(AINIRec.ReadString(lSecao, 'BaseCalculoPisCofins', ''), 0);
-    NFSe.Servico.Valores.CSTPis :=  ACBrNFSeXConversao.StrToCSTPis(Ok, AINIRec.ReadString(lSecao, 'CSTPis', ''));
-    NFSe.Servico.Valores.tpRetPisCofins := StrTotpRetPisCofins(Ok, AINIRec.ReadString(lSecao, 'tpRetPisCofins', ''));
-    NFSe.Servico.Valores.tribMun.tribISSQN := StrTotribISSQN(Ok, AINIRec.ReadString(lSecao, 'tribISSQN', ''));
   end;
 end;
 

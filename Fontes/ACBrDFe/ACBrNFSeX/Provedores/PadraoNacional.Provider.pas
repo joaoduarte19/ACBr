@@ -1566,6 +1566,11 @@ begin
       ConfigSchemas.EnviarEvento := 'pedRegEvento_v' + VersaoXMLAmbiente + '.xsd';
 
     inherited ValidarSchema(Response, aMetodo);
+  end
+  else
+  begin
+    if aMetodo = tmConsultarLinkNFSe then
+      inherited ValidarSchema(Response, aMetodo);
   end;
 end;
 

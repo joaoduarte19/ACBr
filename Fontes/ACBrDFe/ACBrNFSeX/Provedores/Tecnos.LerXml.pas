@@ -49,11 +49,6 @@ type
   TNFSeR_Tecnos201 = class(TNFSeR_ABRASFv2)
   protected
     procedure LerConstrucaoCivil(const ANode: TACBrXmlNode); override;
-    //======Arquivo INI===========================================
-    procedure LerINISecaoConstrucaoCivil(const AINIRec: TMemIniFile); override;
-    procedure LerINISecaoServico(const AINIRec: TMemIniFile); override;
-    procedure LerINIIBSCBS(AINIRec: TMemIniFile; IBSCBS: TIBSCBSDPS); override;
-    procedure LerINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib); override;
 
   public
     function LerXmlNfse(const ANode: TACBrXmlNode): Boolean; override;
@@ -96,79 +91,6 @@ begin
     NFSe.ConstrucaoCivil.Endereco.Bairro := ObterConteudo(lAuxNode.Childrens.FindAnyNs('BairroObra'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.CEP := ObterConteudo(lAuxNode.Childrens.FindAnyNs('CepObra'), tcStr);
     NFSe.ConstrucaoCivil.Endereco.Complemento := ObterConteudo(lAuxNode.Childrens.FindAnyNs('ComplementoObra'), tcStr);
-  end;
-end;
-
-procedure TNFSeR_Tecnos201.LerINIIBSCBS(AINIRec: TMemIniFile; IBSCBS: TIBSCBSDPS);
-begin
-  LerINIIBSCBSValores(AINIRec, IBSCBS.valores);
-end;
-
-procedure TNFSeR_Tecnos201.LerINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib);
-var
-  lSecao: String;
-begin
-  lSecao := 'IBSCBSValores';
-  if AINIRec.SectionExists(lSecao) then
-  begin
-    NFSe.IBSCBS.valores.IbsMunicipal := StringToFloatDef(AINIRec.ReadString(lSecao, 'IbsMunicipal', ''), 0);
-    NFSe.IBSCBS.valores.ValorIbsMunicipal := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorIbsMunicipal', ''), 0);
-    NFSe.IBSCBS.valores.IbsEstadual := StringToFloatDef(AINIRec.ReadString(lSecao, 'IbsEstadual', ''), 0);
-    NFSe.IBSCBS.valores.ValorIbsEstadual := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorIbsEstadual', ''), 0);
-    NFSe.IBSCBS.valores.Cbs := StringToFloatDef(AINIRec.ReadString(lSecao, 'Cbs', ''), 0);
-    NFSe.IBSCBS.valores.ValorCbs := StringToFloatDef(AINIRec.ReadString(lSecao, 'ValorCbs', ''), 0);
-  end;
-end;
-
-procedure TNFSeR_Tecnos201.LerINISecaoConstrucaoCivil(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-  Ok: Boolean;
-begin
-  lSecao := 'ConstrucaoCivil';
-
-  if AINIRec.SectionExists(LSecao) then
-  begin
-    NFSe.ConstrucaoCivil.LocalConstrucao := AINIRec.ReadString(lSecao, 'LocalConstrucao', EmptyStr);
-    NFSe.ConstrucaoCivil.CodigoObra := AINIRec.ReadString(LSecao, 'CodigoObra', EmptyStr);
-    NFSe.ConstrucaoCivil.Art := AINIRec.ReadString(LSecao, 'Art', EmptyStr);
-    NFSE.ConstrucaoCivil.ReformaCivil := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(lSecao, 'ReformaCivil', EmptyStr));
-    NFSE.ConstrucaoCivil.Cib := AINIRec.ReadString(lSecao, 'Cib', '');
-    NFSe.ConstrucaoCivil.Endereco.UF := AINIRec.ReadString(lSecao, 'UF', EmptyStr);
-    NFSe.ConstrucaoCivil.Endereco.CodigoMunicipio := AINIRec.ReadString(lSecao, 'CodigoMunicipio', EmptyStr);
-    NFSe.ConstrucaoCivil.Endereco.Endereco := AINIRec.ReadString(lSecao, 'Logradouro', EmptyStr);
-    NFSE.ConstrucaoCivil.Endereco.Numero := AINIRec.ReadString(lSecao, 'Numero', '0');
-    NFSe.ConstrucaoCivil.Endereco.Bairro := AINIRec.ReadString(lSecao, 'Bairro', EmptyStr);
-    NFSe.ConstrucaoCivil.Endereco.CEP := AINIRec.ReadString(lSecao, 'CEP', EmptyStr);
-    NFSe.ConstrucaoCivil.Endereco.Complemento := AINIRec.ReadString(lSecao, 'Complemento', EmptyStr);
-  end;
-end;
-
-procedure TNFSeR_Tecnos201.LerINISecaoServico(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-  Ok: Boolean;
-begin
-  lSecao := 'Servico';
-  if AINIRec.SectionExists(lSecao) then
-  begin
-    NFSe.Servico.ResponsavelRetencao := FpAOwner.StrToResponsavelRetencao(Ok, AINIRec.ReadString(lSecao, 'ResponsavelRetencao', FpAOwner.ResponsavelRetencaoToStr(NFSe.Servico.ResponsavelRetencao)));
-    NFSe.Servico.ItemListaServico := AINIRec.ReadString(lSecao, 'ItemListaServico', NFSe.Servico.ItemListaServico);
-    NFSe.Servico.xItemListaServico := AINIRec.ReadString(lSecao, 'xItemListaServico', NFSe.Servico.xItemListaServico);
-    NFSe.Servico.CodigoCnae := AINIRec.ReadString(lSecao, 'CodigoCnae', NFSe.Servico.CodigoCnae);
-    NFSe.Servico.CodigoTributacaoMunicipio := AINIRec.ReadString(lSecao, 'CodigoTributacaoMunicipio', NFSe.Servico.CodigoTributacaoMunicipio);
-    NFSe.Servico.xCodigoTributacaoMunicipio := AINIRec.ReadString(lSecao, 'xCodigoTributacaoMunicipio', NFSe.Servico.xCodigoTributacaoMunicipio);
-    NFSe.Servico.Discriminacao := AINIRec.ReadString(lSecao, 'Discriminacao', NFSe.Servico.Discriminacao);
-    NFSe.Servico.CodigoMunicipio := AINIRec.ReadString(lSecao, 'CodigoMunicipio', NFSe.Servico.CodigoMunicipio);
-    NFSe.Servico.CodigoPais := AINIRec.ReadInteger(lSecao, 'CodigoPais', NFSe.Servico.CodigoPais);
-    NFSe.Servico.ExigibilidadeISS := FpAOwner.StrToExigibilidadeISS(Ok, AINIRec.ReadString(lSecao, 'ExigibilidadeISS', FpAOwner.ExigibilidadeISSToStr(NFSe.Servico.ExigibilidadeISS)));
-    NFSe.Servico.MunicipioIncidencia := AINIRec.ReadInteger(lSecao, 'MunicipioIncidencia', NFSe.Servico.MunicipioIncidencia);
-    NFSe.Servico.xMunicipioIncidencia := AINIRec.ReadString(lSecao, 'xMunicipioIncidencia', NFSe.Servico.xMunicipioIncidencia);
-    NFSe.Servico.NumeroProcesso := AINIRec.ReadString(lSecao, 'NumeroProcesso', NFSe.Servico.NumeroProcesso);
-    NFSe.Servico.xPed := AINIRec.ReadString(lSecao, 'xPed', NFSe.Servico.xPed);
-    NFSE.Servico.nItemPed := AINIRec.ReadString(lSecao, 'nItemPed', NFSE.Servico.nItemPed);
-    NFSe.Servico.CodigoNBS := AINIRec.ReadString(lSecao, 'CodigoNBS', NFSe.Servico.CodigoNBS);
-    NFSe.Servico.CodigoServicoNacional := AINIRec.ReadString(lSecao, 'CodigoServicoNacional', NFSe.Servico.CodigoServicoNacional);
   end;
 end;
 

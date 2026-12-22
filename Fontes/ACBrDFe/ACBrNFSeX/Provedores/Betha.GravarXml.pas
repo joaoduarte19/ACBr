@@ -37,7 +37,7 @@ unit Betha.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, IniFiles,
+  SysUtils, Classes,
   ACBrXmlBase,
   ACBrXmlDocument,
   ACBrNFSeXGravarXml_ABRASFv1,
@@ -58,9 +58,6 @@ type
 
     function GerarCondicaoPagamento: TACBrXmlNode; override;
     function GerarParcelas: TACBrXmlNodeArray; override;
-
-    procedure GerarINISecaoCondicaoPagamento(const AINIRec: TMemIniFile); override;
-    procedure GerarINISecaoParcelas(const AINIRec: TMemIniFile); override;
   public
     function GerarXml: Boolean; override;
   end;
@@ -156,32 +153,6 @@ begin
   else
     Result.AppendChild(AddNode(tcStr, '#53', 'Condicao', 1, 15, 1,
                                                           'A_VISTA', DSC_TPAG));
-end;
-
-procedure TNFSeW_Betha.GerarINISecaoCondicaoPagamento(
-  const AINIRec: TMemIniFile);
-begin
-  if NFSe.CondicaoPagamento.QtdParcela > 0 then
-  begin
-    LSecao:= 'CondicaoPagamento';
-    AINIRec.WriteInteger(LSecao, 'QtdParcela', NFSe.CondicaoPagamento.QtdParcela);
-    AINIRec.WriteString(LSecao, 'Condicao', FpAOwner.CondicaoPagToStr(NFSe.CondicaoPagamento.Condicao));
-  end;
-end;
-
-procedure TNFSeW_Betha.GerarINISecaoParcelas(const AINIRec: TMemIniFile);
-var
-  I: Integer;
-begin
-  //Lista de parcelas, xx pode variar de 01-99 (provedor Betha versão 1 do Layout da ABRASF)
-  for I := 0 to NFSe.CondicaoPagamento.Parcelas.Count - 1 do
-  begin
-    LSecao:= 'Parcelas' + IntToStrZero(I + 1, 2);
-
-    AINIRec.WriteString(LSecao, 'Parcela', NFSe.CondicaoPagamento.Parcelas.Items[I].Parcela);
-    AINIRec.WriteDate(LSecao, 'DataVencimento', NFSe.CondicaoPagamento.Parcelas.Items[I].DataVencimento);
-    AINIRec.WriteFloat(LSecao, 'Valor', NFSe.CondicaoPagamento.Parcelas.Items[I].Valor);
-  end;
 end;
 
 function TNFSeW_Betha.GerarParcelas: TACBrXmlNodeArray;

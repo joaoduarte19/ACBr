@@ -324,8 +324,6 @@ end;
 function TNFSeW_GovDigital201.GerarInfDeclaracaoPrestacaoServico: TACBrXmlNode;
 var
   aNameSpace: string;
-  nodeArray: TACBrXmlNodeArray;
-  i: Integer;
 begin
   aNameSpace := DefinirNameSpaceDeclaracao;
 

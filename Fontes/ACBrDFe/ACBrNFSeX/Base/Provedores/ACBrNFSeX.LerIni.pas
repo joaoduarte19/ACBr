@@ -75,6 +75,10 @@ type
     procedure LerINIItens(AINIRec: TMemIniFile);
     procedure LerINIEnderecoServico(AINIRec: TMemIniFile;
       Endereco: TEndereco; Indice: Integer);
+    procedure LerINIDadosDeducao(const AINIRec: TMemIniFile;
+        Item: TItemServicoCollectionItem; const AIndice: Integer);
+    procedure LerINIDadosProfissionalParceiro(AINIRec: TMemIniFile;
+      DadosParceiro: TDadosProfissionalParceiro; Indice: Integer);
 
     procedure LerINIDeducoes(AINIRec: TMemIniFile);
     procedure LerINIComercioExterior(AINIRec: TMemIniFile);
@@ -90,6 +94,10 @@ type
     procedure LerINIDocumentosDeducaoReducao(AINIRec: TMemIniFile);
     procedure LerINIFornecedor(AINIRec: TMemIniFile;
       fornec: TInfoPessoa; Indice: Integer);
+    procedure LerINIDocAjusteBC(AINIRec: TMemIniFile);
+    procedure LerINIDocAjusteBCFornec(AINIRec: TMemIniFile;
+      fornec: TInfoPessoa; Indice: Integer);
+
     procedure LerINIValoresTribMun(AINIRec: TMemIniFile);
     procedure LerINIValoresTribFederal(AINIRec: TMemIniFile);
     procedure LerINIValoresTotalTrib(AINIRec: TMemIniFile);
@@ -104,6 +112,11 @@ type
     procedure LerINIgRefNFSe(AINIRec: TMemIniFile; gRefNFSe: TgRefNFSeCollection);
     procedure LerINIDestinatario(AINIRec: TMemIniFile; Dest: TDadosdaPessoa);
     procedure LerINIImovel(AINIRec: TMemIniFile; Imovel: TDadosimovel);
+    procedure LerINIgLocacao(AINIRec: TMemIniFile; gLocacao: TgLocacao);
+    procedure LerINIgUnidImob(AINIRec: TMemIniFile; gUnidImob: TgUnidImobCollection);
+    procedure LerINIbensMoveis(AINIRec: TMemIniFile; bensMoveis: TbensMoveisCollection);
+    procedure LerINIcondominios(AINIRec: TMemIniFile; condominios: Tcondominios);
+
     procedure LerINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib);
     procedure LerINIDocumentos(AINIRec: TMemIniFile; Documentos: TdocumentosCollection);
     procedure LerINITributacao(AINIRec: TMemIniFile; Tributacao: Ttrib);
@@ -135,6 +148,7 @@ type
 implementation
 
 uses
+  ACBrDFeUtil,
   ACBrNFSeX,
   ACBrUtil.Base,
   ACBrUtil.FilesIO,
@@ -201,10 +215,12 @@ begin
 
   LerINIDadosServico(AINIRec);
   LerINIValores(AINIRec);
+  LerINIValoresNFSe(AINIRec);
 
   LerINIItens(AINIRec);
 
   LerINIDocumentosDeducaoReducao(AINIRec);
+  LerINIDocAjusteBC(AINIRec);
   LerINIValoresTribMun(AINIRec);
   LerINIValoresTribFederal(AINIRec);
   LerINIValoresTotalTrib(AINIRec);
@@ -256,6 +272,7 @@ begin
   LerINIItens(AINIRec);
 
   LerINIDocumentosDeducaoReducao(AINIRec);
+  LerINIDocAjusteBC(AINIRec);
   LerINIValoresTribMun(AINIRec);
   LerINIValoresTribFederal(AINIRec);
   LerINIValoresTotalTrib(AINIRec);
@@ -285,78 +302,98 @@ begin
   LerINICondicaoPagamento(AINIRec);
   LerINIParcelas(AINIRec);
 
-  if NFSe.Servico.Valores.BaseCalculo = 0 then
-    NFSe.Servico.Valores.BaseCalculo := NFSe.infNFSe.valores.BaseCalculo;
-//        BaseCalculo := ValorServicos - ValorDeducoes - DescontoIncondicionado;
-
-  if NFSe.Servico.Valores.RetencoesFederais = 0 then
+  if (NFSe.Servico.Valores.BaseCalculo = 0) and
+     (NFSe.Servico.Valores.ValorLiquidoNfse = 0) and
+     (NFSe.Servico.Valores.ValorTotalNotaFiscal = 0) then
   begin
+    NFSe.Servico.Valores.BaseCalculo := NFSe.Servico.Valores.ValorServicos -
+                                        NFSe.Servico.Valores.ValorDeducoes -
+                                        NFSe.Servico.Valores.DescontoIncondicionado;
+
     case NFSe.Servico.Valores.tribFed.tpRetPisCofins of
-      trpiscofinscsllNaoRetido:  // tpRetPisCofins = 0
+      trpiscofinscsllNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr;
+                                                  NFSe.Servico.Valores.ValorIr;
 
-      trpiscofinscsllRetido:  // tpRetPisCofins = 3
+      trpiscofinscsllRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorPis +
-          NFSe.Servico.Valores.ValorCofins + NFSe.Servico.Valores.ValorCsll;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorPis +
+                                                  NFSe.Servico.Valores.ValorCofins +
+                                                  NFSe.Servico.Valores.ValorCsll;
 
-      trpiscofinsRetidocsllNaoRetido:   // tpRetPisCofins = 4
+      trpiscofinsRetidocsllNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorPis +
-          NFSe.Servico.Valores.ValorCofins;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorPis +
+                                                  NFSe.Servico.Valores.ValorCofins;
 
-      trPisRetidoCofinsCsllNaoRetido:  // tpRetPisCofins = 5
+      trPisRetidoCofinsCsllNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorPis;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorPis;
 
-      trCofinsRetidoPisCsllNaoRetido:  // tpRetPisCofins = 6
+      trCofinsRetidoPisCsllNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorCofins;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorCofins;
 
-      trCofinsCsllRetidoPisNaoRetido:  // tpRetPisCofins = 7
+      trCofinsCsllRetidoPisNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorCofins +
-          NFSe.Servico.Valores.ValorCsll;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorCofins +
+                                                  NFSe.Servico.Valores.ValorCsll;
 
-      trCsllRetidoPisCofinsNaoRetido:  // tpRetPisCofins = 8
+      trCsllRetidoPisCofinsNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorCsll;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorCsll;
 
-      trPisCsllRetidoCofinsNaoRetido:  // tpRetPisCofins = 9
+      trPisCsllRetidoCofinsNaoRetido:
         NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-          NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorPis +
-          NFSe.Servico.Valores.ValorCsll;
+                                                  NFSe.Servico.Valores.ValorIr +
+                                                  NFSe.Servico.Valores.ValorPis +
+                                                  NFSe.Servico.Valores.ValorCsll;
     else
       NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorInss +
-        NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorPis +
-        NFSe.Servico.Valores.ValorCofins + NFSe.Servico.Valores.ValorCsll;
+                                                NFSe.Servico.Valores.ValorIr +
+                                                NFSe.Servico.Valores.ValorPis +
+                                                NFSe.Servico.Valores.ValorCofins +
+                                                NFSe.Servico.Valores.ValorCsll;
     end;
-  end;
 
-  if NFSe.Servico.Valores.ValorLiquidoNfse = 0 then
     NFSe.Servico.Valores.ValorLiquidoNfse := NFSe.Servico.Valores.ValorServicos -
-      NFSe.Servico.Valores.RetencoesFederais - NFSe.Servico.Valores.OutrasRetencoes -
-      NFSe.Servico.Valores.ValorIssRetido - NFSe.Servico.Valores.DescontoIncondicionado -
-      NFSe.Servico.Valores.DescontoCondicionado;
-
-  if NFSe.Servico.Valores.ValorTotalNotaFiscal = 0 then
-    NFSe.Servico.Valores.ValorTotalNotaFiscal := NFSe.Servico.Valores.ValorServicos -
-      NFSe.Servico.Valores.DescontoCondicionado - NFSe.Servico.Valores.DescontoIncondicionado;
+                                             NFSe.Servico.Valores.RetencoesFederais -
+                                             NFSe.Servico.Valores.OutrasRetencoes -
+                                             NFSe.Servico.Valores.ValorIssRetido -
+                                             NFSe.Servico.Valores.DescontoIncondicionado -
+                                             NFSe.Servico.Valores.DescontoCondicionado;
+  end;
 
   NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.RetencoesFederais -
                                             NFSe.Servico.Valores.ValorIssRetido;
+
+  if NFSe.Servico.Valores.ValorTotalNotaFiscal = 0 then
+    NFSe.Servico.Valores.ValorTotalNotaFiscal := NFSe.Servico.Valores.ValorServicos -
+                                                 NFSe.Servico.Valores.DescontoCondicionado -
+                                                 NFSe.Servico.Valores.DescontoIncondicionado;
 end;
 
 procedure TNFSeIniReader.LerINIIdentificacaoNFSe(AINIRec: TMemIniFile);
 var
-  sSecao: string;
+  sSecao, LAux, sData: string;
   Ok: Boolean;
 begin
   sSecao := 'IdentificacaoNFSe';  // Completo
 
   if AINIRec.SectionExists(sSecao) then
   begin
+    LAux := AINIRec.ReadString(sSecao, 'TipoXML', '');
+    if LAux = 'NFSe' then
+      NFSe.tpXMl := txmlNFSe
+    else
+      NFSe.tpXML := txmlRPS;
+
     if NFSe.tpXML = txmlNFSe then
     begin
       NFSe.infNFSe.ID := AINIRec.ReadString(sSecao, 'Id', '');
@@ -370,6 +407,10 @@ begin
       NFSe.infNFSe.xNBS := AINIRec.ReadString(sSecao, 'xNBS', '');
       NFSe.infNFSe.verAplic := AINIRec.ReadString(sSecao, 'verAplic', '');
       NFSe.infNFSe.ambGer := StrToambGer(Ok, AINIRec.ReadString(sSecao, 'ambGer', ''));
+      NFSe.infNFSe.verCalcIBSCBS := AINIRec.ReadString(sSecao, 'verCalcIBSCBS', '');
+      NFSe.infNFSe.emitRepres.indRepres := AINIRec.ReadString(sSecao, 'indRepres', '');
+      NFSe.infNFSe.emitRepres.CNPJ := AINIRec.ReadString(sSecao, 'CNPJRepres', '');
+      NFSe.infNFSe.emitRepres.CPF := AINIRec.ReadString(sSecao, 'CPFRepres', '');
       NFSe.infNFSe.tpEmis := StrTotpEmis(Ok, AINIRec.ReadString(sSecao, 'tpEmis', ''));
       NFSe.infNFSe.procEmi := StrToprocEmis(Ok, AINIRec.ReadString(sSecao, 'procEmi', ''));
       NFSe.infNFSe.cStat := AINIRec.ReadInteger(sSecao, 'cStat', 0);
@@ -380,7 +421,45 @@ begin
       NFSe.Servico.xMunicipioIncidencia := NFSe.infNFSe.xLocIncid;
 
       NFSe.Numero := NFSe.infNFSe.nNFSe;
-      NFSe.CodigoVerificacao := NFSe.infNFSe.ID;
+      // Provedor Infisc - Layout Proprio
+      NFSe.cNFSe := GerarCodigoDFe(StrToIntDef(NFSe.Numero, 0));
+      NFSe.CodigoVerificacao := AINIRec.ReadString(sSecao, 'CodigoVerificacao', '');
+      if NFSe.CodigoVerificacao = '' then
+        NFSe.CodigoVerificacao := NFSe.infNFSe.ID;
+      NFSe.NumeroLote := AINIRec.ReadString(sSecao, 'NumeroLote', '');
+      NFSe.refNF := AINIRec.ReadString(sSecao, 'refNF', '');
+      NFSe.TipoEmissao := StrToTipoEmissao(Ok, AINIRec.ReadString(sSecao, 'TipoEmissao', 'N'));
+      NFSe.Canhoto := StrToCanhoto(Ok, AINIRec.ReadString(sSecao, 'Canhoto', '0'));
+      NFSe.EmpreitadaGlobal := StrToEmpreitadaGlobal(Ok, AINIRec.ReadString(sSecao, 'EmpreitadaGlobal', '2'));
+      NFSe.SituacaoNFSe := StrToStatusNFSe(Ok, AINIRec.ReadString(sSecao, 'StatusNFSe', ''));
+      NFSe.InfID.ID := AINIRec.ReadString(sSecao, 'ID', '');
+      NFSe.NfseSubstituida := AINIRec.ReadString(sSecao, 'NfseSubstituida', '');
+      NFSe.NfseSubstituidora := AINIRec.ReadString(sSecao, 'NfseSubstituidora', '');
+      NFSe.ValorCredito := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorCredito', ''), 0);
+      NFSe.ChaveAcesso := AINIRec.ReadString(sSecao, 'ChaveAcesso', '');
+      NFSe.Link := AINIRec.ReadString(sSecao, 'Link', '');
+      NFSe.DescricaoCodigoTributacaoMunicipio := AINIRec.ReadString(sSecao, 'DescricaoCodigoTributacaoMunicipio', '');
+      NFSe.Assinatura := AINIRec.ReadString(sSecao, 'Assinatura', '');
+      // 1 = True; 2 = False
+      NFSe.Transacao := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(sSecao, 'Transacao', '1'));
+      NFSe.LogradouLocalPrestacaoServico := StrToLogradouroLocalPrestacaoServico(AINIRec.ReadString(sSecao, 'LogradouLocalPrestacaoServico', '1'));
+      NFSe.SeriePrestacao := AINIRec.ReadString(sSecao, 'SeriePrestacao', '');
+      NFSe.MotivoCancelamento := AINIRec.ReadString(sSecao, 'MotivoCancelamento', '');
+
+      sData := AINIRec.ReadString(sSecao, 'DataEmissao', '');
+      if sData <> '' then
+        NFSe.DataEmissao := StringToDateTimeDef(sData, 0);
+
+      sData := AINIRec.ReadString(sSecao, 'Competencia', '');
+      if sData <> '' then
+        NFSe.Competencia := StringToDateTimeDef(sData, 0);
+
+      sData := AINIRec.ReadString(sSecao, 'dhRecebimento', '');
+      if sData <> '' then
+        NFSe.dhRecebimento := StringToDateTimeDef(sData, 0);
+
+      NFSe.cLocEmi := AINIRec.ReadString(sSecao, 'cLocEmi', '');
+      NFSe.verAplic := AINIRec.ReadString(sSecao, 'verAplic', '');
     end;
   end;
 end;
@@ -416,6 +495,7 @@ begin
     NFSe.StatusRps := FpAOwner.StrToStatusRPS(Ok, AINIRec.ReadString(sSecao, 'Status', ''));
     NFSe.TipoRecolhimento := AINIRec.ReadString(sSecao, 'TipoRecolhimento', '');
     NFSe.OutrasInformacoes := QuebraDeLinha(AINIRec.ReadString(sSecao, 'OutrasInformacoes', ''));
+    NFSe.OutrasInformacoes := StringReplace(NFSe.OutrasInformacoes, FpAOwner.ConfigGeral.QuebradeLinha, sLineBreak, [rfReplaceAll]);
     NFSe.InformacoesComplementares := AINIRec.ReadString(sSecao, 'InformacoesComplementares', '');
 
     NFSe.PercentualCargaTributariaMunicipal := StringToFloatDef(AINIRec.ReadString(sSecao, 'PercentualCargaTributariaMunicipal', ''), 0);
@@ -494,6 +574,9 @@ begin
 
     // Provedor Prescon
     NFSe.DeducaoMateriais := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(sSecao, 'DeducaoMateriais', ''));
+
+    NFSe.PercentualCargaTributaria := StringToFloatDef(AINIRec.ReadString(sSecao, 'PercentualCargaTributaria', ''), 0);
+    NFSe.ValorCargaTributaria := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorCargaTributaria', ''), 0);
   end;
 end;
 
@@ -529,6 +612,25 @@ begin
     NFSe.RpsSubstituido.Numero := AINIRec.ReadString(sSecao, 'Numero', '');
     NFSe.RpsSubstituido.Serie := AINIRec.ReadString(sSecao, 'Serie', '');
     NFSe.RpsSubstituido.Tipo := FpAOwner.StrToTipoRPS(Ok, AINIRec.ReadString(sSecao, 'Tipo', ''));
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIDadosDeducao(const AINIRec: TMemIniFile;
+  Item: TItemServicoCollectionItem; const AIndice: Integer);
+var
+  sSecao: string;
+  Ok: Boolean;
+begin
+  sSecao := 'DadosDeducao' + IntToStrZero(AIndice + 1, 3);
+
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    Item.DadosDeducao.TipoDeducao := FpAOwner.StrToTipoDeducao(Ok, AINIRec.ReadString(sSecao, 'TipoDeducao', ''));
+    Item.DadosDeducao.CpfCnpj := AINIRec.ReadString(sSecao, 'CpfCnpj', '');
+    Item.DadosDeducao.NumeroNotaFiscalReferencia := AINIRec.ReadString(sSecao, 'NumeroNotaFiscalReferencia', '');
+    Item.DadosDeducao.ValorTotalNotaFiscal := StrToFloatDef(AINIRec.ReadString(sSecao, 'ValorTotalNotaFiscal', ''), 0);
+    Item.DadosDeducao.PercentualADeduzir := StrToFloatDef(AINIRec.ReadString(sSecao, 'PercentualADeduzir', ''), 0);
+    Item.DadosDeducao.ValorADeduzir := StrToFloatDef(AINIRec.ReadString(sSecao, 'ValorADeduzir', ''), 0);
   end;
 end;
 
@@ -576,19 +678,42 @@ begin
 
     NFSe.Prestador.Contato.Telefone := NFSe.infNFSe.emit.Contato.Telefone;
     NFSe.Prestador.Contato.Email := NFSe.infNFSe.emit.Contato.Email;
+
+    NFSe.Emitente.IdentificacaoPrestador.CpfCnpj := NFSe.infNFSe.emit.Identificacao.CpfCnpj;
+    NFSe.Emitente.IdentificacaoPrestador.InscricaoMunicipal := NFSe.infNFSe.emit.Identificacao.InscricaoMunicipal;
+    NFSe.Emitente.RazaoSocial := NFSe.infNFSe.emit.RazaoSocial;
+    NFSe.Emitente.NomeFantasia := NFSe.infNFSe.emit.NomeFantasia;
+    NFSe.Emitente.Endereco.Endereco := NFSe.infNFSe.emit.Endereco.Endereco;
+    NFSe.Emitente.Endereco.Numero := NFSe.infNFSe.emit.Endereco.Numero;
+    NFSe.Emitente.Endereco.Complemento := NFSe.infNFSe.emit.Endereco.Complemento;
+    NFSe.Emitente.Endereco.Bairro := NFSe.infNFSe.emit.Endereco.Bairro;
+    NFSe.Emitente.Endereco.CodigoMunicipio := NFSe.infNFSe.emit.Endereco.CodigoMunicipio;
+    NFSe.Emitente.Endereco.UF := NFSe.infNFSe.emit.Endereco.UF;
+    NFSe.Emitente.Endereco.CEP := NFSe.infNFSe.emit.Endereco.CEP;
+    NFSe.Emitente.Contato.Telefone := NFSe.infNFSe.emit.Contato.Telefone;
+    NFSe.Emitente.Contato.Email := NFSe.infNFSe.emit.Contato.Email;
   end;
 end;
 
 procedure TNFSeIniReader.LerINIValoresNFSe(AINIRec: TMemIniFile);
 var
-  sSecao: string;
+  sSecao, lValtpBM: string;
+  Ok: Boolean;
 begin
   sSecao := 'ValoresNFSe';  // Completo
 
   if AINIRec.SectionExists(sSecao) then
   begin
     NFSe.infNFSe.valores.vCalcDR := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCalcDR', ''), 0);
-    NFSe.infNFSe.valores.tpBM := AINIRec.ReadString(sSecao, 'tpBM', '');
+
+    lValtpBM := '';
+    lValtpBM := AINIRec.ReadString(sSecao, 'tpBM', '');
+    if Trim(lValtpBM) <> '' then
+    begin
+      NFSe.infNFSe.valores.tpBM := lValtpBM;
+      NFSe.Servico.Valores.tribMun.tpBM := StrTotpBM(Ok, lValtpBM)
+    end;
+
     NFSe.infNFSe.valores.vCalcBM := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCalcBM', ''), 0);
     NFSe.infNFSe.valores.BaseCalculo := StringToFloatDef(AINIRec.ReadString(sSecao, 'vBC', ''), 0);
     NFSe.infNFSe.valores.Aliquota := StringToFloatDef(AINIRec.ReadString(sSecao, 'pAliqAplic', ''), 0);
@@ -597,12 +722,28 @@ begin
     NFSe.infNFSe.valores.ValorLiquidoNfse := StringToFloatDef(AINIRec.ReadString(sSecao, 'vLiq', ''), 0);
     NFSe.OutrasInformacoes := AINIRec.ReadString(sSecao, 'xOutInf', '');
 
-    NFSe.Servico.Valores.BaseCalculo := NFSe.infNFSe.valores.BaseCalculo;
-    NFSe.Servico.Valores.Aliquota := NFSe.infNFSe.valores.Aliquota;
-    NFSe.Servico.Valores.ValorIss := NFSe.infNFSe.valores.ValorIss;
-    NFSe.Servico.Valores.ValorIssRetido := NFSe.infNFSe.valores.ValorIss;
-    NFSe.Servico.Valores.RetencoesFederais := NFSe.infNFSe.valores.vTotalRet;
-    NFSe.Servico.Valores.ValorLiquidoNfse := NFSe.infNFSe.valores.ValorLiquidoNfse;
+    NFSe.ValoresNfse.BaseCalculo := StringToFloatDef(AINIRec.ReadString(sSecao, 'BaseCalculo', ''), 0);
+    NFSe.ValoresNfse.Aliquota := StringToFloatDef(AINIRec.ReadString(sSecao, 'Aliquota', ''), 0);
+    NFSe.ValoresNfse.ValorLiquidoNfse := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorLiquidoNfse', ''), 0);
+    NFSe.ValoresNfse.ValorIss := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorIss', ''), 0);
+
+    if NFSe.Servico.Valores.BaseCalculo = 0 then
+      NFSe.Servico.Valores.BaseCalculo := NFSe.infNFSe.valores.BaseCalculo;
+
+    if NFSe.Servico.Valores.Aliquota = 0 then
+      NFSe.Servico.Valores.Aliquota := NFSe.infNFSe.valores.Aliquota;
+
+    if NFSe.Servico.Valores.ValorIss = 0 then
+      NFSe.Servico.Valores.ValorIss := NFSe.infNFSe.valores.ValorIss;
+
+    if NFSe.Servico.Valores.ValorIssRetido = 0 then
+      NFSe.Servico.Valores.ValorIssRetido := NFSe.infNFSe.valores.ValorIss;
+
+    if NFSe.Servico.Valores.RetencoesFederais = 0 then
+      NFSe.Servico.Valores.RetencoesFederais := NFSe.infNFSe.valores.vTotalRet;
+
+    if NFSe.Servico.Valores.ValorLiquidoNfse = 0 then
+      NFSe.Servico.Valores.ValorLiquidoNfse := NFSe.infNFSe.valores.ValorLiquidoNfse;
   end;
 end;
 
@@ -622,7 +763,17 @@ begin
     NFSe.NfSeCancelamento.DataHora := StringToDateTimeDef(AINIRec.ReadString(sSecao, 'DataHora', ''), 0);
 
     NFSe.MotivoCancelamento := AINIRec.ReadString(sSecao, 'MotivoCancelamento', '');
+    NFSe.JustificativaCancelamento := AINIRec.ReadString(sSecao, 'JustificativaCancelamento', '');
     NFSe.NfSeCancelamento.Sucesso := AINIRec.ReadBool(sSecao, 'Sucesso', True);
+    {
+    NFSe.NfseCancelamento.Sucesso := (NFSe.NFSeCancelamento.DataHora > 0) or
+                                     (Trim(NFSe.MotivoCancelamento) <> '')or
+                                     (Trim(NFSe.JustificativaCancelamento) <> '');
+    }
+    if NFSe.NfseCancelamento.Sucesso then
+      NFSe.SituacaoNfse := snCancelado;
+
+    NFSe.CodigoCancelamento := AINIRec.ReadString(sSecao, 'CodigoCancelamento', '');
   end;
 end;
 
@@ -678,8 +829,11 @@ begin
     NFSe.Prestador.ValorReceitaBruta := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorReceitaBruta', ''), 0);
     NFSe.Prestador.DataInicioAtividade := StringToDateTimeDef(AINIRec.ReadString(sSecao, 'DataInicioAtividade', ''), 0);
 
-    NFSe.OptanteSN := StrToOptanteSN(Ok, AINIRec.ReadString(sSecao, 'opSimpNac', '2'));
-    NFSe.OptanteSimplesNacional := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(sSecao, 'OptanteSN', '1'));
+    // osnNaoOptante, osnOptanteMEI, osnOptanteMEEPP
+    NFSe.OptanteSN := StrToOptanteSN(Ok, AINIRec.ReadString(sSecao, 'OptanteSN', '1'));
+    // snSim, snNao
+    NFSe.OptanteSimplesNacional := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(sSecao, 'opSimpNac', '2'));
+    // snSim, snNao
     NFSe.OptanteMEISimei := FpAOwner.StrToSimNao(Ok, AINIRec.ReadString(sSecao, 'OptanteMEISimei', '1'));
 
     // raFederaisMunicipalpeloSN, raFederaisSN, raFederaisMunicipalforaSN
@@ -901,6 +1055,7 @@ begin
 
     sCampo := AINIRec.ReadString(sSecao, 'CodigoCnae', AINIRec.ReadString(sSecao, 'idCnae', ''));
     Item.CodigoCnae := sCampo;
+    Item.idCnae := sCampo;
 
     Item.TipoUnidade := StrToUnidade(Ok, AINIRec.ReadString(sSecao, 'TipoUnidade', '2'));
     Item.Unidade := AINIRec.ReadString(sSecao, 'Unidade', '');
@@ -1029,6 +1184,9 @@ begin
 
     LerINIEnderecoServico(AINIRec, ITem.Endereco, I);
 
+    LerINIDadosDeducao(AIniRec, Item, I);
+    LerINIDadosProfissionalParceiro(AINIRec, Item.DadosProfissionalParceiro, i);
+
     Inc(i);
   end;
 end;
@@ -1058,6 +1216,22 @@ begin
     Endereco.CodigoPais := AINIRec.ReadInteger(sSecao, 'CodigoPais', 0);
     Endereco.xPais := AINIRec.ReadString(sSecao, 'xPais', '');
     Endereco.PontoReferencia := AINIRec.ReadString(sSecao, 'PontoReferencia', '');
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIDadosProfissionalParceiro(AINIRec: TMemIniFile;
+  DadosParceiro: TDadosProfissionalParceiro; Indice: Integer);
+var
+  sSecao: string;
+begin
+  sSecao := 'DadosProssionalParceiro' + IntToStrZero(Indice, 3);
+
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    DadosParceiro.IdentificacaoParceiro.CpfCnpj := AINIRec.ReadString(sSecao, 'CpfCnpj', '');
+    DadosParceiro.IdentificacaoParceiro.InscricaoMunicipal := AINIRec.ReadString(sSecao, 'InscricaoMunicipal', '');
+    DadosParceiro.RazaoSocial := AINIRec.ReadString(sSecao, 'RazaoSocial', '');
+    DadosParceiro.PercentualProfissionalParceiro := StrToFloatDef(AINIRec.ReadString(sSecao, 'PercentualProfissionalParceiro', ''), 0);
   end;
 end;
 
@@ -1094,7 +1268,7 @@ end;
 
 procedure TNFSeIniReader.LerINIDadosServico(AINIRec: TMemIniFile);
 var
-  sSecao: string;
+  sSecao, lUF: string;
   Ok: Boolean;
 begin
   sSecao := 'Servico';
@@ -1110,10 +1284,13 @@ begin
     NFSe.Servico.CodigoTributacaoMunicipio := AINIRec.ReadString(sSecao, 'CodigoTributacaoMunicipio', '');
     NFSe.Servico.xCodigoTributacaoMunicipio := AINIRec.ReadString(sSecao, 'xCodigoTributacaoMunicipio', '');
     NFSe.Servico.Discriminacao := QuebraDeLinha(AINIRec.ReadString(sSecao, 'Discriminacao', ''));
+    NFSe.Servico.Discriminacao := StringReplace(NFSe.Servico.Discriminacao, FpAOwner.ConfigGeral.QuebradeLinha, sLineBreak, [rfReplaceAll]);
     NFSe.Servico.Descricao := QuebraDeLinha(AINIRec.ReadString(sSecao, 'Descricao', ''));
 
     if NFSe.Servico.Descricao = '' then
       NFSe.Servico.Descricao := NFSe.Servico.Discriminacao;
+
+    NFSe.Servico.Descricao := StringReplace(NFSe.Servico.Descricao, FpAOwner.ConfigGeral.QuebradeLinha, sLineBreak, [rfReplaceAll]);
 
     NFSe.Servico.CodigoNBS := AINIRec.ReadString(sSecao, 'CodigoNBS', '');
 
@@ -1121,6 +1298,7 @@ begin
     NFSe.infNFSe.xNBS := AINIRec.ReadString(sSecao, 'xNBS', '');
     NFSe.Servico.CodigoInterContr := AINIRec.ReadString(sSecao, 'CodigoInterContr', '');
     NFSe.Servico.CodigoCnae := AINIRec.ReadString(sSecao, 'CodigoCnae', '');
+    NFSe.Servico.CodigoAnexoCnae := AINIRec.ReadString(sSecao, 'CodigoAnexoSN', '');
 
     NFSe.Servico.ExigibilidadeISS := FpAOwner.StrToExigibilidadeISS(Ok, AINIRec.ReadString(sSecao, 'ExigibilidadeISS', '1'));
     NFSe.Servico.IdentifNaoExigibilidade := AINIRec.ReadString(sSecao, 'IdentifNaoExigibilidade', '');
@@ -1161,6 +1339,12 @@ begin
     NFSe.Servico.Endereco.Numero := AINIRec.ReadString(sSecao, 'Numero', '');
     NFSe.Servico.Endereco.xPais := AINIRec.ReadString(sSecao, 'xPais', '');
     NFSe.Servico.Endereco.UF := AINIRec.ReadString(sSecao, 'UF', '');
+    NFSe.Servico.Endereco.CodigoMunicipio := NFSe.Servico.CodigoMunicipio;
+    NFSe.Servico.Endereco.CodigoPais := AINIRec.ReadInteger(sSecao, 'CodigoPais', 1058);
+
+    lUF := '';
+    if NFSe.Servico.Endereco.xMunicipio = '' then
+      NFSe.Servico.Endereco.xMunicipio := ObterNomeMunicipioUF(StrToIntDef(NFSe.Servico.Endereco.CodigoMunicipio, 0), lUF);
 
     // Provedor ISSBarueri
     NFSe.Servico.LocalPrestacao := StrToLocalPrestacao(Ok, AINIRec.ReadString(sSecao, 'LocalPrestacao', '1'));
@@ -1178,6 +1362,12 @@ begin
 
     //Provedor ISSSaoPaulo
     NFSe.Servico.CodigoNCM := AINIRec.ReadString(sSecao, 'CodigoNCM', '');
+
+    NFSe.Servico.CodigoTributacaoNacional := AINIRec.ReadString(sSecao, 'CodigoTributacaoNacional', '');
+    NFSe.Servico.CodigoMunicipioLocalPrestacao := StrToIntDef(NFSe.Servico.CodigoMunicipio, 0);
+
+    NFSe.Servico.xPed := AINIRec.ReadString(sSecao, 'xPed', NFSe.Servico.xPed);
+    NFSE.Servico.nItemPed := AINIRec.ReadString(sSecao, 'nItemPed', NFSE.Servico.nItemPed);
   end;
 end;
 
@@ -1210,6 +1400,11 @@ begin
     NFSe.Servico.comExt.nDI := AINIRec.ReadString(sSecao, 'nDI', '');
     NFSe.Servico.comExt.nRE := AINIRec.ReadString(sSecao, 'nRE', '');
     NFSe.Servico.comExt.mdic := AINIRec.ReadInteger(sSecao, 'mdic', 0);
+    NFSe.Servico.comExt.nFatura := AINIRec.ReadString(sSecao, 'nFatura', '');
+    NFSe.Servico.comExt.vFatura := StringToFloatDef(AINIRec.ReadString(sSecao, 'vFatura', ''), 0);
+    NFSe.Servico.comExt.nDUIMP := AINIRec.ReadString(sSecao, 'nDUIMP', '');
+    NFSe.Servico.comExt.nDUE := AINIRec.ReadString(sSecao, 'nDUE', '');
+    NFSe.Servico.comExt.nContCambio := AINIRec.ReadString(sSecao, 'nContCambio', '');
   end;
 end;
 
@@ -1282,6 +1477,7 @@ begin
     NFSe.Servico.Evento.dtIni := StringToDateTimeDef(AINIRec.ReadString(sSecao, 'dtIni', ''), Now);
     NFSe.Servico.Evento.dtFim := StringToDateTimeDef(AINIRec.ReadString(sSecao, 'dtFim', ''), Now);
     NFSe.Servico.Evento.idAtvEvt := AINIRec.ReadString(sSecao, 'idAtvEvt', '');
+    NFSe.Servico.Evento.cMun := AINIRec.ReadInteger(sSecao, 'cMun', 0);
     NFSe.Servico.Evento.infoatividadeeventoopcao := AINIRec.ReadInteger(sSecao, 'AtividadeEventoOpcao', 0);
 
     NFSe.Servico.Evento.Endereco.CEP := AINIRec.ReadString(sSecao, 'CEP', '');
@@ -1336,19 +1532,17 @@ end;
 
 procedure TNFSeIniReader.LerINIInformacoesComplementaresgItemPed(AINIRec: TMemINIFile);
 var
-  sSecao, sFim: string;
+  sSecao: string;
   i: Integer;
 begin
   i := 1;
   while True do
   begin
     sSecao := 'gItemPed' + IntToStrZero(i, 2); // Completo
-    sFim := AINIRec.ReadString(sSecao, 'xItemPed', 'FIM');
-
-    if (Length(sFim) <= 0) or (sFim = 'FIM') then
+    if not AINIRec.SectionExists(sSecao) then
       break;
 
-    NFSe.Servico.infoCompl.gItemPed.New.xItemPed := sFim;
+    NFSe.Servico.infoCompl.gItemPed.New.xItemPed := AINIRec.ReadString(sSecao, 'xItemPed', '');
     Inc(i);
   end;
 end;
@@ -1370,6 +1564,9 @@ begin
     NFSe.Servico.Valores.OutrosDescontos := StringToFloatDef(AINIRec.ReadString(sSecao, 'OutrosDescontos', ''), 0);
     NFSe.Servico.Valores.AliquotaDeducoes := StringToFloatDef(AINIRec.ReadString(sSecao, 'AliquotaDeducoes', ''), 0);
     NFSe.Servico.Valores.ValorDeducoes := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorDeducoes', ''), 0);
+    NFSe.Servico.Valores.pAjusteBCISSQN := StringToFloatDef(AINIRec.ReadString(sSecao, 'pAjusteBCISSQN', ''), 0);
+    NFSe.Servico.Valores.vAjusteBCISSQN := StringToFloatDef(AINIRec.ReadString(sSecao, 'vAjusteBCISSQN', ''), 0);
+    NFSe.Servico.Valores.vAjusteBCIBSCBSComExt := StringToFloatDef(AINIRec.ReadString(sSecao, 'vAjusteBCIBSCBSComExt', ''), 0);
     NFSe.Servico.Valores.BaseCalculoPisCofins := StringToFloatDef(AINIRec.ReadString(sSecao, 'BaseCalculoPISCOFINS', ''), 0);
 
     lValor := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorOutrasRetencoes', ''), 0);
@@ -1433,10 +1630,21 @@ begin
     NFSe.Servico.Valores.ValorInicialCobrado := StringtoFloatDef(AINIRec.ReadString(sSecao, 'ValorInicialCobrado', ''), 0);
     NFSe.Servico.Valores.ValorFinalCobrado := StringtoFloatDef(AINIRec.ReadString(sSecao, 'ValorFinalCobrado', ''), 0);
 
+    if NFSe.Servico.Valores.RetencoesFederais = 0 then
+      NFSe.Servico.Valores.RetencoesFederais := NFSe.Servico.Valores.ValorPis +
+            NFSe.Servico.Valores.ValorCofins + NFSe.Servico.Valores.ValorInss +
+            NFSe.Servico.Valores.ValorIr + NFSe.Servico.Valores.ValorCsll;
+
     if NFSe.Servico.Valores.ValorTotalNotaFiscal = 0 then
       NFSe.Servico.Valores.ValorTotalNotaFiscal := NFSe.Servico.Valores.ValorServicos -
                                      NFSe.Servico.Valores.DescontoCondicionado -
                                      NFSe.Servico.Valores.DescontoIncondicionado;
+
+    NFSe.Servico.Valores.ValorTaxaTurismo := StringtoFloatDef(AINIRec.ReadString(sSecao, 'ValorTaxaTurismo', ''), 0);
+    NFSe.Servico.Valores.QtdeDiaria := StringToFloatDef(AINIRec.ReadString(sSecao, 'QtdeDiaria', ''), 0);
+
+    NFSe.Servico.Valores.CSTPis := StrToCSTPis(Ok, AINIRec.ReadString(sSecao, 'CSTPis', ''));
+    NFSe.Servico.Valores.tpRetPisCofins := StrTotpRetPisCofins(Ok, AINIRec.ReadString(sSecao, 'tpRetPisCofins', ''));
   end;
 end;
 
@@ -1471,7 +1679,7 @@ end;
 procedure TNFSeIniReader.LerINIDocumentosDeducaoReducao(AINIRec: TMemIniFile);
 var
   i: Integer;
-  sSecao, sFim: string;
+  sSecao: string;
   Ok: Boolean;
   Item: TDocDeducaoCollectionItem;
 begin
@@ -1479,10 +1687,12 @@ begin
   while true do
   begin
     sSecao := 'DocumentosDeducaoReducao' + IntToStrZero(i, 4); // Completo
-    sFim := AINIRec.ReadString(sSecao,'dtEmiDoc', 'FIM');
-
-    if (Length(sFim) <= 0) or (sFim = 'FIM') then
-      break;
+    if not AINIRec.SectionExists(sSecao) then
+    begin
+      sSecao := 'DocumentosDeducoes' + IntToStrZero(i, 4);
+      if not AINIRec.SectionExists(sSecao) then
+        break;
+    end;
 
     Item := NFSe.Servico.Valores.DocDeducao.New;
 
@@ -1527,6 +1737,77 @@ begin
     fornec.Identificacao.CAEPF := AINIRec.ReadString(sSecao, 'CAEPF', '');
     fornec.RazaoSocial := AINIRec.ReadString(sSecao, 'RazaoSocial', '');
 
+    fornec.Endereco.CEP := AINIRec.ReadString(sSecao, 'CEP', '');
+    fornec.Endereco.xMunicipio := AINIRec.ReadString(sSecao, 'xMunicipio', '');
+    fornec.Endereco.UF := AINIRec.ReadString(sSecao, 'UF', '');
+    fornec.Endereco.Endereco := AINIRec.ReadString(sSecao, 'Logradouro', '');
+    fornec.Endereco.Numero := AINIRec.ReadString(sSecao, 'Numero', '');
+    fornec.Endereco.Complemento := AINIRec.ReadString(sSecao, 'Complemento', '');
+    fornec.Endereco.Bairro := AINIRec.ReadString(sSecao, 'Bairro', '');
+
+    fornec.Contato.Telefone := AINIRec.ReadString(sSecao, 'Telefone', '');
+    fornec.Contato.Email := AINIRec.ReadString(sSecao, 'Email', '');
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIDocAjusteBC(AINIRec: TMemIniFile);
+var
+  i: Integer;
+  sSecao: string;
+  Item: TdocAjusteBCCollectionItem;
+begin
+  i := 1;
+  while true do
+  begin
+    sSecao := 'docAjusteBC' + IntToStrZero(i, 3);
+
+    if not AINIRec.SectionExists(sSecao) then
+      break;
+
+    Item := NFSe.Servico.Valores.docAjusteBC.New;
+
+    Item.tpAjusteBC := StrTotpAjusteBC(AINIRec.ReadString(sSecao, 'tpAjusteBC', ''));
+    Item.xTpAjusteBC := AINIRec.ReadString(sSecao, 'xTpAjusteBC', '');
+    Item.vTotDoc := StringToFloatDef(AINIRec.ReadString(sSecao, 'vTotDoc', ''), 0);
+    Item.vAjusteAplic := StringToFloatDef(AINIRec.ReadString(sSecao, 'vAjusteAplic', ''), 0);
+    Item.dtEmiDoc := AINIRec.ReadDate(sSecao, 'dtEmiDoc', 0);
+    Item.dtCompDoc := AINIRec.ReadDate(sSecao, 'dtCompDoc', 0);
+
+    Item.dFeNacional.tipoChaveDFe := StrTotipoChaveDFe(AINIRec.ReadString(sSecao, 'tipoChaveDFe', '1'));
+    Item.dFeNacional.xTipoChaveDFe := AINIRec.ReadString(sSecao, 'xTipoChaveDFe', '');
+    Item.dFeNacional.chaveDFe := AINIRec.ReadString(sSecao, 'chaveDFe', '');
+
+    Item.docFiscalOutro.cMunDocFiscal := AINIRec.ReadInteger(sSecao, 'cMunDocFiscal', 0);
+    Item.docFiscalOutro.nDocFiscal := AINIRec.ReadString(sSecao, 'nDocFiscal', '');
+    Item.docFiscalOutro.xDocFiscal := AINIRec.ReadString(sSecao, 'xDocFiscal', '');
+
+    Item.docOutro.nDoc := AINIRec.ReadString(sSecao, 'nDoc', '');
+    Item.docOutro.xDoc := AINIRec.ReadString(sSecao, 'xDoc', '');
+
+    LerINIDocAjusteBCFornec(AINIRec, Item.fornec, i);
+
+    Inc(i);
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIDocAjusteBCFornec(AINIRec: TMemIniFile;
+  fornec: TInfoPessoa; Indice: Integer);
+var
+  sSecao: string;
+  Ok: Boolean;
+begin
+  sSecao := 'docAjusteBCFornec' + IntToStrZero(Indice, 3);
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    fornec.Identificacao.CpfCnpj := AINIRec.ReadString(sSecao, 'CNPJCPF', '');
+    fornec.Identificacao.InscricaoMunicipal := AINIRec.ReadString(sSecao, 'InscricaoMunicipal', '');
+    fornec.Identificacao.Nif := AINIRec.ReadString(sSecao, 'NIF', '');
+    fornec.Identificacao.cNaoNIF := StrToNaoNIF(Ok, AINIRec.ReadString(sSecao, 'cNaoNIF', '0'));
+    fornec.Identificacao.CAEPF := AINIRec.ReadString(sSecao, 'CAEPF', '');
+    fornec.RazaoSocial := AINIRec.ReadString(sSecao, 'RazaoSocial', '');
+
+    fornec.Endereco.CodigoMunicipio := AINIRec.ReadString(sSecao, 'CodigoMunicipio', '');
+    fornec.Endereco.CodigoPais := AINIRec.ReadInteger(sSecao, 'CodigoPais', 0);
     fornec.Endereco.CEP := AINIRec.ReadString(sSecao, 'CEP', '');
     fornec.Endereco.xMunicipio := AINIRec.ReadString(sSecao, 'xMunicipio', '');
     fornec.Endereco.UF := AINIRec.ReadString(sSecao, 'UF', '');
@@ -1760,6 +2041,8 @@ begin
     LerINIgRefNFSe(AINIRec, IBSCBS.gRefNFSe);
     LerINIDestinatario(AINIRec, IBSCBS.dest);
     LerINIImovel(AINIRec, IBSCBS.imovel);
+    LerINIbensMoveis(AINIRec, IBSCBS.bensMoveis);
+    LerINIcondominios(AINIRec, IBSCBS.condominios);
     LerINIIBSCBSValores(AINIRec, IBSCBS.valores);
   end;
 end;
@@ -1847,12 +2130,167 @@ begin
     Imovel.ender.endExt.xCidade := AINIRec.ReadString(sSecao, 'xCidade', '');
     Imovel.ender.endExt.xEstProvReg := AINIRec.ReadString(sSecao, 'xEstProvReg', '');
     Imovel.ender.endExt.cPais := AINIRec.ReadInteger(sSecao, 'cPais', 0);
+    // PadraoNacional - NT 009
+    Imovel.cMun := AINIRec.ReadInteger(sSecao, 'cMun', 0);
+
+    LerINIgLocacao(AINIRec, Imovel.gLocacao);
+    LerINIgUnidImob(AINIRec, Imovel.gUnidImob);
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIgLocacao(AINIRec: TMemIniFile;
+  gLocacao: TgLocacao);
+var
+  sSecao: string;
+begin
+  sSecao := 'gLocacao';
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    gLocacao.pCopropriedade := StringToFloatDef(AINIRec.ReadString(sSecao, 'pCopropriedade', ''), 0);
+    gLocacao.vTotOper := StringToFloatDef(AINIRec.ReadString(sSecao, 'vTotOper', ''), 0);
+    gLocacao.vDescIncondTot := StringToFloatDef(AINIRec.ReadString(sSecao, 'vDescIncondTot', ''), 0);
+    gLocacao.vDescCondTot := StringToFloatDef(AINIRec.ReadString(sSecao, 'vDescCondTot', ''), 0);
+    gLocacao.dVencOrig := AINIRec.ReadDate(sSecao, 'dVencOrig', 0);
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIgUnidImob(AINIRec: TMemIniFile;
+  gUnidImob: TgUnidImobCollection);
+var
+  i, j: Integer;
+  sSecao: string;
+begin
+  i := 1;
+  while AINIRec.SectionExists('gUnidImob' + IntToStrZero(i, 2)) do
+  begin
+    sSecao := 'gUnidImob' + IntToStrZero(i, 2);
+
+    with gUnidImob.New do
+    begin
+      inscImobFisc := AINIRec.ReadString(sSecao, 'inscImobFisc', '');
+      cCIB := AINIRec.ReadString(sSecao, 'cCIB', '');
+
+      ender.CEP := AINIRec.ReadString(sSecao, 'CEP', '');
+      ender.xLgr := AINIRec.ReadString(sSecao, 'Logradouro', '');
+      ender.nro := AINIRec.ReadString(sSecao, 'Numero', '');
+      ender.xCpl := AINIRec.ReadString(sSecao, 'Complemento', '');
+      ender.xBairro := AINIRec.ReadString(sSecao, 'Bairro', '');
+
+      j := 1;
+      while AINIRec.SectionExists('gAjusteBCLocImoveis' + IntToStrZero(i, 2) + IntToStrZero(j, 3)) do
+      begin
+        sSecao := 'gAjusteBCLocImoveis' + IntToStrZero(i, 2) + IntToStrZero(j, 3);
+
+        with gAjusteBCLocImoveis.New do
+        begin
+          tpAjusteBCLocImoveis := StrTotpAjusteBCLocImoveis(AINIRec.ReadString(sSecao, 'tpAjusteBCLocImoveis', ''));
+          xTpAjusteBCLocImoveis := AINIRec.ReadString(sSecao, 'xTpAjusteBCLocImoveis', '');
+          vAjusteBCLocImoveis := StringToFloatDef(AINIRec.ReadString(sSecao, 'vAjusteBCLocImoveis', ''), 0);
+        end;
+
+        inc(j);
+      end;
+    end;
+
+    inc(i);
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIbensMoveis(AINIRec: TMemIniFile;
+  bensMoveis: TbensMoveisCollection);
+var
+  i: Integer;
+  sSecao: string;
+begin
+  i := 1;
+  while AINIRec.SectionExists('bensMoveis' + IntToStrZero(i, 3)) do
+  begin
+    sSecao := 'bensMoveis' + IntToStrZero(i, 3);
+
+    with bensMoveis.New do
+    begin
+      cNCMBemMovel := AINIRec.ReadString(sSecao, 'cNCMBemMovel', '');
+      xNCMBemMovel := AINIRec.ReadString(sSecao, 'xNCMBemMovel', '');
+      qtdNCMBemMovel := AINIRec.ReadInteger(sSecao, 'qtdNCMBemMovel', 0);
+    end;
+
+    inc(i);
+  end;
+end;
+
+procedure TNFSeIniReader.LerINIcondominios(AINIRec: TMemIniFile;
+  condominios: Tcondominios);
+var
+  i, j: Integer;
+  sSecao: string;
+begin
+  sSecao := 'condominios';
+  if AINIRec.SectionExists(sSecao) then
+    condominios.dVencOrig := AINIRec.ReadDate(sSecao, 'dVencOrig', 0);
+
+  i := 1;
+  while AINIRec.SectionExists('gCobranca' + IntToStrZero(i, 2)) do
+  begin
+    sSecao := 'gCobranca' + IntToStrZero(i, 2);
+
+    with condominios.gCobranca.New do
+    begin
+      tpCobranca := AINIRec.ReadString(sSecao, 'tpCobranca', '');
+      xTpCobranca := AINIRec.ReadString(sSecao, 'xTpCobranca', '');
+      vCobranca := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCobranca', ''), 0);
+
+      j := 1;
+      while AINIRec.SectionExists('gDetCobranca' + IntToStrZero(i, 2) + IntToStrZero(j, 2)) do
+      begin
+        sSecao := 'gDetCobranca' + IntToStrZero(i, 2) + IntToStrZero(j, 2);
+
+        with gDetCobranca.New do
+        begin
+          tpDetCobranca := AINIRec.ReadString(sSecao, 'tpDetCobranca', '');
+          xTpDetCobranca := AINIRec.ReadString(sSecao, 'xTpDetCobranca', '');
+          vDetCobranca := StringToFloatDef(AINIRec.ReadString(sSecao, 'vDetCobranca', ''), 0);
+        end;
+
+        inc(j);
+      end;
+    end;
+
+    inc(i);
+  end;
+
+  i := 1;
+  while AINIRec.SectionExists('gDesconto' + IntToStrZero(i, 2)) do
+  begin
+    sSecao := 'gDesconto' + IntToStrZero(i, 2);
+
+    with condominios.gDesconto.New do
+    begin
+      tpDesconto := AINIRec.ReadString(sSecao, 'tpDesconto', '');
+      vDesconto := StringToFloatDef(AINIRec.ReadString(sSecao, 'vDesconto', ''), 0);
+      xTpDesconto := AINIRec.ReadString(sSecao, 'xTpDesconto', '');
+    end;
+
+    inc(i);
   end;
 end;
 
 procedure TNFSeIniReader.LerINIIBSCBSValores(AINIRec: TMemIniFile;
   Valores: Tvalorestrib);
+var
+  sSecao: string;
 begin
+  sSecao := 'IBSCBSValores';
+
+  if AINIRec.SectionExists(sSecao) then
+  begin
+    NFSe.IBSCBS.valores.IbsMunicipal := StringToFloatDef(AINIRec.ReadString(sSecao, 'IbsMunicipal', ''), 0);
+    NFSe.IBSCBS.valores.ValorIbsMunicipal := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorIbsMunicipal', ''), 0);
+    NFSe.IBSCBS.valores.IbsEstadual := StringToFloatDef(AINIRec.ReadString(sSecao, 'IbsEstadual', ''), 0);
+    NFSe.IBSCBS.valores.ValorIbsEstadual := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorIbsEstadual', ''), 0);
+    NFSe.IBSCBS.valores.Cbs := StringToFloatDef(AINIRec.ReadString(sSecao, 'Cbs', ''), 0);
+    NFSe.IBSCBS.valores.ValorCbs := StringToFloatDef(AINIRec.ReadString(sSecao, 'ValorCbs', ''), 0);
+  end;
+
   LerINIDocumentos(AINIRec, Valores.gReeRepRes.documentos);
   LerINITributacao(AINIRec, Valores.trib);
 end;
@@ -1870,9 +2308,11 @@ begin
   begin
     sSecao := 'Documentos' + IntToStrZero(i, 4);  // Completo
 
-    sFim := AINIRec.ReadString(sSecao,'dtEmiDoc', 'FIM');
-
-    if (Length(sFim) <= 0) or (sFim = 'FIM') then
+    sFim := AINIRec.ReadString(sSecao,'chaveDFe', '') +
+            AINIRec.ReadString(sSecao,'nDocFiscal', '') +
+            AINIRec.ReadString(sSecao,'nDoc', '') +
+            AINIRec.ReadString(sSecao,'xNome', '');
+    if sFim = '' then
       break;
 
     Item := Documentos.New;
@@ -2003,6 +2443,10 @@ begin
   begin
     Valores.vBC := StringToFloatDef(AINIRec.ReadString(sSecao, 'vBC', ''), 0);
     Valores.vCalcReeRepRes := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCalcReeRepRes', ''), 0);
+
+    // PadraoNacional - NT 009
+    Valores.vCalcAjusteBCIBSCBS := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCalcAjusteBCIBSCBS', ''), 0);
+    Valores.vCalcAjusteBCLocImoveis := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCalcAjusteBCLocImoveis', ''), 0);
 
     Valores.uf.pIBSUF := StringToFloatDef(AINIRec.ReadString(sSecao, 'pIBSUF', ''), 0);
     Valores.uf.pRedAliqUF := StringToFloatDef(AINIRec.ReadString(sSecao, 'pRedAliqUF', ''), 0);

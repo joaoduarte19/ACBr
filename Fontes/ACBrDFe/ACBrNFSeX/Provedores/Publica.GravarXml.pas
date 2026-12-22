@@ -37,7 +37,7 @@ unit Publica.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrXmlBase,
   ACBrXmlDocument,
   ACBrNFSeXClass,
@@ -64,8 +64,6 @@ type
     function GerarConstrucaoCivil: TACBrXmlNode; override;
     function GerarEnderecoTomador : TACBrXmlNode; override;
     function GerarComercioExterior: TACBrXmlNode; override;
-
-    procedure GerarINISecaoParcelas(const AINIRec: TMemIniFile); override;
   end;
 
 implementation
@@ -577,22 +575,6 @@ begin
       Result.AppendChild(AddNode(tcStr, '#54', 'Cib', 1, 60, 1,
                                                     inscImobFisc, DSC_INSCMOB));
 
-  end;
-end;
-
-procedure TNFSeW_Publica.GerarINISecaoParcelas(const AINIRec: TMemIniFile);
-var
-  I: Integer;
-  sSecao: string;
-begin
-  for I := 0 to NFSe.CondicaoPagamento.Parcelas.Count - 1 do
-  begin
-    sSecao:= 'Parcelas' + IntToStrZero(I + 1, 2);
-
-    AINIRec.WriteString(sSecao, 'Parcela', NFSe.CondicaoPagamento.Parcelas.Items[I].Parcela);
-    AINIRec.WriteDate(sSecao, 'DataVencimento', NFSe.CondicaoPagamento.Parcelas.Items[I].DataVencimento);
-    AINIRec.WriteFloat(sSecao, 'Valor', NFSe.CondicaoPagamento.Parcelas.Items[I].Valor);
-    AINIRec.WriteString(sSecao, 'Condicao', FpAOwner.CondicaoPagToStr(NFSe.CondicaoPagamento.Parcelas.Items[I].Condicao));
   end;
 end;
 

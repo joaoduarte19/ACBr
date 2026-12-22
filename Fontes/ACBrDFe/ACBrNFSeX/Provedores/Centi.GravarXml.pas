@@ -199,8 +199,6 @@ end;
 function TNFSeW_Centi202.GerarInfDeclaracaoPrestacaoServico: TACBrXmlNode;
 var
   aNameSpace: string;
-  nodeArray: TACBrXmlNodeArray;
-  i: Integer;
 begin
   aNameSpace := DefinirNameSpaceDeclaracao;
 

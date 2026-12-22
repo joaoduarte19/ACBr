@@ -37,7 +37,7 @@ unit Giss.LerXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrXmlDocument,
   ACBrNFSeXClass,
   ACBrNFSeXLerXml_ABRASFv2;
@@ -62,10 +62,6 @@ type
     procedure LerXMLPercentualTotalTributos(const ANode: TACBrXmlNode);
     procedure LerXMLIBSCBSValores(const ANode: TACBrXmlNode;
       valores: Tvalorestrib); override;
-    procedure LerINISecaoValores(const AINIRec: TMemIniFile); override;
-    procedure LerINIValoresTribFederal(AINIRec: TMemIniFile);
-    procedure LerINIValoresTotalTrib(AINIRec: TMemIniFile);
-    procedure LerINIComercioExterior(AINIRec: TMemIniFile);
   public
     function LerXmlNfse(const ANode: TACBrXmlNode): Boolean; override;
   end;
@@ -94,58 +90,6 @@ function TNFSeR_Giss204.LerCodigoPaisTomador(
   const ANode: TACBrXmlNode): Integer;
 begin
   Result := CodISOPaisToCodIBGE(ObterConteudo(ANode.Childrens.FindAnyNs('CodigoPais'), tcInt));
-end;
-
-procedure TNFSeR_Giss204.LerINISecaoValores(const AINIRec: TMemIniFile);
-begin
-  LerINIComercioExterior(AINIRec);
-
-  inherited LerINISecaoValores(AINIRec);
-
-  LerINIValoresTribFederal(AINIRec);
-  LerINIValoresTotalTrib(AINIRec);
-end;
-
-procedure TNFSeR_Giss204.LerINIValoresTotalTrib(AINIRec: TMemIniFile);
-var
-  sSecao: string;
-  Ok: Boolean;
-begin
-  sSecao := 'totTrib';
-  if AINIRec.SectionExists(sSecao) then
-  begin
-    NFSe.Servico.Valores.totTrib.indTotTrib := StrToindTotTrib(Ok, AINIRec.ReadString(sSecao, 'indTotTrib', '0'));
-    NFSe.Servico.Valores.totTrib.pTotTribSN := StringToFloatDef(AINIRec.ReadString(sSecao, 'pTotTribSN', ''), 0);
-
-    NFSe.Servico.Valores.totTrib.vTotTribFed := StringToFloatDef(AINIRec.ReadString(sSecao, 'vTotTribFed', ''), 0);
-    NFSe.Servico.Valores.totTrib.vTotTribEst := StringToFloatDef(AINIRec.ReadString(sSecao, 'vTotTribEst', ''), 0);
-    NFSe.Servico.Valores.totTrib.vTotTribMun := StringToFloatDef(AINIRec.ReadString(sSecao, 'vTotTribMun', ''), 0);
-
-    NFSe.Servico.Valores.totTrib.pTotTribFed := StringToFloatDef(AINIRec.ReadString(sSecao, 'pTotTribFed', ''), 0);
-    NFSe.Servico.Valores.totTrib.pTotTribEst := StringToFloatDef(AINIRec.ReadString(sSecao, 'pTotTribEst', ''), 0);
-    NFSe.Servico.Valores.totTrib.pTotTribMun := StringToFloatDef(AINIRec.ReadString(sSecao, 'pTotTribMun', ''), 0);
-  end;
-end;
-
-procedure TNFSeR_Giss204.LerINIValoresTribFederal(AINIRec: TMemIniFile);
-var
-  sSecao: string;
-  Ok: Boolean;
-begin
-  sSecao := 'tribFederal';
-  if AINIRec.SectionExists(sSecao) then
-  begin
-    NFSe.Servico.Valores.tribFed.CST := StrToCST(Ok, AINIRec.ReadString(sSecao, 'CST', ''));
-    NFSe.Servico.Valores.tribFed.vBCPisCofins := StringToFloatDef(AINIRec.ReadString(sSecao, 'vBCPisCofins', ''), 0);
-    NFSe.Servico.Valores.tribFed.pAliqPis := StringToFloatDef(AINIRec.ReadString(sSecao, 'pAliqPis', ''), 0);
-    NFSe.Servico.Valores.tribFed.pAliqCofins := StringToFloatDef(AINIRec.ReadString(sSecao, 'pAliqCofins' ,''), 0);
-    NFSe.Servico.Valores.tribFed.vPis := StringToFloatDef(AINIRec.ReadString(sSecao, 'vPis', ''), 0);
-    NFSe.Servico.Valores.tribFed.vCofins := StringToFloatDef(AINIRec.ReadString(sSecao, 'vCofins', ''), 0);
-    NFSe.Servico.Valores.tribFed.tpRetPisCofins := StrTotpRetPisCofins(Ok, AINIRec.ReadString(sSecao, 'tpRetPisCofins', ''));
-    NFSe.Servico.Valores.tribFed.vRetCP := StringToFloatDef(AINIRec.ReadString(sSecao, 'vRetCP', ''), 0);
-    NFSe.Servico.Valores.tribFed.vRetIRRF := StringToFloatDef(AINIRec.ReadString(sSecao, 'vRetIRRF', ''), 0);
-    NFSe.Servico.Valores.tribFed.vRetCSLL := StringToFloatDef(AINIRec.ReadString(sSecao, 'vRetCSLL', ''), 0);
-  end;
 end;
 
 procedure TNFSeR_Giss204.LerValores(const ANode: TACBrXmlNode);
@@ -399,27 +343,6 @@ begin
       pTotTribEst := ObterConteudo(AuxNode.Childrens.FindAnyNs('pTotTribEst'), tcDe2);
       pTotTribMun := ObterConteudo(AuxNode.Childrens.FindAnyNs('pTotTribMun'), tcDe2);
     end;
-  end;
-end;
-
-procedure TNFSeR_Giss204.LerINIComercioExterior(AINIRec: TMemIniFile);
-var
-  SSecao: string;
-  Ok: Boolean;
-begin
-  sSecao := 'ComercioExterior';
-  if AINIRec.SectionExists(sSecao) then
-  begin
-    NFSe.Servico.comExt.mdPrestacao := StrTomdPrestacao(Ok, AINIRec.ReadString(sSecao, 'mdPrestacao', '0'));
-    NFSe.Servico.comExt.vincPrest := StrTovincPrest(Ok, AINIRec.ReadString(sSecao, 'vincPrest', '0'));
-    NFSe.Servico.comExt.tpMoeda := AINIRec.ReadInteger(sSecao, 'tpMoeda', 0);
-    NFSe.Servico.comExt.vServMoeda := StringToFloatDef(AINIRec.ReadString(sSecao, 'vServMoeda', '0'), 0);
-    NFSe.Servico.comExt.mecAFComexP := StrTomecAFComexP(Ok, AINIRec.ReadString(sSecao, 'mecAFComexP', '00'));
-    NFSe.Servico.comExt.mecAFComexT := StrTomecAFComexT(Ok, AINIRec.ReadString(sSecao, 'mecAFComexT', '00'));
-    NFSe.Servico.comExt.movTempBens := StrToMovTempBens(Ok, AINIRec.ReadString(sSecao, 'movTempBens', '00'));
-    NFSe.Servico.comExt.nDI := AINIRec.ReadString(sSecao, 'nDI', '');
-    NFSe.Servico.comExt.nRE := AINIRec.ReadString(sSecao, 'nRE', '');
-    NFSe.Servico.comExt.mdic := AINIRec.ReadInteger(sSecao, 'mdic', 0);
   end;
 end;
 

@@ -95,6 +95,7 @@ type
     FtpBM: string;
     FvCalcBM: Double;
     FvTotalRet: Double;
+    FvCalcAjusteBCISSQN: Double;
   public
     property BaseCalculo: Double read FBaseCalculo write FBaseCalculo;
     property Aliquota: Double read FAliquota write FAliquota;
@@ -105,6 +106,8 @@ type
     property tpBM: string read FtpBM write FtpBM;
     property vCalcBM: Double read FvCalcBM write FvCalcBM;
     property vTotalRet: Double read FvTotalRet write FvTotalRet;
+    // vCalcDR -> vCalcAjusteBCISSQN
+    property vCalcAjusteBCISSQN: Double read FvCalcAjusteBCISSQN write FvCalcAjusteBCISSQN;
   end;
 
   // Provedor PadraoNacional
@@ -1186,6 +1189,7 @@ type
     FnItemPed: String;
     FCodigoAnexoCnae: string;
     FCodigoTributacaoNacional: string;
+    FcAtvSN: TcAtvSN;
 
     procedure SetItemServico(Value: TItemServicoCollection);
     procedure SetDeducao(const Value: TDeducaoCollection);
@@ -1248,6 +1252,7 @@ type
     property Evento: TEvento read FEvento write FEvento;
     property ExplRod: TExplRod read FExplRod write FExplRod;
     property infoCompl: TinfoCompl read FinfoCompl write FinfoCompl;
+    property cAtvSN: TcAtvSN read FcAtvSN write FcAtvSN;
 
     // Provedor CTAConsult
     property Imposto: TImpostoCollection read FImposto write SetImposto;
@@ -1320,6 +1325,7 @@ type
     FValorReceitaBruta: Double;
     FAnexo: string;
     FDataInicioAtividade: TDateTime;
+    FregApIBSCBSSN: TregApIBSCBSSN;
   public
     constructor Create;
     destructor Destroy; override;
@@ -1342,6 +1348,8 @@ type
     property ValorReceitaBruta: Double read FValorReceitaBruta write FValorReceitaBruta;
     property Anexo: string read FAnexo write FAnexo;
     property DataInicioAtividade: TDateTime read FDataInicioAtividade write FDataInicioAtividade;
+    // Provedor Padrao Nacional
+    property regApIBSCBSSN: TregApIBSCBSSN read FregApIBSCBSSN write FregApIBSCBSSN;
   end;
 
   TDadosTomador = class(TObject)
@@ -1711,6 +1719,7 @@ type
     Fuf: TUF;
     Fmun: TMun;
     Ffed: TFed;
+    FvReceitaBrutaSN: Double;
   public
     constructor Create;
     destructor Destroy; override;
@@ -1718,8 +1727,11 @@ type
     property vBC: Double read FvBC write FvBC;
     property vCalcReeRepRes: Double read FvCalcReeRepRes write FvCalcReeRepRes;
     // PadraoNacional - NT 009
+    //  vCalcReeRepRes ->  vCalcAjusteBCIBSCBS
     property vCalcAjusteBCIBSCBS: Double read FvCalcAjusteBCIBSCBS write FvCalcAjusteBCIBSCBS;
+    // vCalcDedRedIBSCBS -> vCalcAjusteBCLocImoveis
     property vCalcAjusteBCLocImoveis: Double read FvCalcAjusteBCLocImoveis write FvCalcAjusteBCLocImoveis;
+    property vReceitaBrutaSN: Double read FvReceitaBrutaSN write FvReceitaBrutaSN;
 
     property uf: TUF read Fuf write Fuf;
     property mun: TMun read Fmun write Fmun;
@@ -1846,6 +1858,21 @@ type
     property vCBS: Double read FvCBS write FvCBS;
   end;
 
+  { TgTribSN }
+  // PadraoNacional
+  TgTribSN = class(TObject)
+  private
+    FpIBSSN: Double;
+    FvIBSSN: Double;
+    FpCBSSN: Double;
+    FvCBSSN: Double;
+  public
+    property pIBSSN: Double read FpIBSSN write FpIBSSN;
+    property vIBSSN: Double read FvIBSSN write FvIBSSN;
+    property pCBSSN: Double read FpCBSSN write FpCBSSN;
+    property vCBSSN: Double read FvCBSSN write FvCBSSN;
+  end;
+
   { TtotCIBS }
   // PadraoNacional
   TtotCIBS = class(TObject)
@@ -1856,6 +1883,7 @@ type
     FgTribCompraGov: TgTribCompraGov;
     FgIBS: TgIBS;
     FgCBS: TgCBS;
+    FgTribSN: TgTribSN;
   public
     constructor Create;
     destructor Destroy; override;
@@ -1866,6 +1894,7 @@ type
     property gTribCompraGov: TgTribCompraGov read FgTribCompraGov write FgTribCompraGov;
     property gIBS: TgIBS read FgIBS write FgIBS;
     property gCBS: TgCBS read FgCBS write FgCBS;
+    property gTribSN: TgTribSN read FgTribSN write FgTribSN;
   end;
 
   { TCompGov }
@@ -4029,6 +4058,7 @@ begin
   FgTribCompraGov := TgTribCompraGov.Create;
   FgIBS := TgIBS.Create;
   FgCBS := TgCBS.Create;
+  FgTribSN := TgTribSN.Create;
 end;
 
 destructor TtotCIBS.Destroy;
@@ -4037,6 +4067,7 @@ begin
   FgTribCompraGov.Free;
   FgIBS.Free;
   FgCBS.Free;
+  FgTribSN.Free;
 
   inherited Destroy;
 end;

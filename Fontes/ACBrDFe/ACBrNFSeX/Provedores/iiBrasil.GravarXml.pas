@@ -37,7 +37,7 @@ unit iiBrasil.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrXmlBase,
   ACBrXmlDocument,
   ACBrNFSeXGravarXml_ABRASFv2;
@@ -55,8 +55,6 @@ type
     function GerarQuarto: TACBrXmlNodeArray; override;
     function GerarValores: TACBrXmlNode; override;
     function GerarServico: TACBrXmlNode; override;
-
-    procedure GerarINISecaoQuartos(const AINIRec: TMemIniFile); override;
   end;
 
 implementation
@@ -262,22 +260,6 @@ begin
 
   Result.AppendChild(AddNode(tcStr, '#38', 'NumeroProcesso', 1, 30, 0,
                                    NFSe.Servico.NumeroProcesso, DSC_NPROCESSO));
-end;
-
-procedure TNFSeW_iiBrasil204.GerarINISecaoQuartos(const AINIRec: TMemIniFile);
-var
-  I: Integer;
-  sSecao: string;
-begin
-  for I := 0 to NFSe.Quartos.Count - 1 do
-  begin
-    sSecao := 'Quartos' + IntToStrZero(I + 1, 3);
-
-    AINIRec.WriteInteger(sSecao, 'CodigoInternoQuarto', NFSe.Quartos[I].CodigoInternoQuarto);
-    AINIRec.WriteInteger(sSecao, 'QtdHospedes', NFSe.Quartos[I].QtdHospedes);
-    AINIRec.WriteDateTime(sSecao, 'CheckIn', NFSe.Quartos[I].CheckIn);
-    AINIRec.WriteFloat(sSecao, 'QtdDiarias', NFSe.Quartos[I].ValorDiaria);
-  end;
 end;
 
 end.

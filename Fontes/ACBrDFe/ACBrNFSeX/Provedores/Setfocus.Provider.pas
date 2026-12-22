@@ -308,7 +308,7 @@ begin
 
           jNfse := jNfse.AsJSONObject['retorno'];
           if not Assigned(jNfse) then Exit;
-          jNfse := jNfse.AsJSONObject['valores'];
+//          jNfse := jNfse.AsJSONObject['valores'];
           {
           with Response do
           begin
@@ -702,7 +702,7 @@ begin
 
           jNfse := jNfse.AsJSONObject['retorno'];
           if not Assigned(jNfse) then Exit;
-          jNfse := jNfse.AsJSONObject['valores'];
+//          jNfse := jNfse.AsJSONObject['valores'];
           {
           with Response do
           begin

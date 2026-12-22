@@ -52,7 +52,7 @@ type
 
   TNFSeR_Setfocus = class(TNFSeRClass)
   private
-    FpTipoXML: string;
+
   protected
     procedure LerNota(aJson: TACBrJSONObject; FRps: Boolean);
     procedure LerSituacaoNfse(aJson: TACBrJSONObject);

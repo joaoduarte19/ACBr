@@ -37,7 +37,7 @@ unit SpeedGov.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrNFSeXClass,
   ACBrXmlDocument,
   ACBrDFe.Conversao,
@@ -64,14 +64,8 @@ type
     function GerarDestinatario: TACBrXmlNode;override;
     function GerarControleIBSCBS: TACBRXmlNode;
     function GerarIBSCBS: TACBrXmlNode;
-
-    //======Arquivo INI===========================================
-    procedure GerarINISecaoIdentificacaoNFSe(const AINIRec: TMemIniFile); override;
-    procedure GerarINISecaoValores(const AINIRec: TMemIniFile); override;
-    procedure GerarINIIBSCBSValores(AINIRec: TMemIniFile; Valores: Tvalorestrib); override;
   public
     function GerarXml: Boolean; override;
-//    function GerarIni: string; override;
   end;
 
   { TNFSeW_SpeedGovAPIPropria }
@@ -376,84 +370,6 @@ begin
   if NFSe.Competencia > 0 then
     Result.AppendChild(AddNode(tcDat, '#30', 'DataCompetencia', 1, 10, 0,
                                                          NFSe.Competencia, ''));
-end;
-(*
-function TNFSeW_SpeedGov.GerarIni: string;
-var
-  LINIRec: TMemIniFile;
-  LIniNFSe: TStringList;
-begin
-  Result := '';
-  LINIRec := TMemIniFile.Create('');
-  try
-    GerarINISecaoIdentificacaoNFSe(LINIRec);
-    GerarINISecaoIdentificacaoRps(LINIRec);
-    GerarINISecaoRpsSubstituido(LINIRec);
-    GerarINISecaoNFSeCancelamento(LINIRec);
-    GerarINISecaoPrestador(LINIRec);
-    GerarINISecaoTomador(LINIRec);
-    GerarINISecaoIntermediario(LINIRec);
-    GerarINISecaoConstrucaoCivil(LINIRec);
-    GerarINISecaoServico(LINIRec);
-    GerarINISecaoItens(LINIRec);
-    GerarINISecaoValores(LINIRec);
-    if (NFSe.IBSCBS.valores.trib.gIBSCBS.CST <> cstNenhum) then
-    begin
-      GerarINIIBSCBSNFSe(LINIRec, NFSe.infNFSe.IBSCBS);
-      GerarINIIBSCBS(LINIRec, NFSe.IBSCBS);
-    end;
-    GerarINISecaoOrgaoGerador(LINIRec);
-  finally
-    LIniNFSe := TStringList.Create;
-    try
-      LINIRec.GetStrings(LIniNFSe);
-      LINIRec.Free;
-
-      Result := StringReplace(LIniNFSe.Text, sLineBreak + sLineBreak, sLineBreak, [rfReplaceAll]);
-    finally
-      LIniNFSe.Free;
-    end;
-  end;
-end;
-*)
-procedure TNFSeW_SpeedGov.GerarINIIBSCBSValores(AINIRec: TMemIniFile;
-  Valores: Tvalorestrib);
-var
-  lSecao: String;
-begin
-  if (NFSe.IBSCBS.valores.IbsMunicipal > 0) or (NFSe.IBSCBS.valores.ValorIbsMunicipal > 0) or
-     (NFSe.IBSCBS.valores.IbsEstadual > 0) or (NFSe.IBSCBS.valores.ValorIbsEstadual > 0) or
-     (NFSe.IBSCBS.valores.Cbs > 0) or (NFSe.IBSCBS.valores.ValorCbs > 0) then
-  begin
-    lSecao := 'IBSCBSValores';
-    AINIRec.WriteFloat(lSecao, 'IbsMunicipal', NFSe.IBSCBS.valores.IbsMunicipal);
-    AINIRec.WriteFloat(lSecao, 'ValorIbsMunicipal', NFSe.IBSCBS.valores.ValorIbsMunicipal);
-    AINIRec.WriteFloat(lSecao, 'IbsEstadual', NFSe.IBSCBS.valores.IbsEstadual);
-    AINIRec.WriteFloat(lSecao, 'ValorIbsEstadual', NFSe.IBSCBS.valores.ValorIbsEstadual);
-    AINIRec.WriteFloat(lSecao, 'Cbs', NFSe.IBSCBS.valores.Cbs);
-    AINIRec.WriteFloat(lSecao, 'ValorCbs', NFSe.IBSCBS.valores.ValorCbs);
-  end;
-  inherited GerarINIIBSCBSValores(AINIRec, Valores);
-end;
-
-procedure TNFSeW_SpeedGov.GerarINISecaoIdentificacaoNFSe(
-  const AINIRec: TMemIniFile);
-var
-  lSecao: string;
-begin
-  inherited GerarINISecaoIdentificacaoNFSe(AINIRec);
-  lSecao := 'IdentificacaoNFSe';
-  AINIRec.WriteString(lSecao, 'cLocEmi', NFSe.cLocEmi);
-  AINIRec.WriteString(lSecao, 'verAplic', NFSe.verAplic);
-end;
-
-procedure TNFSeW_SpeedGov.GerarINISecaoValores(const AINIRec: TMemIniFile);
-var
-  lSecao: String;
-begin
-  inherited GerarINISecaoValores(AINIRec);
-  lSecao := 'Valores';
-  AINIRec.WriteString(lSecao, 'tribISSQN', tribISSQNToStr(NFSe.Servico.Valores.tribMun.tribISSQN));
 end;
 
 function TNFSeW_SpeedGov.GerarServico: TACBrXmlNode;

@@ -48,8 +48,6 @@ type
   protected
     procedure LerServico(const ANode: TACBrXmlNode); override;
     procedure LerValores(const ANode: TACBrXmlNode); override;
-//    procedure LerINISecaoServico(const AINIRec: TMemIniFile);
-//    procedure LerINISecaoValores(const AINIRec: TMemIniFile);
   public
 
   end;

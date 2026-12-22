@@ -388,12 +388,13 @@ const
   TtpEmitArrayStrings: array[TtpEmit] of string = ('1', '2', '3');
 
 type
-  TOptanteSN = (osnNaoOptante, osnOptanteMEI, osnOptanteMEEPP);
+  TOptanteSN = (osnNaoOptante, osnOptanteMEI, osnOptanteMEEPP,
+                osnOptantePendente);
 
 const
-  TOptanteSNArrayStrings: array[TOptanteSN] of string = ('1', '2', '3');
+  TOptanteSNArrayStrings: array[TOptanteSN] of string = ('1', '2', '3', '4');
   TOptanteSNDescArrayStrings: array[TOptanteSN] of string = ('Não', 'MEI',
-    'ME/EPP');
+    'ME/EPP', 'OptPendente');
 
 type
   TRegimeApuracaoSN = (raFederaisMunicipalpeloSN, raFederaisSN,
@@ -639,10 +640,11 @@ const
     'Beneficios');
 
 type
-  TLayoutNFSe = (lnfsProvedor, lnfsPadraoNacionalv1, lnfsPadraoNacionalv101);
+  TLayoutNFSe = (lnfsProvedor, lnfsPadraoNacionalv1, lnfsPadraoNacionalv101,
+                 lnfsPadraoNacionalv102);
 
 const
-  TLayoutNFSeArrayStrings: array[TLayoutNFSe] of string = ('0', '1', '2');
+  TLayoutNFSeArrayStrings: array[TLayoutNFSe] of string = ('0', '1', '2', '3');
 
 type
   TNaoNIF = (tnnNaoInformado, tnnDispensado, tnnNaoExigencia, tnnNenhum);
@@ -746,7 +748,7 @@ type
 const
   TindCompGovArrayStrings: array[TindCompGov] of string = ('', '1', '0');
 
-  type
+type
   TtpOperGovNFSe = (togNenhum, togFornecimento, togRecebimentoPag,
                     togFornecimentoRealizado, togRecebimentoPagPosterior,
                     togFornecimentoRecebimento);
@@ -754,6 +756,23 @@ const
 const
   TtpOperGovNFSeArrayStrings: array[TtpOperGovNFSe] of string = ('', '1', '2', '3',
     '4', '5');
+
+type
+  TregApIBSCBSSN = (raNenhum, raIBSCBSSN, raCBSSNIBSRegular, raIBSCBSRegular);
+
+const
+  TregApIBSCBSSNArrayStrings: array[TregApIBSCBSSN] of string = ('', '1', '2',
+    '3');
+
+type
+  TcAtvSN = (caNenhum, caPrestServCessaoDeDireitos, caPrestServContabeis,
+    caPrestServSujeitoAoFatorR, caPrestServTransporte, caLocacaoBensMoveis,
+    caPrestServAreaConstrucaoAnexoIII, caPrestServAreaConstrucaoAnexoIV,
+    caPrestServAnexoIV, caOperacoesNaoTributaveis);
+
+const
+  TcAtvSNArrayStrings: array[TcAtvSN] of string = ('', '07', '08', '09', '10',
+    '11', '12', '13', '14', '90');
 
 (*
 type
@@ -935,8 +954,9 @@ function tpEventoToDesc(const t: TtpEvento): string;
 function ParamMunicToStr(const t: TParamMunic): string;
 function StrToParamMunic(out ok: Boolean; const s: string): TParamMunic;
 
-function StrToLayoutNFSe(out ok: boolean; const s: string): TLayoutNFSe;
 function LayoutNFSeToStr(const t: TLayoutNFSe): string;
+function StrToLayoutNFSe(out ok: boolean; const s: string): TLayoutNFSe;
+function LayoutNFSeToVersao(const t: TLayoutNFSe): TVersaoNFSe;
 
 function StrToNaoNIF(out ok: boolean; const s: string): TNaoNIF;
 function NaoNIFToStr(const t: TNaoNIF): string;
@@ -1011,6 +1031,20 @@ function ListaStrSimNao: string;
 function StrTipoPessoaToEnum(const s: string): TTipoPessoa;
 function EnumToStrTipoPessoa(const t: TTipoPessoa): string;
 function ListaStrTipoPessoa: string;
+
+function regApIBSCBSSNToStr(const t: TregApIBSCBSSN): string;
+function StrToregApIBSCBSSN(const s: string): TregApIBSCBSSN;
+
+function StrregApIBSCBSSNToEnum(const s: string): TregApIBSCBSSN;
+function EnumToStrregApIBSCBSSN(const t: TregApIBSCBSSN): string;
+function ListaStrregApIBSCBSSN: string;
+
+function cAtvSNToStr(const t: TcAtvSN): string;
+function StrTocAtvSN(const s: string): TcAtvSN;
+
+function StrcAtvSNToEnum(const s: string): TcAtvSN;
+function EnumToStrcAtvSN(const t: TcAtvSN): string;
+function ListaStrcAtvSN: string;
 
 type
   TPais = record
@@ -13957,19 +13991,34 @@ begin
                             pmRegimesEspeciais, pmRetencoes, pmBeneficios]);
 end;
 
-function StrToLayoutNFSe(out ok: boolean; const s: string): TLayoutNFSe;
-begin
-  Result := StrToEnumerado(OK, s,
-                           ['0', '1', '2'],
-                           [lnfsProvedor, lnfsPadraoNacionalv1,
-                            lnfsPadraoNacionalv101]);
-end;
-
 function LayoutNFSeToStr(const t: TLayoutNFSe): string;
 begin
-  Result := EnumeradoToStr(t, ['0', '1', '2'],
-                              [lnfsProvedor, lnfsPadraoNacionalv1,
-                               lnfsPadraoNacionalv101]);
+  Result := TLayoutNFSeArrayStrings[t];
+end;
+
+function StrToLayoutNFSe(out ok: boolean; const s: string): TLayoutNFSe;
+var
+  idx: TLayoutNFSe;
+begin
+  for idx:= Low(TLayoutNFSeArrayStrings) to High(TLayoutNFSeArrayStrings) do
+  begin
+    if TLayoutNFSeArrayStrings[idx] = s then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TLayoutNFSe: %s', [s]);
+end;
+
+function LayoutNFSeToVersao(const t: TLayoutNFSe): TVersaoNFSe;
+begin
+  case t of
+    lnfsPadraoNacionalv101: Result := ve101;
+    lnfsPadraoNacionalv102: Result := ve102;
+  else
+    Result := ve100;
+  end;
 end;
 
 function StrToNaoNIF(out ok: boolean; const s: string): TNaoNIF;
@@ -14524,6 +14573,116 @@ begin
   for idx := Low(TTipoPessoa) to High(TTipoPessoa) do
   begin
     Lista := Lista + '; ' + EnumToStrTipoPessoa(idx);
+  end;
+
+  Result := Copy(Lista, 3, Length(Lista));
+end;
+
+function regApIBSCBSSNToStr(const t: TregApIBSCBSSN): string;
+begin
+  Result := TregApIBSCBSSNArrayStrings[t];
+end;
+
+function StrToregApIBSCBSSN(const s: string): TregApIBSCBSSN;
+var
+  idx: TregApIBSCBSSN;
+begin
+  for idx:= Low(TregApIBSCBSSNArrayStrings) to High(TregApIBSCBSSNArrayStrings) do
+  begin
+    if (TregApIBSCBSSNArrayStrings[idx] = s) then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TregApIBSCBSSN: %s', [s]);
+end;
+
+function StrregApIBSCBSSNToEnum(const s: string): TregApIBSCBSSN;
+var
+  LStr: string;
+  Code: Integer;
+begin
+  LStr := 'ra' + s;
+
+  Code := GetEnumValue(TypeInfo(TregApIBSCBSSN), LStr);
+
+  if Code = -1 then
+    Result := raNenhum
+  else
+    Result := TregApIBSCBSSN(Code);
+end;
+
+function EnumToStrregApIBSCBSSN(const t: TregApIBSCBSSN): string;
+begin
+  Result := GetEnumName(TypeInfo(TregApIBSCBSSN), Ord(t));
+  Result := Copy(Result, 3, Length(Result));
+end;
+
+function ListaStrregApIBSCBSSN: string;
+var
+  idx: TregApIBSCBSSN;
+  Lista: string;
+begin
+  Lista := '';
+  for idx := Low(TregApIBSCBSSN) to High(TregApIBSCBSSN) do
+  begin
+    Lista := Lista + '; ' + EnumToStrregApIBSCBSSN(idx);
+  end;
+
+  Result := Copy(Lista, 3, Length(Lista));
+end;
+
+function cAtvSNToStr(const t: TcAtvSN): string;
+begin
+  Result := TcAtvSNArrayStrings[t];
+end;
+
+function StrTocAtvSN(const s: string): TcAtvSN;
+var
+  idx: TcAtvSN;
+begin
+  for idx:= Low(TcAtvSNArrayStrings) to High(TcAtvSNArrayStrings) do
+  begin
+    if (TcAtvSNArrayStrings[idx] = s) then
+    begin
+      Result := idx;
+      exit;
+    end;
+  end;
+  raise EACBrException.CreateFmt('Valor string inválido para TcAtvSN: %s', [s]);
+end;
+
+function StrcAtvSNToEnum(const s: string): TcAtvSN;
+var
+  LStr: string;
+  Code: Integer;
+begin
+  LStr := 'ca' + s;
+
+  Code := GetEnumValue(TypeInfo(TcAtvSN), LStr);
+
+  if Code = -1 then
+    Result := caNenhum
+  else
+    Result := TcAtvSN(Code);
+end;
+
+function EnumToStrcAtvSN(const t: TcAtvSN): string;
+begin
+  Result := GetEnumName(TypeInfo(TcAtvSN), Ord(t));
+  Result := Copy(Result, 3, Length(Result));
+end;
+
+function ListaStrcAtvSN: string;
+var
+  idx: TcAtvSN;
+  Lista: string;
+begin
+  Lista := '';
+  for idx := Low(TcAtvSN) to High(TcAtvSN) do
+  begin
+    Lista := Lista + '; ' + EnumToStrcAtvSN(idx);
   end;
 
   Result := Copy(Lista, 3, Length(Lista));

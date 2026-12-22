@@ -100,6 +100,10 @@ type
     procedure GerarINIItens(AINIRec: TMemIniFile);
     procedure GerarINIEnderecoServico(AINIRec: TMemIniFile;
       Endereco: TEndereco; Indice: Integer);
+    procedure GerarINIProfissionalParceiro(AINIRec: TMemIniFile;
+      ProfissionalParceiro: TDadosProfissionalParceiro; Indice: Integer);
+    procedure GerarINIDadosDeducao(AINIRec: TMemIniFile;
+      DadosDeducao: TDadosDeducao; Indice: Integer);
 
     procedure GerarINIDeducoes(AINIRec: TMemIniFile);
     procedure GerarINIImpostos(AINIRec: TMemIniFile);
@@ -417,6 +421,7 @@ begin
       AINIRec.WriteString(LSecao, 'Assinatura', NFSe.Assinatura);
 
     AINIRec.WriteString(LSecao, 'Transacao', FpAOwner.SimNaoToStr(NFSe.Transacao));
+    AINIRec.WriteString(LSecao, 'DeducaoMateriais', FpAOwner.SimNaoToStr(NFSe.DeducaoMateriais));
   end;
 
   PularLinha(AINIRec, LSecao);
@@ -451,6 +456,11 @@ begin
   AINIRec.WriteString(LSecao, 'IdentificacaoRemessa', NFSe.IdentificacaoRemessa);
   AINIRec.WriteString(LSecao, 'Tipo', FpAOwner.TipoRPSToStr(NFSe.IdentificacaoRps.Tipo));
 
+  if NFSe.DataEmissao > 0 then
+    AINIRec.WriteDateTime(LSecao, 'DataEmissao', NFSe.DataEmissao)
+  else
+    AINIRec.WriteDateTime(LSecao, 'DataEmissao', Now);
+
   if NFSe.Vencimento > 0 then
     AINIRec.WriteDate(LSecao, 'Vencimento', NFSe.Vencimento)
   else
@@ -469,6 +479,8 @@ begin
   AINIRec.WriteString(LSecao, 'NaturezaOperacao', NaturezaOperacaoToStr(NFSe.NaturezaOperacao));
 
   // Provedor Tecnos
+  AINIRec.WriteFloat(LSecao, 'PercentualCargaTributaria', NFSe.PercentualCargaTributaria);
+  AINIRec.WriteFloat(LSecao, 'ValorCargaTributaria', NFSe.ValorCargaTributaria);
   AINIRec.WriteFloat(LSecao, 'PercentualCargaTributariaMunicipal', NFSe.PercentualCargaTributariaMunicipal);
   AINIRec.WriteFloat(LSecao, 'ValorCargaTributariaMunicipal', NFSe.ValorCargaTributariaMunicipal);
   AINIRec.WriteFloat(LSecao, 'PercentualCargaTributariaEstadual', NFSe.PercentualCargaTributariaEstadual);
@@ -713,7 +725,7 @@ end;
 
 procedure TNFSeIniWriter.GerarINIServicoValores(AINIRec: TMemIniFile);
 var
-  lUF, lDescricao: string;
+  lDescricao: string;
   lValor: Double;
 begin
   {
@@ -1367,6 +1379,8 @@ begin
     PularLinha(AINIRec, LSecao);
 
     GerarINIEnderecoServico(AINIRec, NFSe.Servico.ItemServico[I].Endereco, I);
+    GerarINIProfissionalParceiro(AINIRec, NFSe.Servico.ItemServico[I].DadosProfissionalParceiro, I);
+    GerarINIDadosDeducao(AINIRec, NFSe.Servico.ItemServico[I].DadosDeducao, I);
   end;
 end;
 
@@ -1394,6 +1408,44 @@ begin
     AINIRec.WriteInteger(LSecao, 'CodigoPais', Endereco.CodigoPais);
     AINIRec.WriteString(LSecao, 'xPais', Endereco.xPais);
     AINIRec.WriteString(LSecao, 'PontoReferencia', Endereco.PontoReferencia);
+
+    PularLinha(AINIRec, LSecao);
+  end;
+end;
+
+procedure TNFSeIniWriter.GerarINIProfissionalParceiro(AINIRec: TMemIniFile;
+  ProfissionalParceiro: TDadosProfissionalParceiro; Indice: Integer);
+begin
+  IndicesdeLista(AINIRec, 'DadosProssionalParceiro', 999);
+
+  LSecao := 'DadosProssionalParceiro' + IntToStrZero(Indice + 1, 3);
+
+  if (ProfissionalParceiro.IdentificacaoParceiro.CpfCnpj <> '') or GerarSecaoOpcional then
+  begin
+    AINIRec.WriteString(LSecao, 'CpfCnpj', ProfissionalParceiro.IdentificacaoParceiro.CpfCnpj);
+    AINIRec.WriteString(LSecao, 'InscricaoMunicipal', ProfissionalParceiro.IdentificacaoParceiro.InscricaoMunicipal);
+    AINIRec.WriteString(LSecao, 'RazaoSocial', ProfissionalParceiro.RazaoSocial);
+    AINIRec.WriteFloat(LSecao, 'PercentualProfissionalParceiro', ProfissionalParceiro.PercentualProfissionalParceiro);
+
+    PularLinha(AINIRec, LSecao);
+  end;
+end;
+
+procedure TNFSeIniWriter.GerarINIDadosDeducao(AINIRec: TMemIniFile;
+  DadosDeducao: TDadosDeducao; Indice: Integer);
+begin
+  IndicesdeLista(AINIRec, 'DadosDeducao', 999);
+
+  LSecao := 'DadosDeducao' + IntToStrZero(Indice + 1, 3);
+
+  if (DadosDeducao.CpfCnpj <> '') or GerarSecaoOpcional then
+  begin
+    AINIRec.WriteString(LSecao, 'TipoDeducao', FpAOwner.TipoDeducaoToStr(DadosDeducao.TipoDeducao));
+    AINIRec.WriteString(LSecao, 'CpfCnpj', DadosDeducao.CpfCnpj);
+    AINIRec.WriteString(LSecao, 'NumeroNotaFiscalReferencia', DadosDeducao.NumeroNotaFiscalReferencia);
+    AINIRec.WriteFloat(LSecao, 'ValorTotalNotaFiscal', DadosDeducao.ValorTotalNotaFiscal);
+    AINIRec.WriteFloat(LSecao, 'PercentualADeduzir', DadosDeducao.PercentualADeduzir);
+    AINIRec.WriteFloat(LSecao, 'ValorADeduzir', DadosDeducao.ValorADeduzir);
 
     PularLinha(AINIRec, LSecao);
   end;
@@ -1590,25 +1642,6 @@ begin
   PularLinha(AINIRec, LSecao);
 end;
 
-(*  italo
-        //Provedor Elotech
-        LSecao := 'DadosDeducao' + IntToStrZero(I + 1, 3);
-        AINIRec.WriteString(LSecao, 'TipoDeducao', FpAOwner.TipoDeducaoToStr(Servico.ItemServico.Items[I].DadosDeducao.TipoDeducao));
-        AINIRec.WriteString(LSecao, 'CpfCnpj', Servico.ItemServico.Items[I].DadosDeducao.CpfCnpj);
-        AINIRec.WriteString(LSecao, 'NumeroNotaFiscalReferencia', Servico.ItemServico.Items[I].DadosDeducao.NumeroNotaFiscalReferencia);
-        AINIRec.WriteFloat(LSecao, 'ValorTotalNotaFiscal', Servico.ItemServico.Items[I].DadosDeducao.ValorTotalNotaFiscal);
-        AINIRec.WriteFloat(LSecao, 'PercentualADeduzir', Servico.ItemServico.Items[I].DadosDeducao.PercentualADeduzir);
-        AINIRec.WriteFloat(LSecao, 'ValorADeduzir', Servico.ItemServico.Items[I].DadosDeducao.ValorADeduzir);
-
-        //Provedor Agili
-        LSecao := 'DadosProssionalParceiro' + IntToStrZero(I + 1, 3);
-        AINIRec.WriteString(LSecao, 'CpfCnpj', Servico.ItemServico.Items[I].DadosProfissionalParceiro.IdentificacaoParceiro.CpfCnpj);
-        AINIRec.WriteString(LSecao, 'InscricaoMunicipal', Servico.ItemServico.Items[I].DadosProfissionalParceiro.IdentificacaoParceiro.InscricaoMunicipal);
-        AINIRec.WriteString(LSecao, 'RazaoSocial', Servico.ItemServico.Items[I].DadosProfissionalParceiro.RazaoSocial);
-        AINIRec.WriteFloat(LSecao, 'PercentualProfissionalParceiro', Servico.ItemServico.Items[I].DadosProfissionalParceiro.PercentualProfissionalParceiro);
-
-    end;
-*)
 procedure TNFSeIniWriter.GerarINIIBSCBS(AINIRec: TMemIniFile;
   IBSCBS: TIBSCBSDPS);
 begin
@@ -1930,4 +1963,117 @@ begin
   PularLinha(AINIRec, LSecao);
 end;
 
+(*
+      sSecao:= 'Servico';
+      INIRec.WriteString(sSecao, 'ItemListaServico', Servico.ItemListaServico);
+      INIRec.WriteString(sSecao, 'xItemListaServico', Servico.xItemListaServico);
+      INIRec.WriteString(sSecao, 'CodigoCnae', Servico.CodigoCnae);
+      INIRec.WriteString(sSecao, 'CodigoTributacaoMunicipio', Servico.CodigoTributacaoMunicipio);
+      INIRec.WriteString(sSecao, 'xCodigoTributacaoMunicipio', Servico.xCodigoTributacaoMunicipio);
+      INIRec.WriteString(sSecao, 'Discriminacao', ChangeLineBreak(Servico.Discriminacao, FpAOwner.ConfigGeral.QuebradeLinha));
+      INIRec.WriteString(sSecao, 'Descricao', ChangeLineBreak(Servico.Descricao, FpAOwner.ConfigGeral.QuebradeLinha));
+      INIRec.WriteString(sSecao, 'CodigoMunicipio', Servico.CodigoMunicipio);
+      INIRec.WriteInteger(sSecao, 'CodigoPais', Servico.CodigoPais);
+      INIRec.WriteString(sSecao, 'ExigibilidadeISS', FpAOwner.ExigibilidadeISSToStr(Servico.ExigibilidadeISS));
+      INIRec.WriteString(sSecao, 'IdentifNaoExigibilidade', Servico.IdentifNaoExigibilidade);
+      INIRec.WriteInteger(sSecao, 'MunicipioIncidencia', Servico.MunicipioIncidencia);
+      INIRec.WriteString(sSecao, 'xMunicipioIncidencia',Servico.xMunicipioIncidencia);
+      INIRec.WriteString(sSecao, 'NumeroProcesso', Servico.NumeroProcesso);
+      INIRec.WriteString(sSecao, 'MunicipioPrestacaoServico', Servico.MunicipioPrestacaoServico);
+      INIRec.WriteString(sSecao, 'UFPrestacao', Servico.UFPrestacao);
+      INIRec.WriteString(sSecao, 'ResponsavelRetencao', FpAOwner.ResponsavelRetencaoToStr(Servico.ResponsavelRetencao));
+      INIRec.WriteString(sSecao, 'TipoLancamento', TipoLancamentoToStr(Servico.TipoLancamento));
+      INIRec.WriteFloat(sSecao,'ValorTotalRecebido', Servico.ValorTotalRecebido);
+      //Provedor ISSDSF
+      INIRec.WriteString(sSecao, 'Operacao', OperacaoToStr(Servico.Operacao));
+      INIRec.WriteString(sSecao, 'Tributacao', FpAOwner.TributacaoToStr(Servico.Tributacao));
+      //Padrão Nacional e IssNet
+      INIRec.WriteString(sSecao, 'CodigoNBS', Servico.CodigoNBS);
+      INIRec.WriteString(sSecao, 'CodigoInterContr', Servico.CodigoInterContr);
+      INIRec.WriteString(sSecao, 'xNBS', infNFSe.xNBS);
+
+      // Provedor SoftPlan
+      INIRec.WriteString(sSecao, 'CFPS', '');
+
+      // Provedor Giap Informações sobre o Endereço da Prestação de Serviço
+      INIRec.WriteString(sSecao, 'Bairro', Servico.Endereco.Bairro);
+      INIRec.WriteString(sSecao, 'CEP', Servico.Endereco.CEP);
+      INIRec.WriteString(sSecao, 'xMunicipio', Servico.Endereco.xMunicipio);
+      INIRec.WriteString(sSecao, 'Complemento', Servico.Endereco.Complemento);
+      INIRec.WriteString(sSecao, 'Logradouro', Servico.Endereco.Endereco);
+      INIRec.WriteString(sSecao, 'TipoLogradouro', Servico.Endereco.TipoLogradouro);
+      INIRec.WriteString(sSecao, 'Numero', Servico.Endereco.Numero);
+      INIRec.WriteString(sSecao, 'xPais', Servico.Endereco.xPais);
+      INIRec.WriteString(sSecao, 'UF', Servico.Endereco.UF);
+
+      //Provedor IssSaoPaulo
+      INIRec.WriteFloat(sSecao, 'ValorTotalRecebido', Servico.ValorTotalRecebido);
+      INIRec.WriteFloat(sSecao, 'ValorCargaTributaria', Servico.ValorCargaTributaria);
+      INIRec.WriteFloat(sSecao, 'PercentualCargaTributaria', Servico.PercentualCargaTributaria);
+      INIRec.WriteString(sSecao, 'FonteCargaTributaria', Servico.FonteCargaTributaria);
+
+      INIRec.WriteString(sSecao,'LocalPrestacao', LocalPrestacaoToStr(Servico.LocalPrestacao));
+      INIRec.WriteBool(sSecao, 'PrestadoEmViasPublicas',Servico.PrestadoEmViasPublicas);
+
+      //Provedor Megasoft
+      INIRec.WriteString(sSecao, 'InfAdicional', Servico.InfAdicional);
+      INIRec.WriteString(sSecao, 'xFormaPagamento', Servico.xFormaPagamento);
+
+      //Provedor IssSalvador
+      INIRec.WriteString(sSecao, 'cClassTrib', Servico.cClassTrib);
+      INIRec.WriteString(sSecao, 'INDOP', Servico.INDOP);
+
+*)
+(*
+      sSecao:= 'Valores';
+      INIRec.WriteFloat(sSecao, 'ValorServicos', Servico.Valores.ValorServicos);
+      INIRec.WriteFloat(sSecao, 'ValorDeducoes', Servico.Valores.ValorDeducoes);
+      INIRec.WriteFloat(sSecao, 'AliquotaDeducoes', Servico.Valores.AliquotaDeducoes);
+      INIRec.WriteString(sSecao, 'JustificativaDeducao', Servico.Valores.JustificativaDeducao);
+      INIRec.WriteFloat(sSecao, 'BaseCalculoPISCOFINS', Servico.Valores.BaseCalculoPisCofins);
+      INIRec.WriteFloat(sSecao, 'ValorPis', Servico.Valores.ValorPis);
+      INIRec.WriteFloat(sSecao, 'AliquotaPis', Servico.Valores.AliquotaPis);
+      INIRec.WriteString(sSecao, 'RetidoPis', FpAOwner.SimNaoToStr(Servico.Valores.RetidoPis));
+      INIRec.WriteFloat(sSecao, 'ValorCofins', Servico.Valores.ValorCofins);
+      INIRec.WriteFloat(sSecao, 'AliquotaCofins', Servico.Valores.AliquotaCofins);
+      INIRec.WriteString(sSecao, 'RetidoCofins', FpAOwner.SimNaoToStr(Servico.Valores.RetidoCofins));
+      INIRec.WriteFloat(sSecao, 'ValorInss', Servico.Valores.ValorInss);
+      INIRec.WriteFloat(sSecao, 'AliquotaInss', Servico.Valores.AliquotaInss);
+      INIRec.WriteString(sSecao, 'RetidoInss', FpAOwner.SimNaoToStr(Servico.Valores.RetidoInss));
+      INIRec.WriteFloat(sSecao, 'ValorIr', Servico.Valores.ValorIr);
+      INIRec.WriteFloat(sSecao, 'AliquotaIr', Servico.Valores.AliquotaIr);
+      INIRec.WriteString(sSecao, 'RetidoIr', FpAOwner.SimNaoToStr(Servico.Valores.RetidoIr));
+      INIRec.WriteFloat(sSecao, 'ValorCsll', Servico.Valores.ValorCsll);
+      INIRec.WriteFloat(sSecao, 'AliquotaCsll', Servico.Valores.AliquotaCsll);
+      INIRec.WriteString(sSecao, 'RetidoCsll', FpAOwner.SimNaoToStr(Servico.Valores.RetidoCsll));
+      INIRec.WriteString(sSecao, 'ISSRetido', FpAOwner.SituacaoTributariaToStr(Servico.Valores.IssRetido));
+      INIRec.WriteFloat(sSecao, 'AliquotaCpp', Servico.Valores.AliquotaCpp);
+      INIRec.WriteFloat(sSecao, 'ValorCpp', Servico.Valores.ValorCpp);
+      INIRec.WriteString(sSecao, 'RetidoCpp', FpAOwner.SimNaoToStr(Servico.Valores.RetidoCpp));
+      INIRec.WriteFloat(sSecao, 'valorOutrasRetencoes', Servico.Valores.valorOutrasRetencoes);
+      INIRec.WriteFloat(sSecao, 'OutrasRetencoes', Servico.Valores.OutrasRetencoes);
+      INIRec.WriteString(sSecao, 'DescricaoOutrasRetencoes', Servico.Valores.DescricaoOutrasRetencoes);
+      INIRec.WriteFloat(sSecao, 'DescontoIncondicionado', Servico.Valores.DescontoIncondicionado);
+      INIRec.WriteFloat(sSecao, 'DescontoCondicionado', Servico.Valores.DescontoCondicionado);
+      INIRec.WriteFloat(sSecao, 'OutrosDescontos', Servico.Valores.OutrosDescontos);
+      INIRec.WriteFloat(sSecao, 'ValorRepasse', Servico.Valores.ValorRepasse);
+      INIRec.WriteFloat(sSecao, 'BaseCalculo', Servico.Valores.BaseCalculo);
+      INIRec.WriteFloat(sSecao, 'Aliquota', Servico.Valores.Aliquota);
+      INIRec.WriteFloat(sSecao, 'AliquotaSN', Servico.Valores.AliquotaSN);
+      INIRec.WriteFloat(sSecao, 'ValorIss', Servico.Valores.ValorIss);
+      INIRec.WriteFloat(sSecao, 'ValorIssRetido', Servico.Valores.ValorIssRetido);
+      INIRec.WriteFloat(sSecao, 'ValorLiquidoNfse', Servico.Valores.ValorLiquidoNfse);
+      INIRec.WriteFloat(sSecao, 'ValorTotalNotaFiscal', Servico.Valores.ValorTotalNotaFiscal);
+      INIRec.WriteFloat(sSecao, 'ValorTotalTributos', Servico.Valores.ValorTotalTributos);
+      INIRec.WriteFloat(sSecao, 'ValorRecebido', Servico.Valores.ValorRecebido);
+      INIRec.WriteFloat(sSecao, 'IrrfIndenizacao', Servico.Valores.IrrfIndenizacao);
+      INIRec.WriteFloat(sSecao, 'RetencoesFederais', Servico.Valores.RetencoesFederais);
+      INIRec.WriteFloat(sSecao, 'ValorIPI', Servico.Valores.ValorIPI);
+      INIRec.WriteFloat(sSecao, 'ValorInicialCobrado', Servico.Valores.ValorInicialCobrado);
+      INIRec.WriteFloat(sSecao, 'ValorFinalCobrado', Servico.Valores.ValorFinalCobrado);
+
+      // Provedor Infisc
+      INIRec.WriteFloat(sSecao, 'totalAproxTrib', Servico.Valores.totalAproxTrib);
+
+*)
 end.

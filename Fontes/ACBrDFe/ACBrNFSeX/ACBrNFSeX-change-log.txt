@@ -43,6 +43,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 21/12/2026
+-- Diversos --
+[*] ACBR-10479/ACBr-10464 - Migração para versão 1.02 ambiente de produção.
+    Criado o enumerado: lnfsPadraoNacionalv102.
+    Centralizado a leitura do arquivo INI na unit ACBrNFSeX.LerIni
+    Centralizado a escrita do arquivo INI na unit ACBrNFSeX.GravarIni
+    Remoção das procedures de leitura e escrita do arquivo INI das units dos provedores.
+   Por: Italo Giurizzato Junior
 [*] ACBR-10514 - O município de Caieiras/SP aderiu ao Padrão Nacional
 	Por: Eduardo Zanon
 [*] ACBR-10512 - O município de Cajueiro da Praia/PI aderiu ao Padrão Nacional

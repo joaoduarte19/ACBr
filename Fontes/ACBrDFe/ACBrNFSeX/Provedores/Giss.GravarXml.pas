@@ -37,7 +37,7 @@ unit Giss.GravarXml;
 interface
 
 uses
-  SysUtils, Classes, StrUtils, IniFiles,
+  SysUtils, Classes, StrUtils,
   ACBrUtil.Strings,
   ACBrXmlDocument,
   ACBrNFSeXClass,
@@ -76,11 +76,6 @@ type
     function GerarDadosFornecedor(const AIndex: Integer): TACBrXmlNode;
     function GerarDadosDeducao: TACBrXmlNodeArray;
     function GerarInfDeclaracaoPrestacaoServico: TACBrXmlNode; override;
-
-    procedure GerarINISecaoValores(const AINIRec: TMemIniFile); override;
-    procedure GerarINIValoresTribFederal(AINIRec: TMemIniFile);
-    procedure GerarINIValoresTotalTrib(AINIRec: TMemIniFile);
-    procedure GerarINIComercioExterior(AINIRec: TMemIniFile);
   end;
 
 implementation
@@ -472,56 +467,6 @@ begin
                                  NFSe.Servico.Valores.totTrib.pTotTribMun, ''));
 end;
 
-procedure TNFSeW_Giss204.GerarINISecaoValores(const AINIRec: TMemIniFile);
-begin
-  GerarINIComercioExterior(AINIRec);
-
-  inherited GerarINISecaoValores(AINIRec);
-
-  GerarINIValoresTribFederal(AINIRec);
-  GerarINIValoresTotalTrib(AINIRec);
-
-  // Reforma Tributária
-  if (NFSe.IBSCBS.dest.xNome <> '') or (NFSe.IBSCBS.imovel.cCIB <> '') or
-     (NFSe.IBSCBS.imovel.ender.CEP <> '') or
-     (NFSe.IBSCBS.imovel.ender.endExt.cEndPost <> '') or
-     (NFSe.IBSCBS.valores.trib.gIBSCBS.CST <> cstNenhum) then
-  begin
-    GerarINIIBSCBS(AINIRec, NFSe.IBSCBS);
-//    GerarINIIBSCBSNFSe(AINIRec, NFSe.infNFSe.IBSCBS);
-  end;
-end;
-
-procedure TNFSeW_Giss204.GerarINIValoresTribFederal(AINIRec: TMemIniFile);
-begin
-  LSecao := 'tribFederal';
-
-  AINIRec.WriteString(LSecao, 'CST', CSTToStr(NFSe.Servico.Valores.tribFed.CST));
-  AINIRec.WriteFloat(LSecao, 'vBCPisCofins', NFSe.Servico.Valores.tribFed.vBCPisCofins);
-  AINIRec.WriteFloat(LSecao, 'pAliqPis', NFSe.Servico.Valores.tribFed.pAliqPis);
-  AINIRec.WriteFloat(LSecao, 'pAliqCofins', NFSe.Servico.Valores.tribFed.pAliqCofins);
-  AINIRec.WriteFloat(LSecao, 'vPis', NFSe.Servico.Valores.tribFed.vPis);
-  AINIRec.WriteFloat(LSecao, 'vCofins', NFSe.Servico.Valores.tribFed.vCofins);
-  AINIRec.WriteString(LSecao, 'tpRetPisCofins', tpRetPisCofinsToStr(NFSe.Servico.Valores.tribFed.tpRetPisCofins));
-  AINIRec.WriteFloat(LSecao, 'vRetCP', NFSe.Servico.Valores.tribFed.vRetCP);
-  AINIRec.WriteFloat(LSecao, 'vRetIRRF', NFSe.Servico.Valores.tribFed.vRetIRRF);
-  AINIRec.WriteFloat(LSecao, 'vRetCSLL', NFSe.Servico.Valores.tribFed.vRetCSLL);
-end;
-
-procedure TNFSeW_Giss204.GerarINIValoresTotalTrib(AINIRec: TMemIniFile);
-begin
-  LSecao := 'totTrib';
-
-  AINIRec.WriteString(LSecao, 'indTotTrib', indTotTribToStr(NFSe.Servico.Valores.totTrib.indTotTrib));
-  AINIRec.WriteFloat(LSecao, 'pTotTribSN', NFSe.Servico.Valores.totTrib.pTotTribSN);
-  AINIRec.WriteFloat(LSecao, 'vTotTribFed', NFSe.Servico.Valores.totTrib.vTotTribFed);
-  AINIRec.WriteFloat(LSecao, 'vTotTribEst', NFSe.Servico.Valores.totTrib.vTotTribEst);
-  AINIRec.WriteFloat(LSecao, 'vTotTribMun', NFSe.Servico.Valores.totTrib.vTotTribMun);
-  AINIRec.WriteFloat(LSecao, 'pTotTribFed', NFSe.Servico.Valores.totTrib.pTotTribFed);
-  AINIRec.WriteFloat(LSecao, 'pTotTribEst', NFSe.Servico.Valores.totTrib.pTotTribEst);
-  AINIRec.WriteFloat(LSecao, 'pTotTribMun', NFSe.Servico.Valores.totTrib.pTotTribMun);
-end;
-
 function TNFSeW_Giss204.GerarIdentificacaoDocumentosDeducao(
   const AIndex: Integer): TACBrXmlNode;
 var
@@ -612,22 +557,6 @@ begin
     for I := 0 to Length(lNodeArray) - 1 do
       Result.AppendChild(lNodeArray[I]);
   end;
-end;
-
-procedure TNFSeW_Giss204.GerarINIComercioExterior(AINIRec: TMemIniFile);
-begin
-  LSecao := 'ComercioExterior';
-
-  AINIRec.WriteString(LSecao, 'mdPrestacao', mdPrestacaoToStr(NFSe.Servico.comExt.mdPrestacao));
-  AINIRec.WriteString(LSecao, 'vincPrest', vincPrestToStr(NFSe.Servico.comExt.vincPrest));
-  AINIRec.WriteInteger(LSecao, 'tpMoeda', NFSe.Servico.comExt.tpMoeda);
-  AINIRec.WriteFloat(LSecao, 'vServMoeda', NFSe.Servico.comExt.vServMoeda);
-  AINIRec.WriteString(LSecao, 'mecAFComexP', mecAFComexPToStr(NFSe.Servico.comExt.mecAFComexP));
-  AINIRec.WriteString(LSecao, 'mecAFComexT', mecAFComexTToStr(NFSe.Servico.comExt.mecAFComexT));
-  AINIRec.WriteString(LSecao, 'movTempBens', MovTempBensToStr(NFSe.Servico.comExt.movTempBens));
-  AINIRec.WriteString(LSecao, 'nDI', NFSe.Servico.comExt.nDI);
-  AINIRec.WriteString(LSecao, 'nRE', NFSe.Servico.comExt.nRE);
-  AINIRec.WriteInteger(LSecao, 'mdic', NFSe.Servico.comExt.mdic);
 end;
 
 end.
