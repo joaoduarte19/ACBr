@@ -417,7 +417,8 @@ begin
   LDiferenca := LDet.vItem - (LDet.Prod.vProd - LDet.Prod.vDesc + LDet.Prod.vFrete +
                               LDet.Prod.vSeg + LDet.Prod.vOutro);
 
-  Result := (LTributos > 0) and (Abs(LDiferenca - LTributos) <= cToleranciaTotal);
+  Result := (LTributos > 0) and (LDiferenca > 0) and
+            (Abs(LDiferenca - LTributos) <= cToleranciaTotal);
 end;
 
 // O Simplificado Tipo 2 imprime IBS, CBS e IS como linhas somadas ao total. Com o valor

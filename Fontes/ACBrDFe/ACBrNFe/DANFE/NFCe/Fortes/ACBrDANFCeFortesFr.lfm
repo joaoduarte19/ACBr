@@ -37,7 +37,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     OnDataRecord = rlVendaDataRecord
     object rlbQRCode: TRLBand
       Left = 5
-      Top = 503
+      Top = 563
       Width = 368
       Height = 137
       Margins.LeftMargin = 1.000000000000000000
@@ -64,7 +64,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
       Left = 5
       Top = 113
       Width = 368
-      Height = 104
+      Height = 116
       Margins.LeftMargin = 2.000000000000000000
       Margins.RightMargin = 2.000000000000000000
       AllowedBands = [btDetail, btSummary]
@@ -290,9 +290,36 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
           end
         end
       end
-      object rlbGap: TRLBand
+      object rlbTributosItem: TRLBand
         Left = 9
         Top = 96
+        Width = 350
+        Height = 12
+        AutoSize = True
+        InsideMargins.LeftMargin = 3.000000000000000000
+        BeforePrint = rlbTributosItemBeforePrint
+        object mTributosItem: TRLMemo
+          Left = 11
+          Top = 0
+          Width = 339
+          Height = 12
+          Align = faTop
+          Alignment = taRightJustify
+          Behavior = [beSiteExpander]
+          Lines.Strings = (
+            'CBS R$ 99,99  IBS R$ 99,99  IS R$ 99,99')
+        end
+        object lTitTributosItem: TRLLabel
+          Left = 11
+          Top = 0
+          Width = 105
+          Height = 12
+          Caption = 'Meramente informativo'
+        end
+      end
+      object rlbGap: TRLBand
+        Left = 9
+        Top = 108
         Width = 350
         Height = 2
         BandType = btSummary
@@ -301,7 +328,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlsbPagamentos: TRLSubDetail
       Left = 5
-      Top = 217
+      Top = 229
       Width = 368
       Height = 143
       Margins.LeftMargin = 2.000000000000000000
@@ -782,6 +809,106 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
         end
       end
     end
+    object rlsbTributos: TRLSubDetail
+      Left = 5
+      Top = 372
+      Width = 368
+      Height = 48
+      Margins.LeftMargin = 2.000000000000000000
+      Margins.RightMargin = 2.000000000000000000
+      OnDataRecord = rlsbTributosDataRecord
+      object rlbTributosTitulo: TRLBand
+        Left = 9
+        Top = 0
+        Width = 350
+        Height = 12
+        AutoSize = True
+        BandType = btHeader
+        BeforePrint = rlbTributosTituloBeforePrint
+        object lTitTributos: TRLMemo
+          Left = 0
+          Top = 0
+          Width = 350
+          Height = 12
+          Align = faTop
+          Alignment = taCenter
+          Behavior = [beSiteExpander]
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Lines.Strings = (
+            'TRIBUTOS MERAMENTE INFORMATIVOS')
+          ParentFont = False
+        end
+      end
+      object rlbTributosSubtitulo: TRLBand
+        Left = 9
+        Top = 12
+        Width = 350
+        Height = 12
+        AutoSize = True
+        BandType = btHeader
+        BeforePrint = rlbTributosSubtituloBeforePrint
+        object lSubTitTributos: TRLMemo
+          Left = 0
+          Top = 0
+          Width = 350
+          Height = 12
+          Align = faTop
+          Alignment = taCenter
+          Behavior = [beSiteExpander]
+          Lines.Strings = (
+            '(J'#225' inclu'#237'dos no valor a pagar)')
+        end
+      end
+      object rlbTributo: TRLBand
+        Left = 9
+        Top = 24
+        Width = 350
+        Height = 12
+        AutoSize = True
+        BeforePrint = rlbTributoBeforePrint
+        object lTributo: TRLLabel
+          Left = 0
+          Top = 0
+          Width = 306
+          Height = 12
+          Align = faClientTop
+          Caption = 'CBS R$'
+        end
+        object lTributoValor: TRLLabel
+          Left = 306
+          Top = 0
+          Width = 44
+          Height = 12
+          Align = faRightTop
+          Alignment = taRightJustify
+          Caption = '99.999,99'
+        end
+      end
+      object rlbTributosLegenda: TRLBand
+        Left = 9
+        Top = 36
+        Width = 350
+        Height = 12
+        AutoSize = True
+        BandType = btFooter
+        BeforePrint = rlbTributosLegendaBeforePrint
+        object mLegendaTributos: TRLMemo
+          Left = 0
+          Top = 0
+          Width = 350
+          Height = 12
+          Align = faTop
+          Alignment = taCenter
+          Behavior = [beSiteExpander]
+          Lines.Strings = (
+            'Valores exibidos apenas para transpar'#234'ncia tribut'#225'ria.')
+        end
+      end
+    end
     object rlbsCabecalho: TRLSubDetail
       Left = 5
       Top = 9
@@ -966,7 +1093,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlbChaveDeAcesso: TRLBand
       Left = 5
-      Top = 360
+      Top = 420
       Width = 368
       Height = 39
       Margins.LeftMargin = 1.000000000000000000
@@ -1030,7 +1157,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlbConsumidor: TRLBand
       Left = 5
-      Top = 399
+      Top = 459
       Width = 368
       Height = 81
       Margins.LeftMargin = 1.000000000000000000
@@ -1157,7 +1284,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlbMensagemFiscal: TRLBand
       Left = 5
-      Top = 480
+      Top = 540
       Width = 368
       Height = 23
       Margins.LeftMargin = 2.000000000000000000
@@ -1191,7 +1318,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlbRodape: TRLBand
       Left = 5
-      Top = 760
+      Top = 820
       Width = 368
       Height = 72
       Margins.LeftMargin = 2.000000000000000000
@@ -1285,7 +1412,7 @@ object ACBrNFeDANFCeFortesFr: TACBrNFeDANFCeFortesFr
     end
     object rlbQRLateral: TRLBand
       Left = 5
-      Top = 640
+      Top = 700
       Width = 368
       Height = 120
       Margins.LeftMargin = 1.000000000000000000

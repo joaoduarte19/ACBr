@@ -45,7 +45,7 @@ uses
    Forms, Graphics,
   {$EndIf}
   ACBrNFeDANFEClass, ACBrBase,
-  ACBrNFe.Classes, ACBrNFe.EnvEvento, ACBrDFe.Conversao, ACBrDFeUtil,
+  ACBrNFe.Classes, ACBrNFe.EnvEvento, ACBrDFe.Conversao, ACBrDFeUtil, ACBrNFeReportData,
   RLConsts, RLUtils, RLReport, RLBarcode, RLPDFFilter, RLHTMLFilter,
   RLFilters, RLPrinters, RLTypes, Controls;
 
@@ -316,8 +316,28 @@ type
     rldEvento5: TRLDraw;
     rllSistemaEvento: TRLLabel;
     rlpGapEspacoFinalEvento: TRLPanel;
+    rlbTributosItem: TRLBand;
+    mTributosItem: TRLMemo;
+    lTitTributosItem: TRLLabel;
+    rlsbTributos: TRLSubDetail;
+    rlbTributosTitulo: TRLBand;
+    lTitTributos: TRLMemo;
+    rlbTributosSubtitulo: TRLBand;
+    lSubTitTributos: TRLMemo;
+    rlbTributo: TRLBand;
+    lTributo: TRLLabel;
+    lTributoValor: TRLLabel;
+    rlbTributosLegenda: TRLBand;
+    mLegendaTributos: TRLMemo;
 
     procedure FormDestroy(Sender: TObject);
+    procedure rlbTributosItemBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlsbTributosDataRecord(Sender: TObject; RecNo: integer;
+      CopyNo: integer; var Eof: boolean; var RecordAction: TRLRecordAction);
+    procedure rlbTributosTituloBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlbTributosSubtituloBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlbTributoBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlbTributosLegendaBeforePrint(Sender: TObject; var PrintIt: Boolean);
     procedure pAsteriscoBeforePrint(Sender: TObject; var PrintIt: boolean);
     procedure rlbChaveDeAcessoBeforePrint(Sender: TObject; var PrintIt: boolean);
     procedure rlbFreteItemBeforePrint(Sender: TObject; var PrintIt: Boolean);
@@ -376,6 +396,8 @@ type
     fObsFisco: TStringList;
     fResumido: Boolean;
     fFiltro: TACBrNFeDANFCeFiltro;
+    fNumTributo: Integer;
+    FReportData: TACBrNFeReportData;
 
     function CompoemEnderecoCFe: String ;
     function CompoemCliche: String;
@@ -386,6 +408,8 @@ type
       out LinhaTotal: String; out ValorTotal: String);
     function AjustarDescricaoAteTamanhoMaximo(UmProd: TProd;
       const LinhaOriginal: String): String;
+    function TributosSomadosAoTotal: Boolean;
+    function GerarTributosItem(const AItem: TACBrNFeReportDataItem): String;
   public
     { Public declarations }
     property ACBrNFeDANFCeFortes : TACBrNFeDANFCeFortes read fACBrNFeDANFCeFortes ;
@@ -819,13 +843,15 @@ end;
 procedure TACBrNFeDANFCeFortesFr.FormataTextoItemParaUmaLinha(out LinhaItem: string);
 var
   UmProd: TProd;
+  LItem: TACBrNFeReportDataItem;
 begin
   UmProd := ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem].Prod;
+  LItem := FReportData.Item(fNumItem);
   LinhaItem := IntToStrZero(UmProd.nItem, 3) + ' ' +
                ACBrNFeDANFCeFortes.ManterCodigo(UmProd.cEAN, UmProd.cProd) + ' ' + '[DesProd] ' +
                ACBrNFeDANFCeFortes.FormatarQuantidade(UmProd.QCom, False) + ' ' + Trim(UmProd.uCom) +
-               ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(UmProd.VUnCom) + ' ' +
-               FormatFloatBr(UmProd.vProd);
+               ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(LItem.ValorUnitario) + ' ' +
+               FormatFloatBr(LItem.ValorTotal);
   LinhaItem := AjustarDescricaoAteTamanhoMaximo(UmProd, LinhaItem);
 end;
 
@@ -833,26 +859,30 @@ procedure TACBrNFeDANFCeFortesFr.FormataTextoItemParaDuasLinhas(out
   LinhaItem: String; out LinhaTotal: String; out ValorTotal: String);
 var
   UmProd: TProd;
+  LItem: TACBrNFeReportDataItem;
 begin
   UmProd := ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem].Prod;
+  LItem := FReportData.Item(fNumItem);
   LinhaItem := IntToStrZero(UmProd.nItem, 3) + ' ' +
                ACBrNFeDANFCeFortes.ManterCodigo(UmProd.cEAN, UmProd.cProd) + ' ' + '[DesProd]';
 
   LinhaItem := AjustarDescricaoAteTamanhoMaximo(UmProd, LinhaItem);
 
   LinhaTotal := '| ' + ACBrNFeDANFCeFortes.FormatarQuantidade(UmProd.qCom, False) + '|' +
-                Trim(UmProd.uCom) + ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(UmProd.vUnCom) + '|';
+                Trim(UmProd.uCom) + ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(LItem.ValorUnitario) + '|';
   LinhaTotal := TDFeReportFortes.EspacejarTextoGrafico(LinhaTotal, mLinhaTotalItem.Width - 10, mLinhaTotalItem.Font);
-  ValorTotal := FormatFloatBr(UmProd.vProd);
+  ValorTotal := FormatFloatBr(LItem.ValorTotal);
 end;
 
 procedure TACBrNFeDANFCeFortesFr.FormataTextoItemParaNormal(out
   LinhaItem: String; out LinhaTotal: String; out ValorTotal: String);
 var
   aProd: TProd;
+  LItem: TACBrNFeReportDataItem;
   infoAdProd: String;
 begin
   aProd := ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem].Prod;
+  LItem := FReportData.Item(fNumItem);
   LinhaItem := IntToStrZero(aProd.nItem, 3) + ' ' + // DEBUG {IntToStr(mLinhaItem.Width) + ','+}
                ACBrNFeDANFCeFortes.ManterCodigo(aProd.cEAN, aProd.cProd) + ' ' + Trim(aProd.xProd);
 
@@ -860,9 +890,9 @@ begin
   if Trim(infoAdProd) <> '' then
     LinhaItem := LinhaItem + infoAdProd;
   LinhaTotal := '| ' + ACBrNFeDANFCeFortes.FormatarQuantidade(aProd.qCom, False) + '|' +
-                Trim(aProd.uCom) + ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(aProd.vUnCom) + '|';
+                Trim(aProd.uCom) + ' X ' + ACBrNFeDANFCeFortes.FormatarValorUnitario(LItem.ValorUnitario) + '|';
   LinhaTotal := TDFeReportFortes.EspacejarTextoGrafico(LinhaTotal, mLinhaTotalItem.Width - 10, mLinhaTotalItem.Font);
-  ValorTotal := FormatFloatBr(aProd.vProd);
+  ValorTotal := FormatFloatBr(LItem.ValorTotal);
 end;
 
 function TACBrNFeDANFCeFortesFr.AjustarDescricaoAteTamanhoMaximo(UmProd: TProd;
@@ -904,12 +934,19 @@ begin
   fNumPagto := 0;
   fTotalPagto := 0;
   fNumObs := 0;
+  fNumTributo := 0;
   fObsFisco.Clear;
+
+  // valores do impresso: preço de gôndola, totais e bloco de tributos
+  FReportData.Free;
+  FReportData := TACBrNFeReportData.Create(ACBrNFeDANFCeFortes, ACBrNFeDANFCeFortes.FpNFe);
+  rlsbTributos.Visible := (not TributosSomadosAoTotal) and (FReportData.QuantidadeTributos > 0);
 
   pGapEspacofinalVenda.Height := ACBrNFeDANFCeFortes.EspacoFinal;
   rlbDetItem.Font.Assign(ACBrNFeDANFCeFortes.FonteLinhaItem);
   rlbDescItem.Font.Assign(ACBrNFeDANFCeFortes.FonteLinhaItem);
   rlbOutroItem.Font.Assign(ACBrNFeDANFCeFortes.FonteLinhaItem);
+  rlbTributosItem.Font.Assign(ACBrNFeDANFCeFortes.FonteLinhaItem);
 
   mLinhaItem.Width := rlbDetItem.Width;
   mLinhaTotalItem.Width := (rlbDetItem.Width - lTotalItem.Width);
@@ -1142,33 +1179,28 @@ end;
 procedure TACBrNFeDANFCeFortesFr.rlbDescItemBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
 var
-  vAcrescimos: Double;
-  LValor : Double;
+  LItem: TACBrNFeReportDataItem;
 begin
-  with ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem] do
-  begin
-    LValor := ACBrNFeDANFCeFortes.CalcularValorDescontoItem(ACBrNFeDANFCeFortes.FpNFe, fNumItem);
-    PrintIt := (not Resumido) and
-               ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
-               (LValor > 0);
+  LItem := FReportData.Item(fNumItem);
+  PrintIt := (not Resumido) and
+             ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
+             (LItem.Desconto > 0);
 
-    if PrintIt then
+  if PrintIt then
+  begin
+    lDesconto.Caption := FormatFloatBr(LItem.Desconto,'-,0.00');
+    if ((LItem.Frete + LItem.Acrescimo) > 0) then      // Imprimirá Valor líquido, na próxima Banda
     begin
-      lDesconto.Caption := FormatFloatBr(LValor,'-,0.00');
-      vAcrescimos       := Prod.vFrete + Prod.vSeg + Prod.vOutro;
-      if (vAcrescimos > 0) then      // Imprimirá Valor líquido, na próxima Banda
-      begin
-        lTitDescValLiq.Visible := False;
-        lDescValLiq.Visible := False;
-        rlbDescItem.Height := 12;
-      end
-      else
-      begin
-        rlbDescItem.Height := 24;
-        lTitDescValLiq.Visible := True;
-        lDescValLiq.Visible := True;
-        lDescValLiq.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.CalcularValorLiquidoItem(ACBrNFeDANFCeFortes.FpNFe, fNumItem,[TVLDesconto]));
-      end;
+      lTitDescValLiq.Visible := False;
+      lDescValLiq.Visible := False;
+      rlbDescItem.Height := 12;
+    end
+    else
+    begin
+      rlbDescItem.Height := 24;
+      lTitDescValLiq.Visible := True;
+      lDescValLiq.Visible := True;
+      lDescValLiq.Caption := FormatFloatBr(LItem.ValorLiquido);
     end;
   end;
 end;
@@ -1176,31 +1208,28 @@ end;
 procedure TACBrNFeDANFCeFortesFr.rlbFreteItemBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
 var
-  vOutros: Double;
+  LItem: TACBrNFeReportDataItem;
 begin
-  with ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem] do
-  begin
-    PrintIt := (not Resumido) and
-               ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
-               (Prod.vFrete > 0);
+  LItem := FReportData.Item(fNumItem);
+  PrintIt := (not Resumido) and
+             ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
+             (LItem.Frete > 0);
 
-    if PrintIt then
+  if PrintIt then
+  begin
+    lFreteItem.Caption := FormatFloatBr(LItem.Frete,'+,0.00');
+    if (LItem.Acrescimo > 0) then       // Imprimirá Valor líquido, na próxima Banda
     begin
-      lFreteItem.Caption := FormatFloatBr(Prod.vFrete,'+,0.00');
-      vOutros            := Prod.vSeg + Prod.vOutro;
-      if (vOutros > 0) then       // Imprimirá Valor líquido, na próxima Banda
-      begin
-        lTitFreteItemValLiq.Visible := False;
-        lFreteItemValLiq.Visible := False;
-        rlbFreteItem.Height := 12;
-      end
-      else
-      begin
-        rlbFreteItem.Height := 24;
-        lTitFreteItemValLiq.Visible := True;
-        lFreteItemValLiq.Visible := True;
-        lFreteItemValLiq.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.CalcularValorLiquidoItem(ACBrNFeDANFCeFortes.FpNFe, fNumItem,[TVLDesconto,TVLFrete]));
-      end;
+      lTitFreteItemValLiq.Visible := False;
+      lFreteItemValLiq.Visible := False;
+      rlbFreteItem.Height := 12;
+    end
+    else
+    begin
+      rlbFreteItem.Height := 24;
+      lTitFreteItemValLiq.Visible := True;
+      lFreteItemValLiq.Visible := True;
+      lFreteItemValLiq.Caption := FormatFloatBr(LItem.ValorLiquido);
     end;
   end;
 end;
@@ -1208,20 +1237,17 @@ end;
 procedure TACBrNFeDANFCeFortesFr.rlbOutroItemBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
 var
-  vOutros: Double;
+  LItem: TACBrNFeReportDataItem;
 begin
-  with ACBrNFeDANFCeFortes.FpNFe.Det.Items[fNumItem] do
-  begin
-    vOutros := Prod.vSeg + Prod.vOutro;
-    PrintIt := (not Resumido) and
-               ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
-               (vOutros > 0);
+  LItem := FReportData.Item(fNumItem);
+  PrintIt := (not Resumido) and
+             ACBrNFeDANFCeFortes.ImprimeDescAcrescItem and
+             (LItem.Acrescimo > 0);
 
-    if PrintIt then
-    begin
-      lOutro.Caption       := FormatFloatBr(vOutros,'+,0.00');
-      lOutroValLiq.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.CalcularValorLiquidoItem(ACBrNFeDANFCeFortes.FpNFe, fNumItem,[TVLDesconto,TVLFrete,TVLOutros]));
-    end;
+  if PrintIt then
+  begin
+    lOutro.Caption       := FormatFloatBr(LItem.Acrescimo,'+,0.00');
+    lOutroValLiq.Caption := FormatFloatBr(LItem.ValorLiquido);
   end;
 end;
 
@@ -1279,24 +1305,19 @@ end;
 procedure TACBrNFeDANFCeFortesFr.rlbTotalAPagarBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
 var
-  vAcrescimos: Double;
+  LTotais: TACBrNFeReportDataTotais;
 begin
-  if (ACBrNFeDANFCeFortes.FpNFe.Ide.modelo = 55) then
-  begin
-    PrintIt := True;
-    lTotalAPagar.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.FpNFe.Total.vNFTot);
-  end
-  else
-  begin
-    with ACBrNFeDANFCeFortes.FpNFe.Total do
-    begin
-      vAcrescimos := ICMSTot.vFrete + ICMSTot.vSeg + ICMSTot.vOutro;
-    end;
-    PrintIt:= (vAcrescimos > 0) or (ACBrNFeDANFCeFortes.FpNFe.Total.ICMSTot.vDesc > 0);
+  LTotais := FReportData.Totais;
 
-    if PrintIt then
-      lTotalAPagar.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.FpNFe.Total.ICMSTot.vNF);
-  end;
+  // com tributos por fora, IPI ou ST o Valor a Pagar difere do Valor total e
+  // também precisa da linha própria
+  PrintIt := TributosSomadosAoTotal or
+             (LTotais.Desconto > 0) or
+             ((LTotais.Acrescimo + LTotais.Frete) > 0) or
+             (LTotais.ValorAPagar <> LTotais.ValorTotal);
+
+  if PrintIt then
+    lTotalAPagar.Caption := FormatFloatBr(LTotais.ValorAPagar);
 end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbLegendaBeforePrint(Sender: TObject;
@@ -1310,6 +1331,7 @@ end;
 procedure TACBrNFeDANFCeFortesFr.FormDestroy(Sender: TObject);
 begin
   fObsFisco.Free;
+  FReportData.Free;
 end;
 
 procedure TACBrNFeDANFCeFortesFr.lSistemaBeforePrint(Sender: TObject;
@@ -1388,17 +1410,20 @@ end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbTotalBeforePrint(Sender: TObject;
   var PrintIt: boolean);
+var
+  LTotais: TACBrNFeReportDataTotais;
 begin
-  lQtdTotalItensVal.Caption := IntToStrZero(ACBrNFeDANFCeFortes.FpNFe.Det.Count,3);
-  lTotal.Caption := FormatFloatBr(ACBrNFeDANFCeFortes.FpNFe.Total.ICMSTot.vProd+
-                                  ACBrNFeDANFCeFortes.FpNFe.Total.ISSQNtot.vServ);
+  LTotais := FReportData.Totais;
+  lQtdTotalItensVal.Caption := IntToStrZero(LTotais.QtdItens,3);
+  lTotal.Caption := FormatFloatBr(LTotais.ValorTotal);
 end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbTotalDescontoBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
-  var LValorDesconto : Double;
+var
+  LValorDesconto: Currency;
 begin
-  LValorDesconto := ACBrNFeDANFCeFortes.CalcularValorDescontoTotal(ACBrNFeDANFCeFortes.FpNFe);
+  LValorDesconto := FReportData.Totais.Desconto;
 
   PrintIt := (LValorDesconto > 0);
 
@@ -1408,26 +1433,26 @@ end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbTotalFreteBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
+var
+  LFrete: Currency;
 begin
-  PrintIt := (ACBrNFeDANFCeFortes.FpNFe.Total.ICMSTot.vFrete > 0);
+  LFrete := FReportData.Totais.Frete;
+  PrintIt := (LFrete > 0);
 
   if PrintIt then
-    lTotalFrete.Caption := '+' + FormatFloatBr(ACBrNFeDANFCeFortes.FpNFe.Total.ICMSTot.vFrete);
+    lTotalFrete.Caption := '+' + FormatFloatBr(LFrete);
 end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbTotalAcrescimoBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
 var
-  vOutros: Double;
+  LAcrescimo: Currency;
 begin
-  with ACBrNFeDANFCeFortes.FpNFe.Total do
-  begin
-    vOutros := ICMSTot.vSeg + ICMSTot.vOutro;
-  end;
+  LAcrescimo := FReportData.Totais.Acrescimo;
 
-  PrintIt := (vOutros > 0);
+  PrintIt := (LAcrescimo > 0);
   if PrintIt then
-    lTotalAcrescimo.Caption := '+' + FormatFloatBr(vOutros);
+    lTotalAcrescimo.Caption := '+' + FormatFloatBr(LAcrescimo);
 end;
 
 procedure TACBrNFeDANFCeFortesFr.rlbTotalCBSBeforePrint(Sender: TObject;
@@ -1463,15 +1488,158 @@ procedure TACBrNFeDANFCeFortesFr.rlbTrocoBeforePrint(Sender: TObject;
 var
   Troco : Currency ;
 begin
-  Troco := ACBrNFeDANFCeFortes.FpNFe.pag.vTroco;
-  if Troco = 0 then
-  begin
-    Troco := fACBrNFeDANFCeFortes.vTroco;
-  end;
+  Troco := FReportData.Totais.Troco;
   PrintIt := (Troco> 0);
 
   if PrintIt then
     lTroco.Caption := FormatFloatBr(Troco);
+end;
+
+// No modelo 55 este layout é o DANFE Simplificado: IBS, CBS e IS são somados ao total,
+// nas linhas "(+) CBS", "(+) IBS" e "(+) IS", e não são meramente informativos
+function TACBrNFeDANFCeFortesFr.TributosSomadosAoTotal: Boolean;
+begin
+  Result := (ACBrNFeDANFCeFortes.FpNFe.Ide.modelo = 55);
+end;
+
+{ Valores "CBS R$ x  IBS R$ y  IS R$ z" da linha "Meramente informativo".
+  O título fica em lTitTributosItem, à esquerda, e os valores em mTributosItem,
+  alinhados à direita pelo próprio Fortes. A medida usa a fonte ampliada, sem o
+  arredondamento de tela, que dá largura menor que a impressa. Cada parte nunca é
+  dividida: a que não cabe vai para a linha seguinte. Se nem a primeira couber ao
+  lado do título, a primeira linha do memo fica vazia }
+function TACBrNFeDANFCeFortesFr.GerarTributosItem(const AItem: TACBrNFeReportDataItem): String;
+const
+  CEscala = 10;
+  CSeparador = '  ';
+var
+  ABMP: TBitmap;
+  LLargura, LDisponivel: Integer;
+  LLinha, LResultado: String;
+  LPrimeiraLinha: Boolean;
+
+  function Medir(const ATexto: String): Integer;
+  begin
+    Result := (ABMP.Canvas.TextWidth(ATexto) + CEscala - 1) div CEscala;
+  end;
+
+  procedure FecharLinha;
+  begin
+    if LPrimeiraLinha then
+      LResultado := LLinha
+    else
+      LResultado := LResultado + sLineBreak + LLinha;
+
+    LPrimeiraLinha := False;
+    LDisponivel := LLargura;
+    LLinha := '';
+  end;
+
+  procedure Adicionar(const ATributo: TACBrNFeReportDataTributo);
+  var
+    LParte: String;
+  begin
+    if ATributo.Valor <= 0 then
+      Exit;
+
+    LParte := ATributo.Rotulo + ' R$ ' + FormatFloatBr(ATributo.Valor);
+    if LLinha = '' then
+    begin
+      if LPrimeiraLinha and (Medir(LParte) > LDisponivel) then
+        FecharLinha;
+      LLinha := LParte;
+    end
+    else if Medir(LLinha + CSeparador + LParte) > LDisponivel then
+    begin
+      FecharLinha;
+      LLinha := LParte;
+    end
+    else
+      LLinha := LLinha + CSeparador + LParte;
+  end;
+
+begin
+  LResultado := '';
+  LLinha := '';
+  LPrimeiraLinha := True;
+  LLargura := mTributosItem.Width - 10;
+
+  ABMP := TBitmap.Create;
+  try
+    ABMP.Canvas.Font.Assign(mTributosItem.Font);
+    ABMP.Canvas.Font.Size := mTributosItem.Font.Size * CEscala;
+    LDisponivel := LLargura - Medir(lTitTributosItem.Caption + CSeparador);
+
+    Adicionar(AItem.CBS);
+    Adicionar(AItem.IBS);
+    Adicionar(AItem.ISel);
+
+    if LLinha <> '' then
+      FecharLinha;
+  finally
+    ABMP.Free;
+  end;
+
+  Result := LResultado;
+end;
+
+procedure TACBrNFeDANFCeFortesFr.rlbTributosItemBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+var
+  LTexto: String;
+begin
+  PrintIt := (not Resumido) and
+             ACBrNFeDANFCeFortes.ExibeTotalTributosItem and
+             (not TributosSomadosAoTotal);
+  if not PrintIt then
+    Exit;
+
+  lTitTributosItem.Caption := FReportData.TituloTributosItem;
+  LTexto := GerarTributosItem(FReportData.Item(fNumItem));
+  PrintIt := (LTexto <> '');
+
+  if PrintIt then
+    mTributosItem.Lines.Text := LTexto;
+end;
+
+// Bloco "TRIBUTOS MERAMENTE INFORMATIVOS", logo após os pagamentos. Também no resumido
+procedure TACBrNFeDANFCeFortesFr.rlsbTributosDataRecord(Sender: TObject;
+  RecNo: integer; CopyNo: integer; var Eof: boolean;
+  var RecordAction: TRLRecordAction);
+begin
+  fNumTributo := RecNo - 1;
+
+  Eof := (RecNo > FReportData.QuantidadeTributos);
+  RecordAction := raUseIt;
+end;
+
+procedure TACBrNFeDANFCeFortesFr.rlbTributosTituloBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+begin
+  lTitTributos.Lines.Text := FReportData.TituloTributos;
+end;
+
+procedure TACBrNFeDANFCeFortesFr.rlbTributosSubtituloBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+begin
+  lSubTitTributos.Lines.Text := FReportData.SubtituloTributos;
+  PrintIt := (FReportData.SubtituloTributos <> '');
+end;
+
+procedure TACBrNFeDANFCeFortesFr.rlbTributoBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+var
+  LValores: TACBrNFeReportDataTributo;
+begin
+  LValores := FReportData.Tributo(fNumTributo);
+  lTributo.Caption := LValores.Rotulo + ' R$';
+  lTributoValor.Caption := FormatFloatBr(LValores.Valor);
+end;
+
+procedure TACBrNFeDANFCeFortesFr.rlbTributosLegendaBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+begin
+  mLegendaTributos.Lines.Text := FReportData.LegendaTributos;
 end;
 
 procedure TACBrNFeDANFCeFortesFr.rlCancelamentoBeforePrint(Sender: TObject;

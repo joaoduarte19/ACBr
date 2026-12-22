@@ -44,6 +44,19 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+22/12/2026
+-- ACBrNFeReportData.pas --
+Tarefa: ACBR-10414
+[-] Corrigido o rateio indevido de IBS, CBS e IS em itens com os tributos dentro do vProd quando o valor dos tributos do item fica dentro da tolerância (ex.: CBS de 0,01 com vItem = vProd). A identificação por item passa a exigir diferença positiva entre o vItem e o valor do item sem tributos, como na regra pela nota inteira.
+   Por: Diego Folieni
+
+-- ACBrDANFCeFortesFr.pas --
+Tarefa: ACBR-10414
+[*] DANFE NFC-e Fortes (bobina) adequado ao Manual de Padrões do DANFE NFC-e e QR Code v6.1 (Reforma Tributária): valores dos itens e totais obtidos do TACBrNFeReportData, com IBS, CBS e IS incluídos quando cobrados por fora (preço de gôndola) e Valor a Pagar igual ao vNFTot.
+[+] Adicionada a linha "Meramente informativo" por item (CBS, IBS e IS), com os valores alinhados à direita e quebra por tributo, sem dividir "rótulo R$ valor". Respeita ExibeTotalTributosItem e não é impressa no resumido.
+[+] Adicionado o bloco "TRIBUTOS MERAMENTE INFORMATIVOS" após os pagamentos, com título, subtítulo, tributos e legenda. Impresso também no resumido. Título e subtítulo quebram linha na bobina de 58 mm.
+   Por: Diego Folieni
+
 21/12/2026
 -- ACBrNFeReportData.pas --
 Tarefa: ACBR-10414
