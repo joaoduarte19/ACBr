@@ -48,7 +48,7 @@ uses
   ACBrConsultaCNPJ, ACBrConsultaCPF, ACBrNFe, ACBrNFeDANFeESCPOS,
   ACBrDANFCeFortesFr, ACBrDANFCeFortesFrA4, ACBrNFeDANFeRLClass, ACBrBoleto,
   ACBrBoletoFCFortesFr, Printers, DbCtrls, DBGrids, LazHelpHTML,
-  SynHighlighterXML, SynMemo, PrintersDlgs, IpHtml, TreeFilterEdit,
+  SynHighlighterXML, SynMemo, PrintersDlgs, TreeFilterEdit,
   ACBrNFSeXConversao, ACBrDFe.Conversao, pcnConversaoNFe, ACBrCTe.Conversao,
   ACBrBPeConversao, ACBrSAT, ACBrSATExtratoESCPOS, ACBrSATExtratoFortesFr,
   ACBrSATClass, pcnRede, pgnreConversao, ACBrDFeSSL, ACBrGNRE2,

@@ -18,7 +18,7 @@ uses
   DoACBrNFeUnit, DoACBrCTeUnit, DoACBrMDFeUnit, DoSATUnit, DoACBrGNReUnit,
   ACBrBoletoRelatorioRetorno, DoPosPrinterUnit, SelecionarCertificado,
   DoACBrDFeUnit, ACBrMonitorConsts, ACBrMonitorConfig, DoACBrReinfUnit,
-  DoACBreSocialUnit, lazreportpdfexport, ACBrLibeSocialConsts,
+  DoACBreSocialUnit, ACBrLibeSocialConsts,
   ACBrLibeSocialRespostas, ACBrLibMDFeConsts, ACBrLibMDFeRespostas,
   ACBrLibReinfConsts, ACBrLibReinfRespostas, ACBrLibNFeRespostas, ACBrLibCIOTRespostas,
   ACBrLibNFeConsts, ACBrLibSATConsts, ACBrLibSATRespostas, ACBrLibCEPRespostas,

@@ -44,6 +44,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrMonitor.lpi, ACBrMonitor.lpr, ACBrMonitor1 --
+[*] ACBR-10550 - Removidas dependências não utilizadas do projeto: lazreportpdfexport (LazReport/PowerPDF) e TurboPowerIPro
+   Por: Elton Barbosa
+
 21/12/2026
 -- DoACBrUnit --
 [-] ACBR-10519 - Comando SetWebService convertia o ambiente pela posição no enumerado (1-Produção configurava Homologação e 2 gerava valor inválido) nos componentes NFe, CTe, MDFe e GNRe.
