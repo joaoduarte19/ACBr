@@ -43,6 +43,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 23/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-105467 - O município de Jandaia do Sul/PR aderiu ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/96896-acbrnfsex-jandaia-do-sulpr-4112108-alterar-provedor-de-elotech-para-padr%C3%A3o-nacional/
+	Por: Caviuna Software 
+[*] ACBR-10546 - O município de Lauro de Freitas/BA aderiu ao Padrão Nacional
+	Por: Eduardo Zanon
 -- ACBrNFSeX, ACBrNFSeXConfiguracoes --
 [+] Adiciona família de exceções de configurações inválidas no componente ACBrNFSeX::
 	 EACBrNFSeConfiguracaoInvalidaException, configuração inválida;
@@ -50,7 +56,6 @@ Símbolo : Significado
 	 EACBrNFSeCodigoMunicipioIBGEInvalidoException, código IBGE é inválido.
 [+] Lança essas exceçoes quando forem identificadas;
   Por: doszapro
-23/12/2026
 -- ACBr.DANFSeX.FPDFPadraoNacional --
 [*] DANFSe FPDF do Padrão Nacional: preenchidos os campos da Tributação Municipal
     (Município/UF/País da Incidência, Tipo de Imunidade, Suspensão da Exigibilidade,
@@ -65,7 +70,6 @@ Símbolo : Significado
     conforme NT 008 Nota 12 (campo sem informação no XML preenchido com '-'),
     usadas nos valores da Tributação Municipal, Federal, IBS/CBS e totais da NFS-e.
    Por: Juliomar Marchetti
-
 -- ACBrNFSeXDANFSeRLPadraoNacional --
 [-] DANFSe Fortes do Padrão Nacional: corrigida a descrição do serviço cortada quando o relatório é redimensionado antes da impressão
    Por: Renato Rubinho
