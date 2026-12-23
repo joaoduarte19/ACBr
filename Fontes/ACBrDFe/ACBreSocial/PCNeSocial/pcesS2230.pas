@@ -124,7 +124,7 @@ type
 
   tiniAfastamento = class(TAfastamento)
   private
-    FInfoMesmoMtv: tpSimNao;
+    FInfoMesmoMtv: tpSimNaoFacultativo;
     FtpAcidTransito: tpTpAcidTransito;
     FObservacao: String;
     FinfoAtestado: TinfoAtestado;
@@ -140,7 +140,7 @@ type
 
     function infoAtestadoInst: Boolean;
 
-    property infoMesmoMtv: tpSimNao read FInfoMesmoMtv write FInfoMesmoMtv;
+    property infoMesmoMtv: tpSimNaoFacultativo read FInfoMesmoMtv write FInfoMesmoMtv;
     property tpAcidTransito: tpTpAcidTransito read FtpAcidTransito write FtpAcidTransito;
     property Observacao: String read FObservacao write FObservacao;
     property infoAtestado: TinfoAtestado read getInfoAtestado write FinfoAtestado;
@@ -498,7 +498,8 @@ begin
 
     if (objInfoAfast.iniAfastamento.codMotAfast in [mtvAcidenteDoencaTrabalho, mtvAcidenteDoencaNaoTrabalho]) then
     begin
-      Gerador.wCampo(tcStr, '', 'infoMesmoMtv',   1, 1, 0, eSSimNaoToStr(objInfoAfast.iniAfastamento.infoMesmoMtv));
+      if (objInfoAfast.iniAfastamento.infoMesmoMtv <> snfNada) then
+        Gerador.wCampo(tcStr, '', 'infoMesmoMtv',   1, 1, 0, eSSimNaoFacultativoToStr(objInfoAfast.iniAfastamento.infoMesmoMtv));
       if ( objInfoAfast.iniAfastamento.tpAcidTransito <> tpatNao ) then
         Gerador.wCampo(tcStr, '', 'tpAcidTransito', 1, 1, 0, eStpTpAcidTransitoToStr(objInfoAfast.iniAfastamento.tpAcidTransito));
     end;
@@ -689,7 +690,7 @@ begin
       begin
         infoAfastamento.iniAfastamento.DtIniAfast     := StringToDateTime(INIRec.ReadString(sSecao, 'dtIniAfast', '0'));
         infoAfastamento.iniAfastamento.codMotAfast    := eSStrTotpMotivosAfastamento(Ok, INIRec.ReadString(sSecao, 'codMotAfast', '00'));
-        infoAfastamento.iniAfastamento.infoMesmoMtv   := eSStrToSimNao(Ok, INIRec.ReadString(sSecao, 'infoMesmoMtv', 'S'));
+        infoAfastamento.iniAfastamento.infoMesmoMtv   := eSStrToSimNaoFacultativo(Ok, INIRec.ReadString(sSecao, 'infoMesmoMtv', ''));
         infoAfastamento.iniAfastamento.tpAcidTransito := eSStrTotpTpAcidTransito(Ok, INIRec.ReadString(sSecao, 'tpAcidTransito', '4'));
         infoAfastamento.iniAfastamento.Observacao     := INIRec.ReadString(sSecao, 'observacao', '');
       end;
@@ -802,7 +803,7 @@ begin
         begin
           infoAfastamento.iniAfastamento.DtIniAfast := Leitor.rCampo(tcDat, 'dtIniAfast');
           infoAfastamento.iniAfastamento.codMotAfast := eSStrTotpMotivosAfastamento(bOk, Leitor.rCampo(tcStr, 'codMotAfast'));
-          infoAfastamento.iniAfastamento.infoMesmoMtv := eSStrToSimNao(bOk, Leitor.rCampo(tcStr, 'infoMesmoMtv'));
+          infoAfastamento.iniAfastamento.infoMesmoMtv := eSStrToSimNaoFacultativo(bOk, Leitor.rCampo(tcStr, 'infoMesmoMtv'));
           infoAfastamento.iniAfastamento.tpAcidTransito := tpatNao;
           if Leitor.rCampo(tcStr, 'tpAcidTransito') <> '' then
              infoAfastamento.iniAfastamento.tpAcidTransito := eSStrTotpTpAcidTransito(bOk, Leitor.rCampo(tcStr, 'tpAcidTransito'));

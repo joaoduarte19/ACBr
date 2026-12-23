@@ -3344,7 +3344,7 @@ begin
         begin
           DtIniAfast := Now;
           codMotAfast := mtvAcidenteDoencaTrabalho;
-          infoMesmoMtv := tpNao;
+          infoMesmoMtv := snfNao;
           tpAcidTransito := tpatOutros;
           observacao := 'Campo opcional, salvo quando codMotAfast=21 aí é obrigatória';
 

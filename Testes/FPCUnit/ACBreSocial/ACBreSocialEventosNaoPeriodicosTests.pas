@@ -4115,10 +4115,10 @@ begin
        'Valor esperado:01 | ' +
        'Valor recebido:'+eStpMotivosAfastamentoToStr(eS2230.infoAfastamento.iniAfastamento.codMotAfast));
 
-  Check(eS2230.infoAfastamento.iniAfastamento.infoMesmoMtv = tpSim,
+  Check(eS2230.infoAfastamento.iniAfastamento.infoMesmoMtv = snfSim,
        'infoAfastamento.iniAfastamento.infoMesmoMtv | ' +
        'Valor esperado:S | ' +
-       'Valor recebido:'+eSSimNaoToStr(eS2230.infoAfastamento.iniAfastamento.infoMesmoMtv));
+       'Valor recebido:'+eSSimNaoFacultativoToStr(eS2230.infoAfastamento.iniAfastamento.infoMesmoMtv));
 
   Check(eS2230.infoAfastamento.iniAfastamento.tpAcidTransito = tpatAtropelamento,
        'infoAfastamento.iniAfastamento.tpAcidTransito | ' +

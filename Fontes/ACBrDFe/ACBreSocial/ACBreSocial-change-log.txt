@@ -52,6 +52,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- pcesS2230 --
+[*] ACBR-10182 - S-2230 infoMesmoMtv passou a tpSimNaoFacultativo (snfNada não gera a tag), conforme NT S-1.3 07/2026 rev.
+   Por: Sófolha/Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/95856-acbr-10182-sugest%C3%A3o-de-altera%C3%A7%C3%A3o-evento-s-2230-tag-infomesmomtv/
+
 22/12/2026
 -- pcesConversaoeSocial --
 [+] ACBR-10227 - Incluídos os códigos 46 a 53 no tpMotivosAfastamento (Tabela 18 - Motivos de Afastamento), conforme NT S-1.3 07/2026 rev.
