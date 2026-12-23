@@ -41,6 +41,8 @@ uses
 
 type
 
+  THandle = pointer;
+
   { TTestACBrNFSeLib }
 
   TTestACBrNFSeLib = class(TTestCase)
@@ -155,7 +157,7 @@ var
   Handle: THandle;
   pathACBrLib: string;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   pathACBrLib :=
     {$IFDEF MSWINDOWS}
     'C:\NAOEXISTE\ACBrLib.ini';
@@ -439,11 +441,11 @@ procedure TTestACBrNFSeLib.Test_NFSE_CarregarINI;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
-    AssertTrue('Handle não iniciado', Handle <> 0);
+    AssertTrue('Handle não iniciado', Handle <> nil);
 
     AssertEquals('Erro ao carregar o INI NFSe', ErrOK,
       NFSE_CarregarINI(Handle, PChar(fCaminhoExec + 'NFSe.ini')));

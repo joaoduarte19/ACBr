@@ -43,10 +43,30 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 23/12/2026
+-- ACBrLibNFSeStaticImportMT.pas --
+[-] Substitui TLibHandle por pointer
+[*] Esta mudança visa corrigir erro de compilação de diferentes tipos THandle e TLibHandle;
+
+-- ACBrLibNFSe --
+[+] Adiciona modo de compilacao Linux-x86_64-MT-DEBUG;
+[+] Ajusta LPR para usar o HeapTrace no lugar de cmem (C memory Manager) quando a diretiva DEBUG estiver habilitada no Unix;
+[*] Heaptrc também é um gerenciador de memória, e por isso não pode ser usado juntamente com cmem;
+[*] https://www.freepascal.org/daily/doc/rtl/heaptrc/setheaptraceoutput.html
+
+-- ACBrLibNFSeTestCase --
+
+[+] Agora testes unitários inclui modo de compilação para Windows e Linux!
+[+] Adiciona modo de compilação para Linux-x86_64-MT
+[+] Configura opções no linker para vincular a acbrlibnfse64.so no Linux;
+[+] Configura automaticamente a variável de ambiente LD_LIBRARY_PATH;
+[*] Sobrescreve a variável LD_LIBRARY_PATH, mas preserva o valor original;
+[*] Esta configuração permite a execução dos testes unitários no Linux (sem configuração adicional);
+ Por: doszapro 
+
 -- ACBrLibNFSeBase --
 [+] Adiciona tratamento para as exceções da família EACBrNFSeConfiguracaoInvalidaException no método ACBrLibNFSe.inicializar
     Registra no log as exceções que levaram a falha de inicialização.
--- ACBrLibNFSeConsts, CBrLibNFSeTestCase --
+-- ACBrLibNFSeConsts, ACBrLibNFSeTestCase --
 [+] Atualiza numero de compilação da lib;
 [+] Adiciona testes unitários para as exceçoes da família EACBrNFSeConfiguracaoInvalidaException;
 [-] Limpa arquivo ACBrLib.ini antes de cada execução dos testes unitários;

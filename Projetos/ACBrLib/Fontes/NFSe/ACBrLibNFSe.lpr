@@ -39,7 +39,9 @@ uses
   {$IFDEF MT}
    {$IFDEF UNIX}
     cthreads,
-    cmem, // the c memory manager is on some systems much faster for multi-threading
+    {$IFNDEF DEBUG}
+      cmem,// the c memory manager is on some systems much faster for multi-threading
+    {$ENDIF}
    {$ENDIF}
   {$ENDIF}
   Interfaces, sysutils, Classes, Forms,
