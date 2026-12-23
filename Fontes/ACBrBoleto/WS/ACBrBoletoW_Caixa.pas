@@ -486,6 +486,8 @@ begin
 end;
 
 procedure TBoletoW_Caixa.GerarPagador;
+var
+  LCEP: String;
 begin
   if Assigned(ATitulo) then
     with ATitulo.Sacado do
@@ -496,16 +498,20 @@ begin
         Gerador.wCampoCNPJCPF('#17', '#19', CNPJCPF);
 
       if (Integer(Pessoa) = 0)  then
-        Gerador.wCampo(tcStr, '#18', 'NOME', 01, 40, 1, NomeSacado, DSC_NOME_SACADO)
+        Gerador.wCampo(tcStr, '#18', 'NOME', 01, 40, 1, Copy(Trim(NomeSacado), 1, 40), DSC_NOME_SACADO)
       else
-        Gerador.wCampo(tcStr, '#20', 'RAZAO_SOCIAL', 01, 40, 1, NomeSacado, DSC_NOME_SACADO);
+        Gerador.wCampo(tcStr, '#20', 'RAZAO_SOCIAL', 01, 40, 1, Copy(Trim(NomeSacado), 1, 40), DSC_NOME_SACADO);
+
+      LCEP := OnlyNumber(Cep);
+      if NaoEstaVazio(LCEP) then
+        LCEP := ACBrUtil.Strings.PadLeft(LCEP, 8, '0');
 
       Gerador.wGrupo('ENDERECO');
-      Gerador.wCampo(tcStr, '#21', 'LOGRADOURO', 01, 40, 1, Logradouro, DSC_LOGRADOURO);
-      Gerador.wCampo(tcStr, '#22', 'BAIRRO    ', 01, 15, 1, Bairro, DSC_BAIRRO);
-      Gerador.wCampo(tcStr, '#23', 'CIDADE    ', 01, 15, 1, Cidade, DSC_CIDADE);
-      Gerador.wCampo(tcStr, '#24', 'UF        ', 02, 02, 1, UF, DSC_UF);
-      Gerador.wCampo(tcStr, '#25', 'CEP       ', 08, 08, 1, Cep, DSC_CEP);
+      Gerador.wCampo(tcStr, '#21', 'LOGRADOURO', 01, 40, 1, Copy(Trim(Logradouro), 1, 40), DSC_LOGRADOURO);
+      Gerador.wCampo(tcStr, '#22', 'BAIRRO    ', 01, 15, 1, Copy(Trim(Bairro), 1, 15), DSC_BAIRRO);
+      Gerador.wCampo(tcStr, '#23', 'CIDADE    ', 01, 15, 1, Copy(Trim(Cidade), 1, 15), DSC_CIDADE);
+      Gerador.wCampo(tcStr, '#24', 'UF        ', 02, 02, 1, Copy(Trim(UF), 1, 2), DSC_UF);
+      Gerador.wCampo(tcStr, '#25', 'CEP       ', 08, 08, 1, LCEP, DSC_CEP);
       Gerador.wGrupo('/ENDERECO');
 
       Gerador.wGrupo('/PAGADOR');

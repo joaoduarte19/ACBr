@@ -49,6 +49,10 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrBoletoW_Caixa.pas --
+[-] Truncados nome, endereço, bairro, cidade e UF do pagador no tamanho máximo do SOAP da Caixa e normalizado o CEP com OnlyNumber
+
 21/12/2026
 -- ACBrBoletoW_Unicred_API, ACBrBoletoRet_Unicred_API, ACBrBoletoWS, ACBrBoletoWS.Rest.OAuth --
 [+] ACBR-8404 - Implementada a cobrança via API (Cobrança Online v2) do banco Unicred 136: inclusão, consulta, baixa e instruções (vencimento, abatimento, protesto e negativação automáticos)
