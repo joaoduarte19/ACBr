@@ -44,6 +44,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrNFeDANFeFPDFRTC --
+[-] ACBR-10544 - DANFE RTC (FPDF): corrigido o erro "Band btData is ... high and does not fit in the ... available
+    on an otherwise empty page", que abortava a impressão de notas com várias páginas quando os itens
+    preenchiam a página quase por completo. A altura da banda de itens não ultrapassa mais o espaço
+    disponível na página.
+  Por: Daniel de Morais InfoCotidiano
+  Veja: https://www.projetoacbr.com.br/forum/topic/96898-erro-10-impress%C3%A3o-acbrlibnfe-console-mt/
+
 22/12/2026
 -- ACBrNFeReportData.pas --
 Tarefa: ACBR-10414

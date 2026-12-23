@@ -1687,7 +1687,7 @@ begin
   for I := 1 to cColunasItens - 1 do
     LPDF.Line(FX[I], LTopo, FX[I], LY);
 
-  Height := LY + 0.5;
+  Height := Min(LY + 0.5, LLimite);
   Args.DrawAgain := (FItemAtual < Report.RTC.QuantidadeItens);
 end;
 
