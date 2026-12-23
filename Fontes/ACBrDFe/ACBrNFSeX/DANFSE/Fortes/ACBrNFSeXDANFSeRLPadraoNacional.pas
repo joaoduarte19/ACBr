@@ -300,6 +300,7 @@ type
     imgQRCode: TRLImage;
     rllCodigoTrib: TRLLabel;
 
+    procedure FormCreate(Sender: TObject);
     procedure RLNFSeBeforePrint(Sender: TObject; var PrintIt: Boolean);
 
     procedure rlbBanda01_LogosBeforePrint(Sender: TObject;
@@ -379,6 +380,13 @@ var
 class procedure TfrlXDANFSeRLPadraoNacional.QuebradeLinha(const sQuebradeLinha: String);
 begin
   FQuebradeLinha := sQuebradeLinha;
+end;
+
+procedure TfrlXDANFSeRLPadraoNacional.FormCreate(Sender: TObject);
+begin
+  inherited;
+
+  rlmCodTribNac.Behavior := [];
 end;
 
 procedure TfrlXDANFSeRLPadraoNacional.rlbBanda01_LogosBeforePrint(
@@ -702,8 +710,6 @@ begin
     Desc := fpNFSe.infNFSe.xTribMun
   else
     Desc := fpNFSe.infNFSe.xTribNac;
-
-  rlmCodTribNac.Behavior := [];
 
   rlmCodTribNac.Lines.Clear;
   rlmCodTribNac.Lines.Add(Desc);

@@ -58,6 +58,11 @@ Símbolo : Significado
     usadas nos valores da Tributação Municipal, Federal, IBS/CBS e totais da NFS-e.
    Por: Juliomar Marchetti
 
+-- ACBrNFSeXDANFSeRLPadraoNacional --
+[-] DANFSe Fortes do Padrão Nacional: corrigida a descrição do serviço cortada quando o relatório é redimensionado antes da impressão
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/96811-libnfse-layout-danfse-v210358-n%C3%A3o-mostra-mais-o-detalhamento-dos-servi%C3%A7os/
+
 22/12/2026
 -- ACBrNFSeXProviderBase.pas --
 [-] Removido a condição que atribuía uma mensagem de Tomador não informado quando o
