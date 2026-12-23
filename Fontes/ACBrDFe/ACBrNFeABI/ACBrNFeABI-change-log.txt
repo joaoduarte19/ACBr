@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrNFeABIServicos.ini --
+[*] Correção na URL do QR-Code.
+   Por: Italo Giurizzato Junior
+
 01/12/2026
 --- Diversos ---
 [*] ACBR-10248 - Corrigida URL de consulta (Rejeição:1061), correção da geração da RTC,
