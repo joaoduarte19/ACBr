@@ -18,7 +18,7 @@
     </General>
     <VersionInfo>
       <UseVersionInfo Value="True"/>
-      <BuildNr Value="15"/>
+      <BuildNr Value="16"/>
       <Language Value="0416"/>
       <StringTable Comments="Projeto ACBr" CompanyName="ACBrNFeABI - Biblioteca para emissão e impressão da NF-e de Alienação de Bens Imóveis" FileDescription="ACBrLibNFeABI" InternalName="ACBrLibNFeABI" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="NFeABI" ProductVersion="0.0.0.0"/>
       <AutoIncrementBuild Value="False"/>
