@@ -50,6 +50,10 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 23/12/2026
+-- ACBrBancoBrasil.pas --
+[-] Corrigida a leitura do CPF/CNPJ do cedente no retorno CNAB 240 quando o tipo de inscrição não vem como '1' e o CPF está gravado nos 14 dígitos com zeros à esquerda, validando CNPJ/CPF antes de ValidarDadosRetorno
+   Por: Juliomar Marchetti
+
 -- ACBrBoletoW_Caixa.pas --
 [-] Truncados nome, endereço, bairro, cidade e UF do pagador no tamanho máximo do SOAP da Caixa e normalizado o CEP com OnlyNumber
 

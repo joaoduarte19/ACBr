@@ -37,8 +37,11 @@ unit ACBrBancoBrasil;
 interface
 
 uses
-  Classes, SysUtils, Contnrs,
-  ACBrBoleto, ACBrBoletoConversao;
+  Classes, 
+  SysUtils, 
+  Contnrs,
+  ACBrBoleto, 
+  ACBrBoletoConversao;
 
 const
   CACBrBancoBrasil_Versao = '0.0.1';
@@ -83,9 +86,18 @@ type
 
 implementation
 
-uses {$IFDEF COMPILER6_UP} DateUtils {$ELSE} ACBrD5, FileCtrl {$ENDIF},
-  StrUtils, Variants, ACBrUtil.Base, ACBrUtil.FilesIO, ACBrUtil.Strings,
-  ACBrUtil.DateTime, Math;
+uses 
+  {$IFDEF COMPILER6_UP} DateUtils {$ELSE}
+  ACBrD5,
+  FileCtrl {$ENDIF},
+  StrUtils,
+  Variants,
+  ACBrUtil.Base,
+  ACBrUtil.FilesIO,
+  ACBrUtil.Strings,
+  ACBrUtil.DateTime,
+  Math,
+  ACBrValidador;
 
 constructor TACBrBancoBrasil.create(AOwner: TACBrBanco);
 begin
@@ -1321,6 +1333,7 @@ procedure TACBrBancoBrasil.LerRetorno240(ARetorno: TStringList);
 var
   Titulo: TACBrTitulo;
   TempData, Linha, rCedente, rCNPJCPF: String;
+  rTipoInscricao: TACBrPessoa;
   ContLinha : Integer;
   idxMotivo: Integer;
   rConvenioCedente: String;
@@ -1340,9 +1353,22 @@ begin
 
    rCedente        := trim(copy(ARetorno[0], 73, 30));
    if copy(ARetorno[0], 18, 1) = '1' then
-      rCNPJCPF        := OnlyCPFCNPJAlphaNum((copy(ARetorno[0], 22, 11)))
+   begin
+      rTipoInscricao := pFisica;
+      rCNPJCPF       := OnlyCPFCNPJAlphaNum(copy(ARetorno[0], 22, 11));
+   end
    else
-      rCNPJCPF        := OnlyCPFCNPJAlphaNum((copy(ARetorno[0], 19, 14)));
+   begin
+      rTipoInscricao := pJuridica;
+      rCNPJCPF       := OnlyCPFCNPJAlphaNum(copy(ARetorno[0], 19, 14));
+
+      if (Length(rCNPJCPF) = 14) and (Copy(rCNPJCPF, 1, 3) = '000') and
+         (ValidarCNPJ(rCNPJCPF) <> '') and (ValidarCPF(Copy(rCNPJCPF, 4, 11)) = '') then
+      begin
+         rTipoInscricao := pFisica;
+         rCNPJCPF       := Copy(rCNPJCPF, 4, 11);
+      end;
+   end;
    rConvenioCedente:= Trim(RemoveZerosEsquerda(Copy(ARetorno[0], 33, 9)));
 
    ValidarDadosRetorno('', '', rCNPJCPF);
@@ -1350,13 +1376,7 @@ begin
    begin
      if LeCedenteRetorno then
      begin
-       case StrToIntDef(copy(ARetorno[0], 18, 1), 0) of
-         01:
-           Cedente.TipoInscricao := pFisica;
-         else
-           Cedente.TipoInscricao := pJuridica;
-       end;
-
+       Cedente.TipoInscricao := rTipoInscricao;
        Cedente.Nome          := rCedente;
        Cedente.CNPJCPF       := rCNPJCPF;
        Cedente.Convenio      := rConvenioCedente;
