@@ -42,6 +42,22 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBr.DANFSeX.FPDFPadraoNacional --
+[*] DANFSe FPDF do Padrão Nacional: preenchidos os campos da Tributação Municipal
+    (Município/UF/País da Incidência, Tipo de Imunidade, Suspensão da Exigibilidade,
+    Número do Processo e Benefício Municipal) e a Descrição das Contribuições
+    Sociais Retidas. O campo Exclusões e Reduções da Base de Cálculo do IBS/CBS
+    passa a somar Desconto Incondicionado, vCalcReeRepRes, ISSQN, PIS e COFINS,
+    no mesmo critério do DANFSe Fortes.
+   Por: Juliomar Marchetti
+-- ACBrNFSeXDANFSeRLPadraoNacional --
+[*] DANFSe Fortes do Padrão Nacional: o código de tributação passa a incluir o
+    Código de Tributação do Município. Criadas as funções NN para texto e valor,
+    conforme NT 008 Nota 12 (campo sem informação no XML preenchido com '-'),
+    usadas nos valores da Tributação Municipal, Federal, IBS/CBS e totais da NFS-e.
+   Por: Juliomar Marchetti
+
 22/12/2026
 -- ACBrNFSeXProviderBase.pas --
 [-] Removido a condição que atribuía uma mensagem de Tomador não informado quando o

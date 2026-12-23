@@ -1409,6 +1409,7 @@ var
   PDF: IFPDF;
   X, Y, W, ColW, LineH: Double;
   V: TValores;
+  LValor : string;
 begin
   PDF := Args.PDF;
   X := 0; Y := 0;
@@ -1430,9 +1431,22 @@ begin
   DesenharCampo(PDF, X + 1 * ColW, Y, ColW, LineH,
                 'Tipo de Tributacao do ISSQN',
                 Ellipsis(tribISSQNToDescricao(V.tribMun.tribISSQN), 37));
+
+  if FNFSe.infNFSe.xLocIncid <> '' then
+  begin
+    LValor := FNFSe.infNFSe.xLocIncid + ' / ' +
+              FNFSe.infNFSe.UFLocIncid;
+
+    if FNFSe.Servico.Valores.tribMun.cPaisResult > 0 then
+      LValor := LValor + ' / ' +
+        CodIBGEPaisToSiglaISO2(FNFSe.Servico.Valores.tribMun.cPaisResult);
+  end
+  else
+    LValor := 'Nenhum';
+
   DesenharCampo(PDF, X + 2 * ColW, Y, 2 * ColW, LineH,
                 'Municipio / Sigla UF / Pais da Incidencia',
-                NN(FNFSe.infNFSe.xLocIncid) + ' / BR');
+                LValor);
 
   Y := Y + LineH;
 
@@ -1443,14 +1457,57 @@ begin
                        Ellipsis(FDadosAux.RegimeEspecialDescricao, 37),
                        Ellipsis(GetEnumName(TypeInfo(TnfseRegimeEspecialTributacao),
                                             Ord(FNFSe.RegimeEspecialTributacao)), 37)));
-  DesenharCampo(PDF, X + 1 * ColW, Y, ColW, LineH, 'Tipo de Imunidade do ISSQN', '-');
-  DesenharCampo(PDF, X + 2 * ColW, Y, ColW, LineH, 'Suspensao da Exigibilidade do ISSQN', '-');
-  DesenharCampo(PDF, X + 3 * ColW, Y, ColW, LineH, 'Numero Processo Suspensao', '-');
+
+  case FNFSe.Servico.Valores.tribMun.tpImunidade of
+      timImunidade:
+        LValor := ACBrStr('Imunidade');
+      timPatrimonio:
+        LValor := ACBrStr('Patrimonio');
+      timTemplos:
+        LValor := ACBrStr('Templos');
+      timPatrimonioPartidos:
+        LValor := ACBrStr('Patrimonio Partidos');
+      timLivros:
+        LValor := ACBrStr('Livros');
+      timFonogramas:
+        LValor := ACBrStr('Fonogramas');
+    else
+      // timNenhum
+      LValor := '-';
+    end;
+  DesenharCampo(PDF, X + 1 * ColW, Y, ColW, LineH, 'Tipo de Imunidade do ISSQN', LValor);
+
+  case FNFSe.Servico.Valores.tribMun.tpSusp of
+    tsDecisaoJudicial:
+      LValor := ACBrStr('Decisão Judicial');
+    tsProcessoAdm:
+      LValor := ACBrStr('Processo Administrativo');
+  else
+    // tsNenhum
+    LValor := ACBrStr('Não');
+  end;
+  DesenharCampo(PDF, X + 2 * ColW, Y, ColW, LineH, 'Suspensao da Exigibilidade do ISSQN', LValor);
+  DesenharCampo(PDF, X + 3 * ColW, Y, ColW, LineH, 'Numero Processo Suspensao', NN(FNFSe.Servico.Valores.tribMun.nProcesso));
 
   Y := Y + LineH;
 
   // Linha 3: Beneficio Municipal | Calculo BM | Deducoes | Desconto Incond.
-  DesenharCampo(PDF, X + 0 * ColW, Y, ColW, LineH, 'Beneficio Municipal', '-');
+  LValor := Trim(FNFSe.infNFSe.valores.tpBM);
+  if LValor = '' then
+    LValor := tpBMToStr(FNFSe.Servico.Valores.tribMun.tpBM);
+
+  if LValor = '1' then
+    LValor := ACBrStr('Isenção')
+  else if LValor = '2' then
+    LValor := ACBrStr('Redução da BC (em porcentagem)')
+  else if LValor = '3' then
+    LValor := ACBrStr('Redução da BC (em valor)')
+  else if LValor = '4' then
+    LValor := ACBrStr('Alíquota Diferenciada')
+  else
+    LValor := '-';
+
+  DesenharCampo(PDF, X + 0 * ColW, Y, ColW, LineH, 'Beneficio Municipal', LValor);
   DesenharCampo(PDF, X + 1 * ColW, Y, ColW, LineH, 'Calculo do BM',
                 FormatVlr(0));
   DesenharCampo(PDF, X + 2 * ColW, Y, ColW, LineH, 'Total Deducoes / Reducoes',
@@ -1504,7 +1561,8 @@ begin
   DesenharCampo(PDF, X + 2 * ColW, Y, ColW, LineH,
                 'COFINS - Debito de Apuracao Propria', FormatVlr(V.ValorCofins));
   DesenharCampo(PDF, X + 3 * ColW, Y, ColW, LineH,
-                'Descricao das Contribuicoes Sociais Retidas', '-');
+                'Descricao das Contribuicoes Sociais Retidas',
+                ACBrStr(tpRetPisCofinsDescricao(FNFSe.Servico.Valores.tribFed.tpRetPisCofins)));
 
   DesenharLinhaSeparadora(PDF, W);
 end;
@@ -1517,6 +1575,7 @@ var
   ValoresDPS: Tvalorestrib;
   gIBSCBS: TgIBSCBS;
   CSTcClassTrib, IndOpMunUF, UFIncidencia: string;
+  LValor: Double;
 begin
   PDF := Args.PDF;
   X := 0; Y := 0;
@@ -1551,10 +1610,16 @@ begin
 
   Y := Y + LineH;
 
+  LValor := FNFSe.Servico.Valores.DescontoIncondicionado +
+            FNFSe.infNFSe.IBSCBS.valores.vCalcReeRepRes +
+            FNFSe.infNFSe.valores.ValorIss +
+            FNFSe.Servico.Valores.tribFed.vPis +
+            FNFSe.Servico.Valores.tribFed.vCofins;
+
   // Linha 2: Exclusoes/Reducoes BC | BC Apos Exclusoes | Red.Aliq.IBS/CBS | Aliquota IBS UF/Mun
   DesenharCampo(PDF, X + 0 * ColW, Y, ColW, LineH,
                 'Exclusoes e Reducoes da Base de Calculo',
-                FormatVlr(IBSCBSNfse.valores.vCalcReeRepRes));
+                IfThen(LValor > 0, FormatVlr(LValor),'-'));
   DesenharCampo(PDF, X + 1 * ColW, Y, ColW, LineH,
                 'Base de Calculo Apos Exclusoes e Reducoes',
                 FormatVlr(IBSCBSNfse.valores.vBC));
