@@ -1784,17 +1784,25 @@ begin
 end;
 
 function TACBrLibCTe.ImprimirPDF: Integer;
+var
+  Resposta: TLibImpressaoResposta;
 begin
   try
     GravarLog('CTE_ImprimirPDF', logNormal);
 
     CTeDM.Travar;
     try
-      CTeDM.ConfigurarImpressao('', True);
-      CTeDM.ACBrCTe1.Conhecimentos.ImprimirPDF;
-      Result := SetRetornoCTesCarregados(CTeDM.ACBrCTe1.Conhecimentos.Count);
+      Resposta := TLibImpressaoResposta.Create(CTeDM.ACBrCTe1.Conhecimentos.Count, Config.TipoResposta, Config.CodResposta);
+      try
+        CTeDM.ConfigurarImpressao('', True);
+        CTeDM.ACBrCTe1.Conhecimentos.ImprimirPDF;
+        Resposta.Msg := CTeDM.ACBrCTe1.DACTE.ArquivoPDF;
+        Result := SetRetorno(ErrOK, Resposta.Gerar);
+      finally
+        CTeDM.FinalizarImpressao;
+        Resposta.Free;
+      end;
     finally
-      CTeDM.FinalizarImpressao;
       CTeDM.Destravar;
     end;
   except
@@ -1898,6 +1906,7 @@ function TACBrLibCTe.ImprimirEventoPDF(const eArquivoXmlCTe, eArquivoXmlEvento: 
 var
   EhArquivo: boolean;
   AArquivoXmlCTe, AArquivoXmlEvento: Ansistring;
+  Resposta: TLibImpressaoResposta;
 begin
   try
     AArquivoXmlCTe := ConverterStringEntrada(eArquivoXmlCTe);
@@ -1910,32 +1919,38 @@ begin
 
     CTeDM.Travar;
     try
-      EhArquivo := StringEhArquivo(AArquivoXmlCTe);
+      Resposta := TLibImpressaoResposta.Create(CTeDM.ACBrCTe1.EventoCTe.Evento.Count, Config.TipoResposta, Config.CodResposta);
+      try
+        EhArquivo := StringEhArquivo(AArquivoXmlCTe);
 
-      if EhArquivo then
-        VerificarArquivoExiste(AArquivoXmlCTe);
+        if EhArquivo then
+          VerificarArquivoExiste(AArquivoXmlCTe);
 
-      if EhArquivo then
-        CTeDM.ACBrCTe1.Conhecimentos.LoadFromFile(AArquivoXmlCTe)
-      else
-        CTeDM.ACBrCTe1.Conhecimentos.LoadFromString(AArquivoXmlCTe);
+        if EhArquivo then
+          CTeDM.ACBrCTe1.Conhecimentos.LoadFromFile(AArquivoXmlCTe)
+        else
+          CTeDM.ACBrCTe1.Conhecimentos.LoadFromString(AArquivoXmlCTe);
 
-      EhArquivo := StringEhArquivo(AArquivoXmlEvento);
+        EhArquivo := StringEhArquivo(AArquivoXmlEvento);
 
-      if EhArquivo then
-        VerificarArquivoExiste(AArquivoXmlEvento);
+        if EhArquivo then
+          VerificarArquivoExiste(AArquivoXmlEvento);
 
-      if EhArquivo then
-        CTeDM.ACBrCTe1.EventoCTe.LerXML(AArquivoXmlEvento)
-      else
-        CTeDM.ACBrCTe1.EventoCTe.LerXMLFromString(AArquivoXmlEvento);
+        if EhArquivo then
+          CTeDM.ACBrCTe1.EventoCTe.LerXML(AArquivoXmlEvento)
+        else
+          CTeDM.ACBrCTe1.EventoCTe.LerXMLFromString(AArquivoXmlEvento);
 
-      CTeDM.ConfigurarImpressao('', True);
-      CTeDM.ACBrCTe1.ImprimirEventoPDF;
+        CTeDM.ConfigurarImpressao('', True);
+        CTeDM.ACBrCTe1.ImprimirEventoPDF;
 
-      Result := SetRetorno(ErrOK);
+        Resposta.Msg := CTeDM.ACBrCTe1.DACTE.ArquivoPDF;
+        Result := SetRetorno(ErrOK, Resposta.Gerar);
+      finally
+        CTeDM.FinalizarImpressao;
+        Resposta.Free;
+      end;
     finally
-      CTeDM.FinalizarImpressao;
       CTeDM.Destravar;
     end;
   except
@@ -2057,6 +2072,7 @@ function TACBrLibCTe.ImprimirInutilizacaoPDF(const eArquivoXml: PAnsiChar): Inte
 var
   EhArquivo: boolean;
   AArquivoXml: Ansistring;
+  Resposta: TLibImpressaoResposta;
 begin
   try
     AArquivoXml := ConverterStringEntrada(eArquivoXml);
@@ -2073,17 +2089,23 @@ begin
 
     CTeDM.Travar;
     try
-      if EhArquivo then
-        CTeDM.ACBrCTe1.InutCTe.LerXML(AArquivoXml)
-      else
-        CTeDM.ACBrCTe1.InutCTe.LerXMLFromString(AArquivoXml);
+      Resposta := TLibImpressaoResposta.Create(1, Config.TipoResposta, Config.CodResposta);
+      try
+        if EhArquivo then
+          CTeDM.ACBrCTe1.InutCTe.LerXML(AArquivoXml)
+        else
+          CTeDM.ACBrCTe1.InutCTe.LerXMLFromString(AArquivoXml);
 
-      CTeDM.ConfigurarImpressao('', True);
-      CTeDM.ACBrCTe1.ImprimirInutilizacaoPDF;
+        CTeDM.ConfigurarImpressao('', True);
+        CTeDM.ACBrCTe1.ImprimirInutilizacaoPDF;
 
-      Result := SetRetorno(ErrOK);
+        Resposta.Msg := CTeDM.ACBrCTe1.DACTE.ArquivoPDF;
+        Result := SetRetorno(ErrOK, Resposta.Gerar);
+      finally
+        CTeDM.FinalizarImpressao;
+        Resposta.Free;
+      end;
     finally
-      CTeDM.FinalizarImpressao;
       CTeDM.Destravar;
     end;
   except

@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrLibCTeBase --
+[-] CTE_ImprimirPDF, CTE_ImprimirEventoPDF e CTE_ImprimirInutilizacaoPDF passam a
+    devolver no último retorno o caminho do PDF gerado (DACTe.ArquivoPDF).
+    Por : Juliomar Marchetti
+
 03/11/2026
 -- ACBrLibCTeConsoleMT.lpi, ACBrLibCTeConsoleMTDemo.lpi --
 [+] Adiciona suporte experimental a build Linux/ARM64
