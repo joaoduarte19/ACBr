@@ -42,6 +42,18 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrLibNFSeBase --
+[+] Adiciona tratamento para as exceções da família EACBrNFSeConfiguracaoInvalidaException no método ACBrLibNFSe.inicializar
+    Registra no log as exceções que levaram a falha de inicialização.
+-- ACBrLibNFSeConsts, CBrLibNFSeTestCase --
+[+] Atualiza numero de compilação da lib;
+[+] Adiciona testes unitários para as exceçoes da família EACBrNFSeConfiguracaoInvalidaException;
+[-] Limpa arquivo ACBrLib.ini antes de cada execução dos testes unitários;
+[-] Corrige mensagens incorretas nos testes unitários;
+[-] Previne "double free" no método NFSE_Finalizar.
+  Por: doszapro
+
 27/11/2026
 -- ACBrLibNFSeMT, ACBrLibNFSeST, ACBrLibNFSeStaticImport, ACBrLibNFSeStaticImportMT --
 [-] ACBR-10178 - Corrige a convenção de chamada (stdcall/cdecl) na implementação de NFSE_ConsultarDFePorCNPJCPFNSU e NFSE_ConsultarDFePorChave, que impedia a compilação com STDCALL.

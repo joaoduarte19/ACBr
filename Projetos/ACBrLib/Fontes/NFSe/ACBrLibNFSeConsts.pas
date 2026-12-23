@@ -41,7 +41,7 @@ uses
 
 const
   CLibNFSeNome = 'ACBrLibNFSe';
-  CLibNFSeVersao = '1.0.0.9';
+  CLibNFSeVersao = '2.1.0.360';
 
   CSessaoRespEnvio = 'Envio';
   CSessaoRespSituacao = 'Situacao';

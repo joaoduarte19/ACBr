@@ -121,7 +121,7 @@ uses
   StrUtils, ACBrLibResposta, ACBrLibHelpers,
   ACBrLibConsts, ACBrUtil.Base, ACBrUtil.Strings, ACBrUtil.FilesIO, ACBrLibCertUtils,
   ACBrLibNFSeConsts, ACBrLibConfig, ACBrLibNFSeConfig, ACBrNFSeXConversao,
-  ACBrLibNFSeRespostas, ACBrNFSeXWebserviceBase;
+  ACBrLibNFSeRespostas, ACBrNFSeXWebserviceBase, ACBrNFSeX;
 
 { TACBrLibNFSe }
 
@@ -141,9 +141,34 @@ end;
 
 procedure TACBrLibNFSe.Inicializar;
 begin
-  inherited Inicializar;
+  try
+    inherited Inicializar;
+    GravarLog('TACBrLibNFSe.Inicializar - Feito', logParanoico);
 
-  GravarLog('TACBrLibNFSe.Inicializar - Feito', logParanoico);
+  except
+    on E: EACBrNFSeConfiguracaoInvalidaException do
+    begin
+      GravarLog('TACBrLibNFSe.Inicializar - ' +  E.ClassName + ': ' + E.Message, logParanoico);
+      raise EACBrLibException.Create(ErrConfigLer,E.Message);
+    end;
+
+    on E: EACBrLibException do
+    begin
+
+      // não é possivel logar sem um diretório válido
+      if (e.Erro <> ErrDiretorioNaoExiste) then
+        GravarLog('TACBrLibNFSe.Inicializar - ' + E.ClassName + ': ' + E.Message, logParanoico);
+      raise;
+
+    end;
+
+    on E: Exception do
+    begin
+      GravarLog('TACBrLibNFSe.Inicializar - ' + E.ClassName + ': ' + E.Message, logParanoico);
+      raise;
+    end;
+
+  end;
 end;
 
 procedure TACBrLibNFSe.CriarConfiguracao(ArqConfig: string; ChaveCrypt: ansistring);
