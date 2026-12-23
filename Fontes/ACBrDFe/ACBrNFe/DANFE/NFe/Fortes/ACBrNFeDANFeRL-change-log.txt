@@ -46,6 +46,20 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC (pas, dfm e lfm) --
+[*] ACBR-10511 - DANFE RTC passa a respeitar as propriedades de Fonte (Nome, Negrito, TamanhoFonteRazaoSocial,
+    TamanhoFonteEndereco, TamanhoFonteInformacoesComplementares e TamanhoFonteDemaisCampos), com o mesmo
+    comportamento do DANFE clássico. Sem configuração, o DANFE RTC continua igual. LarguraCodProd não se aplica ao leiaute RTC.
+	Razão social e endereço do emitente com fonte alterada ficam dentro do quadro do emitente,
+    como no DANFE clássico: o que não couber é cortado no quadro.
+	ExpandirDadosAdicionaisAuto: se todos os itens couberem na primeira folha, as informações
+    complementares ocupam o espaço livre após os itens; se não couberem, o quadro não expande.
+[-] ACBR-10511 - Folhas de continuação sem itens não imprimem mais o cabeçalho dos produtos/serviços.
+	Paisagem: corrigidos os quadros repetidos e desalinhados a partir da 2ª folha e a continuação
+    das informações complementares, agora em quadros fechados e sem folha em branco.
+   Por: Daniel Morais InfoCotidiano
+
 22/12/2026
 -- ACBrNFeDAInutRLRetrato.dfm --
 [*] Removido StyleElements do DFM da inutilização retrato, para o arquivo abrir no Lazarus sem conflito.

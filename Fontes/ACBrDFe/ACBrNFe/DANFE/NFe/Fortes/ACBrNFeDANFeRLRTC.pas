@@ -61,14 +61,20 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
   private
+    FFontesAjustadas: Boolean;
     procedure AdicionaInformacaoPDF;
     procedure AjustarEscala;
+    procedure AjustarFontesControle(AControle: TWinControl);
+    procedure AjustarEmitente;
+    function LocalizarPorTag(AControle: TWinControl; ATag: Integer): TControl;
     class function CriarReport(ADANFe: TACBrNFeDANFeRL; ANFe: TNFe): TfrlDANFeRLRTC;
   protected
     fpNFe: TNFe;
     fpDANFe: TACBrNFeDANFeRL;
     fpRTC: TACBrNFeDANFeRTC;
     fpReportData: TACBrNFeReportData;
+
+    procedure AjustarFontes;
   public
     class procedure Imprimir(ADANFe: TACBrNFeDANFeRL; ANotas: array of TNFe);
     class procedure SalvarPDF(ADANFe: TACBrNFeDANFeRL; ANFe: TNFe; const AFile: String); overload;
@@ -78,10 +84,17 @@ type
 implementation
 
 uses
+  Graphics,
+  Math,
   ACBrUtil.Base,
   ACBrUtil.Strings,
   ACBrUtil.DateTime,
   ACBrDFeReportFortes;
+
+const
+  { Valores padrão de TFonte (ACBrNFeDANFeRLClass) }
+  cTamanhoFontePadrao = 8;
+  cTamanhoFonteEnderecoClassico = 7;
 
 {$IfNDef FPC}
  {$R *.dfm}
@@ -128,6 +141,147 @@ begin
   begin
     Scaled := False;
     ScaleBy(fpDANFe.NovaEscala, Screen.PixelsPerInch);
+  end;
+end;
+
+procedure TfrlDANFeRLRTC.AjustarFontes;
+var
+  I: Integer;
+begin
+  { Aplica as propriedades de Fonte somente quando diferentes do padrão de
+    TFonte. Sem configuração, o DANFe RTC mantém as fontes do leiaute }
+  if FFontesAjustadas then
+    Exit;
+
+  FFontesAjustadas := True;
+
+  for I := 0 to (RLNFe.ControlCount - 1) do
+  begin
+    if (RLNFe.Controls[I] is TRLBand) then
+      AjustarFontesControle(TRLBand(RLNFe.Controls[I]));
+  end;
+
+  AjustarEmitente;
+end;
+
+procedure TfrlDANFeRLRTC.AjustarFontesControle(AControle: TWinControl);
+var
+  I: Integer;
+  LControle: TControl;
+  LFonte: TFont;
+  LFonteDANFe: TFonte;
+begin
+  LFonteDANFe := fpDANFe.Fonte;
+
+  for I := 0 to (AControle.ControlCount - 1) do
+  begin
+    LControle := AControle.Controls[I];
+
+    if (LControle is TRLPanel) then
+    begin
+      AjustarFontesControle(TRLPanel(LControle));
+      Continue;
+    end;
+
+    if (LControle is TRLLabel) then
+      LFonte := TRLLabel(LControle).Font
+    else if (LControle is TRLMemo) then
+      LFonte := TRLMemo(LControle).Font
+    else if (LControle is TRLSystemInfo) then
+      LFonte := TRLSystemInfo(LControle).Font
+    else
+      Continue;
+
+    case LControle.Tag of
+      4:
+        if (LFonteDANFe.TamanhoFonteRazaoSocial <> cTamanhoFontePadrao) then
+          LFonte.Size := LFonteDANFe.TamanhoFonteRazaoSocial;
+
+      3:
+        if (LFonteDANFe.TamanhoFonteEndereco > 0) and
+           (LFonteDANFe.TamanhoFonteEndereco <> cTamanhoFonteEnderecoClassico) then
+          LFonte.Size := LFonteDANFe.TamanhoFonteEndereco;
+
+      20:
+        if (LFonteDANFe.TamanhoFonteInformacoesComplementares <> cTamanhoFontePadrao) then
+          LFonte.Size := LFonteDANFe.TamanhoFonteInformacoesComplementares;
+
+      703:
+        begin
+          if (LFonteDANFe.TamanhoFonteDemaisCampos <> cTamanhoFontePadrao) then
+            LFonte.Size := LFonteDANFe.TamanhoFonteDemaisCampos;
+
+          if LFonteDANFe.Negrito then
+            LFonte.Style := [fsBold];
+        end;
+    end;
+
+    { O leiaute RTC já usa Arial; Times New Roman é o padrão de TFonte }
+    if (LFonteDANFe.Nome = nfCourierNew) then
+    begin
+      LFonte.Name := 'Courier New';
+      if (LControle.Tag = 703) or (LControle.Tag = 704) then
+        LFonte.Size := LFonte.Size - 1;
+    end;
+  end;
+end;
+
+procedure TfrlDANFeRLRTC.AjustarEmitente;
+var
+  LRazao, LEndereco: TControl;
+  LBitmap: TBitmap;
+  LRazaoAlterada: Boolean;
+begin
+  { Razão social e endereço com fonte alterada ficam no quadro do emitente:
+    o que não couber é cortado no quadro, como no DANFE clássico }
+  LRazaoAlterada := (fpDANFe.Fonte.TamanhoFonteRazaoSocial <> cTamanhoFontePadrao) or
+    (fpDANFe.Fonte.Nome = nfCourierNew);
+  if not LRazaoAlterada and
+     ((fpDANFe.Fonte.TamanhoFonteEndereco = 0) or
+      (fpDANFe.Fonte.TamanhoFonteEndereco = cTamanhoFonteEnderecoClassico)) then
+    Exit;
+
+  LRazao := LocalizarPorTag(RLNFe, 4);
+  LEndereco := LocalizarPorTag(RLNFe, 3);
+  if not ((LRazao is TRLMemo) and (LEndereco is TRLMemo)) or
+     not (LRazao.Visible and LEndereco.Visible) or (LRazao.Parent <> LEndereco.Parent) then
+    Exit;
+
+  { Razão social com altura para duas linhas da nova fonte }
+  if LRazaoAlterada then
+  begin
+    LBitmap := TBitmap.Create;
+    try
+      LBitmap.Width := 1;
+      LBitmap.Height := 1;
+      LBitmap.Canvas.Font.Assign(TRLMemo(LRazao).Font);
+      TRLMemo(LRazao).AutoSize := False;
+      LRazao.Height := Max(LRazao.Height, 2 * LBitmap.Canvas.TextHeight('Hg'));
+    finally
+      LBitmap.Free;
+    end;
+  end;
+
+  { Endereço logo abaixo da razão social, até o fim do quadro }
+  LEndereco.Top := Max(LEndereco.Top, LRazao.Top + LRazao.Height);
+  TRLMemo(LEndereco).AutoSize := False;
+  LEndereco.Height := Max(0, LEndereco.Parent.Height - LEndereco.Top - 2);
+end;
+
+function TfrlDANFeRLRTC.LocalizarPorTag(AControle: TWinControl; ATag: Integer): TControl;
+var
+  I: Integer;
+begin
+  Result := nil;
+  for I := 0 to (AControle.ControlCount - 1) do
+  begin
+    if (AControle.Controls[I].Tag = ATag) then
+      Result := AControle.Controls[I]
+    else if (AControle.Controls[I] is TWinControl) then
+      Result := LocalizarPorTag(TWinControl(AControle.Controls[I]), ATag);
+
+    if Assigned(Result) then
+      Exit;
   end;
 end;
 

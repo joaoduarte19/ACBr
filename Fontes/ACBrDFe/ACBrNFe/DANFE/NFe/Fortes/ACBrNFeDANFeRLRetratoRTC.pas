@@ -497,6 +497,7 @@ type
     FLarguraBase: Integer;
     FLarguraAliq: Integer;
     FLarguraVal: Integer;
+    FItensImpressos: Boolean;
 
     procedure InicializarDados;
     procedure MapearTributosItem;
@@ -585,7 +586,10 @@ begin
   rlbDadosAdicionais.Visible := (RLNFe.PageNumber = 1);
 
   if (RLNFe.PageNumber > 1) then
+  begin
     rllSecItens.Caption := ACBrStr(' CONTINUAÇÃO DOS DADOS DOS PRODUTOS / SERVIÇOS');
+    rlbCabecalhoItens.Visible := not FItensImpressos;
+  end;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.rlbDadosAdicionaisBeforePrint(Sender: TObject;
@@ -611,6 +615,8 @@ begin
   FNumItem := RecNo - 1;
   EOF := (RecNo > fpRTC.QuantidadeItens);
   RecordAction := raUseIt;
+  if EOF then
+    FItensImpressos := True;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.rlbItemBeforePrint(Sender: TObject; var PrintIt: Boolean);
@@ -737,6 +743,7 @@ begin
   DefinirEntrega;
   DefinirFatura;
   DefinirPagamento;
+  AjustarFontes;
   DefinirTotais;
   DefinirISSQN;
   DefinirTransporte;
@@ -1082,6 +1089,7 @@ begin
 
   LValor := TRLLabel.Create(Self);
   LValor.Parent := Result;
+  LValor.Tag := 703;
   LValor.AutoSize := False;
   LValor.SetBounds(3, 10, AWidth - 6, 13);
   LValor.ParentFont := False;
@@ -1361,16 +1369,21 @@ begin
 
   if fpDANFe.ExpandirDadosAdicionaisAuto then
   begin
-    // Altura real do primeiro item; o rlbItemBeforePrint recalcula na impressão
-    if (fpRTC.QuantidadeItens > 0) then
+    // Altura real de todos os itens; o rlbItemBeforePrint recalcula na impressão
+    LAlturaOcupada := 0;
+    for I := 0 to (fpRTC.QuantidadeItens - 1) do
     begin
-      FNumItem := 0;
+      FNumItem := I;
       LPrintIt := True;
       rlbItemBeforePrint(rlbItem, LPrintIt);
+      LAlturaOcupada := LAlturaOcupada + rlbItem.Height;
     end;
 
-    // Altura das bandas impressas na primeira folha, com ao menos um item
-    LAlturaOcupada := rlbItem.Height;
+    if (LAlturaOcupada = 0) then
+      LAlturaOcupada := rlbItem.Height;
+
+    // Altura das bandas impressas na primeira folha com todos os itens;
+    // se os itens não couberem, o quadro não expande
     for I := 0 to (RLNFe.ControlCount - 1) do
     begin
       if not (RLNFe.Controls[I] is TRLBand) then

@@ -497,10 +497,18 @@ type
     FLarguraAliq: Integer;
     FLarguraVal: Integer;
     FLarguraExpandida: Boolean;
+    FTitulosImpressos: array of TRLBand;
+    FItensImpressos: Boolean;
+    FTextoContinuacao: String;
 
     procedure InicializarDados;
     procedure ExpandirLargura(AControle: TWinControl; ALarguraNova, ALarguraOriginal: Integer);
     procedure OcuparLarguraDoCanhoto;
+    procedure PrepararTitulos;
+    function DividirContinuacao(const ATexto: String; AAlturaLivre: Integer): Boolean;
+    function AlturaLivreNovaFolha: Integer;
+    procedure rlbTituloBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlbTituloAfterPrint(Sender: TObject);
     procedure MapearTributosItem;
     procedure DefinirCanhoto;
     procedure DefinirCabecalho;
@@ -551,6 +559,9 @@ uses
   ACBrNFe.Conversao,
   pcnConversaoNFe;
 
+type
+  THackRLBand = class(TRLBand);
+
 {$IfNDef FPC}
  {$R *.dfm}
 {$Else}
@@ -584,6 +595,7 @@ begin
   if (RLNFe.PageNumber > 1) then
   begin
     rllSecItens.Caption := ACBrStr(' CONTINUAÇÃO DOS DADOS DOS PRODUTOS / SERVIÇOS');
+    rlbCabecalhoItens.Visible := not FItensImpressos;
     OcuparLarguraDoCanhoto;
   end;
 end;
@@ -599,13 +611,77 @@ end;
 
 procedure TfrlDANFeRLPaisagemRTC.rlbContinuacaoBeforePrint(Sender: TObject;
   var PrintIt: Boolean);
+var
+  LTexto: String;
+  LAlturaLivre: Integer;
 begin
-  if (RLNFe.PageNumber = 1) then
-    RLNFe.NewPageNeeded := True;
+  LTexto := FTextoContinuacao;
+  PrintIt := (LTexto <> '');
+  if not PrintIt then
+    Exit;
 
-  rlpContinuacao.Height := rlmContinuacaoDadosAdicionais.Top +
-    rlmContinuacaoDadosAdicionais.Height + 2;
-  rlbContinuacao.Height := rlpContinuacao.Top + rlpContinuacao.Height + 1;
+  // Na primeira folha a continuacao sempre vai para a proxima
+  LAlturaLivre := 0;
+  if (RLNFe.PageNumber > 1) then
+    THackRLBand(rlbContinuacao).HeightFits(rlbContinuacao.Height, LAlturaLivre);
+
+  if not DividirContinuacao(LTexto, LAlturaLivre) then
+  begin
+    RLNFe.NewPageNeeded := True;
+    DividirContinuacao(LTexto, AlturaLivreNovaFolha);
+  end;
+end;
+
+function TfrlDANFeRLPaisagemRTC.DividirContinuacao(const ATexto: String;
+  AAlturaLivre: Integer): Boolean;
+var
+  LTexto: String;
+  LPosUltimoEspaco, LAlturaMemo, LTamanho: Integer;
+begin
+  { Coloca na continuacao o maior trecho de ATexto que cabe em AAlturaLivre;
+    o restante fica em FTextoContinuacao para a proxima copia da banda }
+  LTexto := ATexto;
+  LPosUltimoEspaco := Length(ATexto) + 1;
+  repeat
+    rlmContinuacaoDadosAdicionais.Lines.Text := LTexto;
+    rlpContinuacao.Height := rlmContinuacaoDadosAdicionais.Top +
+      rlmContinuacaoDadosAdicionais.Height + 2;
+    rlbContinuacao.Height := rlpContinuacao.Top + rlpContinuacao.Height + 1;
+
+    Result := (rlbContinuacao.Height <= AAlturaLivre);
+    if Result then
+      Break;
+
+    // Primeira tentativa proporcional ao espaco livre, depois palavra a palavra
+    LAlturaMemo := AAlturaLivre - (rlbContinuacao.Height - rlmContinuacaoDadosAdicionais.Height);
+    if (LTexto = ATexto) and (LAlturaMemo > 0) and (rlmContinuacaoDadosAdicionais.Height > 0) then
+    begin
+      LTamanho := (Length(ATexto) * LAlturaMemo) div rlmContinuacaoDadosAdicionais.Height + 200;
+      if (LTamanho < Length(ATexto)) then
+        LTexto := LeftStr(ATexto, LTamanho);
+    end;
+
+    LPosUltimoEspaco := LastDelimiter(' ' + sLineBreak, LTexto);
+    if (LPosUltimoEspaco <= 1) then
+      Break;
+
+    LTexto := LeftStr(ATexto, LPosUltimoEspaco - 1);
+  until False;
+
+  if Result then
+    FTextoContinuacao := Trim(Copy(ATexto, LPosUltimoEspaco + 1, Length(ATexto)))
+  else
+    FTextoContinuacao := '';
+end;
+
+function TfrlDANFeRLPaisagemRTC.AlturaLivreNovaFolha: Integer;
+begin
+  // Nas folhas seguintes saem so o emitente, os avisos e o rodape
+  Result := RLNFe.ClientHeight - rlbEmitente.Height - rlbRodape.Height;
+  if rlbCanceladaDenegada.Visible then
+    Result := Result - rlbCanceladaDenegada.Height;
+  if rlbAvisoContingencia.Visible then
+    Result := Result - rlbAvisoContingencia.Height;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.subItensDataRecord(Sender: TObject; RecNo,
@@ -614,6 +690,8 @@ begin
   FNumItem := RecNo - 1;
   EOF := (RecNo > fpRTC.QuantidadeItens);
   RecordAction := raUseIt;
+  if EOF then
+    FItensImpressos := True;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.rlbItemBeforePrint(Sender: TObject; var PrintIt: Boolean);
@@ -759,7 +837,7 @@ end;
 
 procedure TfrlDANFeRLPaisagemRTC.OcuparLarguraDoCanhoto;
 var
-  LOriginal, LNova: Integer;
+  I, LOriginal, LNova: Integer;
 begin
   if FLarguraExpandida then
     Exit;
@@ -776,9 +854,59 @@ begin
   ExpandirLargura(rlbRodape, LNova, LOriginal);
   ExpandirLargura(rlbContinuacao, LNova, LOriginal);
 
+  for I := 0 to (RLNFe.ControlCount - 1) do
+  begin
+    if (RLNFe.Controls[I] is TRLBand) and (TRLBand(RLNFe.Controls[I]).BandType = btTitle) then
+      ExpandirLargura(TRLBand(RLNFe.Controls[I]), LNova, LOriginal);
+  end;
+
   FLarguraBase := (FLarguraBase * LNova + LOriginal div 2) div LOriginal;
   FLarguraAliq := (FLarguraAliq * LNova + LOriginal div 2) div LOriginal;
   FLarguraVal := (FLarguraVal * LNova + LOriginal div 2) div LOriginal;
+end;
+
+procedure TfrlDANFeRLPaisagemRTC.PrepararTitulos;
+var
+  I: Integer;
+  LBand: TRLBand;
+begin
+  { Quando os quadros iniciais (btTitle) nao cabem na primeira folha, o Fortes
+    reimprime na folha seguinte os que ja foram impressos. Cada quadro deve
+    sair uma unica vez }
+  SetLength(FTitulosImpressos, 0);
+  for I := 0 to (RLNFe.ControlCount - 1) do
+  begin
+    if not (RLNFe.Controls[I] is TRLBand) then
+      Continue;
+
+    LBand := TRLBand(RLNFe.Controls[I]);
+    if (LBand.BandType = btTitle) then
+    begin
+      LBand.BeforePrint := rlbTituloBeforePrint;
+      LBand.AfterPrint := rlbTituloAfterPrint;
+    end;
+  end;
+end;
+
+procedure TfrlDANFeRLPaisagemRTC.rlbTituloBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+var
+  I: Integer;
+begin
+  for I := 0 to High(FTitulosImpressos) do
+  begin
+    if (FTitulosImpressos[I] = Sender) then
+    begin
+      PrintIt := False;
+      Exit;
+    end;
+  end;
+end;
+
+procedure TfrlDANFeRLPaisagemRTC.rlbTituloAfterPrint(Sender: TObject);
+begin
+  SetLength(FTitulosImpressos, Length(FTitulosImpressos) + 1);
+  FTitulosImpressos[High(FTitulosImpressos)] := TRLBand(Sender);
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.InicializarDados;
@@ -796,12 +924,14 @@ begin
   DefinirEntrega;
   DefinirFatura;
   DefinirPagamento;
+  AjustarFontes;
   DefinirTotais;
   DefinirISSQN;
   DefinirTransporte;
   DefinirDadosAdicionais;
   DefinirQRCode;
   DefinirRodape;
+  PrepararTitulos;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.MapearTributosItem;
@@ -1134,6 +1264,7 @@ begin
 
   LValor := TRLLabel.Create(Self);
   LValor.Parent := Result;
+  LValor.Tag := 703;
   LValor.AutoSize := False;
   LValor.SetBounds(3, 9, AWidth - 6, 11);
   LValor.ParentFont := False;
@@ -1413,16 +1544,21 @@ begin
 
   if fpDANFe.ExpandirDadosAdicionaisAuto then
   begin
-    // Altura real do primeiro item; o rlbItemBeforePrint recalcula na impressão
-    if (fpRTC.QuantidadeItens > 0) then
+    // Altura real de todos os itens; o rlbItemBeforePrint recalcula na impressão
+    LAlturaOcupada := 0;
+    for I := 0 to (fpRTC.QuantidadeItens - 1) do
     begin
-      FNumItem := 0;
+      FNumItem := I;
       LPrintIt := True;
       rlbItemBeforePrint(rlbItem, LPrintIt);
+      LAlturaOcupada := LAlturaOcupada + rlbItem.Height;
     end;
 
-    // Altura das bandas impressas na primeira folha, com ao menos um item
-    LAlturaOcupada := rlbItem.Height;
+    if (LAlturaOcupada = 0) then
+      LAlturaOcupada := rlbItem.Height;
+
+    // Altura das bandas impressas na primeira folha com todos os itens;
+    // se os itens não couberem, o quadro não expande
     for I := 0 to (RLNFe.ControlCount - 1) do
     begin
       if not (RLNFe.Controls[I] is TRLBand) then
@@ -1469,6 +1605,11 @@ begin
 
   rlmDadosAdicionais.Lines.Text := rlmDadosAdicionaisAuxiliar.Lines.Text;
   rlbContinuacao.Visible := (Trim(rlmContinuacaoDadosAdicionais.Lines.Text) <> '');
+  rlbContinuacao.IntegralHeight := False;
+
+  // Cada copia da banda imprime o bloco que couber na folha
+  FTextoContinuacao := Trim(rlmContinuacaoDadosAdicionais.Lines.Text);
+  rlbContinuacao.CarbonCopies := (Length(FTextoContinuacao) div 50) + 2;
 
   rlmDadosFisco.Lines.Text := fpNFe.procNFe.xMsg;
 end;

@@ -184,6 +184,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           Scaled = True
         end
         object rlmEmitente: TRLMemo
+          Tag = 4
           Left = 78
           Top = 8
           Width = 152
@@ -197,6 +198,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmEndereco: TRLMemo
+          Tag = 3
           Left = 78
           Top = 38
           Width = 152
@@ -382,6 +384,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllChave: TRLLabel
+          Tag = 703
           Left = 2
           Top = 47
           Width = 386
@@ -403,6 +406,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           DrawKind = dkLine
         end
         object rlmConsulta: TRLMemo
+          Tag = 704
           Left = 3
           Top = 63
           Width = 384
@@ -455,6 +459,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllNatOp: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 347
@@ -489,6 +494,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllProtocolo: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 384
@@ -524,6 +530,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIE: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 285
@@ -558,6 +565,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIEST: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 239
@@ -592,6 +600,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllCNPJ: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 202
@@ -627,6 +636,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllCRT: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 397
@@ -661,6 +671,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRegimeApuracao: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 334
@@ -720,6 +731,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestNome: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 414
@@ -754,6 +766,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestCNPJ: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -788,6 +801,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestEmissao: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -822,6 +836,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestEndereco: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 354
@@ -856,6 +871,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestBairro: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 154
@@ -890,6 +906,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestCEP: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 75
@@ -924,6 +941,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestSaida: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -958,6 +976,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestMunicipio: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 219
@@ -992,6 +1011,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestFone: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 119
@@ -1026,6 +1046,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestUF: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 34
@@ -1060,6 +1081,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestIE: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 206
@@ -1094,6 +1116,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllDestHoraSaida: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -1153,6 +1176,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaNome: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 414
@@ -1187,6 +1211,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaCNPJ: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -1221,6 +1246,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaIE: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -1255,6 +1281,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaEndereco: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 354
@@ -1289,6 +1316,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaBairro: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 234
@@ -1323,6 +1351,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaCEP: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -1357,6 +1386,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaMunicipio: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 354
@@ -1391,6 +1421,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaFone: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -1425,6 +1456,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllRetiradaUF: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 198
@@ -1484,6 +1516,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaNome: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 414
@@ -1518,6 +1551,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaCNPJ: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -1552,6 +1586,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaIE: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -1586,6 +1621,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaEndereco: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 354
@@ -1620,6 +1656,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaBairro: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 234
@@ -1654,6 +1691,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaCEP: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 138
@@ -1688,6 +1726,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaMunicipio: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 354
@@ -1722,6 +1761,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaFone: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -1756,6 +1796,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllEntregaUF: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 198
@@ -1865,6 +1906,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotProdutos: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 159
@@ -1899,6 +1941,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotFrete: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 141
@@ -1933,6 +1976,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotSeguro: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 141
@@ -1967,6 +2011,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotDesconto: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 131
@@ -2001,6 +2046,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotOutras: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 144
@@ -2035,6 +2081,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTotNota: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 736
@@ -2094,6 +2141,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllBaseICMS: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 159
@@ -2128,6 +2176,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllValorICMS: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 141
@@ -2162,6 +2211,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllBaseICMSST: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 141
@@ -2196,6 +2246,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllValorICMSST: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 131
@@ -2230,6 +2281,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllValorIPI: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 144
@@ -2275,6 +2327,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllFCP: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 179
@@ -2313,6 +2366,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllFCPST: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 160
@@ -2351,6 +2405,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllICMSUFDest: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 179
@@ -2389,6 +2444,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllFCPUFDest: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 203
@@ -2434,6 +2490,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllBCICMSMono: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 179
@@ -2472,6 +2529,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllICMSMono: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 160
@@ -2510,6 +2568,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllBCICMSMonoReten: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 179
@@ -2548,6 +2607,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllICMSMonoReten: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 203
@@ -2607,6 +2667,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllCBS: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 194
@@ -2641,6 +2702,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIBSUF: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 175
@@ -2675,6 +2737,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIBSMun: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 178
@@ -2709,6 +2772,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIS: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 174
@@ -2754,6 +2818,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIBSMono: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 179
@@ -2792,6 +2857,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllCBSMono: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 122
@@ -2830,6 +2896,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllIBSMonoReten: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 238
@@ -2868,6 +2935,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllCBSMonoReten: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 182
@@ -2927,6 +2995,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllISSQNInscricao: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 202
@@ -2961,6 +3030,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllISSQNServicos: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 172
@@ -2995,6 +3065,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllISSQNBase: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 172
@@ -3029,6 +3100,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllISSQNValor: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 175
@@ -3088,6 +3160,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransNome: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 217
@@ -3122,6 +3195,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransModFrete: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 97
@@ -3156,6 +3230,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransANTT: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 98
@@ -3190,6 +3265,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransPlaca: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 97
@@ -3224,6 +3300,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransUFPlaca: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 55
@@ -3258,6 +3335,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransCNPJ: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 147
@@ -3292,6 +3370,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransEndereco: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 291
@@ -3326,6 +3405,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransMunicipio: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 173
@@ -3360,6 +3440,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransUF: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 52
@@ -3394,6 +3475,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rllTransIE: TRLLabel
+          Tag = 703
           Left = 3
           Top = 10
           Width = 205
@@ -3428,6 +3510,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolQtde: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 113
@@ -3462,6 +3545,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolEspecie: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 142
@@ -3495,6 +3579,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolMarca: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 113
@@ -3528,6 +3613,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolNumeracao: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 127
@@ -3561,6 +3647,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolPesoBruto: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 105
@@ -3595,6 +3682,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmVolPesoLiquido: TRLMemo
+          Tag = 703
           Left = 3
           Top = 10
           Width = 111
@@ -4657,6 +4745,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmDadosAdicionais: TRLMemo
+          Tag = 20
           Left = 3
           Top = 10
           Width = 361
@@ -4690,6 +4779,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
           ParentFont = False
         end
         object rlmDadosFisco: TRLMemo
+          Tag = 20
           Left = 3
           Top = 10
           Width = 239
@@ -4743,6 +4833,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         end
       end
       object rlmDadosAdicionaisAuxiliar: TRLMemo
+        Tag = 20
         Left = 3
         Top = 25
         Width = 361
@@ -4838,6 +4929,7 @@ inherited frlDANFeRLRetratoRTC: TfrlDANFeRLRetratoRTC
         Height = 20
         Borders.Sides = sdAll
         object rlmContinuacaoDadosAdicionais: TRLMemo
+          Tag = 20
           Left = 3
           Top = 2
           Width = 736
