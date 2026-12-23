@@ -43,6 +43,14 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 23/12/2026
+-- ACBrNFSeX, ACBrNFSeXConfiguracoes --
+[+] Adiciona família de exceções de configurações inválidas no componente ACBrNFSeX::
+	 EACBrNFSeConfiguracaoInvalidaException, configuração inválida;
+	 EACBrNFSeProvedorNaoDefinidoException, para munícipio sem provedor configurado;
+	 EACBrNFSeCodigoMunicipioIBGEInvalidoException, código IBGE é inválido.
+[+] Lança essas exceçoes quando forem identificadas;
+  Por: doszapro
+23/12/2026
 -- ACBr.DANFSeX.FPDFPadraoNacional --
 [*] DANFSe FPDF do Padrão Nacional: preenchidos os campos da Tributação Municipal
     (Município/UF/País da Incidência, Tipo de Imunidade, Suspensão da Exigibilidade,

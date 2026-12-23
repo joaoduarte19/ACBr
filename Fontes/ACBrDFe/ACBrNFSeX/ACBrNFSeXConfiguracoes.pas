@@ -629,11 +629,11 @@ begin
   end;
 
   if (FxMunicipio <> '') and (FxProvedor = '') and (FLayoutNFSe = lnfsProvedor) then
-    raise EACBrNFSeException.Create('CodIBGE/Município: [' + CodIBGE +'/'+FxMunicipio +
+    raise EACBrNFSeProvedorNaoDefinidoException.Create('CodIBGE/Município: [' + CodIBGE +'/'+FxMunicipio +
             '] não está associado a nenhum Provedor.');
 
   if FProvedor = proNenhum then
-    raise EACBrNFSeException.Create('Código do Município [' + CodIBGE +
+    raise EACBrNFSeCodigoMunicipioIBGEInvalidoException.Create('Código do Município [' + CodIBGE +
             '] não Encontrado.');
 
   ACBrNFSeXLocal.SetProvider;

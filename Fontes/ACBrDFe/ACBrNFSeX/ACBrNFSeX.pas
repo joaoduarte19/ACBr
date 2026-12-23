@@ -49,6 +49,9 @@ resourcestring
 
 type
   EACBrNFSeException = class(EACBrDFeException);
+  EACBrNFSeConfiguracaoInvalidaException = class(EACBrNFSeException);
+  EACBrNFSeProvedorNaoDefinidoException = class(EACBrNFSeConfiguracaoInvalidaException);
+  EACBrNFSeCodigoMunicipioIBGEInvalidoException = class(EACBrNFSeConfiguracaoInvalidaException);
 
   { TACBrNFSe }
   {$IFDEF RTL230_UP}
