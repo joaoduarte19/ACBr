@@ -1261,7 +1261,8 @@ begin
           Gerador.wCampo(tcDe4, 'AP48', 'ValorDoFretePorUnidadeDeMercadoria', 01, 01, 1, Item.ValorDoFretePorUnidadeDeMercadoria);
           Gerador.wCampo(tcDe5, 'AP49', 'QuantidadeDaMercadoriaNoEmbarque  ', 01, 01, 1, Item.QuantidadeDaMercadoriaNoEmbarque);
 
-          if Item.ToleranciaDePerdaDeMercadoria.Valor > 0 then
+          if (Item.ToleranciaDePerdaDeMercadoria.Tipo = tpNenhum)
+             and (Item.ToleranciaDePerdaDeMercadoria.Valor > 0) then
           begin
             Gerador.wGrupo('ToleranciaDePerdaDeMercadoria', 'AP50');
             Gerador.wCampo(tcStr, 'AP51', 'Tipo ', 01, 01, 1, TpProporcaoToStr(Item.ToleranciaDePerdaDeMercadoria.Tipo));
@@ -2068,6 +2069,40 @@ begin
 
         Gerador.Prefixo := 'pef:';
         Gerador.wGrupo('/EncerrarOperacaoTransporte');
+      end;
+
+    opConsultarSituacaoTransportador:
+      begin
+        Gerador.wGrupo('ConsultaSituacaoTransportador');
+
+        Gerador.Prefixo := 'obj:';
+        Gerador.wGrupo('ConsultaSituacaoTransportadorRequest');
+
+        GerarIdentificacao(1);
+
+        with CIOT.ConsultarTransportador do
+        begin
+          Gerador.wCampo(tcStr, 'CSE02', 'InteressadoCpfOuCnpj', 11, 14, 1, CpfCnpjInteressado);
+          Gerador.wCampo(tcStr, 'CSE03', 'TransportadorCpfOuCnpj', 11, 14, 1, CpfCnpjTransportador);
+          Gerador.wCampo(tcStr, 'CSE04', 'TransportadorRNTRC', 1, 12, 1, RNTRCTransportador);
+
+          Gerador.wGrupo('Veiculos');
+
+          for i := 0 to Placas.Count - 1 do
+          begin
+            Gerador.wGrupo('VeiculoRequest');
+            Gerador.Prefixo := 'cons:';
+            Gerador.wCampo(tcStr, 'CSE08', 'Placa', 7, 7, 1, Placas.Items[i].Placa);
+            Gerador.Prefixo := 'obj:';
+            Gerador.wGrupo('/VeiculoRequest');
+          end;
+
+          Gerador.wGrupo('/Veiculos');
+        end;
+
+        Gerador.wGrupo('/ConsultaSituacaoTransportadorRequest');
+        Gerador.Prefixo := 'pef:';
+        Gerador.wGrupo('/ConsultaSituacaoTransportador');
       end;
 
     opConsultarTipoCarga:

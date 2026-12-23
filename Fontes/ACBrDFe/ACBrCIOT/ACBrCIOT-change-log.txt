@@ -38,6 +38,19 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+23/12/2026
+-- ACBrCIOTWebServices --
+[+] eFrete: operação ConsultaSituacaoTransportador incluída no envelope SOAP do pefV2.
+[*] ANTT: quando a resposta não traz Sucesso, Código nem Mensagem, a mensagem de erro passa a informar o HTTP, a URL e o retorno recebido.
+-- pcnCIOTW_eFrete --
+[+] eFrete: geração do XML de ConsultaSituacaoTransportador (CPF/CNPJ do interessado e do transportador, RNTRC e placas dos veículos).
+[*] eFrete: a condição de geração do grupo ToleranciaDePerdaDeMercadoria passa a considerar também o Tipo (tpNenhum).
+-- pcnRetEnvCIOT --
+[+] eFrete: leitura da resposta de ConsultaSituacaoTransportador (CPF/CNPJ, RNTRC, RNTRC ativo, TAC ou equiparado e veículos com indicação de pertencimento à frota).
+-- ACBrCIOTConversao --
+[-] Valor string de tpTipoConta corrigido de "ContaPagamentos" para "ContaPagamento".
+  Por: Juliomar
+
 09/12/2026
 -- ACBrCIOTWebServices --
 [-] eFrete: Content-Type do envio passa a ser text/xml; charset=utf-8,

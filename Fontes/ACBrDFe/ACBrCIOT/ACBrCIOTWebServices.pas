@@ -680,6 +680,7 @@ begin
                                       'xmlns:obj1="http://schemas.ipc.adm.br/efrete/objects"';
         end;
 
+      opConsultarSituacaoTransportador,
       opObterCodigoIOT:
         begin
           Servico := 'http://schemas.ipc.adm.br/efrete/pefV2/';
@@ -848,6 +849,15 @@ begin
 
           FPSoapEnvelopeAtributtes := FPSoapEnvelopeAtributtes +
                 ' xmlns:enc="http://schemas.ipc.adm.br/efrete/pefV2/' + Acao + '"';
+        end;
+
+      opConsultarSituacaoTransportador:
+        begin
+          FPArqEnv  := 'ped-ConsultaSituacaoTransportador';
+          FPArqResp := 'res-ConsultaSituacaoTransportador';
+          Acao      := 'ConsultaSituacaoTransportador';
+          FPSoapEnvelopeAtributtes := FPSoapEnvelopeAtributtes +
+             ' xmlns:cons="http://schemas.ipc.adm.br/efrete/pef/ObterVinculoParaTransporteObjects"';
         end;
 
       opConsultarTipoCarga:
@@ -1044,6 +1054,16 @@ begin
     else
       FPMsg := FRetornoEnvio.RetEnvio.Sucesso + CRLF +
                FRetornoEnvio.RetEnvio.ProtocoloServico;
+  end;
+
+  if FPConfiguracoesCIOT.Geral.Integradora = iANTT then
+  begin
+    if (FRetornoEnvio.RetEnvio.Sucesso <> 'true') and (Trim(FRetornoEnvio.RetEnvio.Codigo) = '') and (Trim(FRetornoEnvio.RetEnvio.Mensagem) = '') then
+    begin
+      FPMsg := 'HTTP: ' + IntToStr(FPDFeOwner.SSL.HTTPResultCode) + CRLF + 'URL: ' + FPURL + CRLF + 'Retorno ANTT: ' + UTF8ToNativeString(FPRetWS);
+      if Trim(FPRetWS) = '' then
+        FPMsg := FPMsg + 'Sem conteudo na resposta.';
+    end;
   end;
 
   Result := (FRetornoEnvio.RetEnvio.Sucesso = 'true');

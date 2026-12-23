@@ -100,6 +100,7 @@ var
   i: Integer;
   sAux: string;
   ItemCarga: TConsultaTipoCargaCollectionItem;
+  ItemVeiculo: TVeiculoCollectionItem;
 begin
   Result := False;
 
@@ -118,6 +119,7 @@ begin
        (leitor.rExtrai(1, 'AdicionarPagamentoResponse') <> '') or
        (leitor.rExtrai(1, 'CancelarPagamentoResponse') <> '') or
        (leitor.rExtrai(1, 'EncerrarOperacaoTransporteResponse') <> '') or
+       (leitor.rExtrai(1, 'ConsultaSituacaoTransportadorResponse') <> '') or
        (leitor.rExtrai(1, 'ConsultarTipoCargaResponse') <> '') or
        (leitor.rExtrai(1, 'AlterarDataLiberacaoPagamentoResponse') <> '') or
        (leitor.rExtrai(1, 'RegistrarPagamentoQuitacaoResponse') <> '') or
@@ -137,6 +139,7 @@ begin
          (leitor.rExtrai(2, 'AdicionarPagamentoResult') <> '') or
          (leitor.rExtrai(2, 'CancelarPagamentoResult') <> '') or
          (leitor.rExtrai(2, 'EncerrarOperacaoTransporteResult') <> '') or
+         (leitor.rExtrai(2, 'ConsultaSituacaoTransportadorResult') <> '') or
          (leitor.rExtrai(2, 'ConsultarTipoCargaResult') <> '') or
          (leitor.rExtrai(2, 'AlterarDataLiberacaoPagamentoResult') <> '') or
          (leitor.rExtrai(2, 'RegistrarQuantidadeDaMercadoriaNoDesembarqueResult') <> '') or
@@ -147,6 +150,27 @@ begin
           Versao           := leitor.rCampo(tcStr, 'Versao');
           Sucesso          := leitor.rCampo(tcStr, 'Sucesso');
           ProtocoloServico := leitor.rCampo(tcStr, 'ProtocoloServico');
+
+          if Operacao = opConsultarSituacaoTransportador then
+          begin
+            Proprietario.CNPJ := Leitor.rCampo(tcStr, 'CpfOuCnpj');
+            Proprietario.RNTRC := Leitor.rCampo(tcStr, 'RNTRC');
+            Proprietario.RNTRCAtivo := StrToBoolDef(Leitor.rCampo(tcStr, 'RNTRCAtivo'), False);
+            Proprietario.TACouEquiparado := StrToBoolDef(Leitor.rCampo(tcStr, 'TACouEquiparado'), False);
+            Veiculos.Clear;
+            if Leitor.rExtrai(3, 'Veiculos') <> '' then
+            begin
+              i := 0;
+              while Leitor.rExtrai(4, 'VeiculoResponse', '', i + 1) <> '' do
+              begin
+                ItemVeiculo := Veiculos.New;
+                ItemVeiculo.Placa := Leitor.rCampo(tcStr, 'Placa');
+                ItemVeiculo.SituacaoVeiculo := StrToBoolDef(Leitor.rCampo(tcStr, 'FazParteDaFrota'), False);
+                Inc(i);
+              end;
+            end;
+            Leitor.rExtrai(2, 'ConsultaSituacaoTransportadorResult');
+          end;
 
           Token := leitor.rCampo(tcStr, 'Token');
 

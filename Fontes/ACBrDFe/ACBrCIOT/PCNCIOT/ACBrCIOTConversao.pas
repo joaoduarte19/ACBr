@@ -115,7 +115,7 @@ type
 
 const
   tpTipoContaArrayStrings: array[tpTipoConta] of string = ('Indefinido',
-    'ContaCorrente', 'ContaPoupanca', 'ContaPagamentos');
+    'ContaCorrente', 'ContaPoupanca', 'ContaPagamento');
 
   tpTipoContaArrayIndex: array[tpTipoConta] of Integer = ( 0,
      1, 2, 3);
