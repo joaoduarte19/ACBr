@@ -758,7 +758,7 @@ end;
 function TBilhete.LerArqIni(const AIniString: String): Boolean;
 begin
   FBPeIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FBPeIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FBPeIniR.Ambiente := StrToIntDef(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente), 2);
   FBPeIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FBPeIniR.LerIni(AIniString);

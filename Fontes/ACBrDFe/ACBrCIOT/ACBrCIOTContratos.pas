@@ -151,6 +151,7 @@ implementation
 
 uses
   ACBrCIOT,
+  ACBrDFe.Conversao,
   ACBrUtil.Base,
   ACBrUtil.Strings,
   ACBrUtil.XMLHTML,
@@ -226,7 +227,7 @@ end;
 function TContrato.LerArqIni(const AIniString: string): Boolean;
 begin
   FCIOTIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FCIOTIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FCIOTIniR.Ambiente := StrToIntDef(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente), 2);
   FCIOTIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FCIOTIniR.LerIni(AIniString);

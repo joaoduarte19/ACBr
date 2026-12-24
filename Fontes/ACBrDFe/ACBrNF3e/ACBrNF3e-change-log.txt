@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrNF3eNotasFiscais --
+[-] ACBR-10509 - Corrigida a leitura do INI sem tpAmb, que gerava exceção em Produção e assumia Produção quando configurado em Homologação
+   Por: Renato Rubinho
+
 11/12/2026
 -- ACBrNF3eXmlReader --
 [*] ACBr-10432: ATENÇÃO: qFaturada de TProd/TgProcRef passou a ser Double e

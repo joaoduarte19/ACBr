@@ -707,7 +707,7 @@ end;
 function TDeclaracao.LerArqIni(const AIniString: String): Boolean;
 begin
   FDCeIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FDCeIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FDCeIniR.Ambiente := StrToIntDef(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente), 2);
   FDCeIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FDCeIniR.LerIni(AIniString);

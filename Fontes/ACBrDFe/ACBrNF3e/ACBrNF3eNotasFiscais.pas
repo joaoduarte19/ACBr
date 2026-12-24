@@ -453,7 +453,7 @@ end;
 function TNotaFiscal.LerArqIni(const AIniString: String): Boolean;
 begin
   FNF3eIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FNF3eIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
+  FNF3eIniR.Ambiente := StrToIntDef(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente), 2);
   FNF3eIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
   FNF3eIniR.LerIni(AIniString);

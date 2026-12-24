@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrMDFeManifestos --
+[-] ACBR-10509 - Padronizado o ambiente passado ao leitor do INI, usando o código oficial (1/2), sem mudança de comportamento
+   Por: Renato Rubinho
+
 30/11/2026
 -- ACBrMDFeDAMDFEFR --
 [*] ACBr-10304: Alteração visando imprimir todas as UF do percurso.

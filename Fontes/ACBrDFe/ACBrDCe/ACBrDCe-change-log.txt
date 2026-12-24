@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrDCeDeclaracoes --
+[-] ACBR-10509 - Corrigida a leitura do INI sem tpAmb, que gerava exceção quando o ambiente configurado era Produção
+   Por: Renato Rubinho
+
 05/10/2026
 -- ACBrDCe.XmlWriter --
 https://www.projetoacbr.com.br/forum/topic/95180-problema-ao-gerar-dc-e-no-tpemit-4-ect/

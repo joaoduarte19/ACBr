@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrNFAgNotasFiscais --
+[-] ACBR-10509 - Corrigida a leitura do INI sem tpAmb, que gerava exceção em Produção e assumia Produção quando configurado em Homologação
+   Por: Renato Rubinho
+
 10/12/2026
 -- ACBrNFAg.Classes/ACBrNFAg.IniReader/ACBrNFAg.XmlReader --
 [-] ACBr-10431: Correções visando a leitura do XML e do INI.
