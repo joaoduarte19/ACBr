@@ -42,6 +42,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrLibNFSe --
+[-] Adiciona flag de debug no perfil Linux-x86_64-MT-DEBUG
+[*] Ajuste necessário para Jenkins
+  Por: doszapro
+  
 23/12/2026
 -- ACBrLibNFSeStaticImportMT.pas --
 [-] Substitui TLibHandle por pointer
