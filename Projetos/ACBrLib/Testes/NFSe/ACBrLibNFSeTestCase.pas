@@ -174,7 +174,7 @@ var
   lHandle: THandle;
   lMemoryFile: string;
 begin
-  lHandle := THandle(0);
+  lHandle := nil;
   lMemoryFile := '[Memory]' + sLineBreak + '[Principal]' +
     sLineBreak + 'LogNivel=4' + sLineBreak + '[NFSe]' +
     sLineBreak + 'LayoutNFSe=0' + sLineBreak +
@@ -187,7 +187,7 @@ var
   lHandle: THandle;
   lMemoryFile: string;
 begin
-  lHandle := THandle(0);
+  lHandle := nil;
   lMemoryFile := '[Memory]' + sLineBreak + '[Principal]' +
     sLineBreak + 'LogNivel=4' + sLineBreak + sLineBreak + '[NFSe]' +
     sLineBreak + 'CodigoMunicipio=-256' + sLineBreak + sLineBreak;
@@ -198,7 +198,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_Inicializar;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOk, NFSE_Inicializar(Handle, '', ''));
   AssertEquals(ErrOk, NFSE_Finalizar(Handle));
 end;
@@ -207,8 +207,8 @@ procedure TTestACBrNFSeLib.Test_NFSE_Inicializar_Ja_Inicializado;
 var
   Handle, HandleAnterior: THandle;
 begin
-  Handle := THandle(0);
-  HandleAnterior := THandle(0);
+  Handle := nil;
+  HandleAnterior := nil;
 
   AssertEquals(ErrOk, NFSE_Inicializar(Handle, '', ''));
   HandleAnterior := Handle;
@@ -227,7 +227,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_Finalizar;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOk, NFSE_Inicializar(Handle, '', ''));
   AssertEquals(ErrOk, NFSE_Finalizar(Handle));
 end;
@@ -236,13 +236,13 @@ procedure TTestACBrNFSeLib.Test_NFSE_Finalizar_Ja_Finalizado;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOk, NFSE_Inicializar(Handle, '', ''));
   AssertEquals(ErrOk, NFSE_Finalizar(Handle));
   //Handle é externo e deve ser apontado para nil pelo usuario
   //Futuramente usaremos o metodo NFSE_Finalizar_Liberar() que fará isso automaticamente
   //por isso apontamos ele para nulo
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOk, NFSE_Finalizar(Handle));
 end;
 
@@ -252,7 +252,7 @@ var
   Bufflen: integer;
   AStr: string;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Obtendo o Tamanho //
   AssertEquals(ErrOk, NFSE_Inicializar(Handle, '', ''));
   try
@@ -272,7 +272,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -293,7 +293,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -315,7 +315,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -336,7 +336,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Obtendo o Tamanho //
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -362,7 +362,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Obtendo o Tamanho //
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -385,7 +385,7 @@ var
   Bufflen: integer;
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Gravando o valor
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -410,7 +410,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_LimparLista;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -425,7 +425,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_CarregarXML;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -461,7 +461,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: o índice 0 não existe
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -479,7 +479,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_GravarXml;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: o índice 0 não existe
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -496,7 +496,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: o índice 0 não existe
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -514,7 +514,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_GravarIni;
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: o índice 0 não existe
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -531,7 +531,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado configurado: "DadosPFX, ArquivoPFX, URLPFX ou NumeroSerie não especificados"
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -551,7 +551,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
     Resposta := nil;
@@ -578,7 +578,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // NFSeCancelamento.ini não existe: hoje a lib retorna -10, o correto seria ErrArquivoNaoExiste (-5)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -600,7 +600,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhum RPS carregado: "Nenhum RPS adicionado ao Lote"
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -622,7 +622,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
     Resposta := nil;
@@ -643,7 +643,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhum RPS carregado: X002 "Nenhum RPS adicionado ao componente"
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -664,7 +664,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -685,7 +685,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -706,7 +706,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -727,7 +727,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
     Resposta := nil;
@@ -748,7 +748,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -769,7 +769,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -792,7 +792,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -812,7 +812,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // NFSeConsulta.ini não existe: hoje a lib retorna -10, o correto seria ErrArquivoNaoExiste (-5)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -833,7 +833,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // NFSeConsultaLinkNFse.ini não existe: hoje a lib retorna -10, o correto seria ErrArquivoNaoExiste (-5)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -853,7 +853,7 @@ var
   Handle: THandle;
   Path, ArqNFSe: string;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // XML inexistente e sem SMTP configurado: hoje a lib retorna -10, o correto seria ErrArquivoNaoExiste (-5)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -873,7 +873,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_Imprimir();
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: hoje a lib retorna -10 ("List index out of bounds"), o correto seria ErrIndex (-13)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -889,7 +889,7 @@ procedure TTestACBrNFSeLib.Test_NFSE_ImprimirPDF();
 var
   Handle: THandle;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Nenhuma NFSe carregada: hoje a lib retorna -10 ("List index out of bounds"), o correto seria ErrIndex (-13)
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -908,7 +908,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -932,7 +932,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -956,7 +956,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -980,7 +980,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1006,7 +1006,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1030,7 +1030,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1054,7 +1054,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1078,7 +1078,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1102,7 +1102,7 @@ var
   Tamanho: longint;
   dataInicial, dataFinal: TDateTime;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   // Sem certificado/provedor compatível o serviço não pode ter sucesso
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1125,7 +1125,7 @@ var
   Handle: THandle;
   Bufflen: integer;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
 
@@ -1158,7 +1158,7 @@ var
   Handle: THandle;
   Bufflen: integer;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   Astr := nil;
   Bufflen := 0;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
@@ -1200,7 +1200,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1245,7 +1245,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1290,7 +1290,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1333,7 +1333,7 @@ var
   Handle: THandle;
   Bufflen: integer;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1371,7 +1371,7 @@ var
   Resposta: pchar;
   Tamanho: longint;
 begin
-  Handle := THandle(0);
+  Handle := nil;
 
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1402,7 +1402,7 @@ var
   Handle: THandle;
   Bufflen: integer;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
@@ -1441,7 +1441,7 @@ var
   Handle: THandle;
   Bufflen: integer;
 begin
-  Handle := THandle(0);
+  Handle := nil;
   AStr := nil;
   AssertEquals(ErrOK, NFSE_Inicializar(Handle, '', ''));
   try
