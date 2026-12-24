@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrNFeDANFeRTC --
+[-] ACBR-10488 - DANFE RTC (Fortes e FPDF): imprime o quadro de transporte com frete 0 a 4, mesmo sem transportadora
+   Por: AG Sistemas
+   Veja: https://www.projetoacbr.com.br/forum/topic/96682-acbr-10488-impress%C3%A3o-danfe-no-layout-novo/
+
 23/12/2026
 -- ACBrNFeDANFeFPDFRTC --
 [-] ACBR-10544 - DANFE RTC (FPDF): corrigido o erro "Band btData is ... high and does not fit in the ... available

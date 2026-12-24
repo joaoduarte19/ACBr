@@ -153,7 +153,8 @@ implementation
 
 uses
   ACBrUtil.Base,
-  ACBrUtil.Strings;
+  ACBrUtil.Strings,
+  ACBrNFe.Conversao;
 
 const
   cRotuloICMS = 'ICMS';
@@ -329,6 +330,7 @@ begin
   Result := (Trim(LTransp.Transporta.CNPJCPF) <> '') or
             (Trim(LTransp.Transporta.xNome) <> '') or
             (Trim(LTransp.veicTransp.placa) <> '') or
+            (LTransp.modFrete <> mfSemFrete) or
             (LTransp.Vol.Count > 0);
 end;
 
