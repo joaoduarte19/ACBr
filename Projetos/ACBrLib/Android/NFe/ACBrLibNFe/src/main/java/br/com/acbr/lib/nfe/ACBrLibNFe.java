@@ -251,6 +251,17 @@ public class ACBrLibNFe extends ACBrLibBase {
         return checkBuffer(buffer);
     }
 
+    /**
+     * Altera o modelo do documento utilizado pela biblioteca.
+     * @param eModelo "55" para NF-e ou "65" para NFC-e.
+     */
+    public void SetModeloDF(String eModelo) throws Exception {
+        Log.i(this.getLibName(), "NFE_SetModeloDF");
+        int status = ((ACBrNFeBridge) this.getInstance()).NFE_SetModeloDF(this.getHandle(), eModelo);
+        Log.i(this.getLibName(),"NFE_SetModeloDF, status = " + status);
+        checkResult(status);
+    }
+
     public String StatusServico() throws Exception {
         ACBrLibBuffer buffer = new ACBrLibBuffer();
         Log.i(this.getLibName(), "NFE_StatusServico");

@@ -80,6 +80,7 @@
  01  NFE_ConsultaCadastro           PIC X(20) VALUE "NFE_ConsultaCadastro"        IS GLOBAL.
  01  NFE_EnviarEmail                PIC X(15) VALUE "NFE_EnviarEmail"             IS GLOBAL.
  01  NFE_ConfigGravarValor          PIC X(21) VALUE "NFE_ConfigGravarValor"       IS GLOBAL.
+ 01  NFE_SetModeloDF                PIC X(15) VALUE "NFE_SetModeloDF"             IS GLOBAL.
 
  01  CEP_Inicializar                PIC X(15) VALUE "CEP_Inicializar"             IS GLOBAL. 
  01  CEP_Finalizar                  PIC X(13) VALUE "CEP_Finalizar"               IS GLOBAL.

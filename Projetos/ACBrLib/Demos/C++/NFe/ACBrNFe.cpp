@@ -452,6 +452,20 @@ std::string ACBrNFe::GetPathEvento(std::string ACodEvento) const
 	return this->ProcessResult(buffer, bufferLen);
 }
 
+void ACBrNFe::SetModeloDF(std::string eModelo) const
+{
+	NFE_SetModeloDF method;
+
+#if defined(ISWINDOWS)
+	method = reinterpret_cast<NFE_SetModeloDF>(GetProcAddress(nHandler, "NFE_SetModeloDF"));
+#else
+	method = reinterpret_cast<NFE_SetModeloDF>(dlsym(nHandler, "NFE_SetModeloDF"));
+#endif
+
+	const int ret = method(this->libHandler, eModelo.c_str());
+	CheckResult(ret);
+}
+
 std::string ACBrNFe::StatusServico() const
 {
 	NFE_StatusServico method;

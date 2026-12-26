@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using ACBrLib.Core;
 using ACBrLib.Core.DFe;
+using ACBrLib.Core.Extensions;
 using ACBrLib.Core.NFe;
 
 namespace ACBrLib.NFe
@@ -341,6 +342,15 @@ namespace ACBrLib.NFe
             var ret = nfeBridge.ExecuteMethod(() => method(libHandle, ToUTF8(evento), buffer, ref bufferLen));
 
             return CheckBuffer(buffer, bufferLen);
+        }
+
+        /// <inheritdoc/>
+        public void SetModeloDF(ModeloNFe modelo)
+        {
+            var method = nfeBridge.GetMethod<ACBrNFeHandle.NFE_SetModeloDF>();
+            var ret = nfeBridge.ExecuteMethod(() => method(libHandle, ToUTF8(modelo.GetEnumValueOrInt())));
+
+            CheckResult(ret);
         }
 
         /// <inheritdoc/>

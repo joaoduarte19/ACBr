@@ -105,6 +105,7 @@ public class FrmMain extends javax.swing.JFrame {
         cmbFormaEmissao = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         cmbModeloDocumento = new javax.swing.JComboBox<>();
+        btnSetModeloDF = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         cmbVersaoDF = new javax.swing.JComboBox<>();
         ckbRetirarAcentos = new javax.swing.JCheckBox();
@@ -722,6 +723,13 @@ public class FrmMain extends javax.swing.JFrame {
 
         cmbModeloDocumento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "moNFe", "moNFCe", " " }));
 
+        btnSetModeloDF.setText("SetModeloDF");
+        btnSetModeloDF.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSetModeloDFActionPerformed(evt);
+            }
+        });
+
         jLabel9.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         jLabel9.setText("Versão Documento Fiscal");
 
@@ -794,12 +802,15 @@ public class FrmMain extends javax.swing.JFrame {
                             .addComponent(jLabel7)
                             .addComponent(cmbFormaEmissao, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel8)
-                            .addComponent(cmbModeloDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(ckbAtualizarXMLLayout.createSequentialGroup()
+                                .addComponent(cmbModeloDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSetModeloDF))
                             .addComponent(jLabel9)
                             .addComponent(cmbVersaoDF, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel12)
                             .addComponent(jLabel13))
-                        .addGap(0, 93, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         ckbAtualizarXMLLayout.setVerticalGroup(
@@ -820,7 +831,9 @@ public class FrmMain extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbModeloDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(ckbAtualizarXMLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbModeloDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSetModeloDF))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1911,6 +1924,22 @@ public class FrmMain extends javax.swing.JFrame {
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         saveConfig();
     }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void btnSetModeloDFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetModeloDFActionPerformed
+        try {
+            String[] modelos = { "55", "65" };
+            int indice = cmbModeloDocumento.getSelectedIndex();
+            if (indice < 0 || indice >= modelos.length) {
+                JOptionPane.showMessageDialog(null, "Selecione o modelo do documento", "Erro", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            
+            acbrNFe.setModeloDF(modelos[indice]);
+            rtbRespostas.append("Modelo alterado para " + modelos[indice] + System.lineSeparator());
+        } catch (Exception ex) {
+            Logger.getLogger(FrmMain.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_btnSetModeloDFActionPerformed
 
     private void btnStatusServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStatusServActionPerformed
 
@@ -3027,6 +3056,7 @@ public class FrmMain extends javax.swing.JFrame {
     private javax.swing.JButton btnSelecionarCertificado;
     private javax.swing.JButton btnSelectLog;
     private javax.swing.JButton btnSelectSchema;
+    private javax.swing.JButton btnSetModeloDF;
     private javax.swing.JButton btnStatusServ;
     private javax.swing.JButton btnValidarRegra;
     private javax.swing.ButtonGroup buttonGroup1;

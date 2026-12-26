@@ -345,6 +345,14 @@ class ACBrNFePlugin {
     return result;
   }
 
+  /// Método usado para alterar o modelo do documento utilizado pela biblioteca.
+  ///
+  /// - [eModelo] "55" para NF-e ou "65" para NFC-e. Não usar o valor 0/1 da chave ModeloDF da configuração.
+  ///
+  Future<void> setModeloDF(String eModelo) async {
+    await _channel.invokeMethod('setModeloDF', {'eModelo': eModelo});
+  }
+
   /// Método usado para Consultar o Status de Serviço na SEFAZ.
   Future<String> statusServico() async {
     final String result = await _channel.invokeMethod('statusServico');

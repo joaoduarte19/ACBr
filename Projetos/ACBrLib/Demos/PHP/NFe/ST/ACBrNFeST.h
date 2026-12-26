@@ -67,6 +67,7 @@ int NFE_GerarChave(long ACodigoUF, long ACodigoNumerico, long AModelo,
 int NFE_ObterCertificados(const char* sResposta, long* esTamanho);
 int NFE_GetPath(long ATipo, const char* sResposta, long* esTamanho);
 int NFE_GetPathEvento(const char* ACodEvento, const char* sResposta, long* esTamanho);
+int NFE_SetModeloDF(const char* eModelo);
 int NFE_Consultar(const char* eChaveOuNFe, int AExtrairEventos, const char* sResposta, long* esTamanho);
 int NFE_Inutilizar(const char* ACNPJ, const char* AJustificativa,
     int Ano, int Modelo, int Serie, int NumeroInicial, int NumeroFinal,

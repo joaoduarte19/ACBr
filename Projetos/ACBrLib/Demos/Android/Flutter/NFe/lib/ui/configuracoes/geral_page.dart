@@ -201,6 +201,27 @@ class _GeralPageState extends State<GeralPage> {
     }
   }
 
+  /// Altera o modelo do documento pelo método NFE_SetModeloDF
+  Future<void> _setModeloDF() async {
+    // O método recebe 55 (NF-e) ou 65 (NFC-e), e não o índice 0/1 da configuração
+    final String modelo =
+        _modeloDF.indexOf(_selectedModeloDF) == 1 ? '65' : '55';
+    String messageSnackBar = 'Modelo alterado para $modelo';
+
+    try {
+      await _acbrNFePlugin.setModeloDF(modelo);
+    } catch (e) {
+      messageSnackBar = 'Erro ao alterar o modelo: Checar logs.';
+      debugPrint("Erro ao alterar o modelo: $e");
+    }
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(messageSnackBar)),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // Exibe um indicador de carregamento enquanto as configurações estão sendo carregadas
@@ -255,6 +276,10 @@ class _GeralPageState extends State<GeralPage> {
           onChanged: (value) {
             _selectedModeloDF = value;
           },
+        ),
+        ElevatedButton(
+          onPressed: _setModeloDF,
+          child: const Text('SetModeloDF'),
         ),
         SwitchText(
           value: _retirarAcentos,

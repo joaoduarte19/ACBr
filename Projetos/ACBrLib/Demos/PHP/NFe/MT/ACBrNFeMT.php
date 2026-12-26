@@ -133,6 +133,19 @@ function UltimoRetorno($handle, $ffi, $retornolib, &$sMensagem, $msgErro, $retMe
     return 0;
 }
 
+function SetModeloDF($handle, $ffi, $eModelo, &$retornoGeral)
+{
+    $retorno = $ffi->NFE_SetModeloDF($handle->cdata, $eModelo);
+    $sMensagem = FFI::new("char[9048]");
+
+    if (UltimoRetorno($handle, $ffi, $retorno, $sMensagem, "Erro ao alterar o modelo do documento. ") != 0)
+        return -10;
+
+    $retornoGeral = "Modelo alterado para $eModelo";
+
+    return 0;
+}
+
 function StatusServico($handle, $ffi, &$retornoGeral)
 {
     $esTamanho = FFI::new("long");

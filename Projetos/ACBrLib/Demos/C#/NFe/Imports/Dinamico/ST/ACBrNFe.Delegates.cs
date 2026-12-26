@@ -97,6 +97,9 @@ namespace ACBrLib.NFe
         public delegate int NFE_GetPathEvento(string aCodEvento, StringBuilder buffer, ref int bufferSize);
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        public delegate int NFE_SetModeloDF(string eModelo);
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int NFE_StatusServico(StringBuilder buffer, ref int bufferSize);
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -199,6 +202,7 @@ namespace ACBrLib.NFe
             AddMethod<NFE_ObterCertificados>("NFE_ObterCertificados");
             AddMethod<NFE_GetPath>("NFE_GetPath");
             AddMethod<NFE_GetPathEvento>("NFE_GetPathEvento");
+            AddMethod<NFE_SetModeloDF>("NFE_SetModeloDF");
             AddMethod<NFE_StatusServico>("NFE_StatusServico");
             AddMethod<NFE_Consultar>("NFE_Consultar");
             AddMethod<NFE_ConsultaCadastro>("NFE_ConsultaCadastro");

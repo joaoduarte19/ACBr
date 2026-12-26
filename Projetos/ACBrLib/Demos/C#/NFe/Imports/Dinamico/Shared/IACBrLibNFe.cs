@@ -164,6 +164,13 @@ namespace ACBrLib.NFe
     string GetPathEvento(string evento);
 
     /// <summary>
+    /// Altera o modelo do documento utilizado pela biblioteca: NF-e (55) ou NFC-e (65).
+    /// Altera a configuração em memória; o arquivo INI é gravado no ConfigGravar e ao finalizar a biblioteca.
+    /// </summary>
+    /// <param name="modelo">Modelo do documento.</param>
+    void SetModeloDF(ModeloNFe modelo);
+
+    /// <summary>
     /// Consulta o status do serviço na SEFAZ.
     /// </summary>
     StatusServicoResposta StatusServico();

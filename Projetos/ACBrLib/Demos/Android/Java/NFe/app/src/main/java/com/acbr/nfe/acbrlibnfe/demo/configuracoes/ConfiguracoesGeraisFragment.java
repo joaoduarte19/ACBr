@@ -15,6 +15,7 @@ import android.widget.Button;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 
@@ -45,6 +46,7 @@ public class ConfiguracoesGeraisFragment extends Fragment {
     private Spinner cmbFormaEmissao;
     private Spinner cmbModeloDocumento;
     private Spinner cmbVersaoDF;
+    private Button btnSetModeloDF;
     private Button btnSalvarConfiguracoesGerais;
     private Button btnCarregarConfiguracoesGerais;
 
@@ -71,6 +73,7 @@ public class ConfiguracoesGeraisFragment extends Fragment {
         txtSchemaPath = view.findViewById(R.id.txtSchemaPath);
         txtIdCSC = view.findViewById(R.id.txtIdCSC);
         txtCSC = view.findViewById(R.id.txtCSC);
+        btnSetModeloDF = view.findViewById(R.id.btnSetModeloDF);
         btnSalvarConfiguracoesGerais = view.findViewById(R.id.btnSalvarConfiguracoesGerais);
         btnCarregarConfiguracoesGerais = view.findViewById(R.id.btnCarregarConfiguracoesGerais);
         application = (NfeApplication) this.getContext().getApplicationContext();
@@ -79,6 +82,13 @@ public class ConfiguracoesGeraisFragment extends Fragment {
         SpinnerUtils.preencherSpinner(getContext(), cmbFormaEmissao, tipoEmissao);
         SpinnerUtils.preencherSpinner(getContext(), cmbModeloDocumento, modeloDF);
         SpinnerUtils.preencherSpinner(getContext(), cmbVersaoDF, versaoDF);
+
+        btnSetModeloDF.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setModeloDF();
+            }
+        });
 
         btnSalvarConfiguracoesGerais.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -101,6 +111,18 @@ public class ConfiguracoesGeraisFragment extends Fragment {
     public void onResume() {
         super.onResume();
         carregarConfiguracoesGerais();
+    }
+
+    private void setModeloDF() {
+        // O método recebe 55 (NF-e) ou 65 (NFC-e), e não o índice 0/1 da configuração
+        String modelo = cmbModeloDocumento.getSelectedItemPosition() == 1 ? "65" : "55";
+        try {
+            ACBrNFe.SetModeloDF(modelo);
+            Toast.makeText(requireContext(), "Modelo alterado para " + modelo, Toast.LENGTH_SHORT).show();
+        } catch (Exception ex) {
+            Log.e("Erro", " - SetModeloDF: " + ex.getMessage());
+            Toast.makeText(requireContext(), "Erro ao alterar o modelo: " + ex.getMessage(), Toast.LENGTH_LONG).show();
+        }
     }
 
     private void salvarConfiguracoesGerais() {

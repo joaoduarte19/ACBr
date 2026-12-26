@@ -80,6 +80,7 @@ public:
 	std::vector<std::string> ObterCertificados() const;
 	std::string GetPath(std::int32_t ATipo) const;
 	std::string GetPathEvento(std::string ACodEvento) const;
+	void SetModeloDF(std::string eModelo) const;
 	std::string StatusServico() const;
 	std::string Consultar(std::string eChaveOuNFe) const;
 	std::string Inutilizar(std::string ACNPJ, std::string AJustificativa, std::int32_t Ano, std::int32_t Modelo,

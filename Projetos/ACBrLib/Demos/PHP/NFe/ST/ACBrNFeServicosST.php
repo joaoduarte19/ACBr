@@ -307,6 +307,14 @@ try {
         ];
     }
 
+    if ($metodo == "SetModeloDF") {
+        $processo = "NFE_SetModeloDF";
+
+        if (SetModeloDF($ffi, $_POST['eModelo'], $resultado) != 0) {
+            exit;
+        }
+    }
+
     if ($metodo == "statusServico") {
         $processo = "NFE_StatusServico";
 

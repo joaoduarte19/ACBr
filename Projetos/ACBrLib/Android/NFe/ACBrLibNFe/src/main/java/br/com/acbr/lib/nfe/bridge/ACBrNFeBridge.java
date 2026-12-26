@@ -64,6 +64,8 @@ public interface ACBrNFeBridge  extends Library {
 
     public int NFE_GetPathEvento(Pointer libHandle, String ACodEvento, ByteBuffer sResposta, IntByReference esTamanho);
 
+    public int NFE_SetModeloDF(Pointer libHandle, String eModelo);
+
     public int NFE_StatusServico(Pointer libHandle, ByteBuffer sResposta, IntByReference esTamanho);
 
     public int NFE_Consultar(Pointer libHandle, String eChaveOuNFe, boolean AExtrairEventos, ByteBuffer sResposta, IntByReference esTamanho);

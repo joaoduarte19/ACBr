@@ -133,6 +133,9 @@ public class ACBrLibNFePlugin implements FlutterPlugin, MethodChannel.MethodCall
             case "getPathEvento":
                 handleGetPathEvento(call, result);
                 break;
+            case "setModeloDF":
+                handleSetModeloDF(call, result);
+                break;
             case "statusServico":
                 handleStatusServico(result);
                 break;
@@ -565,6 +568,20 @@ public class ACBrLibNFePlugin implements FlutterPlugin, MethodChannel.MethodCall
             result.success(retorno);
         } catch (Exception e) {
             result.error("Erro ao obter caminho do Evento", e.getMessage(), e);
+        }
+    }
+
+    private void handleSetModeloDF(MethodCall call, MethodChannel.Result result){
+        String eModelo = call.argument("eModelo");
+        if (eModelo == null) {
+            result.error("Argumento inválido", "eModelo não pode ser nulo", null);
+            return;
+        }
+        try{
+            ACBrNFe.SetModeloDF(eModelo);
+            result.success(null);
+        } catch (Exception e) {
+            result.error("Erro ao alterar o modelo do documento", e.getMessage(), e.toString());
         }
     }
 

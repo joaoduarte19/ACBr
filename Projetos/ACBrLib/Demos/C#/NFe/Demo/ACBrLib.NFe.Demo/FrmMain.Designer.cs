@@ -49,6 +49,7 @@
             this.ckbAtualizarXML = new System.Windows.Forms.CheckBox();
             this.label17 = new System.Windows.Forms.Label();
             this.cmbModeloDocumento = new System.Windows.Forms.ComboBox();
+            this.btnSetModeloDF = new System.Windows.Forms.Button();
             this.txtLogs = new System.Windows.Forms.TextBox();
             this.txtCSC = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -311,6 +312,7 @@
             this.tabPage1.Controls.Add(this.ckbAtualizarXML);
             this.tabPage1.Controls.Add(this.label17);
             this.tabPage1.Controls.Add(this.cmbModeloDocumento);
+            this.tabPage1.Controls.Add(this.btnSetModeloDF);
             this.tabPage1.Controls.Add(this.txtLogs);
             this.tabPage1.Controls.Add(this.txtCSC);
             this.tabPage1.Controls.Add(this.label10);
@@ -467,6 +469,16 @@
             this.cmbModeloDocumento.Name = "cmbModeloDocumento";
             this.cmbModeloDocumento.Size = new System.Drawing.Size(156, 21);
             this.cmbModeloDocumento.TabIndex = 23;
+            // 
+            // btnSetModeloDF
+            // 
+            this.btnSetModeloDF.Location = new System.Drawing.Point(168, 149);
+            this.btnSetModeloDF.Name = "btnSetModeloDF";
+            this.btnSetModeloDF.Size = new System.Drawing.Size(105, 23);
+            this.btnSetModeloDF.TabIndex = 37;
+            this.btnSetModeloDF.Text = "SetModeloDF";
+            this.btnSetModeloDF.UseVisualStyleBackColor = true;
+            this.btnSetModeloDF.Click += new System.EventHandler(this.btnSetModeloDF_Click);
             // 
             // txtLogs
             // 
@@ -2381,6 +2393,7 @@
         private System.Windows.Forms.TextBox txtLogs;
         private System.Windows.Forms.Button btnSelectLog;
         private System.Windows.Forms.ComboBox cmbModeloDocumento;
+        private System.Windows.Forms.Button btnSetModeloDF;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.TabPage tbpEmail;

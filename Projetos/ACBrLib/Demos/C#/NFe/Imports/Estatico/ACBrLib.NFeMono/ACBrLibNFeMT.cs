@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using ACBrLib.Core;
 using ACBrLib.Core.DFe;
+using ACBrLib.Core.Extensions;
 using ACBrLib.Core.NFe;
 using ACBrLib.NFe;
 
@@ -318,6 +319,13 @@ public class ACBrLibNFeMT : ACBrLibBase, IACBrLibNFe
         var ret = ACBrLibNFeBridgeMT.NFE_GetPathEvento(libHandle, ToUTF8(evento), buffer, ref bufferLen);
 
         return CheckBuffer(buffer, bufferLen);
+    }
+
+    public void SetModeloDF(ModeloNFe modelo)
+    {
+        var ret = ACBrLibNFeBridgeMT.NFE_SetModeloDF(libHandle, ToUTF8(modelo.GetEnumValueOrInt()));
+
+        CheckResult(ret);
     }
 
     public StatusServicoResposta StatusServico()

@@ -293,6 +293,22 @@ class AcbrLibNFe : public Php::Base
         }
     }
 
+	void SetModeloDF(Php::Parameters &params){
+        Php::Value self(this);
+
+        if(params.size() != 1) throw Php::Exception("Número errado de parâmetros.");
+        std::string eModelo = params[0];
+
+        try
+        {
+            nfe->SetModeloDF(eModelo);
+        }
+        catch(const std::exception& e)
+        {
+            throw Php::Exception(e.what());
+        }
+    }
+
 	Php::Value StatusServico(){
         Php::Value self(this);
 
@@ -679,6 +695,10 @@ extern "C" {
             Php::ByVal("ATpEmi", Php::Type::Numeric),
             Php::ByVal("AEmissao", Php::Type::String),
             Php::ByVal("ACNPJCPF", Php::Type::String)
+        });
+
+        NFe.method<&AcbrLibNFe::SetModeloDF>("SetModeloDF", {
+            Php::ByVal("eModelo", Php::Type::String)
         });
 
         NFe.method<&AcbrLibNFe::StatusServico>("StatusServico");

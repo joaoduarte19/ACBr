@@ -265,6 +265,7 @@
                                 <option value="0" selected>moNFe</option>
                                 <option value="1">moNFCe</option>
                             </select>
+                            <input type="button" id="SetModeloDF" value="SetModeloDF">
                         </div>
                         <div class="form-group">
                             <label for="versaoDF">Versão Documento Fiscal</label>
@@ -889,6 +890,15 @@
             };
 
             chamaAjaxEnviar(infoData);
+        });
+
+        // Chamada do botão para alterar o modelo do documento
+        // O método recebe 55 (NF-e) ou 65 (NFC-e), e não o valor 0/1 da configuração
+        $('#SetModeloDF').on('click', function() {
+            chamaAjaxEnviar({
+                metodo: "SetModeloDF",
+                eModelo: $('#modeloDF').val() == "1" ? "65" : "55"
+            });
         });
 
         // Chamada do botão de status do serviço

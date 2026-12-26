@@ -213,13 +213,24 @@ def getPathCertificado():
     print('Resposta completa : ', resposta_completa)
     aguardar_tecla()
 
+def alterarModeloDF():
+    #O metodo recebe 55 (NF-e) ou 65 (NFC-e), e nao o valor 0/1 da chave ModeloDF
+    modelo = input("Informe o modelo, 55 (NF-e) ou 65 (NFC-e): ").strip()
+    if modelo not in ("55", "65"):
+        print("Modelo invalido.")
+    else:
+        resultado = acbr_lib.NFE_SetModeloDF(modelo.encode("utf-8"))
+        exibeReposta('NFE_SetModeloDF',resultado)
+    aguardar_tecla()
+
 def exibir_menu():
     print("--[Menu]----------------------------------------------")
     print("1. Consulta Status SEFAZ")
     print("2. Criar XML e Enviar SEFAZ")
     print("3. Imprimir NFE")
     print("4. getPath")
-    print("5. Sair")
+    print("5. Alterar modelo (NF-e/NFC-e)")
+    print("6. Sair")
        
 
 while True:
@@ -236,6 +247,8 @@ while True:
     elif escolha == "4":
         getPathCertificado()
     elif escolha == "5":
+        alterarModeloDF()
+    elif escolha == "6":
         print("Saindo...")
         acbr_lib.NFE_Finalizar()
         break

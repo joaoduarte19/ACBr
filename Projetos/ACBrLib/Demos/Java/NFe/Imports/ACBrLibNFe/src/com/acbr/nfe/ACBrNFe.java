@@ -110,6 +110,8 @@ public final class ACBrNFe extends ACBrLibBase {
 
         int NFE_GetPathEvento(String aCodEvento, ByteBuffer buffer, IntByReference bufferSize);
 
+        int NFE_SetModeloDF(String eModelo);
+
         int NFE_StatusServico(ByteBuffer buffer, IntByReference bufferSize);
 
         int NFE_Consultar(String eChaveOuNFe, boolean AExtrairEventos, ByteBuffer buffer, IntByReference bufferSize);
@@ -399,6 +401,15 @@ public final class ACBrNFe extends ACBrLibBase {
         checkResult(ret);
 
         return processResult(buffer, bufferLen);
+    }
+
+    /**
+     * Altera o modelo do documento utilizado pela biblioteca.
+     * @param eModelo "55" para NF-e ou "65" para NFC-e.
+     */
+    public void setModeloDF(String eModelo) throws Exception {
+        int ret = ACBrNFeLib.INSTANCE.NFE_SetModeloDF(toUTF8(eModelo));
+        checkResult(ret);
     }
 
     public String statusServico() throws Exception {

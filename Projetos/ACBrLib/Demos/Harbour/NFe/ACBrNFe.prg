@@ -48,6 +48,7 @@ CREATE CLASS ACBrNFe
     METHOD ObterCertificados()
     METHOD GetPath(tipo)
     METHOD GetPathEvento(aCodEvento)
+    METHOD SetModeloDF(eModelo)
 
     METHOD StatusServico()
     METHOD Consultar(eChaveOuNFe, AExtrairEventos)
@@ -286,6 +287,12 @@ METHOD GetPathEvento(aCodEvento)
     hResult := DllCall(::hHandle, DLL_OSAPI, "NFE_GetPathEvento", hb_StrToUTF8(aCodEvento), @buffer, @bufferLen)
     ::CheckResult(hResult)
 RETURN ::ProcessResult(buffer, bufferLen)
+
+METHOD SetModeloDF(eModelo) CLASS ACBrNFe
+    local hResult
+    hResult := DllCall(::hHandle, DLL_OSAPI, "NFE_SetModeloDF", hb_StrToUTF8(eModelo))
+    ::CheckResult(hResult)
+RETURN nil
 
 METHOD StatusServico() CLASS ACBrNFe
     local hResult, buffer, bufferLen

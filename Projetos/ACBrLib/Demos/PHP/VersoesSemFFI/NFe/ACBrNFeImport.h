@@ -85,6 +85,9 @@ typedef int (*NFE_GetPath)(uintptr_t handle, int ATipo, const char* sResposta, i
 //function NFE_GetPathEvento(const libHandle : PLibHandle; ACodEvento: PChar; const sResposta : PChar; var esTamnho : longint) : longint;
 typedef int (*NFE_GetPathEvento)(uintptr_t handle, const char* ACodEvento, const char* sResposta, int* esTamanho);
 
+// function NFE_SetModeloDF(const libHandle: PLibHandle; const eModelo: PChar): longint;
+typedef int (*NFE_SetModeloDF)(uintptr_t handle, const char* eModelo);
+
 // function NFE_StatusServico(const sResposta: PChar; var esTamanho: longint): longint;
 typedef int (*NFE_StatusServico)(uintptr_t handle, const char* sResposta, int* esTamanho);
 

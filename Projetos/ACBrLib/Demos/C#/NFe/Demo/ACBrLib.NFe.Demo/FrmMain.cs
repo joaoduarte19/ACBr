@@ -787,6 +787,20 @@ namespace ACBrLib.NFe.Demo
             txtLogomarca.Text = Helpers.OpenFile("Image files (*.bmp, *.jpeg, *.png) | *.bmp; *.jpeg; *.png");
         }
 
+        private void btnSetModeloDF_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var modelo = cmbModeloDocumento.GetSelectedValue<ModeloNFe>();
+                ACBrNFe.SetModeloDF(modelo);
+                rtbRespostas.AppendLine("Modelo alterado para " + modelo.GetEnumValueOrInt());
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(exception.Message, @"Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void btnStatusServ_Click(object sender, EventArgs e)
         {
             try

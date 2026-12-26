@@ -212,6 +212,9 @@ internal sealed class ACBrLibNFeBridgeMT
     public static extern int NFE_GetPathEvento(IntPtr handle, string aCodEvento, StringBuilder buffer, ref int bufferSize);
 
     [DllImport(ACBrLibraryName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int NFE_SetModeloDF(IntPtr handle, string eModelo);
+
+    [DllImport(ACBrLibraryName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int NFE_StatusServico(IntPtr handle, StringBuilder buffer, ref int bufferSize);
 
     [DllImport(ACBrLibraryName, CallingConvention = CallingConvention.Cdecl)]

@@ -16,6 +16,7 @@
     int NFE_ConfigExportar(void *handle, char * sMensagem, int * esTamanho);
     int NFE_ConfigGravar(void *handle, const char * eArqConfig);
     int NFE_OpenSSLInfo(void *handle, char * sOpenSslInfo, int * esTamanho);
+    int NFE_SetModeloDF(void *handle, const char * eModelo);
     int NFE_StatusServico(void *handle,char * buffer, int * esTamanho);
     int NFE_ValidarRegrasdeNegocios(void * handle, char * resposta, int * tamanho);
     int NFE_CarregarXML(void * handle, const char * eArquivoOuXML);

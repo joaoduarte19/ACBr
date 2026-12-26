@@ -131,6 +131,9 @@ Private Declare Function NFE_GetPathEvento _
                                      ByVal buffer As String, _
                                      ByRef bufferSize As Long) As Long
                                      
+Private Declare Function NFE_SetModeloDF _
+                Lib "ACBrNFE32.dll" (ByVal eModelo As String) As Long
+                                     
 Private Declare Function NFE_StatusServico _
                 Lib "ACBrNFE32.dll" (ByVal buffer As String, _
                                      ByRef bufferSize As Long) As Long
@@ -546,6 +549,13 @@ Public Function GetPathEvento(ByVal aCodEvento As String) As String
     
     GetPathEvento = processResult(buffer, bufferLen)
 End Function
+
+Public Sub SetModeloDF(ByVal eModelo As String)
+    Dim retorno As Long
+    
+    retorno = NFE_SetModeloDF(eModelo)
+    CheckResult retorno
+End Sub
 
 Public Function StatusServico() As String
     Dim retorno   As Long

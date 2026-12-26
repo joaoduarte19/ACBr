@@ -124,6 +124,13 @@ func main() {
 
 	aplicarConfiguracoes(handle)
 
+	// exemplo de uso da funcao NFE_SetModeloDF
+	// recebe 55 (NF-e) ou 65 (NFC-e), e nao o valor 0/1 da chave ModeloDF
+	modelo := C.CString("55")
+	status = C.NFE_SetModeloDF(handle, modelo)
+	fmt.Println("SetModeloDF:", status)
+	C.free(unsafe.Pointer(modelo))
+
 	// exemplo de uso da funcao NFE_StatusServico
 	// para servir de exemplo de uso do buffer alocado e do size
 
