@@ -1929,8 +1929,7 @@ begin
       end;
 
       FieldByName('URL').AsString :=
-        TACBrNFe(DANFE.ACBrNFe).GetURLConsultaNFCe(FNFe.Ide.cUF,
-        FNFe.Ide.tpAmb, FNFe.infNFe.Versao);
+        TACBrNFe(DANFE.ACBrNFe).GetURLConsultaNFCe(FNFe);
     end
     else
     begin

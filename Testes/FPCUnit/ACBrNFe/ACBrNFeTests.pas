@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, ACBrTests.Util, synautil,
-  ACBrNFe;
+  ACBrDFe.Conversao, ACBrNFe, ACBrNFe.Conversao, ACBrNFeWebServices;
 
 const
   XML_UTF8_SEMACENTOS = '..\..\..\..\Recursos\NFe\NFe-UTF8-SemAcento.xml';
@@ -177,6 +177,35 @@ type
   end;
   
 
+
+  { TACBrNFeModeloDoDocumentoTest }
+
+  // ACBR-10481: com documento ou chave, o modelo vem dele e nao da configuracao
+  TACBrNFeModeloDoDocumentoTest = class(TTestCase)
+  private
+    FACBrNFe1: TACBrNFe;
+    FOrigem: TACBrNFe;
+    procedure PrepararNotaSemIE(AModelo: Integer);
+    procedure VerificarNotaCarregada(AModelo: Integer; const AOrigem: String);
+    procedure CarregarXML(AModelo: Integer; AConfig: TModeloDF);
+    procedure CarregarINI(AModelo: Integer; AConfig: TModeloDF);
+    procedure CarregarJSON(AModelo: Integer; AConfig: TModeloDF);
+  public
+    procedure SetUp; override;
+    procedure TearDown; override;
+  published
+    procedure XML_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+    procedure INI_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+    procedure JSON_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+    procedure DocumentoSemModelo_UsaConfiguracao;
+    procedure URLConsulta_UsaModeloDaNota;
+    procedure URLConsulta_SemNota_UsaConfiguracao;
+    procedure Servicos_SemNota_UsamConfiguracao;
+    procedure Servicos_ComNota_UsamModeloDaNota;
+    procedure Consulta_UsaModeloDaChave;
+    procedure Evento_UsaModeloDaChave;
+    procedure SchemaEPEC_UsaModeloInformado;
+  end;
 
 implementation
 
@@ -1038,6 +1067,195 @@ begin
   VerificarExcecaoAoCarregar(XML_NFEPROC_CONCATENADO);
 end;
 
+{ TACBrNFeModeloDoDocumentoTest }
+
+type
+  // Dao acesso ao modelo que cada servico usa, sem precisar de rede
+  TRecepcaoAcesso = class(TNFeRecepcao);
+  TRetRecepcaoAcesso = class(TNFeRetRecepcao);
+  TReciboAcesso = class(TNFeRecibo);
+  TConsultaAcesso = class(TNFeConsulta);
+  TEventoAcesso = class(TNFeEnvEvento);
+
+procedure TACBrNFeModeloDoDocumentoTest.SetUp;
+begin
+  inherited SetUp;
+  FACBrNFe1 := TACBrNFe.Create(nil);
+  FOrigem := TACBrNFe.Create(nil);
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.TearDown;
+begin
+  FOrigem.Free;
+  FACBrNFe1.Free;
+  inherited TearDown;
+end;
+
+// Sem IE do emitente, o grupo ICMS sai no modelo 65 e nao sai no 55 (RV N01-10).
+// Por isso o XML gerado mostra qual modelo definiu as regras.
+procedure TACBrNFeModeloDoDocumentoTest.PrepararNotaSemIE(AModelo: Integer);
+begin
+  FOrigem.NotasFiscais.Clear;
+  FOrigem.NotasFiscais.LoadFromFile(XML_UTF8_SEMACENTOS, False);
+  FOrigem.NotasFiscais[0].NFe.Ide.modelo := AModelo;
+  FOrigem.NotasFiscais[0].NFe.Emit.IE := '';
+  FOrigem.NotasFiscais[0].GerarXML;
+  FACBrNFe1.NotasFiscais.Clear;
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.VerificarNotaCarregada(AModelo: Integer;
+  const AOrigem: String);
+var
+  lXML, lMsg: String;
+begin
+  lMsg := AOrigem + ' modelo ' + IntToStr(AModelo) + ': ';
+  CheckEquals(1, FACBrNFe1.NotasFiscais.Count, lMsg + 'quantidade de notas');
+  lXML := FACBrNFe1.NotasFiscais[0].XMLOriginal;
+  CheckTrue(Pos('<mod>' + IntToStr(AModelo) + '</mod>', lXML) > 0, lMsg + 'tag mod');
+  CheckEquals(AModelo = 65, Pos('<ICMS>', lXML) > 0, lMsg + 'grupo ICMS');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.CarregarXML(AModelo: Integer; AConfig: TModeloDF);
+begin
+  PrepararNotaSemIE(AModelo);
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := AConfig;
+  FACBrNFe1.NotasFiscais.LoadFromString(FOrigem.NotasFiscais[0].XMLOriginal, True);
+  VerificarNotaCarregada(AModelo, 'XML');
+  CheckTrue(FACBrNFe1.Configuracoes.Geral.ModeloDF = AConfig, 'XML: configuracao alterada');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.CarregarINI(AModelo: Integer; AConfig: TModeloDF);
+begin
+  PrepararNotaSemIE(AModelo);
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := AConfig;
+  FACBrNFe1.NotasFiscais.LoadFromIni(FOrigem.NotasFiscais.GerarIni);
+  VerificarNotaCarregada(AModelo, 'INI');
+  CheckTrue(FACBrNFe1.Configuracoes.Geral.ModeloDF = AConfig, 'INI: configuracao alterada');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.CarregarJSON(AModelo: Integer; AConfig: TModeloDF);
+begin
+  PrepararNotaSemIE(AModelo);
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := AConfig;
+  FACBrNFe1.NotasFiscais.LoadFromJSON(FOrigem.NotasFiscais.GerarJSON);
+  VerificarNotaCarregada(AModelo, 'JSON');
+  CheckTrue(FACBrNFe1.Configuracoes.Geral.ModeloDF = AConfig, 'JSON: configuracao alterada');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.XML_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+begin
+  CarregarXML(65, moNFe);
+  CarregarXML(55, moNFCe);
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.INI_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+begin
+  CarregarINI(65, moNFe);
+  CarregarINI(55, moNFCe);
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.JSON_ModeloDiferenteDaConfiguracao_UsaModeloDoDocumento;
+begin
+  CarregarJSON(65, moNFe);
+  CarregarJSON(55, moNFCe);
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.DocumentoSemModelo_UsaConfiguracao;
+begin
+  FACBrNFe1.NotasFiscais.Add.NFe.Ide.modelo := 0;
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFCe;
+  CheckTrue(FACBrNFe1.ModeloDFDaNFe(FACBrNFe1.NotasFiscais[0].NFe) = moNFCe, 'NFC-e');
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  CheckTrue(FACBrNFe1.ModeloDFDaNFe(FACBrNFe1.NotasFiscais[0].NFe) = moNFe, 'NF-e');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.URLConsulta_UsaModeloDaNota;
+var
+  lURLNFe, lURLNFCe: String;
+begin
+  PrepararNotaSemIE(65);
+  with FOrigem.NotasFiscais[0].NFe do
+  begin
+    // SP, producao: as URLs de consulta da NF-e e da NFC-e sao diferentes
+    Ide.cUF := 35;
+    Ide.tpAmb := taProducao;
+    FOrigem.Configuracoes.Geral.ModeloDF := moNFCe;
+    lURLNFCe := FOrigem.GetURLConsultaNFCe(Ide.cUF, Ide.tpAmb, infNFe.Versao);
+    FOrigem.Configuracoes.Geral.ModeloDF := moNFe;
+    lURLNFe := FOrigem.GetURLConsultaNFCe(Ide.cUF, Ide.tpAmb, infNFe.Versao);
+    CheckTrue((lURLNFe <> '') and (lURLNFCe <> ''), 'URLs preenchidas');
+    CheckTrue(lURLNFe <> lURLNFCe, 'URLs deveriam ser diferentes');
+  end;
+
+  CheckEquals(lURLNFCe, FOrigem.GetURLConsultaNFCe(FOrigem.NotasFiscais[0].NFe), 'NFC-e');
+  FOrigem.NotasFiscais[0].NFe.Ide.modelo := 55;
+  FOrigem.Configuracoes.Geral.ModeloDF := moNFCe;
+  CheckEquals(lURLNFe, FOrigem.GetURLConsultaNFCe(FOrigem.NotasFiscais[0].NFe), 'NF-e');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.URLConsulta_SemNota_UsaConfiguracao;
+var
+  lURLNFe: String;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  lURLNFe := FACBrNFe1.GetURLConsultaNFCe(35, taProducao, 4);
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFCe;
+  CheckTrue(lURLNFe <> FACBrNFe1.GetURLConsultaNFCe(35, taProducao, 4));
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.Servicos_SemNota_UsamConfiguracao;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFCe;
+  CheckTrue(TRecepcaoAcesso(FACBrNFe1.WebServices.Enviar).ModeloDFServico = moNFCe, 'Enviar');
+  CheckTrue(TRetRecepcaoAcesso(FACBrNFe1.WebServices.Retorno).ModeloDFServico = moNFCe, 'Retorno');
+  CheckTrue(TReciboAcesso(FACBrNFe1.WebServices.Recibo).ModeloDFServico = moNFCe, 'Recibo');
+  CheckTrue(TConsultaAcesso(FACBrNFe1.WebServices.Consulta).ModeloDFServico = moNFCe, 'Consulta');
+  CheckTrue(TEventoAcesso(FACBrNFe1.WebServices.EnvEvento).ModeloDFServico = moNFCe, 'Evento');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.Servicos_ComNota_UsamModeloDaNota;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  FACBrNFe1.NotasFiscais.Add.NFe.Ide.modelo := 65;
+  CheckTrue(TRecepcaoAcesso(FACBrNFe1.WebServices.Enviar).ModeloDFServico = moNFCe, 'Enviar');
+  CheckTrue(TRetRecepcaoAcesso(FACBrNFe1.WebServices.Retorno).ModeloDFServico = moNFCe, 'Retorno');
+  CheckTrue(TReciboAcesso(FACBrNFe1.WebServices.Recibo).ModeloDFServico = moNFCe, 'Recibo');
+
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFCe;
+  FACBrNFe1.NotasFiscais[0].NFe.Ide.modelo := 55;
+  CheckTrue(TRecepcaoAcesso(FACBrNFe1.WebServices.Enviar).ModeloDFServico = moNFe, 'Enviar NF-e');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.Consulta_UsaModeloDaChave;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  PrepararNotaSemIE(65);
+  FACBrNFe1.WebServices.Consulta.NFeChave := FOrigem.NotasFiscais[0].NumID;
+  CheckTrue(TConsultaAcesso(FACBrNFe1.WebServices.Consulta).ModeloDFServico = moNFCe, 'NFC-e');
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFCe;
+  PrepararNotaSemIE(55);
+  FACBrNFe1.WebServices.Consulta.NFeChave := FOrigem.NotasFiscais[0].NumID;
+  CheckTrue(TConsultaAcesso(FACBrNFe1.WebServices.Consulta).ModeloDFServico = moNFe, 'NF-e');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.Evento_UsaModeloDaChave;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  PrepararNotaSemIE(65);
+  FACBrNFe1.EventoNFe.Evento.New.InfEvento.chNFe := FOrigem.NotasFiscais[0].NumID;
+  CheckTrue(TEventoAcesso(FACBrNFe1.WebServices.EnvEvento).ModeloDFServico = moNFCe, 'NFC-e');
+end;
+
+procedure TACBrNFeModeloDoDocumentoTest.SchemaEPEC_UsaModeloInformado;
+var
+  lPadrao: String;
+begin
+  FACBrNFe1.Configuracoes.Geral.ModeloDF := moNFe;
+  lPadrao := FACBrNFe1.GerarNomeArqSchemaEvento(schEnvEPEC, 1);
+  CheckEquals(lPadrao, FACBrNFe1.GerarNomeArqSchemaEvento(schEnvEPEC, 1, moNFe), 'NF-e');
+  CheckTrue(lPadrao <> FACBrNFe1.GerarNomeArqSchemaEvento(schEnvEPEC, 1, moNFCe), 'NFC-e');
+end;
+
 initialization
 
   _RegisterTest('ACBrNFeTests', ACBrNFeBaseTest);
@@ -1045,5 +1263,6 @@ initialization
   _RegisterTest('ACBrNFeTests.LoadFromLoteTests', TACBrNFeLoadFromLoteTest);
   _RegisterTest('ACBrNFeTests.LoadFromCaracterizacaoTests', TACBrNFeLoadFromCaracterizacaoTest);
   _RegisterTest('ACBrNFeTests.LoadFromDocumentoXmlTests', TACBrNFeLoadFromDocumentoXmlTest);
+  _RegisterTest('ACBrNFeTests.ModeloDoDocumentoTests', TACBrNFeModeloDoDocumentoTest);
 
 end.

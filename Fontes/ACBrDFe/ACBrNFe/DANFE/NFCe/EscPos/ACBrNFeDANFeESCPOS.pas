@@ -704,7 +704,7 @@ begin
   // chave de acesso
   FPosPrinter.Buffer.Add('</ce>'+TagLigaCondensado+'<n>Consulte pela Chave de Acesso em</n>');
   if EstaVazio(FpNFe.infNFeSupl.urlChave) then
-    UrlChave := TACBrNFe(ACBrNFe).GetURLConsultaNFCe(FpNFe.ide.cUF, FpNFe.ide.tpAmb, FpNFe.infNFe.Versao)
+    UrlChave := TACBrNFe(ACBrNFe).GetURLConsultaNFCe(FpNFe)
   else
     UrlChave := FpNFe.infNFeSupl.urlChave;
 

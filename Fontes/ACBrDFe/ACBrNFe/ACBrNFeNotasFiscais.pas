@@ -290,7 +290,7 @@ begin
   with TACBrNFe(TNotasFiscais(Collection).ACBrNFe) do
   begin
     if not Assigned(DANFE) then
-      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(Configuracoes.Geral.ModeloDF)+' não associado.')
+      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(ModeloDFDaNFe(NFe))+' não associado.')
     else
       DANFE.ImprimirDANFE(NFe);
   end;
@@ -301,7 +301,7 @@ begin
   with TACBrNFe(TNotasFiscais(Collection).ACBrNFe) do
   begin
     if not Assigned(DANFE) then
-      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(Configuracoes.Geral.ModeloDF)+' não associado.')
+      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(ModeloDFDaNFe(NFe))+' não associado.')
     else begin
       if (DANFE.ClassName = 'TACBrNFeDANFCEFR') or
          (DANFE.ClassName = 'TACBrNFeDANFEFR') then
@@ -318,7 +318,7 @@ begin
   with TACBrNFe(TNotasFiscais(Collection).ACBrNFe) do
   begin
     if not Assigned(DANFE) then
-      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(Configuracoes.Geral.ModeloDF)+' não associado.')
+      raise EACBrNFeException.Create('Componente DA'+ModeloDFToPrefixo(ModeloDFDaNFe(NFe))+' não associado.')
     else
     begin
       AStream.Size := 0;
@@ -376,7 +376,7 @@ begin
         NFe.infNFeSupl.qrCode := GetURLQRCode(NFe);
 
         if NFe.infNFe.Versao >= 4 then
-          NFe.infNFeSupl.urlChave := GetURLConsultaNFCe(NFe.Ide.cUF, NFe.Ide.tpAmb, NFe.infNFe.Versao);
+          NFe.infNFeSupl.urlChave := GetURLConsultaNFCe(NFe);
 
         GerarXML;
       end;
@@ -556,6 +556,8 @@ end;
 
 function NotaFiscal.GerarNFeIni: String;
 begin
+  FNFeIniW.ModeloDF := TACBrNFe(TNotasFiscais(Collection).ACBrNFe).ModeloDFDaNFe(FNFe);
+
   Result := FNFeIniW.GravarIni;
 end;
 
@@ -681,7 +683,7 @@ begin
     TimeZoneConf.Assign( Configuracoes.WebServices.TimeZoneConf );
 
     FNFeW.VersaoDF := Configuracoes.Geral.VersaoDF;
-    FNFeW.ModeloDF := Configuracoes.Geral.ModeloDF;
+    FNFeW.ModeloDF := ModeloDFDaNFe(NFe);
     FNFeW.tpAmb := Configuracoes.WebServices.Ambiente;
     FNFeW.tpEmis := Configuracoes.Geral.FormaEmissao;
     FNFeW.idCSRT := Configuracoes.RespTec.IdCSRT;

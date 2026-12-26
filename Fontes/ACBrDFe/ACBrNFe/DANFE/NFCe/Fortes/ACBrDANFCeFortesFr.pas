@@ -547,7 +547,7 @@ begin
     lTitConsulteChave.Lines.Text := ACBrStr('Consulte pela Chave de Acesso em');
 
     if EstaVazio(infNFeSupl.urlChave) then
-      lURLConsulta.Lines.Text := TACBrNFe(fACBrNFeDANFCeFortes.ACBrNFe).GetURLConsultaNFCe(Ide.cUF, Ide.tpAmb, infNFe.Versao)
+      lURLConsulta.Lines.Text := TACBrNFe(fACBrNFeDANFCeFortes.ACBrNFe).GetURLConsultaNFCe(fACBrNFeDANFCeFortes.FpNFe)
     else
       lURLConsulta.Lines.Text := infNFeSupl.urlChave;
 
@@ -753,7 +753,7 @@ begin
 
     if EstaVazio(infNFeSupl.urlChave) then
       lTitConsulteChaveCanc.Lines.Text := ACBrStr('Consulte pela Chave de Acesso em '+
-         TACBrNFe(fACBrNFeDANFCeFortes.ACBrNFe).GetURLConsultaNFCe(Ide.cUF, Ide.tpAmb, infNFe.Versao))
+         TACBrNFe(fACBrNFeDANFCeFortes.ACBrNFe).GetURLConsultaNFCe(fACBrNFeDANFCeFortes.FpNFe))
     else
       lTitConsulteChaveCanc.Lines.Text := ACBrStr('Consulte pela Chave de Acesso em '+
          infNFeSupl.urlChave);

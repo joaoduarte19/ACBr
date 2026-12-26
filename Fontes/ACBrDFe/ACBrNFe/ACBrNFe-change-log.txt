@@ -44,6 +44,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+26/12/2026
+-- ACBrNFe, ACBrNFeNotasFiscais, ACBrNFeWebServices, ACBrNFeDANFeESCPOS, ACBrDANFCeFortesFr, ACBrDANFCeFortesFrA4, ACBrNFeDANFEFRDM, ACBrNFeDANFeLazReport --
+[*] ACBR-10481 - O modelo (55 ou 65) passa a ser obtido do próprio documento (INI, XML, JSON) ou da chave, sem depender
+    de Configuracoes.Geral.ModeloDF na geração do XML e do INI, na URL de consulta, no envio, na consulta e nos eventos.
+    A configuração não é alterada e continua valendo quando não há documento. Ex.: Status do Serviço.
+    Atenção: se a configuração e o documento tiverem modelos diferentes, vale o modelo do documento.
+[+] ACBR-10481 - Novos métodos ModeloDFDaNFe e GetURLConsultaNFCe, que recebem a TNFe.
+   Por: Alexandre de Paula
+
 24/12/2026
 -- ACBrNFeDANFeRTC --
 [-] ACBR-10488 - DANFE RTC (Fortes e FPDF): imprime o quadro de transporte com frete 0 a 4, mesmo sem transportadora

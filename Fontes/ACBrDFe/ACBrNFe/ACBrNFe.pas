@@ -91,6 +91,8 @@ type
     function GetURLQRCodeV1(FNFe: TNFe): string;
     function GetURLQRCodeV2(FNFe: TNFe): string;
     function GetURLQRCodeV3(FNFe: TNFe): string;
+    function LerURLConsulta(AModelo: TModeloDF; const CUF: integer;
+      const TipoAmbiente: TACBrTipoAmbiente; const Versao: Double): String;
 
     procedure SetConfiguracoes(AValue: TConfiguracoesNFe);
     procedure SetDANFE(const Value: TACBrDFeDANFeReport);
@@ -111,6 +113,7 @@ type
       Sincrono: Boolean = False; Zipado: Boolean = False): Boolean; overload;
 
     function GetNomeModeloDFe: String; override;
+    function ModeloDFDaNFe(FNFe: TNFe): TModeloDF;
     function GetNameSpaceURI: String; override;
     function EhAutorizacao(AVersao: TVersaoDF; AModelo: TModeloDF;
       AUFCodigo: Integer): Boolean;
@@ -135,7 +138,8 @@ type
 
     function GetURLConsultaNFCe(const CUF: integer;
       const TipoAmbiente: TACBrTipoAmbiente;
-      const Versao: Double): String;
+      const Versao: Double): String; overload;
+    function GetURLConsultaNFCe(FNFe: TNFe): String; overload;
 
     function GetURLQRCode(const CUF: integer; const TipoAmbiente: TACBrTipoAmbiente;
       const AChaveNFe, Destinatario: String; const DataHoraEmissao: TDateTime;
@@ -146,7 +150,9 @@ type
     function IdentificaSchema(const AXML: String): TSchemaNFe;
     function GerarNomeArqSchema(const ALayOut: TLayOut; VersaoServico: Double
       ): String;
-    function GerarNomeArqSchemaEvento(ASchemaEventoNFe: TSchemaNFe; VersaoServico: Double): String;
+    function GerarNomeArqSchemaEvento(ASchemaEventoNFe: TSchemaNFe; VersaoServico: Double): String; overload;
+    function GerarNomeArqSchemaEvento(ASchemaEventoNFe: TSchemaNFe; VersaoServico: Double;
+      AModelo: TModeloDF): String; overload;
     function GerarChaveContingencia(FNFe: TNFe): String;
 
     property WebServices: TWebServices read FWebServices write FWebServices;
@@ -284,6 +290,17 @@ begin
   Result := ModeloDFToPrefixo( Configuracoes.Geral.ModeloDF );
 end;
 
+{ Modelo do documento informado. Se ele não for 55 nem 65, assume o modelo
+  definido nas configurações. }
+function TACBrNFe.ModeloDFDaNFe(FNFe: TNFe): TModeloDF;
+var
+  Ok: Boolean;
+begin
+  Result := StrToModeloDF(Ok, IntToStr(FNFe.Ide.modelo));
+  if not Ok then
+    Result := Configuracoes.Geral.ModeloDF;
+end;
+
 function TACBrNFe.GetNameSpaceURI: String;
 begin
   Result := ACBRNFE_NAMESPACE;
@@ -388,6 +405,13 @@ end;
 
 function TACBrNFe.GerarNomeArqSchemaEvento(ASchemaEventoNFe: TSchemaNFe;
   VersaoServico: Double): String;
+begin
+  Result := GerarNomeArqSchemaEvento(ASchemaEventoNFe, VersaoServico,
+    Configuracoes.Geral.ModeloDF);
+end;
+
+function TACBrNFe.GerarNomeArqSchemaEvento(ASchemaEventoNFe: TSchemaNFe;
+  VersaoServico: Double; AModelo: TModeloDF): String;
 var
   xComplemento: string;
 begin
@@ -396,7 +420,7 @@ begin
   else
   begin
     if ASchemaEventoNFe = schEnvEPEC then
-      xComplemento := GetNomeModeloDFe
+      xComplemento := ModeloDFToPrefixo(AModelo)
     else
       xComplemento := '';
 
@@ -536,6 +560,18 @@ end;
 
 function TACBrNFe.GetURLConsultaNFCe(const CUF: integer;
   const TipoAmbiente: TACBrTipoAmbiente; const Versao: Double): String;
+begin
+  Result := LerURLConsulta(Configuracoes.Geral.ModeloDF, CUF, TipoAmbiente, Versao);
+end;
+
+function TACBrNFe.GetURLConsultaNFCe(FNFe: TNFe): String;
+begin
+  Result := LerURLConsulta(ModeloDFDaNFe(FNFe), FNFe.Ide.cUF, FNFe.Ide.tpAmb,
+    FNFe.infNFe.Versao);
+end;
+
+function TACBrNFe.LerURLConsulta(AModelo: TModeloDF; const CUF: integer;
+  const TipoAmbiente: TACBrTipoAmbiente; const Versao: Double): String;
 var
   VersaoDFe: TVersaoDF;
   VersaoQrCode: TVersaoQrCode;
@@ -544,7 +580,7 @@ begin
   VersaoDFe := DblToVersaoDF(ok, Versao);
   VersaoQrCode := AjustarVersaoQRCode(Configuracoes.Geral.VersaoQRCode, VersaoDFe);
 
-  if Configuracoes.Geral.ModeloDF = moNFe then
+  if AModelo = moNFe then
     Result := LerURLDeParams('NFe', CodigoUFparaUF(CUF), TipoAmbiente, 'URL-ConsultaNFe', VersaoQrCodeToDbl(VersaoQrCode))
   else
     Result := LerURLDeParams('NFCe', CodigoUFparaUF(CUF), TipoAmbiente, 'URL-ConsultaNFCe', VersaoQrCodeToDbl(VersaoQrCode));
