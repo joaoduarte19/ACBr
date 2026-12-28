@@ -44,6 +44,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+28/12/2026
+-- ACBrNFe --
+[-] ACBR-10346 - Ao criar a propriedade FInutNFe no Constructor de TACBrNFe estava sendo passando strings
+    vazias, com isso a leitura do XML não ocorria com sucesso.
+   Por: Italo Giurizzato Junior
+
 26/12/2026
 -- ACBrNFe, ACBrNFeNotasFiscais, ACBrNFeWebServices, ACBrNFeDANFeESCPOS, ACBrDANFCeFortesFr, ACBrDANFCeFortesFrA4, ACBrNFeDANFEFRDM, ACBrNFeDANFeLazReport --
 [*] ACBR-10481 - O modelo (55 ou 65) passa a ser obtido do próprio documento (INI, XML, JSON) ou da chave, sem depender

@@ -218,7 +218,8 @@ begin
   FNotasFiscais := TNotasFiscais.Create(Self, NotaFiscal);
   FCartaCorrecao := TCartaCorrecao.Create; //(Self);
   FEventoNFe := TEventoNFe.Create;
-  FInutNFe := TInutDFe.Create('', '', '', '');
+  FInutNFe := TInutDFe.Create('xmlns="http://www.portalfiscal.inf.br/nfe"',
+                              'NFe', 'nNFIni', 'nNFFin');
   FWebServices := TWebServices.Create(Self);
 end;
 
