@@ -45,6 +45,13 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 28/12/2026
+-- ACBrNFeWebServices --
+[-] ACBR-10460 - DistribuicaoDFe: a propriedade ListaArqs volta a ser alimentada quando Arquivos.Salvar for False,
+    neste caso apenas com o nome do arquivo (sem o path). Corrige o erro "List index (0) out of bounds" na ACBrLibNFe.
+   Por: Daniel de Morais InfoCotidiano
+   Veja: https://www.projetoacbr.com.br/forum/topic/96448-df-e-lib-retorna-erro-list-index-0-out-of-bounds/
+
+28/12/2026
 -- ACBrNFe --
 [-] ACBR-10346 - Ao criar a propriedade FInutNFe no Constructor de TACBrNFe estava sendo passando strings
     vazias, com isso a leitura do XML não ocorria com sucesso.

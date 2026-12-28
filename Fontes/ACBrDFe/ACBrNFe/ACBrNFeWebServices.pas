@@ -4236,7 +4236,9 @@ begin
 
         if (FretDistDFeInt.docZip.Items[I].schema in [schresNFe, schprocNFe]) then
           FPDFeOwner.Gravar(NomeArq, AXML, aPath);
-      end;
+      end
+      else if NaoEstaVazio(NomeArq) then
+        FlistaArqs.Add(FNomeArq);
     end;
   end;
 
