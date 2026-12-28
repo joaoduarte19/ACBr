@@ -549,11 +549,13 @@ begin
     cLocIncid := NFSe.infNFSe.cLocIncid;
     xLocIncid := NFSe.infNFSe.xLocIncid;
   end
+  {
   else if NFSe.infNFSe.IBSCBS.cLocalidadeIncid > 0 then
   begin
     cLocIncid := NFSe.infNFSe.IBSCBS.cLocalidadeIncid;
     xLocIncid := NFSe.infNFSe.IBSCBS.xLocalidadeIncid;
   end
+  }
   else if NFSe.Servico.MunicipioIncidencia > 0 then
     cLocIncid := NFSe.Servico.MunicipioIncidencia
   else

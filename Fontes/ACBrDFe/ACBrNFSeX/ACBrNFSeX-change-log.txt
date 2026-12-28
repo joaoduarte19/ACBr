@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 28/12/2026
+-- PadraoNacional.GravarXml --
+[*] ACBR-10109 - Alterado as condições para alimentar os campos: cLocIncid e xLocIncid.
+   Por: Paulo Sergio de Almeida
 -- ACBrNFSeXServicos --
 [*] ACBR-10147 - O município de Barão de Cocais/MG, passou a utiliza a API do provedor SigCorp.
    Por: Italo Giurizzato Junior
