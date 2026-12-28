@@ -497,18 +497,14 @@ type
     FLarguraAliq: Integer;
     FLarguraVal: Integer;
     FLarguraExpandida: Boolean;
-    FTitulosImpressos: array of TRLBand;
     FItensImpressos: Boolean;
     FTextoContinuacao: String;
 
     procedure InicializarDados;
     procedure ExpandirLargura(AControle: TWinControl; ALarguraNova, ALarguraOriginal: Integer);
     procedure OcuparLarguraDoCanhoto;
-    procedure PrepararTitulos;
     function DividirContinuacao(const ATexto: String; AAlturaLivre: Integer): Boolean;
     function AlturaLivreNovaFolha: Integer;
-    procedure rlbTituloBeforePrint(Sender: TObject; var PrintIt: Boolean);
-    procedure rlbTituloAfterPrint(Sender: TObject);
     procedure MapearTributosItem;
     procedure DefinirCanhoto;
     procedure DefinirCabecalho;
@@ -536,6 +532,8 @@ type
       const ARotuloTexto, AValorTexto: String);
     procedure DefinirTributosMono(const ARotuloBase: String;
       const AMono: TACBrNFeReportDataItemMono);
+  protected
+    function AlturaLivreFatura: Integer; override;
   end;
 
 implementation
@@ -865,48 +863,9 @@ begin
   FLarguraVal := (FLarguraVal * LNova + LOriginal div 2) div LOriginal;
 end;
 
-procedure TfrlDANFeRLPaisagemRTC.PrepararTitulos;
-var
-  I: Integer;
-  LBand: TRLBand;
+function TfrlDANFeRLPaisagemRTC.AlturaLivreFatura: Integer;
 begin
-  { Quando os quadros iniciais (btTitle) nao cabem na primeira folha, o Fortes
-    reimprime na folha seguinte os que ja foram impressos. Cada quadro deve
-    sair uma unica vez }
-  SetLength(FTitulosImpressos, 0);
-  for I := 0 to (RLNFe.ControlCount - 1) do
-  begin
-    if not (RLNFe.Controls[I] is TRLBand) then
-      Continue;
-
-    LBand := TRLBand(RLNFe.Controls[I]);
-    if (LBand.BandType = btTitle) then
-    begin
-      LBand.BeforePrint := rlbTituloBeforePrint;
-      LBand.AfterPrint := rlbTituloAfterPrint;
-    end;
-  end;
-end;
-
-procedure TfrlDANFeRLPaisagemRTC.rlbTituloBeforePrint(Sender: TObject;
-  var PrintIt: Boolean);
-var
-  I: Integer;
-begin
-  for I := 0 to High(FTitulosImpressos) do
-  begin
-    if (FTitulosImpressos[I] = Sender) then
-    begin
-      PrintIt := False;
-      Exit;
-    end;
-  end;
-end;
-
-procedure TfrlDANFeRLPaisagemRTC.rlbTituloAfterPrint(Sender: TObject);
-begin
-  SetLength(FTitulosImpressos, Length(FTitulosImpressos) + 1);
-  FTitulosImpressos[High(FTitulosImpressos)] := TRLBand(Sender);
+  Result := RLNFe.ClientHeight - rlbEmitente.Height - rlbRodape.Height;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.InicializarDados;
@@ -931,7 +890,7 @@ begin
   DefinirDadosAdicionais;
   DefinirQRCode;
   DefinirRodape;
-  PrepararTitulos;
+  PrepararTitulos(rlbFatura, cTopoCelulas, cAlturaCelula);
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.MapearTributosItem;
@@ -1276,7 +1235,6 @@ end;
 
 procedure TfrlDANFeRLPaisagemRTC.DefinirFatura;
 const
-  cPorLinha = 3;
   cLarguraGrupo = 332;
 var
   I, LLeft, LTop, LTopoDup, LQtdDup: Integer;
@@ -1310,29 +1268,32 @@ begin
   LTopoDup := cTopoCelulas;
   if LExibeFat then
   begin
-    CriarCelula(rlbFatura, 0, cTopoCelulas, 250, ACBrStr('DADOS DA FATURA - NÚMERO'), fpNFe.Cobr.Fat.nFat);
-    CriarCelula(rlbFatura, 249, cTopoCelulas, 250, 'VALOR ORIGINAL', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vOrig));
-    CriarCelula(rlbFatura, 498, cTopoCelulas, 250, 'VALOR DESCONTO', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vDesc));
-    CriarCelula(rlbFatura, 747, cTopoCelulas, (rllSecFatura.Left + rllSecFatura.Width) - 747, ACBrStr('VALOR LÍQUIDO'), fpRTC.FormatarValor(fpNFe.Cobr.Fat.vLiq));
+    SetLength(fpCelulasFatura, 4);
+    fpCelulasFatura[0] := CriarCelula(rlbFatura, 0, cTopoCelulas, 250, ACBrStr('DADOS DA FATURA - NÚMERO'), fpNFe.Cobr.Fat.nFat);
+    fpCelulasFatura[1] := CriarCelula(rlbFatura, 249, cTopoCelulas, 250, 'VALOR ORIGINAL', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vOrig));
+    fpCelulasFatura[2] := CriarCelula(rlbFatura, 498, cTopoCelulas, 250, 'VALOR DESCONTO', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vDesc));
+    fpCelulasFatura[3] := CriarCelula(rlbFatura, 747, cTopoCelulas, (rllSecFatura.Left + rllSecFatura.Width) - 747, ACBrStr('VALOR LÍQUIDO'), fpRTC.FormatarValor(fpNFe.Cobr.Fat.vLiq));
     LTopoDup := cTopoCelulas + (cAlturaCelula - 1);
   end;
 
+  SetLength(fpCelulasDuplicatas, LQtdDup * cCelulasPorDuplicata);
+  fpLinhasDuplicatas := (LQtdDup + cDuplicatasPorLinha - 1) div cDuplicatasPorLinha;
   for I := 0 to (LQtdDup - 1) do
   begin
     LDup := fpNFe.Cobr.Dup.Items[I];
-    LLeft := (I mod cPorLinha) * cLarguraGrupo;
-    LTop := LTopoDup + (I div cPorLinha) * (cAlturaCelula - 1);
+    LLeft := (I mod cDuplicatasPorLinha) * cLarguraGrupo;
+    LTop := LTopoDup + (I div cDuplicatasPorLinha) * (cAlturaCelula - 1);
 
-    CriarCelula(rlbFatura, LLeft, LTop, 132, 'FATURA/DUPLICATA', LDup.nDup);
-    CriarCelula(rlbFatura, LLeft + 131, LTop, 94, 'VENCIMENTO', FormatDateBr(LDup.dVenc));
-    if ((I mod cPorLinha) = (cPorLinha - 1)) then
-      CriarCelula(rlbFatura, LLeft + 224, LTop, (rllSecFatura.Left + rllSecFatura.Width) - (LLeft + 224), 'VALOR', fpRTC.FormatarValor(LDup.vDup))
+    fpCelulasDuplicatas[I * cCelulasPorDuplicata + 0] := CriarCelula(rlbFatura, LLeft, LTop, 132, 'FATURA/DUPLICATA', LDup.nDup);
+    fpCelulasDuplicatas[I * cCelulasPorDuplicata + 1] := CriarCelula(rlbFatura, LLeft + 131, LTop, 94, 'VENCIMENTO', FormatDateBr(LDup.dVenc));
+    if ((I mod cDuplicatasPorLinha) = (cDuplicatasPorLinha - 1)) then
+      fpCelulasDuplicatas[I * cCelulasPorDuplicata + 2] := CriarCelula(rlbFatura, LLeft + 224, LTop, (rllSecFatura.Left + rllSecFatura.Width) - (LLeft + 224), 'VALOR', fpRTC.FormatarValor(LDup.vDup))
     else
-      CriarCelula(rlbFatura, LLeft + 224, LTop, 108, 'VALOR', fpRTC.FormatarValor(LDup.vDup));
+      fpCelulasDuplicatas[I * cCelulasPorDuplicata + 2] := CriarCelula(rlbFatura, LLeft + 224, LTop, 108, 'VALOR', fpRTC.FormatarValor(LDup.vDup));
   end;
 
   rlbFatura.Height := LTopoDup +
-    ((LQtdDup + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
+    ((LQtdDup + cDuplicatasPorLinha - 1) div cDuplicatasPorLinha) * (cAlturaCelula - 1) + 1;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.DefinirPagamento;

@@ -527,6 +527,8 @@ type
       const ARotuloTexto, AValorTexto: String);
     procedure DefinirTributosMono(const ARotuloBase: String;
       const AMono: TACBrNFeReportDataItemMono);
+  protected
+    function AlturaLivreFatura: Integer; override;
   end;
 
 implementation
@@ -728,6 +730,13 @@ begin
         rlmQuantidade.Top + rlmQuantidade.Height + 1));
 end;
 
+function TfrlDANFeRLRetratoRTC.AlturaLivreFatura: Integer;
+begin
+  Result := RLNFe.ClientHeight - rlbEmitente.Height - rlbRodape.Height;
+  if (rlbCanhoto.BandType = btFooter) then
+    Result := Result - rlbDivisaoCanhoto.Height - rlbCanhoto.Height;
+end;
+
 procedure TfrlDANFeRLRetratoRTC.InicializarDados;
 begin
   TDFeReportFortes.AjustarMargem(RLNFe, fpDANFe);
@@ -750,6 +759,7 @@ begin
   DefinirDadosAdicionais;
   DefinirQRCode;
   DefinirRodape;
+  PrepararTitulos(rlbFatura, cTopoCelulas, cAlturaCelula);
 end;
 
 procedure TfrlDANFeRLRetratoRTC.MapearTributosItem;
@@ -1101,7 +1111,6 @@ end;
 
 procedure TfrlDANFeRLRetratoRTC.DefinirFatura;
 const
-  cPorLinha = 3;
   cLarguraGrupo = 246;
 var
   I, LLeft, LTop, LTopoDup, LQtdDup: Integer;
@@ -1135,29 +1144,32 @@ begin
   LTopoDup := cTopoCelulas;
   if LExibeFat then
   begin
-    CriarCelula(rlbFatura, 0, cTopoCelulas, 186, ACBrStr('DADOS DA FATURA - NÚMERO'), fpNFe.Cobr.Fat.nFat);
-    CriarCelula(rlbFatura, 185, cTopoCelulas, 185, 'VALOR ORIGINAL', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vOrig));
-    CriarCelula(rlbFatura, 369, cTopoCelulas, 185, 'VALOR DESCONTO', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vDesc));
-    CriarCelula(rlbFatura, 553, cTopoCelulas, (rllSecFatura.Left + rllSecFatura.Width) - 553, ACBrStr('VALOR LÍQUIDO'), fpRTC.FormatarValor(fpNFe.Cobr.Fat.vLiq));
+    SetLength(fpCelulasFatura, 4);
+    fpCelulasFatura[0] := CriarCelula(rlbFatura, 0, cTopoCelulas, 186, ACBrStr('DADOS DA FATURA - NÚMERO'), fpNFe.Cobr.Fat.nFat);
+    fpCelulasFatura[1] := CriarCelula(rlbFatura, 185, cTopoCelulas, 185, 'VALOR ORIGINAL', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vOrig));
+    fpCelulasFatura[2] := CriarCelula(rlbFatura, 369, cTopoCelulas, 185, 'VALOR DESCONTO', fpRTC.FormatarValor(fpNFe.Cobr.Fat.vDesc));
+    fpCelulasFatura[3] := CriarCelula(rlbFatura, 553, cTopoCelulas, (rllSecFatura.Left + rllSecFatura.Width) - 553, ACBrStr('VALOR LÍQUIDO'), fpRTC.FormatarValor(fpNFe.Cobr.Fat.vLiq));
     LTopoDup := cTopoCelulas + (cAlturaCelula - 1);
   end;
 
+  SetLength(fpCelulasDuplicatas, LQtdDup * cCelulasPorDuplicata);
+  fpLinhasDuplicatas := (LQtdDup + cDuplicatasPorLinha - 1) div cDuplicatasPorLinha;
   for I := 0 to (LQtdDup - 1) do
   begin
     LDup := fpNFe.Cobr.Dup.Items[I];
-    LLeft := (I mod cPorLinha) * cLarguraGrupo;
-    LTop := LTopoDup + (I div cPorLinha) * (cAlturaCelula - 1);
+    LLeft := (I mod cDuplicatasPorLinha) * cLarguraGrupo;
+    LTop := LTopoDup + (I div cDuplicatasPorLinha) * (cAlturaCelula - 1);
 
-    CriarCelula(rlbFatura, LLeft, LTop, 98, 'FATURA/DUPLICATA', LDup.nDup);
-    CriarCelula(rlbFatura, LLeft + 97, LTop, 70, 'VENCIMENTO', FormatDateBr(LDup.dVenc));
-    if ((I mod cPorLinha) = (cPorLinha - 1)) then
-      CriarCelula(rlbFatura, LLeft + 166, LTop, (rllSecFatura.Left + rllSecFatura.Width) - (LLeft + 166), 'VALOR', fpRTC.FormatarValor(LDup.vDup))
+    fpCelulasDuplicatas[I * cCelulasPorDuplicata + 0] := CriarCelula(rlbFatura, LLeft, LTop, 98, 'FATURA/DUPLICATA', LDup.nDup);
+    fpCelulasDuplicatas[I * cCelulasPorDuplicata + 1] := CriarCelula(rlbFatura, LLeft + 97, LTop, 70, 'VENCIMENTO', FormatDateBr(LDup.dVenc));
+    if ((I mod cDuplicatasPorLinha) = (cDuplicatasPorLinha - 1)) then
+      fpCelulasDuplicatas[I * cCelulasPorDuplicata + 2] := CriarCelula(rlbFatura, LLeft + 166, LTop, (rllSecFatura.Left + rllSecFatura.Width) - (LLeft + 166), 'VALOR', fpRTC.FormatarValor(LDup.vDup))
     else
-      CriarCelula(rlbFatura, LLeft + 166, LTop, 81, 'VALOR', fpRTC.FormatarValor(LDup.vDup));
+      fpCelulasDuplicatas[I * cCelulasPorDuplicata + 2] := CriarCelula(rlbFatura, LLeft + 166, LTop, 81, 'VALOR', fpRTC.FormatarValor(LDup.vDup));
   end;
 
   rlbFatura.Height := LTopoDup +
-    ((LQtdDup + cPorLinha - 1) div cPorLinha) * (cAlturaCelula - 1) + 1;
+    ((LQtdDup + cDuplicatasPorLinha - 1) div cDuplicatasPorLinha) * (cAlturaCelula - 1) + 1;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.DefinirPagamento;

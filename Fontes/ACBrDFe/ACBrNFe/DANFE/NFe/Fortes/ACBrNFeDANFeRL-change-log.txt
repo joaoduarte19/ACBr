@@ -46,6 +46,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+28/12/2026
+-- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[-] ACBR-10290 - DANFE RTC com muitas duplicatas: a fatura continua nas folhas seguintes e, no retrato, os quadros não se repetem mais
+[*] ACBR-10290 - O controle dos quadros, incluído no paisagem na r49980, passou para ACBrNFeDANFeRLRTC, centralizando os códigos para retrato e paisagem
+   Por: Renato Rubinho
+   Veja: https://www.projetoacbr.com.br/forum/topic/96178-danfe-fortes-rtc-retrato-e-paisagem-muitas-duplicatas-empurram-os-t%C3%ADtulos-para-a-p%C3%A1gina-seguinte/
+
 23/12/2026
 -- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC (pas, dfm e lfm) --
 [*] ACBR-10511 - DANFE RTC passa a respeitar as propriedades de Fonte (Nome, Negrito, TamanhoFonteRazaoSocial,
