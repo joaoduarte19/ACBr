@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+28/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10513 - O município de Paulista/PE aderiu ao Padrão Nacional
+   Por: Eduardo Zanon
+
 23/12/2026
 -- ACBrNFSeXServicos --
 [*] ACBR-105467 - O município de Jandaia do Sul/PR aderiu ao Padrão Nacional
