@@ -44,6 +44,8 @@ Símbolo : Significado
 
 28/12/2026
 -- ACBrNFSeXServicos --
+[*] ACBR-10513 - Revertido a alteração no município de Paulista/PE ele continua com o provedor Giss.
+   Por: Italo Giurizzato Junior
 [*] ACBR-10513 - O município de Paulista/PE aderiu ao Padrão Nacional
    Por: Eduardo Zanon
 
