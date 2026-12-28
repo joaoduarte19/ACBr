@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 28/12/2026
+-- ACBrNFSeX/ACBrNFSeXWebservicesResponse/PadraoNacional.Provider --
+[*] ACBR-10125 - Ajustes para que o ConsultarDFe funcione também com CPF e não somente com CNPJ.
+   Por: galegoga/CS Time Com/Alisson Suart
 -- PadraoNacional.GravarXml --
 [*] ACBR-10109 - Alterado as condições para alimentar os campos: cLocIncid e xLocIncid.
    Por: Paulo Sergio de Almeida

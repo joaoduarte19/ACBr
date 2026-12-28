@@ -1072,8 +1072,13 @@ procedure TACBrNFSeProviderPadraoNacional.PrepararConsultarDFe(
 begin
   if Response.ChaveNFSe <> '' then
     Path := '/NFSe/' + Response.ChaveNFSe + '/Eventos'
-  else if Response.Cnpj <> '' then
-    Path := '/DFe/' + IntToStr(Response.NSU) + '?cnpjConsulta=' + Response.Cnpj
+  else if Response.CnpjCpf <> '' then
+  begin
+    if Length(Response.CnpjCpf) = 14 then
+      Path := '/DFe/' + IntToStr(Response.NSU) + '?cnpjConsulta=' + Response.CnpjCpf
+    else
+      Path := '/DFe/' + IntToStr(Response.NSU) + '?cpfConsulta=' + Response.CnpjCpf
+  end
   else
     Path := '/DFe/' + IntToStr(Response.NSU);
 

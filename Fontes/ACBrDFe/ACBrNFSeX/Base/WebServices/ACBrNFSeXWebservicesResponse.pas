@@ -530,7 +530,7 @@ type
   private
     FNSU: Integer;
     FChaveNFSe: string;
-    FCnpj: string;
+    FCnpjCpf: string;
   public
     constructor Create;
     destructor Destroy; override;
@@ -539,7 +539,7 @@ type
 
     property NSU: Integer read FNSU write FNSU;
     property ChaveNFSe: string read FChaveNFSe write FChaveNFSe;
-     property Cnpj: String read FCnpj write FCnpj;
+    property CnpjCpf: String read FCnpjCpf write FCnpjCpf;
  end;
 
   TNFSeConsultarParamResponse = class(TNFSeWebserviceResponse)
@@ -1100,7 +1100,7 @@ begin
 
   NSU := -1;
   ChaveNFSe := '';
-  FCnpj := '';
+  FCnpjCpf := '';
 end;
 
 constructor TNFSeConsultarDFeResponse.Create;
