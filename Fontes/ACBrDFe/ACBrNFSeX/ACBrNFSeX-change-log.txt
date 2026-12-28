@@ -44,6 +44,10 @@ Símbolo : Significado
 
 28/12/2026
 -- ACBrNFSeXServicos --
+[*] ACBR-10147 - O município de Barão de Cocais/MG, passou a utiliza a API do provedor SigCorp.
+   Por: Italo Giurizzato Junior
+[*] ACBR-9696 - O município de Itaitinga/CE, mudou de provedor agora é SSInformatica.
+   Por: max datasistema
 [*] ACBR-10513 - Revertido a alteração no município de Paulista/PE ele continua com o provedor Giss.
    Por: Italo Giurizzato Junior
 [*] ACBR-10513 - O município de Paulista/PE aderiu ao Padrão Nacional
