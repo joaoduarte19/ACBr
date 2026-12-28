@@ -46,8 +46,6 @@ type
 
   TNFSeW_ABRASFv1 = class(TNFSeWClass)
   private
-    FpSecao: String;
-
     FNrOcorrComplTomador: Integer;
     FNrOcorrOutrasRet: Integer;
     FNrOcorrAliquota: Integer;

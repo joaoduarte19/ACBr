@@ -52,7 +52,7 @@ type
 
   TNFSeW_Betha = class(TNFSeW_ABRASFv1)
   private
-    LSecao: string;
+
   protected
     procedure Configuracao; override;
 
