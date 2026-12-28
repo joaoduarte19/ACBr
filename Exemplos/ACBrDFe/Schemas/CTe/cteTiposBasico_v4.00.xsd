@@ -2246,9 +2246,24 @@ Informar os zeros não significativos.</xs:documentation>
 											<xs:documentation>Valor Líquido da Prestação SEM tributos</xs:documentation>
 										</xs:annotation>
 									</xs:element>
+									<xs:element name="vTPrestFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  da Prestação acrescido de IBS e CBS</xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="vRec" type="TDec_1302">
 										<xs:annotation>
 											<xs:documentation>Valor a Receber</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecLiq" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor Líquido a Receber SEM tributos</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  a Receber acrescido de IBS e CBS</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="Comp" minOccurs="0" maxOccurs="unbounded">
@@ -2272,6 +2287,17 @@ Informar os zeros não significativos.</xs:documentation>
 												<xs:element name="vComp" type="TDec_1302">
 													<xs:annotation>
 														<xs:documentation>Valor do componente</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompLiq" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor líquido do componente SEM tributos</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompFinal" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor do componente acrescido de IBS e CBS</xs:documentation>
+														<xs:documentation>Observação: adicionar o  valor de IBS e CBS que compete a cada componente  </xs:documentation>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -2645,9 +2671,24 @@ Onde v9.99 é a a designação genérica para a versão do arquivo. Por exemplo,
 											<xs:documentation>Valor Total Líquido da Prestação do Serviço sem tributos</xs:documentation>
 										</xs:annotation>
 									</xs:element>
+									<xs:element name="vTPrestFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  da Prestação acrescido de IBS e CBS</xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="vTRec" type="TDec_1302">
 										<xs:annotation>
 											<xs:documentation>Valor total a Receber</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecLiq" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor total Líquido a Receber SEM tributos</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor total  a Receber acrescido de IBS e CBS</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="IBSCBSTot" type="TIBSCBSTot" minOccurs="0">
@@ -4087,9 +4128,24 @@ Usar com série específica 920-969 para emitente pessoa física com inscrição
 											<xs:documentation>Valor Líquido da Prestação SEM tributos </xs:documentation>
 										</xs:annotation>
 									</xs:element>
+									<xs:element name="vTPrestFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  da Prestação acrescido de IBS e CBS</xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="vRec" type="TDec_1302">
 										<xs:annotation>
 											<xs:documentation>Valor a Receber</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecLiq" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor Líquido a Receber SEM tributos</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  a Receber acrescido de IBS e CBS</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="Comp" minOccurs="0" maxOccurs="unbounded">
@@ -4113,6 +4169,17 @@ Usar com série específica 920-969 para emitente pessoa física com inscrição
 												<xs:element name="vComp" type="TDec_1302">
 													<xs:annotation>
 														<xs:documentation>Valor do componente</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompLiq" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor líquido do componente SEM tributos</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompFinal" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor do componente acrescido de IBS e CBS</xs:documentation>
+														<xs:documentation>Observação: adicionar o  valor de IBS e CBS que compete a cada componente  </xs:documentation>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -5846,9 +5913,24 @@ REENTREGA; DEVOLUÇÃO; REFATURAMENTO; etc</xs:documentation>
 											<xs:documentation>Valor Líquido da Prestação SEM tributos </xs:documentation>
 										</xs:annotation>
 									</xs:element>
+									<xs:element name="vTPrestFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  da Prestação acrescido de IBS e CBS</xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="vRec" type="TDec_1302">
 										<xs:annotation>
 											<xs:documentation>Valor a Receber</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecLiq" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor Líquido a Receber SEM tributos</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vRecFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  a Receber acrescido de IBS e CBS</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="Comp" minOccurs="0" maxOccurs="unbounded">
@@ -5872,6 +5954,17 @@ REENTREGA; DEVOLUÇÃO; REFATURAMENTO; etc</xs:documentation>
 												<xs:element name="vComp" type="TDec_1302">
 													<xs:annotation>
 														<xs:documentation>Valor do componente</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompLiq" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor líquido do componente SEM tributos</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompFinal" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor do componente acrescido de IBS e CBS</xs:documentation>
+														<xs:documentation>Observação: adicionar o  valor de IBS e CBS que compete a cada componente  </xs:documentation>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>

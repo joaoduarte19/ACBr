@@ -714,9 +714,28 @@ Informar se tpTrecho = 3</xs:documentation>
 													<xs:documentation>Valor Líquido total do Bilhete SEM tributos</xs:documentation>
 												</xs:annotation>
 											</xs:element>
+											<xs:element name="vBPFinal" type="TDec_1302" minOccurs="0">
+												<xs:annotation>
+													<xs:documentation>Valor total do Bilhete acrescendo IBS e CBS </xs:documentation>
+												</xs:annotation>
+											</xs:element>
 											<xs:element name="vDesconto" type="TDec_1302">
 												<xs:annotation>
 													<xs:documentation>Valor do desconto concedido ao comprador</xs:documentation>
+													<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
+Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
+												</xs:annotation>
+											</xs:element>
+											<xs:element name="vDescontoLiq" type="TDec_1302" minOccurs="0">
+												<xs:annotation>
+													<xs:documentation>Valor líquido do desconto concedido ao comprador Sem Tributos</xs:documentation>
+													<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
+Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
+												</xs:annotation>
+											</xs:element>
+											<xs:element name="vDescontoFinal" type="TDec_1302" minOccurs="0">
+												<xs:annotation>
+													<xs:documentation>Valor final do desconto concedido, incluindo as parcelas de IBS e CBS que lhe correspondem, quando aplicáveis. </xs:documentation>
 													<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
 Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
 												</xs:annotation>
@@ -808,6 +827,16 @@ Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documen
 														<xs:element name="vComp" type="TDec_1302">
 															<xs:annotation>
 																<xs:documentation>Valor do componente</xs:documentation>
+															</xs:annotation>
+														</xs:element>
+														<xs:element name="vCompLiq" type="TDec_1302" minOccurs="0">
+															<xs:annotation>
+																<xs:documentation>Valor Líquido do componente SEM tributos</xs:documentation>
+															</xs:annotation>
+														</xs:element>
+														<xs:element name="vCompFinal" type="TDec_1302" minOccurs="0">
+															<xs:annotation>
+																<xs:documentation>Valor do componente do BPe acrescido de IBS e CBS</xs:documentation>
 															</xs:annotation>
 														</xs:element>
 													</xs:sequence>
@@ -1330,22 +1359,6 @@ para tpEmis diferente de 1</xs:documentation>
 											<xs:documentation>Grupo de Compras Governamentais</xs:documentation>
 										</xs:annotation>
 									</xs:element>
-									<xs:element name="indFornecimento" minOccurs="0">
-										<xs:annotation>
-											<xs:documentation>Indicador de BPe de Fornecimento</xs:documentation>
-											<xs:documentation>Informar quando BPe de fornecimento: 
-   -   Transporte para colaborares,
-   -   Tripulacao de outra empresa 
-   -   Quando data do embarque for ate 5 dias da data de emissao
-
-Observação: Esse indicador dispensa o evento de confirmação de embarque</xs:documentation>
-										</xs:annotation>
-										<xs:simpleType>
-											<xs:restriction base="xs:string">
-												<xs:enumeration value="1"/>
-											</xs:restriction>
-										</xs:simpleType>
-									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
@@ -1590,6 +1603,11 @@ Observação: Esse indicador dispensa o evento de confirmação de embarque</xs:
 														<xs:documentation>Valor Líquido total do Bilhete SEM tributos</xs:documentation>
 													</xs:annotation>
 												</xs:element>
+												<xs:element name="vBPFinal" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor  total do Bilhete acrescido de IBS e CBS</xs:documentation>
+													</xs:annotation>
+												</xs:element>
 												<xs:element name="imp">
 													<xs:annotation>
 														<xs:documentation>Informações relativas aos Impostos</xs:documentation>
@@ -1704,6 +1722,11 @@ Observação: Esse indicador dispensa o evento de confirmação de embarque</xs:
 									<xs:element name="vBPLiq" type="TDec_1302" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>Valor Total Líquido Sem Tributos do Bilhete de Passagem Transporte Metropolitano </xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vBPFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor  total do Bilhete acrescido de IBS e CBS</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="ICMSTot">
@@ -2722,9 +2745,28 @@ Informar se tpTrecho = 3</xs:documentation>
 											<xs:documentation>Valor Líquido total do Bilhete SEM tributos</xs:documentation>
 										</xs:annotation>
 									</xs:element>
+									<xs:element name="vBPFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor total do Bilhete acrescendo IBS e CBS </xs:documentation>
+										</xs:annotation>
+									</xs:element>
 									<xs:element name="vDesconto" type="TDec_1302">
 										<xs:annotation>
 											<xs:documentation>Valor do desconto concedido ao comprador</xs:documentation>
+											<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
+Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vDescontoLiq" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor líquido do desconto concedido ao comprador Sem Tributos</xs:documentation>
+											<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
+Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="vDescontoFinal" type="TDec_1302" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Valor final do desconto concedido, incluindo as parcelas de IBS e CBS que lhe correspondem, quando aplicáveis. </xs:documentation>
 											<xs:documentation>Indicar o valor total concedido em função dos benefícios concedidos ou política de desconto da empresa
 Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documentation>
 										</xs:annotation>
@@ -2831,6 +2873,16 @@ Informar 0.00 em caso de passagem comercializada sem nenhum desconto</xs:documen
 												<xs:element name="vComp" type="TDec_1302">
 													<xs:annotation>
 														<xs:documentation>Valor do componente</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompLiq" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor Líquido do componente SEM tributos</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="vCompFinal" type="TDec_1302" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>Valor do componente do BPe acrescido de IBS e CBS</xs:documentation>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -3987,7 +4039,7 @@ Observação: 28 caracteres são representados no schema como 20 bytes do tipo b
 			<xs:whiteSpace value="preserve"/>
 			<xs:minLength value="1"/>
 			<xs:maxLength value="60"/>
-			<xs:pattern value="[^@]+@[^\.]+\..+"/>
+			<xs:pattern value="[^\s@]+@[^\s@]+\.[^\s@]{2,}"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="TForPag">
