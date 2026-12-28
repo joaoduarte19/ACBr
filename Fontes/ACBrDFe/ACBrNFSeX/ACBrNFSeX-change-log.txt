@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 28/12/2026
+-- WebISS.GravarXml/WebISS.LerXml --
+[+] ACBR-10363 - Implementado a leitura e a escrita do grupo InfoPisCofins e seus campos.
+   Por: Italo Giurizzato Junior
 -- PadraoNacional.GravarXml --
 [*] Atualiza a mensagem da validação do finNFSe para melhor refletir a situação atual do campo em relação as publicações da NT, dos releases e dos schemas.
    Por: Diego Folieni
