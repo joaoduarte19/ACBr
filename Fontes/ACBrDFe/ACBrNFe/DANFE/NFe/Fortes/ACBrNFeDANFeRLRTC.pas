@@ -191,8 +191,11 @@ var
   LControle: TControl;
   LFonte: TFont;
   LFonteDANFe: TFonte;
+  LValorAlterado: Boolean;
 begin
   LFonteDANFe := fpDANFe.Fonte;
+  LValorAlterado := (LFonteDANFe.TamanhoFonteDemaisCampos <> cTamanhoFontePadrao) or
+    LFonteDANFe.Negrito or (LFonteDANFe.Nome = nfCourierNew);
 
   for I := 0 to (AControle.ControlCount - 1) do
   begin
@@ -244,6 +247,12 @@ begin
       if (LControle.Tag = 703) or (LControle.Tag = 704) then
         LFonte.Size := LFonte.Size - 1;
     end;
+
+    { Valor alinhado à direita passa para a esquerda, como no DANFE clássico:
+      com a fonte alterada, o texto pode passar da borda do quadro }
+    if LValorAlterado and (LControle.Tag = 703) and (LControle is TRLLabel) and
+       (TRLLabel(LControle).Alignment = taRightJustify) then
+      TRLLabel(LControle).Alignment := taLeftJustify;
   end;
 end;
 
@@ -252,6 +261,7 @@ var
   LRazao, LEndereco: TControl;
   LBitmap: TBitmap;
   LRazaoAlterada: Boolean;
+  LAltura, LAlturaLinha: Integer;
 begin
   { Razão social e endereço com fonte alterada ficam no quadro do emitente:
     o que não couber é cortado no quadro, como no DANFE clássico }
@@ -268,25 +278,32 @@ begin
      not (LRazao.Visible and LEndereco.Visible) or (LRazao.Parent <> LEndereco.Parent) then
     Exit;
 
-  { Razão social com altura para duas linhas da nova fonte }
-  if LRazaoAlterada then
-  begin
-    LBitmap := TBitmap.Create;
-    try
-      LBitmap.Width := 1;
-      LBitmap.Height := 1;
+  LBitmap := TBitmap.Create;
+  try
+    LBitmap.Width := 1;
+    LBitmap.Height := 1;
+
+    { Razão social com altura para duas linhas da nova fonte }
+    if LRazaoAlterada then
+    begin
       LBitmap.Canvas.Font.Assign(TRLMemo(LRazao).Font);
       TRLMemo(LRazao).AutoSize := False;
       LRazao.Height := Max(LRazao.Height, 2 * LBitmap.Canvas.TextHeight('Hg'));
-    finally
-      LBitmap.Free;
     end;
-  end;
 
-  { Endereço logo abaixo da razão social, até o fim do quadro }
-  LEndereco.Top := Max(LEndereco.Top, LRazao.Top + LRazao.Height);
-  TRLMemo(LEndereco).AutoSize := False;
-  LEndereco.Height := Max(0, LEndereco.Parent.Height - LEndereco.Top - 2);
+    { Endereço logo abaixo da razão social, até o fim do quadro, só com
+      linhas inteiras: a última linha não passa da borda do quadro }
+    LEndereco.Top := Max(LEndereco.Top, LRazao.Top + LRazao.Height);
+    TRLMemo(LEndereco).AutoSize := False;
+    LAltura := Max(0, LEndereco.Parent.Height - LEndereco.Top - 2);
+    LBitmap.Canvas.Font.Assign(TRLMemo(LEndereco).Font);
+    LAlturaLinha := LBitmap.Canvas.TextHeight('Hg');
+    if (LAlturaLinha > 0) then
+      LAltura := (LAltura div LAlturaLinha) * LAlturaLinha;
+    LEndereco.Height := LAltura;
+  finally
+    LBitmap.Free;
+  end;
 end;
 
 procedure TfrlDANFeRLRTC.PrepararTitulos(ABandaFatura: TRLBand;

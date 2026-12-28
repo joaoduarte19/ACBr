@@ -47,6 +47,14 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 28/12/2026
+-- ACBrNFeDANFeRLRTC --
+[*] ACBR-10511 - Com a fonte dos valores alterada, protocolo de autorização e CNPJ do emitente passam a ser
+    alinhados à esquerda, como no DANFE clássico, para o texto não passar da borda do quadro.
+[-] ACBR-10511 - Com a fonte da razão social ou do endereço alterada, o endereço do emitente imprime só as
+    linhas inteiras que cabem no quadro; a última linha não passa mais da borda (com e sem logo).
+   Por: Daniel Morais InfoCotidiano
+
+28/12/2026
 -- ACBrNFeDANFeRLRTC, ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
 [-] ACBR-10290 - DANFE RTC com muitas duplicatas: a fatura continua nas folhas seguintes e, no retrato, os quadros não se repetem mais
 [*] ACBR-10290 - O controle dos quadros, incluído no paisagem na r49980, passou para ACBrNFeDANFeRLRTC, centralizando os códigos para retrato e paisagem
