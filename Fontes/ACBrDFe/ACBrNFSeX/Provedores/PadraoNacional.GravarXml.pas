@@ -2428,7 +2428,7 @@ begin
 
     // O pacote de producao restrita de 20/10/2026 admite apenas finNFSe=0.
     if NFSe.IBSCBS.finNFSe <> fnfsRegular then
-      raise EACBrNFSeException.Create('NT009: finalidade nao suportada pelo pacote de producao restrita de 20/10/2026.');
+      raise EACBrNFSeException.Create('NT009: finNFSe deve ser 0 (NFS-e regular); notas de credito e de debito ainda nao sao aceitas pelo schema do Padrao Nacional.');
 
     if ((NFSe.IBSCBS.indDest = idTomadorAdquirenteDestinatarioIguais) and
         (NFSe.IBSCBS.dest.xNome <> '')) or
