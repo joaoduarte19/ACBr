@@ -80,7 +80,9 @@ Begin VB.Form FrmMain
       Tab(0).Control(10).Enabled=   0   'False
       Tab(0).Control(11)=   "btnLimparListaNFe"
       Tab(0).Control(11).Enabled=   0   'False
-      Tab(0).ControlCount=   12
+      Tab(0).Control(12)=   "btnSetModeloDF"
+      Tab(0).Control(12).Enabled=   0   'False
+      Tab(0).ControlCount=   13
       TabCaption(1)   =   "Consultas"
       TabPicture(1)   =   "FrmMain.frx":001C
       Tab(1).ControlEnabled=   0   'False
@@ -264,6 +266,14 @@ Begin VB.Form FrmMain
          Left            =   -74760
          TabIndex        =   17
          Top             =   480
+         Width           =   1575
+      End
+      Begin VB.CommandButton btnSetModeloDF 
+         Caption         =   "SetModeloDF"
+         Height          =   375
+         Left            =   3840
+         TabIndex        =   179
+         Top             =   2880
          Width           =   1575
       End
       Begin VB.CommandButton btnLimparListaNFe 
@@ -3451,6 +3461,24 @@ End Sub
 
 Private Sub btnSelectSchema_Click()
     txtSchemaPath.Text = BrowseFolder("Selecione a pasta dos Schemas")
+End Sub
+
+Private Sub btnSetModeloDF_Click()
+    Dim modelo As String
+    
+    On Error GoTo Erro
+    
+    'O metodo recebe 55 (NF-e) ou 65 (NFC-e), e nao o indice 0/1 da configuracao
+    modelo = Trim$(InputBox("Modelo (55 = NF-e, 65 = NFC-e)", "SetModeloDF", IIf(cmbModeloDocumento.ListIndex = 1, "65", "55")))
+    If modelo = "" Then Exit Sub
+    
+    nfe.SetModeloDF modelo
+    cmbModeloDocumento.ListIndex = IIf(modelo = "65", 1, 0)
+    rtbRespostas.Text = "Modelo alterado para " & modelo
+    Exit Sub
+    
+Erro:
+    MsgBox Err.Description
 End Sub
 
 Private Sub btnStatusServ_Click()
