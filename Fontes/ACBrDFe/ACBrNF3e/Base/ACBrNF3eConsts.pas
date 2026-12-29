@@ -153,6 +153,8 @@ const
   DSC_VPROD = 'Valor Total Bruto dos Produtos ou Serviços';
   DSC_VITEMLIQ = 'Valor unitário do item sem tributos';
   DSC_VPRODLIQ = 'Valor líquido total do item sem tributos';
+  DSC_VITEMFINAL = 'Valor unitário bruto do item acrescido de IBS e CBS';
+  DSC_VPRODFINAL = 'Valor bruto  total do item Valor unitário do item acrescido de IBS e CBS';
   DSC_VBC = 'Valor da BC do ICMS';
   DSC_PICMS = 'Alíquota do imposto';
   DSC_VICMS = 'Valor do ICMS';

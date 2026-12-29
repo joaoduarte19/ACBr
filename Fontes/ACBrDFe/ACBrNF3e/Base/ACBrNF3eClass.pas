@@ -145,6 +145,7 @@ type
     FvIRRF: Double;
     FIBSCBSTot: TIBSCBSTot;
     FvTotDFe: Double;
+    FvProdFinal: Double;
   public
     constructor Create;
     destructor Destroy; override;
@@ -172,6 +173,7 @@ type
     // Reforma Tributaria
     property IBSCBSTot: TIBSCBSTot read FIBSCBSTot write FIBSCBSTot;
     property vTotDFe: Double read FvTotDFe write FvTotDFe;
+    property vProdFinal: Double read FvProdFinal write FvProdFinal;
   end;
 
   { TEndereco }
@@ -652,6 +654,8 @@ type
     FindDevolucao: TIndicador;
     FindPrecoACL: TIndicador;
     FgPagAntecipado: TgPagAntecipadoProd;
+    FvItemFinal: Double;
+    FvProdFinal: Double;
   public
     constructor Create;
     destructor Destroy; override;
@@ -673,6 +677,8 @@ type
     property indDevolucao: TIndicador    read FindDevolucao write FindDevolucao;
     property indPrecoACL: TIndicador     read FindPrecoACL  write FindPrecoACL;
     property gPagAntecipado: TgPagAntecipadoProd read FgPagAntecipado write FgPagAntecipado;
+    property vItemFinal: Double          read FvItemFinal   write FvItemFinal;
+    property vProdFinal: Double          read FvProdFinal   write FvProdFinal;
   end;
 
   { TgAdBandCollectionItem }
@@ -1599,6 +1605,7 @@ begin
   vIRRF       := Source.vIRRF;
   IBSCBSTot := Source.IBSCBSTot;
   vTotDFe := Source.vTotDFe;
+  vProdFinal := Source.vProdFinal;
 end;
 
 constructor TTotal.Create;
@@ -1865,6 +1872,8 @@ begin
   vProdLiq     := Source.vProdLiq;
   indDevolucao := Source.indDevolucao;
   indPrecoACL  := Source.indPrecoACL;
+  vItemFinal   := Source.vItemFinal;
+  vProdFinal   := Source.vProdFinal;
 
   gMedicao.Assign(Source.gMedicao);
   gPagAntecipado.Assign(Source.gPagAntecipado);

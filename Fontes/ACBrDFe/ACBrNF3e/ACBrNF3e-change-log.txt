@@ -42,6 +42,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+29/12/2026
+-- Diversos --
+[*] ACBr-10557: Alterações visando atender a NT 2027/001 versão 1.00 onde foram 
+    incluídos os campos: vItemFinal e vProdFinal no produto e vProdFinal em Total.
+    foi alterado as units de leitura e escrita do XML bem como do INI, alterado
+    a unit de classes bem como a unit de constantes.
+    A SEFAZ-Autorizadora passa a aceitar os novos campos em homologação a partir de 
+    08/02/2027 e em produção a partir de 01/03/2027.
+   Por: Italo Giurizzato Junior
+
 24/12/2026
 -- ACBrNF3eNotasFiscais --
 [-] ACBR-10509 - Corrigida a leitura do INI sem tpAmb, que gerava exceção em Produção e assumia Produção quando configurado em Homologação

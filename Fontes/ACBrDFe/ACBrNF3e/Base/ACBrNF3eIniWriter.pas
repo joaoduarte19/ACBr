@@ -601,6 +601,8 @@ begin
   AINIRec.WriteFloat(sSecao, 'vProd', Prod.vProd);
   AINIRec.WriteFloat(sSecao, 'vItemLiq', Prod.vItemLiq);
   AINIRec.WriteFloat(sSecao, 'vProdLiq', Prod.vProdLiq);
+  AINIRec.WriteFloat(sSecao, 'vItemFinal', Prod.vItemFinal);
+  AINIRec.WriteFloat(sSecao, 'vProdFinal', Prod.vProdFinal);
   AINIRec.WriteString(sSecao, 'indDevolucao', TIndicadorToStr(Prod.indDevolucao));
   AINIRec.WriteString(sSecao, 'indPrecoACL', TIndicadorToStr(Prod.indPrecoACL));
 
@@ -810,6 +812,7 @@ begin
 
   AINIRec.WriteFloat(sSecao, 'vProd', Total.vProd);
   AINIRec.WriteFloat(sSecao, 'vProdLiq', Total.vProdLiq);
+  AINIRec.WriteFloat(sSecao, 'vProdFinal', Total.vProdFinal);
   AINIRec.WriteFloat(sSecao, 'vBC', Total.vBC);
   AINIRec.WriteFloat(sSecao, 'vICMS', Total.vICMS);
   AINIRec.WriteFloat(sSecao, 'vICMSDeson', Total.vICMSDeson);

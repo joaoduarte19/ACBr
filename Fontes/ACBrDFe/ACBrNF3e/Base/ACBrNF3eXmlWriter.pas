@@ -1359,6 +1359,12 @@ begin
   Result.AppendChild(AddNode(tcDe10, '#169', 'vProdLiq', 1, 15, 0,
              NF3e.NFDet[aNFdet].Det[aDet].detItem.Prod.vProdLiq, DSC_VPRODLIQ));
 
+  Result.AppendChild(AddNode(tcDe10, '#169', 'vItemFinal', 1, 15, 0,
+         NF3e.NFDet[aNFdet].Det[aDet].detItem.Prod.vItemFinal, DSC_VITEMFINAL));
+
+  Result.AppendChild(AddNode(tcDe10, '#169', 'vProdFinal', 1, 15, 0,
+         NF3e.NFDet[aNFdet].Det[aDet].detItem.Prod.vProdFinal, DSC_VPRODFINAL));
+
   if NF3e.NFDet[aNFdet].Det[aDet].detItem.Prod.indDevolucao = tiSim then
     Result.AppendChild(AddNode(tcStr, '#170', 'indDevolucao', 1, 1, 1, '1', ''));
 
@@ -1942,6 +1948,9 @@ begin
 
   Result.AppendChild(AddNode(tcDe2, '#254', 'vProdLiq', 1, 15, 0,
                                             NF3e.Total.vProdLiq, DSC_VPRODLIQ));
+
+  Result.AppendChild(AddNode(tcDe10, '#254', 'vProdFinal', 1, 15, 0,
+                                        NF3e.Total.vProdFinal, DSC_VPRODFINAL));
 
   Result.AppendChild(Gerar_TotalICMSTotal);
   Result.AppendChild(Gerar_TotalretTrib);

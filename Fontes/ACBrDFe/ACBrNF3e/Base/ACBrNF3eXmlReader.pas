@@ -670,6 +670,8 @@ begin
           detItem.Prod.vProd        := ObterConteudo(ANodeNivel4.Childrens.Find('vProd'), tcDe10);
           detItem.Prod.vItemLiq     := ObterConteudo(ANodeNivel4.Childrens.Find('vItemLiq'), tcDe10);
           detItem.Prod.vProdLiq     := ObterConteudo(ANodeNivel4.Childrens.Find('vProdLiq'), tcDe10);
+          detItem.Prod.vItemFinal   := ObterConteudo(ANodeNivel4.Childrens.Find('vItemFinal'), tcDe10);
+          detItem.Prod.vProdFinal   := ObterConteudo(ANodeNivel4.Childrens.Find('vProdFinal'), tcDe10);
 
           sAux := ObterConteudo(ANodeNivel4.Childrens.Find('indDevolucao'), tcStr);
           detItem.Prod.indDevolucao := tiNao;
@@ -862,6 +864,7 @@ begin
 
   NF3e.Total.vProd := ObterConteudo(ANode.Childrens.Find('vProd'), tcDe2);
   NF3e.Total.vProdLiq := ObterConteudo(ANode.Childrens.Find('vProdLiq'), tcDe2);
+  NF3e.Total.vProdFinal := ObterConteudo(ANode.Childrens.Find('vProdFinal'), tcDe10);
 
   AuxNode := ANode.Childrens.Find('ICMSTot');
 

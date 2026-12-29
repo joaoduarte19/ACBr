@@ -672,6 +672,8 @@ begin
     Prod.vProd := StringToFloatDef(AINIRec.ReadString(sSecao, 'vProd', ''), 0);
     Prod.vItemLiq := StringToFloatDef(AINIRec.ReadString(sSecao, 'vItemLiq', ''), 0);
     Prod.vProdLiq := StringToFloatDef(AINIRec.ReadString(sSecao, 'vProdLiq', ''), 0);
+    Prod.vItemFinal := StringToFloatDef(AINIRec.ReadString(sSecao, 'vItemFinal', ''), 0);
+    Prod.vProdFinal := StringToFloatDef(AINIRec.ReadString(sSecao, 'vProdFinal', ''), 0);
     Prod.indDevolucao := StrToTIndicador(AINIRec.ReadString(sSecao, 'indDevolucao', '0'));
     Prod.indPrecoACL := StrToTIndicador(AINIRec.ReadString(sSecao, 'indPrecoACL', '0'));
 
@@ -920,6 +922,7 @@ begin
   sSecao := 'total';
   Total.vProd := StringToFloatDef(AINIRec.ReadString(sSecao,'vProd', ''), 0);
   Total.vProdLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vProdLiq', ''), 0);
+  Total.vProdFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vProdFinal', ''), 0);
   Total.vBC := StringToFloatDef(AINIRec.ReadString(sSecao,'vBC', ''), 0);
   Total.vICMS := StringToFloatDef(AINIRec.ReadString(sSecao,'vICMS', ''), 0);
   Total.vICMSDeson := StringToFloatDef(AINIRec.ReadString(sSecao,'vICMSDeson', ''), 0);
