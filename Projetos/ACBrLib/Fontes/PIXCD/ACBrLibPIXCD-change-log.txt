@@ -42,6 +42,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+29/12/2026
+-- ACBrLibPIXCDConfig, ACBrLibPIXCDConsts --
+[*] ACBR-10375 - Credenciais dos PSPs gravadas criptografadas no INI, nas mesmas chaves; INI anterior, em texto puro, continua sendo lido
+    ATENÇÃO: O INI gravado a partir desta versão não funciona em versões anteriores da Lib nem com outra ChaveCrypt, pois as credenciais ficam criptografadas
+    ATENÇÃO: Para obter uma credencial em texto aberto, use ConfigLerValor; no INI e no ConfigExportar ela fica criptografada
+   Por: Renato Rubinho
+
 03/11/2026
 -- ACBrLibPIXCDConsoleMT.lpi, ACBrLibPIXCDConsoleMTDemo.lpi --
 [+] Adiciona suporte experimental a build Linux/ARM64

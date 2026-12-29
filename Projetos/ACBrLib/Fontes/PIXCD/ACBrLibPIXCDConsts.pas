@@ -41,6 +41,8 @@ const
   CLibPIXCDNome = 'ACBrLibPIXCD';
   CLibPIXCDVersao = '1.0.0.9';
 
+  CPrefixoCryp = 'cryp:'; // Prefixo gravado junto com o valor criptografado, para identificar no INI
+
   CSessaoRespPIXCD = 'Resposta';
   CSessaoRespCobGerada = 'CobGerada';
   CSessaoRespCobVGerada = 'CobVGerada';

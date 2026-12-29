@@ -47,11 +47,12 @@ type
     private
       FScopes: TACBrPSPScopes;
     protected
+      FChaveCrypt: AnsiString;
       FSessaoPSP: String;
       FURLProducao: String;
       FURLSandBox: String;
     public
-      constructor Create;
+      constructor Create(AChaveCrypt: AnsiString);
 
       procedure GravarIni(const AIni: TCustomIniFile); virtual;
       procedure LerIni(const AIni: TCustomIniFile); virtual;
@@ -70,7 +71,7 @@ type
     FConta: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -89,7 +90,7 @@ type
     FClientSecret: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -106,7 +107,7 @@ type
     FSecretKeyHMAC: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -125,7 +126,7 @@ type
     FArqCertificado: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -147,7 +148,7 @@ type
     FSenhaPFX: AnsiString;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -166,7 +167,7 @@ type
     FAuthenticationKey: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -181,7 +182,7 @@ type
     FAccessToken: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -199,7 +200,7 @@ type
     FArqCertificado: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -223,7 +224,7 @@ type
     FMediatorFee: Currency;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -249,7 +250,7 @@ type
     FArqCertificadoRoot: String;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -275,7 +276,7 @@ type
     FBBAPIVersao: TACBrBBAPIVersao;
 
     public
-    Constructor Create;
+    Constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -299,7 +300,7 @@ type
     FArqPFX: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -319,7 +320,7 @@ type
     FArqCertificado: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -340,7 +341,7 @@ type
     FArqCertificado: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -361,7 +362,7 @@ type
     FArqCertificado: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -381,7 +382,7 @@ type
     FPixPDVAPIVersao: TACBrPIXPDVAPIVersao;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -401,7 +402,7 @@ type
     FSenhaCertificadoPFX: AnsiString;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -420,7 +421,7 @@ type
     FAccessKey: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -439,7 +440,7 @@ type
     FArqCertificado: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -460,7 +461,7 @@ type
     FArqCertificado: String;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -484,7 +485,7 @@ type
     FAPIVersao: TACBrBradescoAPIVersao;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
 
     procedure LerIni(const AIni: TCustomIniFile); override;
     procedure GravarIni(const AIni: TCustomIniFile); override;
@@ -503,6 +504,7 @@ type
   TPIXCDConfig = class
     FAmbiente: TACBrPixCDAmbiente;
     FArqLOG: String;
+    FChaveCrypt: AnsiString;
     FDadosAutomacao: TACBrPixDadosAutomacao;
     FNivelLog: Byte;
     FProxy: TACBrHttpProxy;
@@ -514,7 +516,7 @@ type
     FValidarCopiaECola: Boolean;
 
     public
-    constructor Create;
+    constructor Create(AChaveCrypt: AnsiString);
     destructor Destroy; override;
 
     procedure LerIni(const AIni: TCustomIniFile);
@@ -559,6 +561,8 @@ type
       FPIXCDQQPag: TPIXCDQQPagConfig;
       FPIXCDCrediSIS: TPIXCDCrediSISConfig;
 
+      function ChaveUsaCryp(const AChave: String): Boolean;
+
     protected
 
       function AtualizarArquivoConfiguracao: Boolean; override;
@@ -573,6 +577,9 @@ type
     public
       constructor Create(AOwner: TObject; ANomeArquivo: String = ''; AChaveCrypt: AnsiString = ''); override;
       destructor Destroy; override;
+
+      function PrecisaCriptografar(ASessao, AChave: String): Boolean; override;
+      function AjustarValor(Tipo: TTipoFuncao; ASessao, AChave, AValor: Ansistring): Ansistring; override;
 
       property PIXCDConfig:        TPIXCDConfig read FPIXCDConfig;
       property PIXCDBradesco:      TPIXCDBradescoConfig read FPIXCDBradescoConfig;
@@ -600,10 +607,13 @@ type
 
   function StringToSetOfPSPScopes(const AOriginalString: String): TACBrPSPScopes;
   function SetOfPSPScopesToString(const ASetOfScopes: TACBrPSPScopes): String;
+  function StringToCryp(const AValor, AChaveCrypt: AnsiString): AnsiString;
+  function CrypToString(const AValor, AChaveCrypt: AnsiString): AnsiString;
 
 implementation
 
 Uses
+  ACBrLibComum,
   ACBrLibPIXCDBase, ACBrLibPIXCDConsts, ACBrLibConsts, ACBrUtil.FilesIO, ACBrUtil.Strings, TypInfo;
 
 { TLibPIXCDConfig }
@@ -611,28 +621,28 @@ constructor TLibPIXCDConfig.Create(AOwner: TObject; ANomeArquivo: String; AChave
 begin
   inherited Create(AOwner, ANomeArquivo, AChaveCrypt);
 
-  FPIXCDConfig := TPIXCDConfig.Create;
-  FPIXCDBradescoConfig := TPIXCDBradescoConfig.Create;
-  FPIXCDSicrediConfig := TPIXCDSicrediConfig.Create;
-  FPIXCDSiccobConfig := TPIXCDSiccobConfig.Create;
-  FPIXCDShipayConfig := TPIXCDShipayConfig.Create;
-  FPIXCDSantanderConfig := TPIXCDSantanderConfig.Create;
-  FPIXCDPixPDVConfig := TPIXCDPixPDVConfig.Create;
-  FPIXCDPagSeguroConfig := TPIXCDPagSeguroConfig.Create;
-  FPIXCDItauConfig := TPIXCDItauConfig.Create;
-  FPIXCDInterConfig := TPIXCDInterConfig.Create;
-  FPIXCDGerenciaNetConfig := TPIXCDGerenciaNetConfig.Create;
-  FPIXCDBancoDoBrasilConfig := TPIXCDBancoDoBrasilConfig.Create;
-  FPIXCDAilosConfig := TPIXCDAilosConfig.Create;
-  FPIXCDMateraConfig := TPIXCDMateraConfig.Create;
-  FPIXCDCieloConfig := TPIXCDCieloConfig.Create;
-  FPIXCDMercadoPagoConfig := TPIXCDMercadoPagoConfig.Create;
-  FPIXCDGate2All := TPIXCDGate2AllConfig.Create;
-  FPIXCDBanrisul := TPIXCDBanrisulConfig.Create;
-  FPIXCDC6Bank := TPIXCDC6BankConfig.Create;
-  FPIXCDAppLess := TPIXCDAppLessConfig.Create;
-  FPIXCDQQPag := TPIXCDQQPagConfig.Create;
-  FPIXCDCrediSIS := TPIXCDCrediSISConfig.Create;
+  FPIXCDConfig := TPIXCDConfig.Create(ChaveCrypt);
+  FPIXCDBradescoConfig := TPIXCDBradescoConfig.Create(ChaveCrypt);
+  FPIXCDSicrediConfig := TPIXCDSicrediConfig.Create(ChaveCrypt);
+  FPIXCDSiccobConfig := TPIXCDSiccobConfig.Create(ChaveCrypt);
+  FPIXCDShipayConfig := TPIXCDShipayConfig.Create(ChaveCrypt);
+  FPIXCDSantanderConfig := TPIXCDSantanderConfig.Create(ChaveCrypt);
+  FPIXCDPixPDVConfig := TPIXCDPixPDVConfig.Create(ChaveCrypt);
+  FPIXCDPagSeguroConfig := TPIXCDPagSeguroConfig.Create(ChaveCrypt);
+  FPIXCDItauConfig := TPIXCDItauConfig.Create(ChaveCrypt);
+  FPIXCDInterConfig := TPIXCDInterConfig.Create(ChaveCrypt);
+  FPIXCDGerenciaNetConfig := TPIXCDGerenciaNetConfig.Create(ChaveCrypt);
+  FPIXCDBancoDoBrasilConfig := TPIXCDBancoDoBrasilConfig.Create(ChaveCrypt);
+  FPIXCDAilosConfig := TPIXCDAilosConfig.Create(ChaveCrypt);
+  FPIXCDMateraConfig := TPIXCDMateraConfig.Create(ChaveCrypt);
+  FPIXCDCieloConfig := TPIXCDCieloConfig.Create(ChaveCrypt);
+  FPIXCDMercadoPagoConfig := TPIXCDMercadoPagoConfig.Create(ChaveCrypt);
+  FPIXCDGate2All := TPIXCDGate2AllConfig.Create(ChaveCrypt);
+  FPIXCDBanrisul := TPIXCDBanrisulConfig.Create(ChaveCrypt);
+  FPIXCDC6Bank := TPIXCDC6BankConfig.Create(ChaveCrypt);
+  FPIXCDAppLess := TPIXCDAppLessConfig.Create(ChaveCrypt);
+  FPIXCDQQPag := TPIXCDQQPagConfig.Create(ChaveCrypt);
+  FPIXCDCrediSIS := TPIXCDCrediSISConfig.Create(ChaveCrypt);
 end;
 
 destructor TLibPIXCDConfig.Destroy;
@@ -754,10 +764,70 @@ begin
   end;
 end;
 
-{ TPIXCDConfig }
-constructor TPIXCDConfig.Create;
+function TLibPIXCDConfig.ChaveUsaCryp(const AChave: String): Boolean;
 begin
-  inherited;
+  Result := SameText(AChave, CChaveClientIDBradesco) or
+            SameText(AChave, CChaveClientSecretBradesco) or
+            SameText(AChave, CChaveSenhaPFXBradesco) or
+            SameText(AChave, CChaveSecretKeyShipay) or
+            SameText(AChave, CChaveAccessKeyShipay) or
+            SameText(AChave, CChaveTokenSandboxSicoob) or
+            SameText(AChave, CChaveConsumerKeySantander) or
+            SameText(AChave, CChaveConsumerSecretSantander) or
+            SameText(AChave, CChaveSenhaCertificadoPFXSantander) or
+            SameText(AChave, CChaveToken) or
+            SameText(AChave, CChaveDeveloperApplicationKeyBancoBrasil) or
+            SameText(AChave, CChaveAccesTokenMercadoPago) or
+            SameText(AChave, CChaveAuthenticationApiGate2All) or
+            SameText(AChave, CChaveAuthenticationKeyGate2All) or
+            SameText(AChave, CChaveSecretKeyHMACAppLess) or
+            SameText(AChave, CChaveProxyPass);
+end;
+
+function TLibPIXCDConfig.PrecisaCriptografar(ASessao, AChave: String): Boolean;
+begin
+  Result := ChaveUsaCryp(AChave);
+
+  if (not Result) then
+    Result := inherited PrecisaCriptografar(ASessao, AChave)
+  else
+  begin
+    with TACBrLib(Owner) do
+    begin
+      if (Config.Log.Nivel > logCompleto) then
+        GravarLog(ClassName + '.PrecisaCriptografar(' + ASessao + ',' + AChave + ')', logParanoico);
+
+      if (Config.Log.Nivel > logCompleto) then
+        GravarLog(ClassName + '.PrecisaCriptografar - Feito Result: ' + BoolToStr(Result, True), logParanoico);
+    end;
+  end;
+end;
+
+function TLibPIXCDConfig.AjustarValor(Tipo: TTipoFuncao; ASessao, AChave, AValor: Ansistring): Ansistring;
+begin
+  if (not ChaveUsaCryp(AChave)) then
+  begin
+    Result := inherited AjustarValor(Tipo, ASessao, AChave, AValor);
+    Exit;
+  end;
+
+  TACBrLib(Owner).GravarLog(ClassName + '.AjustarValor(' + GetEnumName(TypeInfo(TTipoFuncao), Integer(Tipo)) + ','
+                                                         + ASessao + ',' + AChave + ',' +
+                                                         StringOfChar('*', Length(AValor)) + ')', logParanoico);
+  Result := AValor;
+  case Tipo of
+    tfGravar: Result := StringToCryp(AValor, ChaveCrypt);
+    tfLer: Result := CrypToString(AValor, ChaveCrypt);
+  end;
+
+  TACBrLib(Owner).GravarLog(ClassName + '.AjustarValor - Feito', logParanoico);
+end;
+
+{ TPIXCDConfig }
+constructor TPIXCDConfig.Create(AChaveCrypt: AnsiString);
+begin
+  inherited Create;
+  FChaveCrypt := AChaveCrypt;
   FPSP := PSP;
   FAmbiente := ambTeste;
   FArqLOG := EmptyStr;
@@ -800,7 +870,7 @@ begin
   with Proxy do
   begin
     Host := AIni.ReadString(CSessaoPixCDConfig, CChaveProxyHost, Host);
-    Pass := AIni.ReadString(CSessaoPixCDConfig, CChaveProxyPass, Pass);
+    Pass := CrypToString(AIni.ReadString(CSessaoPixCDConfig, CChaveProxyPass, Pass), FChaveCrypt);
     Port := AIni.ReadString(CSessaoPixCDConfig, CChaveProxyPort, Port);
     User := AIni.ReadString(CSessaoPixCDConfig, CChaveProxyUser, User);
   end;
@@ -836,7 +906,7 @@ begin
   with Proxy do
   begin
     AIni.WriteString(CSessaoPixCDConfig, CChaveProxyHost, Host);
-    AIni.WriteString(CSessaoPixCDConfig, CChaveProxyPass, Pass);
+    AIni.WriteString(CSessaoPixCDConfig, CChaveProxyPass, StringToCryp(Pass, FChaveCrypt));
     AIni.WriteString(CSessaoPixCDConfig, CChaveProxyPort, Port);
     AIni.WriteString(CSessaoPixCDConfig, CChaveProxyUser, User);
   end;
@@ -852,9 +922,9 @@ begin
 end;
 
 { TPIXCDBradescoConfig }
-constructor TPIXCDBradescoConfig.Create;
+constructor TPIXCDBradescoConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -870,10 +940,10 @@ procedure TPIXCDBradescoConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := Aini.ReadString(CSessaoPIXCDBradescoConfig, CChavePIXBradesco, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveClientIDBradesco, ClientID);
-  ClientSecret:= AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveClientSecretBradesco, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveClientIDBradesco, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveClientSecretBradesco, ClientSecret), FChaveCrypt);
   ArqPFX := AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveArqPFXBradesco, ArqPFX);
-  SenhaPFX := AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveSenhaPFXBradesco, SenhaPFX);
+  SenhaPFX := CrypToString(AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveSenhaPFXBradesco, SenhaPFX), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveArqChavePrivadaBradesco, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDBradescoConfig, CChaveArqCertificadoBradesco, ArqCertificado);
   APIVersao := TACBrBradescoAPIVersao(AIni.ReadInteger(CSessaoPIXCDBradescoConfig, CChaveBradescoAPIVersao, Integer(APIVersao)));
@@ -883,19 +953,19 @@ procedure TPIXCDBradescoConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDBradescoConfig, CChavePIXBradesco, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveClientIDBradesco, ClientID);
-  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveClientSecretBradesco, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveClientIDBradesco, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveClientSecretBradesco, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveArqPFXBradesco, ArqPFX);
-  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveSenhaPFXBradesco, SenhaPFX);
+  AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveSenhaPFXBradesco, StringToCryp(SenhaPFX, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveArqChavePrivadaBradesco, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDBradescoConfig, CChaveArqCertificadoBradesco, ArqCertificado);
   AIni.WriteInteger(CSessaoPIXCDBradescoConfig, CChaveBradescoAPIVersao, Integer(APIVersao));
 end;
 
 { TPIXCDSicrediConfig }
-constructor TPIXCDSicrediConfig.Create;
+constructor TPIXCDSicrediConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -908,8 +978,8 @@ procedure TPIXCDSicrediConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDSicrediConfig, CChavePIXSicredi, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveClientIDSicredi, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveClientSecretSicredi, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveClientIDSicredi, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveClientSecretSicredi, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveArqChavePrivadaSicredi, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDSicrediConfig, CChaveArqCertificadoSicredi, ArqCertificado);
 end;
@@ -918,16 +988,16 @@ procedure TPIXCDSicrediConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDSicrediConfig, CChavePIXSicredi, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveClientIDSicredi, ClientID);
-  AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveClientSecretSicredi, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveClientIDSicredi, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveClientSecretSicredi, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveArqChavePrivadaSicredi, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDSicrediConfig, CChaveArqCertificadoSicredi, ArqCertificado);
 end;
 
 { TPIXCDSiccobConfig }
-constructor TPIXCDSiccobConfig.Create;
+constructor TPIXCDSiccobConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FTokenSandbox := EmptyStr;
@@ -940,8 +1010,8 @@ procedure TPIXCDSiccobConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDSicoobConfig, CChavePIXSicoob, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveClientIDSicoob, ClientID);
-  TokenSandbox := AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveTokenSandboxSicoob, TokenSandbox);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveClientIDSicoob, ClientID), FChaveCrypt);
+  TokenSandbox := CrypToString(AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveTokenSandboxSicoob, TokenSandbox), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveArqChavePrivadaSicoob, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDSicoobConfig, CChaveArqCertificadoSicoob, ArqCertificado);
 end;
@@ -950,16 +1020,16 @@ procedure TPIXCDSiccobConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDSicoobConfig, CChavePIXSicoob, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDSicoobConfig, CChaveClientIDSicoob, ClientID);
-  AIni.WriteString(CSessaoPIXCDSicoobConfig, CChaveTokenSandboxSicoob, TokenSandbox);
+  AIni.WriteString(CSessaoPIXCDSicoobConfig, CChaveClientIDSicoob, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDSicoobConfig, CChaveTokenSandboxSicoob, StringToCryp(TokenSandbox, FChaveCrypt));
   Aini.WriteString(CSessaoPIXCDSicoobConfig, CChaveArqChavePrivadaSicoob, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDSicoobConfig, CChaveArqCertificadoSicoob, ArqCertificado);
 end;
 
 { TPIXCDShipayConfig }
-constructor TPIXCDShipayConfig.Create;
+constructor TPIXCDShipayConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FClientID := EmptyStr;
   FSecretKey := EmptyStr;
   FAccessKey := EmptyStr;
@@ -969,23 +1039,23 @@ end;
 procedure TPIXCDShipayConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
-  ClientID := AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveClientIDShipay, ClientID);
-  SecretKey := AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveSecretKeyShipay, SecretKey);
-  AccessKey := AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveAccessKeyShipay, AccessKey);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveClientIDShipay, ClientID), FChaveCrypt);
+  SecretKey := CrypToString(AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveSecretKeyShipay, SecretKey), FChaveCrypt);
+  AccessKey := CrypToString(AIni.ReadString(CSessaoPIXCDShipayConfig, CChaveAccessKeyShipay, AccessKey), FChaveCrypt);
 end;
 
 procedure TPIXCDShipayConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
-  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveClientIDShipay, ClientID);
-  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveSecretKeyShipay, SecretKey);
-  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveAccessKeyShipay, AccessKey);
+  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveClientIDShipay, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveSecretKeyShipay, StringToCryp(SecretKey, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDShipayConfig, CChaveAccessKeyShipay, StringToCryp(AccessKey, FChaveCrypt));
 end;
 
 { TPIXCDSantanderConfig }
-constructor TPIXCDSantanderConfig.Create;
+constructor TPIXCDSantanderConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FConsumerKey := EmptyStr;
   FConsumerSecret := EmptyStr;
@@ -998,26 +1068,26 @@ procedure TPIXCDSantanderConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDSantanderConfig, CChavePIXSantander, ChavePIX);
-  ConsumerKey := AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveConsumerKeySantander, ConsumerKey);
-  ConsumerSecret := AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveConsumerSecretSantander, ConsumerSecret);
+  ConsumerKey := CrypToString(AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveConsumerKeySantander, ConsumerKey), FChaveCrypt);
+  ConsumerSecret := CrypToString(AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveConsumerSecretSantander, ConsumerSecret), FChaveCrypt);
   ArqCertificadoPFX := AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveArqCertificadoPFXSantander, ArqCertificadoPFX);
-  SenhaCertificadoPFX := AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveSenhaCertificadoPFXSantander, SenhaCertificadoPFX);
+  SenhaCertificadoPFX := CrypToString(AIni.ReadString(CSessaoPIXCDSantanderConfig, CChaveSenhaCertificadoPFXSantander, SenhaCertificadoPFX), FChaveCrypt);
 end;
 
 procedure TPIXCDSantanderConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDSantanderConfig, CChavePIXSantander, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveConsumerKeySantander, ConsumerKey);
-  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveConsumerSecretSantander, ConsumerSecret);
+  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveConsumerKeySantander, StringToCryp(ConsumerKey, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveConsumerSecretSantander, StringToCryp(ConsumerSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveArqCertificadoPFXSantander, ArqCertificadoPFX);
-  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveSenhaCertificadoPFXSantander, SenhaCertificadoPFX);
+  AIni.WriteString(CSessaoPIXCDSantanderConfig, CChaveSenhaCertificadoPFXSantander, StringToCryp(SenhaCertificadoPFX, FChaveCrypt));
 end;
 
 { TPIXCDPixPDVConfig }
-constructor TPIXCDPixPDVConfig.Create;
+constructor TPIXCDPixPDVConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FCNPJ := EmptyStr;
   FToken := EmptyStr;
   FSecretKey := EmptyStr;
@@ -1029,8 +1099,8 @@ procedure TPIXCDPixPDVConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   CNPJ := AIni.ReadString(CSessaoPIXCDPixPDVConfig, CChaveCNPJPixPDV, CNPJ);
-  Token := AIni.ReadString(CSessaoPIXCDPixPDVConfig, CChaveToken, Token);
-  SecretKey := AIni.ReadString(CSessaoPIXCDPixPDVConfig, CChaveSecretKeyPixPDV, SecretKey);
+  Token := CrypToString(AIni.ReadString(CSessaoPIXCDPixPDVConfig, CChaveToken, Token), FChaveCrypt);
+  SecretKey := CrypToString(AIni.ReadString(CSessaoPIXCDPixPDVConfig, CChaveSecretKeyPixPDV, SecretKey), FChaveCrypt);
   PixPDVAPIVersao := TACBrPIXPDVAPIVersao(AIni.ReadInteger(CSessaoPIXCDPixPDVConfig, CChaveAPIVersaoPixPDV, Integer(PixPDVAPIVersao)));
 end;
 
@@ -1038,15 +1108,15 @@ procedure TPIXCDPixPDVConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDPixPDVConfig, CChaveCNPJPixPDV, CNPJ);
-  AIni.WriteString(CSessaoPIXCDPixPDVConfig, CChaveToken, Token);
-  AIni.WriteString(CSessaoPIXCDPixPDVConfig, CChaveSecretKeyPixPDV, SecretKey);
+  AIni.WriteString(CSessaoPIXCDPixPDVConfig, CChaveToken, StringToCryp(Token, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDPixPDVConfig, CChaveSecretKeyPixPDV, StringToCryp(SecretKey, FChaveCrypt));
   AIni.WriteInteger(CSessaoPIXCDPixPDVConfig, CChaveAPIVersaoPixPDV, Integer(PixPDVAPIVersao));
 end;
 
 { TPIXCDPagSeguroConfig }
-constructor TPIXCDPagSeguroConfig.Create;
+constructor TPIXCDPagSeguroConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1059,8 +1129,8 @@ procedure TPIXCDPagSeguroConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChavePIXPagSeguro, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveClientIDPagSeguro, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveClientSecretPagSeguro, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveClientIDPagSeguro, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveClientSecretPagSeguro, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveArqChavePrivadaPagSeguro, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDPagSeguroConfig, CChaveArqCertificadoPagSeguro, ArqCertificado);
 end;
@@ -1069,16 +1139,16 @@ procedure TPIXCDPagSeguroConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChavePIXPagSeguro, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveClientIDPagSeguro, ClientID);
-  AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveClientSecretPagSeguro, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveClientIDPagSeguro, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveClientSecretPagSeguro, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveArqChavePrivadaPagSeguro, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDPagSeguroConfig, CChaveArqCertificadoPagSeguro, ArqCertificado);
 end;
 
 { TPIXCDItauConfig }
-constructor TPIXCDItauConfig.Create;
+constructor TPIXCDItauConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1091,8 +1161,8 @@ procedure TPIXCDItauConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDItauConfig, CChavePIXItau, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDItauConfig, CChaveClientIDItau, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDItauConfig, CChaveClientSecretItau, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDItauConfig, CChaveClientIDItau, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDItauConfig, CChaveClientSecretItau, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDItauConfig, CChaveArqChavePrivadaItau, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDItauConfig, CChaveArqCertificadoItau, ArqCertificado);
 end;
@@ -1101,16 +1171,16 @@ procedure TPIXCDItauConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDItauConfig, CChavePIXItau, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDItauConfig, CChaveClientIDItau, ClientID);
-  AIni.WriteString(CSessaoPIXCDItauConfig, CChaveClientSecretItau, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDItauConfig, CChaveClientIDItau, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDItauConfig, CChaveClientSecretItau, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDItauConfig, CChaveArqChavePrivadaItau, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDItauConfig, CChaveArqCertificadoItau, ArqCertificado);
 end;
 
 { TPIXCDInterConfig }
-constructor TPIXCDInterConfig.Create;
+constructor TPIXCDInterConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1123,8 +1193,8 @@ procedure TPIXCDInterConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDInterConfig, CChavePIXInter, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDInterConfig, CChaveClientIDInter, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDInterConfig, CChaveClientSecretInter, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDInterConfig, CChaveClientIDInter, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDInterConfig, CChaveClientSecretInter, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDInterConfig, CChaveArqChavePrivadaInter, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDInterConfig, CChaveArqCertificadoInter, ArqCertificado);
 end;
@@ -1133,16 +1203,16 @@ procedure TPIXCDInterConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDInterConfig, CChavePIXInter, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDInterConfig, CChaveClientIDInter, ClientID);
-  AIni.WriteString(CSessaoPIXCDInterConfig, CChaveClientSecretInter, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDInterConfig, CChaveClientIDInter, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDInterConfig, CChaveClientSecretInter, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDInterConfig, CChaveArqChavePrivadaInter, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDInterConfig, CChaveArqCertificadoInter, ArqCertificado);
 end;
 
 { TPIXCDGerenciaNetConfig }
-constructor TPIXCDGerenciaNetConfig.Create;
+constructor TPIXCDGerenciaNetConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1154,8 +1224,8 @@ procedure TPIXCDGerenciaNetConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChavePIXGerenciaNet, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChaveClientIDGerenciaNet, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChaveClientSecretGerenciaNet, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChaveClientIDGerenciaNet, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChaveClientSecretGerenciaNet, ClientSecret), FChaveCrypt);
   ArqPFX := AIni.ReadString(CSessaoPIXCDGerenciaNetConfig, CChaveArqPFXGerenciaNet, ArqPFX);
 end;
 
@@ -1163,15 +1233,15 @@ procedure TPIXCDGerenciaNetConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChavePIXGerenciaNet, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChaveClientIDGerenciaNet, ClientID);
-  AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChaveClientSecretGerenciaNet, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChaveClientIDGerenciaNet, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChaveClientSecretGerenciaNet, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDGerenciaNetConfig, CChaveArqPFXGerenciaNet, ArqPFX);
 end;
 
 { TPIXCDBancoDoBrasilConfig }
-constructor TPIXCDBancoDoBrasilConfig.Create;
+constructor TPIXCDBancoDoBrasilConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1188,13 +1258,13 @@ procedure TPIXCDBancoDoBrasilConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChavePIXBancoBrasil, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveClientIDBancoBrasil, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveClientSecretBancoBrasil, ClientSecret);
-  DeveloperApplicationKey := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveDeveloperApplicationKeyBancoBrasil, DeveloperApplicationKey);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveClientIDBancoBrasil, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveClientSecretBancoBrasil, ClientSecret), FChaveCrypt);
+  DeveloperApplicationKey := CrypToString(AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveDeveloperApplicationKeyBancoBrasil, DeveloperApplicationKey), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveArqChavePrivadaBancoBrasil, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveArqCertificadoBancoBrasil, ArqCertificado);
   ArqPFX := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveArqPFXBancoBrasil, ArqPFX);
-  SenhaPFX := AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveSenhaPFXBancoBrasil, SenhaPFX);
+  SenhaPFX := CrypToString(AIni.ReadString(CSessaoPIXCDBancoBrasilConfig, CChaveSenhaPFXBancoBrasil, SenhaPFX), FChaveCrypt);
   BBAPIVersao := TACBrBBAPIVersao(AIni.ReadInteger(CSessaoPIXCDBancoBrasilConfig, CChaveBBAPIVersaoBancoBrasil, Integer(BBAPIVersao)));
 end;
 
@@ -1202,20 +1272,20 @@ procedure TPIXCDBancoDoBrasilConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChavePIXBancoBrasil, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveClientIDBancoBrasil, ClientID);
-  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveClientSecretBancoBrasil, ClientSecret);
-  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveDeveloperApplicationKeyBancoBrasil, DeveloperApplicationKey);
+  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveClientIDBancoBrasil, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveClientSecretBancoBrasil, StringToCryp(ClientSecret, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveDeveloperApplicationKeyBancoBrasil, StringToCryp(DeveloperApplicationKey, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveArqChavePrivadaBancoBrasil, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveArqCertificadoBancoBrasil, ArqCertificado);
   AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveArqPFXBancoBrasil, ArqPFX);
-  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveSenhaPFXBancoBrasil, SenhaPFX);
+  AIni.WriteString(CSessaoPIXCDBancoBrasilConfig, CChaveSenhaPFXBancoBrasil, StringToCryp(SenhaPFX, FChaveCrypt));
   AIni.WriteInteger(CSessaoPIXCDBancoBrasilConfig, CChaveBBAPIVersaoBancoBrasil, Integer(BBAPIVersao));
 end;
 
 { TPIXCDAilosConfig }
-constructor TPIXCDAilosConfig.Create;
+constructor TPIXCDAilosConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1229,8 +1299,8 @@ procedure TPIXCDAilosConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDAilosConfig, CChavePIXAilos, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveClientIDAilos, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveClientSecretAilos, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveClientIDAilos, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveClientSecretAilos, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveArqChavePrivadaAilos, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveArqCertificadoAilos, ArqCertificado);
   ArqCertificadoRoot := AIni.ReadString(CSessaoPIXCDAilosConfig, CChaveArqCertificadoRootAilos, ArqCertificadoRoot);
@@ -1240,17 +1310,17 @@ procedure TPIXCDAilosConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDAilosConfig, CChavePIXAilos, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveClientIDAilos, ClientID);
-  AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveClientSecretAilos, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveClientIDAilos, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveClientSecretAilos, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveArqChavePrivadaAilos, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveArqCertificadoAilos, ArqCertificado);
   AIni.WriteString(CSessaoPIXCDAilosConfig, CChaveArqCertificadoRootAilos, ArqCertificadoRoot);
 end;
 
 { TPIXCDMateraConfig }
-constructor TPIXCDMateraConfig.Create;
+constructor TPIXCDMateraConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FClientID := EmptyStr;
   FSecretKey := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1266,9 +1336,9 @@ procedure TPIXCDMateraConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDMateraConfig, CChavePIXMatera, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveClientIDMatera, ClientID);
-  SecretKey := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveSecretKeyMatera, SecretKey);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveClientSecretMatera, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveClientIDMatera, ClientID), FChaveCrypt);
+  SecretKey := CrypToString(AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveSecretKeyMatera, SecretKey), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveClientSecretMatera, ClientSecret), FChaveCrypt);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveArqCertificadoMatera, ArqCertificado);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveArqChavePrivadaMatera, ArqChavePrivada);
   AccountID := AIni.ReadString(CSessaoPIXCDMateraConfig, CChaveAccountIDMatera, AccountID);
@@ -1279,9 +1349,9 @@ procedure TPIXCDMateraConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDMateraConfig, CChavePIXMatera, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveClientIDMatera, ClientID);
-  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveSecretKeyMatera, SecretKey);
-  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveClientSecretMatera, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveClientIDMatera, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveSecretKeyMatera, StringToCryp(SecretKey, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveClientSecretMatera, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveArqCertificadoMatera, ArqCertificado);
   AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveArqChavePrivadaMatera, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDMateraConfig, CChaveAccountIDMatera, AccountID);
@@ -1289,9 +1359,9 @@ begin
 end;
 
 { TPIXCDCieloConfig }
-constructor TPIXCDCieloConfig.Create;
+constructor TPIXCDCieloConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1304,8 +1374,8 @@ procedure TPIXCDCieloConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDCieloConfig, CChavePIXCielo, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveClientIDCielo, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveClientSecretCielo, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveClientIDCielo, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveClientSecretCielo, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveArqChavePrivadaCielo, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDCieloConfig, CChaveArqCertificadoCielo, ArqCertificado);
 end;
@@ -1314,16 +1384,16 @@ procedure TPIXCDCieloConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDCieloConfig, CChavePIXCielo, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveClientIDCielo, ClientID);
-  AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveClientSecretCielo, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveClientIDCielo, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveClientSecretCielo, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveArqChavePrivadaCielo, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDCieloConfig, CChaveArqCertificadoCielo, ArqCertificado);
 end;
 
 { TPIXCDMercadoPagoConfig }
-constructor TPIXCDMercadoPagoConfig.Create;
+constructor TPIXCDMercadoPagoConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX:= EmptyStr;
   FAccessToken:= EmptyStr;
   FSessaoPSP := CSessaoPIXCDMercadoPagoConfig;
@@ -1333,20 +1403,20 @@ procedure TPIXCDMercadoPagoConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDMercadoPagoConfig, CChavePIXMercadoPago, ChavePIX);
-  AccessToken := AIni.ReadString(CSessaoPIXCDMercadoPagoConfig, CChaveAccesTokenMercadoPago, AccessToken);
+  AccessToken := CrypToString(AIni.ReadString(CSessaoPIXCDMercadoPagoConfig, CChaveAccesTokenMercadoPago, AccessToken), FChaveCrypt);
 end;
 
 procedure TPIXCDMercadoPagoConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDMercadoPagoConfig, CChavePIXMercadoPago, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDMercadoPagoConfig, CChaveAccesTokenMercadoPago, AccessToken);
+  AIni.WriteString(CSessaoPIXCDMercadoPagoConfig, CChaveAccesTokenMercadoPago, StringToCryp(AccessToken, FChaveCrypt));
 end;
 
 { TPIXCDGate2AllConfig }
-constructor TPIXCDGate2AllConfig.Create;
+constructor TPIXCDGate2AllConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FAuthenticationApi := EmptyStr;
   FAuthenticationKey := EmptyStr;
   FSessaoPSP := CSessaoPIXCDGate2AllConfig;
@@ -1355,21 +1425,21 @@ end;
 procedure TPIXCDGate2AllConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
-  AuthenticationApi := AIni.ReadString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationApiGate2All, AuthenticationApi);
-  AuthenticationKey := AIni.ReadString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationKeyGate2All, AuthenticationKey);
+  AuthenticationApi := CrypToString(AIni.ReadString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationApiGate2All, AuthenticationApi), FChaveCrypt);
+  AuthenticationKey := CrypToString(AIni.ReadString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationKeyGate2All, AuthenticationKey), FChaveCrypt);
 end;
 
 procedure TPIXCDGate2AllConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
-  AIni.WriteString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationApiGate2All, AuthenticationApi);
-  AIni.WriteString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationKeyGate2All, AuthenticationKey);
+  AIni.WriteString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationApiGate2All, StringToCryp(AuthenticationApi, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDGate2AllConfig, CChaveAuthenticationKeyGate2All, StringToCryp(AuthenticationKey, FChaveCrypt));
 end;
 
 { TPIXCDBanrisulConfig }
-constructor TPIXCDBanrisulConfig.Create;
+constructor TPIXCDBanrisulConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1383,28 +1453,28 @@ procedure TPIXCDBanrisulConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChavePIXBanrisul, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveClientIDBanrisul, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveClientSecretBanrisul, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveClientIDBanrisul, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveClientSecretBanrisul, ClientSecret), FChaveCrypt);
   ArquivoPFX := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveArquivoPFXBanrisul, ArquivoPFX);
   ArquivoCertificado := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveArquivoCertificadoBanrisul, ArquivoCertificado);
-  SenhaPFX := AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveSenhaPFXBanrisul, SenhaPFX);
+  SenhaPFX := CrypToString(AIni.ReadString(CSessaoPIXCDBanrisulConfig, CChaveSenhaPFXBanrisul, SenhaPFX), FChaveCrypt);
 end;
 
 procedure TPIXCDBanrisulConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChavePIXBanrisul, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveClientIDBanrisul, ClientID);
-  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveClientSecretBanrisul, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveClientIDBanrisul, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveClientSecretBanrisul, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveArquivoPFXBanrisul, ArquivoPFX);
   AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveArquivoCertificadoBanrisul, ArquivoCertificado);
-  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveSenhaPFXBanrisul, SenhaPFX);
+  AIni.WriteString(CSessaoPIXCDBanrisulConfig, CChaveSenhaPFXBanrisul, StringToCryp(SenhaPFX, FChaveCrypt));
 end;
 
 { TPIXCDC6BankConfig }
-constructor TPIXCDC6BankConfig.Create;
+constructor TPIXCDC6BankConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1417,8 +1487,8 @@ procedure TPIXCDC6BankConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDC6BankConfig, CChavePIXC6Bank, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveClientIDC6Bank, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveClientSecretC6Bank, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveClientIDC6Bank, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveClientSecretC6Bank, ClientSecret), FChaveCrypt);
   ArqChavePrivada := AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveArqChavePrivadaC6Bank, ArqChavePrivada);
   ArqCertificado := AIni.ReadString(CSessaoPIXCDC6BankConfig, CChaveArqCertificadoC6Bank, ArqCertificado);
 end;
@@ -1427,16 +1497,16 @@ procedure TPIXCDC6BankConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDC6BankConfig, CChavePIXC6Bank, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveClientIDC6Bank, ClientID);
-  AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveClientSecretC6Bank, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveClientIDC6Bank, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveClientSecretC6Bank, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveArqChavePrivadaC6Bank, ArqChavePrivada);
   AIni.WriteString(CSessaoPIXCDC6BankConfig, CChaveArqCertificadoC6Bank, ArqCertificado);
 end;
 
 { TPIXCDAppLessConfig }
-constructor TPIXCDAppLessConfig.Create;
+constructor TPIXCDAppLessConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
   FSecretKeyHMAC := EmptyStr;
@@ -1446,23 +1516,23 @@ end;
 procedure TPIXCDAppLessConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
-  ClientID := AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveClientIDAppLess, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveClientSecretAppLess, ClientSecret);
-  SecretKeyHMAC := AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveSecretKeyHMACAppLess, SecretKeyHMAC);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveClientIDAppLess, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveClientSecretAppLess, ClientSecret), FChaveCrypt);
+  SecretKeyHMAC := CrypToString(AIni.ReadString(CSessaoPIXCDAppLessConfig, CChaveSecretKeyHMACAppLess, SecretKeyHMAC), FChaveCrypt);
 end;
 
 procedure TPIXCDAppLessConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
-  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveClientIDAppLess, ClientID);
-  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveClientSecretAppLess, ClientSecret);
-  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveSecretKeyHMACAppLess, SecretKeyHMAC);
+  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveClientIDAppLess, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveClientSecretAppLess, StringToCryp(ClientSecret, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDAppLessConfig, CChaveSecretKeyHMACAppLess, StringToCryp(SecretKeyHMAC, FChaveCrypt));
 end;
 
 { TPIXCDQQPagConfig }
-constructor TPIXCDQQPagConfig.Create;
+constructor TPIXCDQQPagConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1473,22 +1543,22 @@ procedure TPIXCDQQPagConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDQQPagConfig, CChavePIXQQPag, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDQQPagConfig, CChaveClientIDQQPag, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDQQPagConfig, CChaveClientSecretQQPag, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDQQPagConfig, CChaveClientIDQQPag, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDQQPagConfig, CChaveClientSecretQQPag, ClientSecret), FChaveCrypt);
 end;
 
 procedure TPIXCDQQPagConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDQQPagConfig, CChavePIXQQPag, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDQQPagConfig, CChaveClientIDQQPag, ClientID);
-  AIni.WriteString(CSessaoPIXCDQQPagConfig, CChaveClientSecretQQPag, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDQQPagConfig, CChaveClientIDQQPag, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDQQPagConfig, CChaveClientSecretQQPag, StringToCryp(ClientSecret, FChaveCrypt));
 end;
 
 { TPIXCDCrediSISConfig }
-constructor TPIXCDCrediSISConfig.Create;
+constructor TPIXCDCrediSISConfig.Create(AChaveCrypt: AnsiString);
 begin
-  inherited Create;
+  inherited Create(AChaveCrypt);
   FChavePIX := EmptyStr;
   FClientID := EmptyStr;
   FClientSecret := EmptyStr;
@@ -1501,8 +1571,8 @@ procedure TPIXCDCrediSISConfig.LerIni(const AIni: TCustomIniFile);
 begin
   inherited LerIni(AIni);
   ChavePIX := AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChavePIXCrediSIS, ChavePIX);
-  ClientID := AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveClientIDCrediSIS, ClientID);
-  ClientSecret := AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveClientSecretCrediSIS, ClientSecret);
+  ClientID := CrypToString(AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveClientIDCrediSIS, ClientID), FChaveCrypt);
+  ClientSecret := CrypToString(AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveClientSecretCrediSIS, ClientSecret), FChaveCrypt);
   Agencia := AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveAgenciaCrediSIS, Agencia);
   Conta := AIni.ReadString(CSessaoPIXCDCrediSISConfig, CChaveContaCrediSIS, Conta);
 end;
@@ -1511,15 +1581,16 @@ procedure TPIXCDCrediSISConfig.GravarIni(const AIni: TCustomIniFile);
 begin
   inherited GravarIni(AIni);
   AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChavePIXCrediSIS, ChavePIX);
-  AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveClientIDCrediSIS, ClientID);
-  AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveClientSecretCrediSIS, ClientSecret);
+  AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveClientIDCrediSIS, StringToCryp(ClientID, FChaveCrypt));
+  AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveClientSecretCrediSIS, StringToCryp(ClientSecret, FChaveCrypt));
   AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveAgenciaCrediSIS, Agencia);
   AIni.WriteString(CSessaoPIXCDCrediSISConfig, CChaveContaCrediSIS, Conta);
 end;
 
 { TPIXCDPSPConfig }
-constructor TPIXCDPSPConfig.Create;
+constructor TPIXCDPSPConfig.Create(AChaveCrypt: AnsiString);
 begin
+  FChaveCrypt := AChaveCrypt;
   FScopes := [scCobWrite,scCobRead,scPixWrite,scPixRead];
 end;
 
@@ -1587,6 +1658,26 @@ begin
   end;
 
   Result := '[' + Copy(Result, 0, Length(Result)-1) + ']';
+end;
+
+function StringToCryp(const AValor, AChaveCrypt: AnsiString): AnsiString;
+begin
+  // Vazio ou já criptografado, mantém como está
+  if (AValor = '') or (Pos(CPrefixoCryp, B64CryptToString(AValor, AChaveCrypt)) = 1) then
+    Result := AValor
+  else
+    Result := StringToB64Crypt(CPrefixoCryp + AValor, AChaveCrypt);
+end;
+
+function CrypToString(const AValor, AChaveCrypt: AnsiString): AnsiString;
+begin
+  Result := B64CryptToString(AValor, AChaveCrypt);
+
+  // Sem o prefixo, o valor está em texto puro (INI de versões anteriores)
+  if (Pos(CPrefixoCryp, Result) = 1) then
+    Delete(Result, 1, Length(CPrefixoCryp))
+  else
+    Result := AValor;
 end;
 
 end.
