@@ -38,7 +38,7 @@ interface
 
 uses
   Classes, StrUtils, SysUtils, synacode, synautil,
-  ACBrBase, ACBrDFeSSL, ACBrIBGE,
+  SyncObjs, ACBrBase, ACBrDFeSSL, ACBrIBGE,
   ACBrDFe;
 
 function FormatarNumeroDocumentoFiscal(AValue: String): String;
@@ -125,6 +125,7 @@ function RemoverLiteralIDChave(const AChave: string): string;
 
 var
   ACBrIBGE1: TACBrIBGE;
+  TravaIBGE: TCriticalSection; // ACBrIBGE1 e global: uma consulta por vez no processo
 
 implementation
 
@@ -528,28 +529,33 @@ function ObterNomeMunicipio(const AcMun: Integer; var AxUF: String;
 var
   p: String;
 begin
-  result := '';
-  AxUF := '';
-
-  if not ValidarCodigoUF( StrToInt(Copy(IntToStr(AcMun), 1, 2)) ) then
-    Exit;
-
-  p := IfEmptyThen(APathArqMun, ApplicationPath);
-  if (GetACBrIBGE(p) = Nil) then
-    Exit;
-
+  TravaIBGE.Acquire;
   try
-    if (ACBrIBGE1.BuscarPorCodigo(AcMun) > 0) then
-    begin
-      AxUF := ACBrIBGE1.Cidades[0].UF;
-      Result := ACBrIBGE1.Cidades[0].Municipio;
+    result := '';
+    AxUF := '';
+
+    if not ValidarCodigoUF( StrToInt(Copy(IntToStr(AcMun), 1, 2)) ) then
+      Exit;
+
+    p := IfEmptyThen(APathArqMun, ApplicationPath);
+    if (GetACBrIBGE(p) = Nil) then
+      Exit;
+
+    try
+      if (ACBrIBGE1.BuscarPorCodigo(AcMun) > 0) then
+      begin
+        AxUF := ACBrIBGE1.Cidades[0].UF;
+        Result := ACBrIBGE1.Cidades[0].Municipio;
+      end;
+    except on E: Exception do
+      begin
+        // Exception controlada, exibição somente em tempo de Debug.
+        if (AGerarException) then
+          raise EACBrDFeException.Create(ACBrStr(E.Message));
+      end;
     end;
-  except on E: Exception do
-    begin
-      // Exception controlada, exibição somente em tempo de Debug.
-      if (AGerarException) then
-        raise EACBrDFeException.Create(ACBrStr(E.Message));
-    end;
+  finally
+    TravaIBGE.Release;
   end;
 end;
 
@@ -558,28 +564,38 @@ function ObterCodigoMunicipio(const AxMun, AxUF: String;
 var
   p: String;
 begin
-  result := 0;
-  p := IfEmptyThen(APathArqMun, ApplicationPath);
-  if (GetACBrIBGE(p) = Nil) then
-    Exit;
+  TravaIBGE.Acquire;
+  try
+    result := 0;
+    p := IfEmptyThen(APathArqMun, ApplicationPath);
+    if (GetACBrIBGE(p) = Nil) then
+      Exit;
 
-  if (ACBrIBGE1.BuscarPorNome(AxMun, AxUF) > 0) then
-    Result := ACBrIBGE1.Cidades[0].CodMunicipio;
+    if (ACBrIBGE1.BuscarPorNome(AxMun, AxUF) > 0) then
+      Result := ACBrIBGE1.Cidades[0].CodMunicipio;
+  finally
+    TravaIBGE.Release;
+  end;
 end;
 
 function ObterCodigoUF(const AUF: String; APathArqMun: String = ''): Integer;
 var
   LPath: String;
 begin
-  Result := 0;
-  LPath := IfEmptyThen(APathArqMun, ApplicationPath);
-  if (GetACBrIBGE(LPath)= Nil) then
-    Exit;
-
-  Result := ACBrIBGE1.UFToCodUF(AUF);
-
-  if (Result < 0) then
+  TravaIBGE.Acquire;
+  try
     Result := 0;
+    LPath := IfEmptyThen(APathArqMun, ApplicationPath);
+    if (GetACBrIBGE(LPath)= Nil) then
+      Exit;
+
+    Result := ACBrIBGE1.UFToCodUF(AUF);
+
+    if (Result < 0) then
+      Result := 0;
+  finally
+    TravaIBGE.Release;
+  end;
 end;
 
 function CalcularHashCSRT(const ACSRT, AChave: String): string;
@@ -1299,6 +1315,7 @@ end;
 initialization
   Randomize;
   ACBrIBGE1 := Nil;
+  TravaIBGE := TCriticalSection.Create;
 
 finalization;
   if Assigned(ACBrIBGE1) then

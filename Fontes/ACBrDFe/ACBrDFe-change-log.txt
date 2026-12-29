@@ -39,7 +39,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+
 29/12/2026
+-- ACBrDFeUtil --
+[*] Adicionado suporte a Multithread em consultas do IBGE
+    http://www.projetoacbr.com.br/forum/index.php?showtopic=96763
+    (por:  Emerson Teixeira)
+
 -- ACBrDFe.Conversao --
 [*] Alterado os enumerados e as string de conversão do tipo TCSTIS a ser utilizado pelo IS
     Imposto Seletivo.
