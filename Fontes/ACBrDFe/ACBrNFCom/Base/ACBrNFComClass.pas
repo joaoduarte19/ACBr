@@ -1090,6 +1090,7 @@ begin
   inherited Create;
 
   FgPagAntecipado:= TgPagAntecipadoProd.Create;
+  FindDevolucao := tiNao;
 end;
 
 destructor TProd.Destroy;
@@ -1347,6 +1348,7 @@ begin
 
   FgCompraGov := TgCompraGovReduzido.Create;
   FtpPagAnt:= tpaNenhum;
+  FindCashBackPrePago := tiNao;
 end;
 
 destructor TIde.Destroy;

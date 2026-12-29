@@ -126,7 +126,7 @@ resourcestring
   DSC_VITEMLIQ = 'Valor unitário do item sem tributos';
   DSC_VPRODLIQ = 'Valor líquido total do item sem tributos';
   DSC_VITEMFINAL = 'Valor unitário bruto do item acrescido de IBS e CBS';
-  DSC_VPRODFINAL = 'Valor bruto  total do item Valor unitário do item acrescido de IBS e CBS';
+  DSC_VPRODFINAL = 'Valor bruto total do item acrescido de IBS e CBS';
   DSC_CST = 'Classificação Tributária';
   DSC_VBC = 'Valor da Base de Calculo';
   DSC_PICMS = 'Alíquota do ICMS';

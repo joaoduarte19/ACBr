@@ -43,6 +43,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 29/12/2026
+-- ACBrNFComClass/ACBrNFComConsts --
+[*] Alterações realizadas com base na analise realizada por: acbr-squad.
+   Por: Italo Giurizzato Junior
 -- Diversos --
 [*] ACBr-10556: Alterações visando atender a NT 2027/001 versão 1.00 onde foram 
     incluídos diversos campos.
