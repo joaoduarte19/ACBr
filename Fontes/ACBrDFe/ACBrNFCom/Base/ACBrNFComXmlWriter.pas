@@ -486,6 +486,10 @@ begin
   if NFCom.Ide.tpPagAnt <> tpaNenhum then
     Result.AppendChild(AddNode(tcStr, '#20a', 'tpPagAnt', 1, 1, 1,
                               tpPagAntToStr(NFCom.Ide.tpPagAnt), DSC_TPPAGANT));
+
+  if NFCom.Ide.indCashBackPrePago= tiSim  then
+    Result.AppendChild(AddNode(tcStr, '#20b', 'indCashBackPrePago', 1, 1, 1,
+                                                                      '1', ''));
 end;
 
 function TNFComXmlWriter.Gerar_Emit: TACBrXmlNode;
@@ -884,8 +888,20 @@ begin
   Result.AppendChild(AddNode(tcDe2, '#168', 'vDesc', 1, 15, 0,
                                         NFCom.Det[aDet].Prod.vDesc, DSC_VDESC));
 
+  Result.AppendChild(AddNode(tcDe2, '#168', 'vDescLiq', 1, 15, 0,
+                                  NFCom.Det[aDet].Prod.vDescLiq, DSC_VDESCLIQ));
+
+  Result.AppendChild(AddNode(tcDe2, '#168', 'vDescFinal', 1, 15, 0,
+                              NFCom.Det[aDet].Prod.vDescFinal, DSC_VDESCFINAL));
+
   Result.AppendChild(AddNode(tcDe2, '#168', 'vOutro', 1, 15, 0,
                                       NFCom.Det[aDet].Prod.vOutro, DSC_VOUTRO));
+
+  Result.AppendChild(AddNode(tcDe2, '#168', 'vOutroLiq', 1, 15, 0,
+                                NFCom.Det[aDet].Prod.vOutroLiq, DSC_VOUTROLIQ));
+
+  Result.AppendChild(AddNode(tcDe2, '#168', 'vOutroFinal', 1, 15, 0,
+                            NFCom.Det[aDet].Prod.vOutroFinal, DSC_VOUTROFINAL));
 
   // pode ter 2 ou 8 casas decimais
   Result.AppendChild(AddNode(tcDe8, '#169', 'vProd', 1, 15, 1,
@@ -896,6 +912,12 @@ begin
 
   Result.AppendChild(AddNode(tcDe8, '#169', 'vProdLiq', 1, 15, 0,
                                   NFCom.Det[aDet].Prod.vProdLiq, DSC_VPRODLIQ));
+
+  Result.AppendChild(AddNode(tcDe8, '#169', 'vItemFinal', 1, 15, 0,
+                              NFCom.Det[aDet].Prod.vItemFinal, DSC_VITEMFINAL));
+
+  Result.AppendChild(AddNode(tcDe8, '#169', 'vProdFinal', 1, 15, 0,
+                              NFCom.Det[aDet].Prod.vProdFinal, DSC_VPRODFINAL));
 
   Result.AppendChild(AddNode(tcDat, '#169', 'dExpiracao', 10, 10, 0,
                               NFCom.Det[aDet].Prod.dExpiracao, DSC_DEXPIRACAO));
@@ -1364,6 +1386,9 @@ begin
   Result.AppendChild(AddNode(tcDe2, '#254', 'vProdLiq', 1, 15, 0,
                                            NFCom.Total.vProdLiq, DSC_VPRODLIQ));
 
+  Result.AppendChild(AddNode(tcDe8, '#254', 'vProdFinal', 1, 15, 0,
+                                       NFCom.Total.vProdFinal, DSC_VPRODFINAL));
+
   Result.AppendChild(Gerar_Total_ICMSTotal);
 
   Result.AppendChild(AddNode(tcDe2, '#268', 'vCOFINS', 1, 15, 1,
@@ -1383,8 +1408,20 @@ begin
   Result.AppendChild(AddNode(tcDe2, '#271', 'vDesc', 1, 15, 1,
                                                  NFCom.Total.vDesc, DSC_VDESC));
 
+  Result.AppendChild(AddNode(tcDe2, '#271', 'vDescLiq', 1, 15, 0,
+                                           NFCom.Total.vDescLiq, DSC_VDESCLIQ));
+
+  Result.AppendChild(AddNode(tcDe2, '#271', 'vDescFinal', 1, 15, 0,
+                                       NFCom.Total.vDescFinal, DSC_VDESCFINAL));
+
   Result.AppendChild(AddNode(tcDe2, '#271', 'vOutro', 1, 15, 1,
                                                NFCom.Total.vOutro, DSC_VOUTRO));
+
+  Result.AppendChild(AddNode(tcDe2, '#271', 'vOutroLiq', 1, 15, 0,
+                                         NFCom.Total.vOutroLiq, DSC_VOUTROLIQ));
+
+  Result.AppendChild(AddNode(tcDe2, '#271', 'vOutroFinal', 1, 15, 0,
+                                     NFCom.Total.vOutroFinal, DSC_VOUTROFINAL));
 
   Result.AppendChild(AddNode(tcDe2, '#271', 'vNF', 1, 15, 1,
                                                      NFCom.Total.vNF, DSC_VNF));

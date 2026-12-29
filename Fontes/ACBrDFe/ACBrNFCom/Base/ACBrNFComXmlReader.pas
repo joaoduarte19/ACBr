@@ -257,6 +257,11 @@ begin
   NFCom.Ide.xJust := ObterConteudo(ANode.Childrens.FindAnyNs('xJust'), tcStr);
   NFCom.Ide.tpPagAnt := StrTotpPagAnt(ObterConteudo(ANode.Childrens.FindAnyNs('tpPagAnt'), tcStr));
 
+  sAux := ObterConteudo(ANode.Childrens.FindAnyNs('indCashBackPrePago'), tcStr);
+  NFCom.Ide.indCashBackPrePago := tiNao;
+  if sAux = '1' then
+    NFCom.Ide.indCashBackPrePago := tiSim;
+
   // Reforma Tritutária
   Ler_gCompraGovReduzido(ANode.Childrens.FindAnyNs('gCompraGov'), NFCom.Ide.gCompraGov);
 end;
@@ -466,10 +471,16 @@ begin
   Item.Prod.qFaturada := ObterConteudo(ANode.Childrens.FindAnyNs('qFaturada'), tcDe4);
   Item.Prod.vItem := ObterConteudo(ANode.Childrens.FindAnyNs('vItem'), tcDe8);
   Item.Prod.vDesc := ObterConteudo(ANode.Childrens.FindAnyNs('vDesc'), tcDe2);
+  Item.Prod.vDescLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vDescLiq'), tcDe2);
+  Item.Prod.vDescFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vDescFinal'), tcDe2);
   Item.Prod.vOutro := ObterConteudo(ANode.Childrens.FindAnyNs('vOutro'), tcDe2);
+  Item.Prod.vOutroLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vOutroLiq'), tcDe2);
+  Item.Prod.vOutroFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vOutroFinal'), tcDe2);
   Item.Prod.vProd := ObterConteudo(ANode.Childrens.FindAnyNs('vProd'), tcDe8);
   Item.Prod.vItemLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vItemLiq'), tcDe8);
   Item.Prod.vProdLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vProdLiq'), tcDe8);
+  Item.Prod.vItemFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vItemFinal'), tcDe8);
+  Item.Prod.vProdFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vProdFinal'), tcDe8);
   Item.Prod.dExpiracao := ObterConteudo(ANode.Childrens.FindAnyNs('dExpiracao'), tcDat);
 
   sAux := ObterConteudo(ANode.Childrens.FindAnyNs('indDevolucao'), tcStr);
@@ -701,6 +712,7 @@ begin
 
   NFCom.Total.vProd := ObterConteudo(ANode.Childrens.FindAnyNs('vProd'), tcDe2);
   NFCom.Total.vProdLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vProdLiq'), tcDe2);
+  NFCom.Total.vProdFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vProdFinal'), tcDe8);
 
   AuxNode2 := ANode.Childrens.FindAnyNs('ICMSTot');
 
@@ -728,7 +740,11 @@ begin
   end;
 
   NFCom.Total.vDesc := ObterConteudo(ANode.Childrens.FindAnyNs('vDesc'), tcDe2);
+  NFCom.Total.vDescLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vDescLiq'), tcDe2);
+  NFCom.Total.vDescFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vDescFinal'), tcDe2);
   NFCom.Total.vOutro := ObterConteudo(ANode.Childrens.FindAnyNs('vOutro'), tcDe2);
+  NFCom.Total.vOutroLiq := ObterConteudo(ANode.Childrens.FindAnyNs('vOutroLiq'), tcDe2);
+  NFCom.Total.vOutroFinal := ObterConteudo(ANode.Childrens.FindAnyNs('vOutroFinal'), tcDe2);
   NFCom.Total.vNF := ObterConteudo(ANode.Childrens.FindAnyNs('vNF'), tcDe2);
 
   // Reforma Tributária

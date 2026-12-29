@@ -179,6 +179,8 @@ begin
   if Ide.tpPagAnt <> tpaNenhum then
     AINIRec.WriteString(sSecao, 'tpPagAnt', tpPagAntToStr(Ide.tpPagAnt));
 
+  AINIRec.WriteString(sSecao, 'indCashBackPrePago', TIndicadorToStr(Ide.indCashBackPrePago));
+
   // Reforma Tritutaria
   Gerar_gCompraGovReduzido(AINIRec, Ide.gCompraGov);
 end;
@@ -321,10 +323,16 @@ begin
     AINIRec.WriteFloat(sSecao, 'qFaturada', Det[i].Prod.qFaturada);
     AINIRec.WriteFloat(sSecao, 'vItem', Det[i].Prod.vItem);
     AINIRec.WriteFloat(sSecao, 'vDesc', Det[i].Prod.vDesc);
+    AINIRec.WriteFloat(sSecao, 'vDescLiq', Det[i].Prod.vDescLiq);
+    AINIRec.WriteFloat(sSecao, 'vDescFinal', Det[i].Prod.vDescFinal);
     AINIRec.WriteFloat(sSecao, 'vOutro', Det[i].Prod.vOutro);
+    AINIRec.WriteFloat(sSecao, 'vOutroLiq', Det[i].Prod.vOutroLiq);
+    AINIRec.WriteFloat(sSecao, 'vOutroFinal', Det[i].Prod.vOutroFinal);
     AINIRec.WriteFloat(sSecao, 'vProd', Det[i].Prod.vProd);
     AINIRec.WriteFloat(sSecao, 'vItemLiq', Det[i].Prod.vItemLiq);
     AINIRec.WriteFloat(sSecao, 'vProdLiq', Det[i].Prod.vProdLiq);
+    AINIRec.WriteFloat(sSecao, 'vItemFinal', Det[i].Prod.vItemFinal);
+    AINIRec.WriteFloat(sSecao, 'vProdFinal', Det[i].Prod.vProdFinal);
     AINIRec.WriteString(sSecao, 'dExpiracao', DateTimeToStr(Det[i].Prod.dExpiracao));
     AINIRec.WriteString(sSecao, 'indDevolucao', TIndicadorToStr(Det[i].Prod.indDevolucao));
     AINIRec.WriteString(sSecao, 'CNPJCobrTerc', Det[i].Prod.CNPJCobrTerc);
@@ -513,6 +521,7 @@ begin
   sSecao := 'total';
   AINIRec.WriteFloat(sSecao, 'vProd', Total.vProd);
   AINIRec.WriteFloat(sSecao, 'vProdLiq', Total.vProdLiq);
+  AINIRec.WriteFloat(sSecao, 'vProdFinal', Total.vProdFinal);
   AINIRec.WriteFloat(sSecao, 'vBC', Total.vBC);
   AINIRec.WriteFloat(sSecao, 'vICMS', Total.vICMS);
   AINIRec.WriteFloat(sSecao, 'vICMSDeson', Total.vICMSDeson);
@@ -526,7 +535,11 @@ begin
   AINIRec.WriteFloat(sSecao, 'vRetCSLL', Total.vRetCSLL);
   AINIRec.WriteFloat(sSecao, 'vIRRF', Total.vIRRF);
   AINIRec.WriteFloat(sSecao, 'vDesc', Total.vDesc);
+  AINIRec.WriteFloat(sSecao, 'vDescLiq', Total.vDescLiq);
+  AINIRec.WriteFloat(sSecao, 'vDescFinal', Total.vDescFinal);
   AINIRec.WriteFloat(sSecao, 'vOutro', Total.vOutro);
+  AINIRec.WriteFloat(sSecao, 'vOutroLiq', Total.vOutroLiq);
+  AINIRec.WriteFloat(sSecao, 'vOutroFinal', Total.vOutroFinal);
   AINIRec.WriteFloat(sSecao, 'vNF', Total.vNF);
   AINIRec.WriteFloat(sSecao, 'vTotDFe', Total.vTotDFe);
 

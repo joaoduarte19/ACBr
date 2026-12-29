@@ -90,6 +90,7 @@ type
     FxJust: string;
     FgCompraGov: TgCompraGovReduzido;
     FtpPagAnt: TtpPagAnt;
+    FindCashBackPrePago: TIndicador;
   public
     constructor Create;
     destructor Destroy; override;
@@ -117,6 +118,7 @@ type
     property xJust: string read FxJust write FxJust;
     property gCompraGov: TgCompraGovReduzido read FgCompraGov write FgCompraGov;
     property tpPagAnt: TtpPagAnt read FtpPagAnt write FtpPagAnt default tpaNenhum;
+    property indCashBackPrePago: TIndicador read FindCashBackPrePago write FindCashBackPrePago;
   end;
 
   { TEndereco }
@@ -342,6 +344,12 @@ type
     FindDevolucao: TIndicador;
     FgPagAntecipado: TgPagAntecipadoProd;
     FCNPJCobrTerc: string;
+    FvDescLiq: Double;
+    FvDescFinal: Double;
+    FvOutroLiq: Double;
+    FvOutroFinal: Double;
+    FvItemFinal: Double;
+    FvProdFinal: Double;
   public
     constructor Create;
     destructor Destroy; override;
@@ -365,6 +373,12 @@ type
     property indDevolucao: TIndicador read FindDevolucao write FindDevolucao;
     property CNPJCobrTerc: string read FCNPJCobrTerc write FCNPJCobrTerc;
     property gPagAntecipado: TgPagAntecipadoProd read FgPagAntecipado write FgPagAntecipado;
+    property vDescLiq: Double read FvDescLiq write FvDescLiq;
+    property vDescFinal: Double read FvDescFinal write FvDescFinal;
+    property vOutroLiq: Double read FvOutroLiq write FvOutroLiq;
+    property vOutroFinal: Double read FvOutroFinal write FvOutroFinal;
+    property vItemFinal: Double read FvItemFinal write FvItemFinal;
+    property vProdFinal: Double read FvProdFinal write FvProdFinal;
   end;
 
   { TICMS }
@@ -701,7 +715,11 @@ type
     FvNF: Double;
     FIBSCBSTot: TIBSCBSTot;
     FvTotDFe: Double;
-
+    FvProdFinal: Double;
+    FvDescLiq: Double;
+    FvDescFinal: Double;
+    FvOutroLiq: Double;
+    FvOutroFinal: Double;
   public
     constructor Create;
     destructor Destroy; override;
@@ -725,6 +743,11 @@ type
     property vDesc: Double read FvDesc write FvDesc;
     property vOutro: Double read FvOutro write FvOutro;
     property vNF: Double read FvNF write FvNF;
+    property vProdFinal: Double read FvProdFinal write FvProdFinal;
+    property vDescLiq: Double read FvDescLiq write FvDescLiq;
+    property vDescFinal: Double read FvDescFinal write FvDescFinal;
+    property vOutroLiq: Double read FvOutroLiq write FvOutroLiq;
+    property vOutroFinal: Double read FvOutroFinal write FvOutroFinal;
     // Reforma Tributaria
     property IBSCBSTot: TIBSCBSTot read FIBSCBSTot write FIBSCBSTot;
     property vTotDFe: Double read FvTotDFe write FvTotDFe;
@@ -1054,6 +1077,12 @@ begin
   indDevolucao := Source.indDevolucao;
   CNPJCobrTerc := Source.CNPJCobrTerc;
   gPagAntecipado.Assign(Source.gPagAntecipado);
+  vDescLiq := Source.vDescLiq;
+  vDescFinal := Source.vDescFinal;
+  vOutroLiq := Source.vOutroLiq;
+  vOutroFinal := Source.vOutroFinal;
+  vItemFinal := Source.vItemFinal;
+  vProdFinal := Source.vProdFinal;
 end;
 
 constructor TProd.Create;
@@ -1309,6 +1338,7 @@ begin
   xJust := Source.xJust;
   nSiteAutoriz := Source.nSiteAutoriz;
   tpPagAnt := Source.tpPagAnt;
+  indCashBackPrePago := Source.indCashBackPrePago;
 end;
 
 constructor TIde.Create;
@@ -1587,6 +1617,11 @@ begin
   vNF := Source.vNF;
   IBSCBSTot := Source.IBSCBSTot;
   vTotDFe := Source.vTotDFe;
+  vProdFinal := Source.vProdFinal;
+  vDescLiq := Source.vDescLiq;
+  vDescFinal := Source.vDescFinal;
+  vOutroLiq := Source.vOutroLiq;
+  vOutroFinal := Source.vOutroFinal;
 end;
 
 constructor TTotal.Create;

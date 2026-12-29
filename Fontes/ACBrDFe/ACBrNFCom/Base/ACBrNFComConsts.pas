@@ -117,10 +117,16 @@ resourcestring
   DSC_CFOP = 'CFOP';
   DSC_VITEM = 'Valor unitário do item ';
   DSC_VDESC = 'Valor do Desconto';
+  DSC_VDESCLIQ = 'Valor Liquido do Desconto sem tributos';
+  DSC_VDESCFINAL = 'Valor do Desconto acrescido de IBS e CBS';
   DSC_VOUTRO = 'Outras despesas acessórias ';
+  DSC_VOUTROLIQ = 'Outras despesas acessórias liquido sem tributos';
+  DSC_VOUTROFINAL = 'Outras despesas acessórias acrescido de IBS e CBS';
   DSC_VPROD = 'Valor total do item';
   DSC_VITEMLIQ = 'Valor unitário do item sem tributos';
   DSC_VPRODLIQ = 'Valor líquido total do item sem tributos';
+  DSC_VITEMFINAL = 'Valor unitário bruto do item acrescido de IBS e CBS';
+  DSC_VPRODFINAL = 'Valor bruto  total do item Valor unitário do item acrescido de IBS e CBS';
   DSC_CST = 'Classificação Tributária';
   DSC_VBC = 'Valor da Base de Calculo';
   DSC_PICMS = 'Alíquota do ICMS';
