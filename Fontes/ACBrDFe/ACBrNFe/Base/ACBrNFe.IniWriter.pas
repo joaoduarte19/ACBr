@@ -968,6 +968,15 @@ begin
     Gerar_ISel(AINIRec, Imposto.ISel, Idx);
 
   Gerar_IBSCBS(AINIRec, Imposto.IBSCBS, Idx, -1);
+
+  // NT 2026.005 item 2.4: emitente da nota de fornecimento referenciada
+  if Imposto.EspelhoDevolucao.DefinidoInformacoes then
+  begin
+    AINIRec.WriteString('EspelhoDevolucao' + IntToStrZero(Idx + 1, 3), 'CRT',
+      CRTToStr(Imposto.EspelhoDevolucao.CRT));
+    AINIRec.WriteString('EspelhoDevolucao' + IntToStrZero(Idx + 1, 3), 'tpRegimeIBSCBS',
+      tpRegimeIBSCBSToStr(Imposto.EspelhoDevolucao.tpRegimeIBSCBS));
+  end;
 end;
 
 procedure TNFeIniWriter.Gerar_ImpostoICMS(AINIRec: TMemIniFile; ICMS: TICMS;

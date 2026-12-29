@@ -97,6 +97,9 @@ type
     FpGerarGrupoICMSUFDest: Boolean;
     FpGerarGrupoPIS: Boolean;
     FpGerarGrupoCOFINS: Boolean;
+    // True se algum item gerou o gTribSN (define o gTribSN dos totais)
+    FGerargTribSNTot: Boolean;
+    FAlertaGerargObsoletoAdicionado: Boolean;
 
     function GerarInfNFe: TACBrXmlNode;
     function GerarIde: TACBrXmlNode;
@@ -185,6 +188,9 @@ type
 
     procedure AjustarMunicipioUF(out xUF: string; out xMun: string;
       out cMun: integer; cPais: integer; const vxUF, vxMun: string; vcMun: integer);
+
+    procedure DefineGeracaoGruposgIBSCBSgTribSN(const AIdx: Integer);
+    function UsagIBSCBSgTribSNEspelho: Boolean;
   protected
     function CreateOptions: TACBrXmlWriterOptions; override;
 
@@ -237,6 +243,97 @@ begin
   FNFe := AOwner;
 end;
 
+procedure TNFeXmlWriter.DefineGeracaoGruposgIBSCBSgTribSN(const AIdx: Integer);
+var
+  LUsarEspelho: Boolean;
+begin
+  LUsarEspelho := UsagIBSCBSgTribSNEspelho and
+                  NFe.Det[AIdx].Imposto.EspelhoDevolucao.DefinidoInformacoes;
+
+  if LUsarEspelho then
+  begin
+    GerargIBSCBS := not ((NFe.Det[AIdx].Imposto.EspelhoDevolucao.CRT in [crtSimplesNacional]) and
+                         (NFe.Det[AIdx].Imposto.EspelhoDevolucao.tpRegimeIBSCBS = trNenhum));
+
+    GerargIBSSN :=
+      ((NFe.Det[AIdx].Imposto.EspelhoDevolucao.CRT = crtSimplesNacional) and
+       (NFe.Det[AIdx].Imposto.EspelhoDevolucao.tpRegimeIBSCBS = trNenhum)) or
+      ((NFe.Det[AIdx].Imposto.EspelhoDevolucao.CRT = crtRegimeNormal) and
+       (NFe.Det[AIdx].Imposto.EspelhoDevolucao.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
+
+    GerargCBSSN :=
+      ((NFe.Det[AIdx].Imposto.EspelhoDevolucao.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
+       (NFe.Det[AIdx].Imposto.EspelhoDevolucao.tpRegimeIBSCBS = trNenhum)) or
+      ((NFe.Det[AIdx].Imposto.EspelhoDevolucao.CRT = crtRegimeNormal) and
+       (NFe.Det[AIdx].Imposto.EspelhoDevolucao.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
+                                    trNormalPendenteCRT2SemRegimeRegular]));
+  end else
+  begin
+    case TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
+      fggNunca:
+        begin
+          GerargIBSCBS := False;
+          GerargIBSSN := False;
+          GerargCBSSN := False;
+        end;
+      fggSempre:
+        begin
+          GerargIBSCBS := True;
+          GerargIBSSN := True;
+          GerargCBSSN := True;
+        end;
+      fggSomentegIBSCBS:
+        begin
+          GerargIBSCBS := True;
+          GerargIBSSN := False;
+          GerargCBSSN := False;
+        end;
+    else
+      begin
+        GerargIBSCBS := not ((NFe.Emit.CRT in [crtSimplesNacional]) and
+                             (NFe.Emit.tpRegimeIBSCBS = trNenhum));
+
+        GerargIBSSN :=
+          ((NFe.Emit.CRT = crtSimplesNacional) and
+           (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
+          ((NFe.Emit.CRT = crtRegimeNormal) and
+           (NFe.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
+
+        GerargCBSSN :=
+          ((NFe.Emit.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
+           (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
+          ((NFe.Emit.CRT = crtRegimeNormal) and
+           (NFe.Emit.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
+                                        trNormalPendenteCRT2SemRegimeRegular]));
+      end;
+    end;
+
+    // O alerta é adicionado uma única vez por documento
+    if (TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre]) and
+       not FAlertaGerargObsoletoAdicionado then
+    begin
+      ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
+      FAlertaGerargObsoletoAdicionado := True;
+    end;
+  end;
+
+  // NT 2026.005 item 2.3: com CST 620 (Tributação Monofásica de
+  // Combustíveis) o grupo gTribSN não deve ser preenchido.
+  // fggSempre (obsoleto) mantém o comportamento de gerar sempre.
+  if (NFe.Det[AIdx].Imposto.IBSCBS.CST = cst620) and
+     (LUsarEspelho or (TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN <> fggSempre)) then
+  begin
+    GerargIBSSN := False;
+    GerargCBSSN := False;
+  end;
+
+  // O gTribSN dos totais deve ser gerado se pelo menos um item gerar o gTribSN
+  if (NFe.Det[AIdx].Imposto.IBSCBS.CST <> cstNenhum) and
+     (NFe.Det[AIdx].Imposto.IBSCBS.cClassTrib <> '') and
+     (GerargIBSSN or GerargCBSSN) then
+    FGerargTribSNTot := True;
+end;
+
 destructor TNFeXmlWriter.Destroy;
 begin
   inherited Destroy;
@@ -255,6 +352,13 @@ end;
 procedure TNFeXmlWriter.SetOpcoes(AValue: TNFeXmlWriterOptions);
 begin
   FOpcoes := AValue;
+end;
+
+function TNFeXmlWriter.UsagIBSCBSgTribSNEspelho: Boolean;
+begin
+  Result := (NFe.Ide.finNFe = fnDevolucao) or
+            ((NFe.Ide.finNFe = fnCredito) and (NFe.Ide.tpNFCredito in [tcRetorno, tcRetornoRecusaParcial])) or
+            ((NFe.Ide.finNFe = fnDebito) and (NFe.Ide.tpNFDebito = tdRetornoRecusaParcial));
 end;
 
 procedure TNFeXmlWriter.AjustarMunicipioUF(out xUF: string; out xMun: string;
@@ -299,6 +403,8 @@ begin
 }
   Result := False;
   FpGerarGrupoIBSCBSTot := False;
+  FGerargTribSNTot := False;
+  FAlertaGerargObsoletoAdicionado := False;
 
   // Propriedades criadas para definir se os grupos ICMS, PIS e COFINS devem
   // ou não ser gerados.
@@ -329,49 +435,7 @@ begin
   DataEmissao := NFe.Ide.dEmi;
   tpNFDebito := NFe.Ide.tpNFDebito;
 
-  case TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN of
-    fggNunca:
-      begin
-        GerargIBSCBS := False;
-        GerargIBSSN := False;
-        GerargCBSSN := False;
-      end;
-    fggSempre:
-      begin
-        GerargIBSCBS := True;
-        GerargIBSSN := True;
-        GerargCBSSN := True;
-      end;
-    fggSomentegIBSCBS:
-      begin
-        GerargIBSCBS := True;
-        GerargIBSSN := False;
-        GerargCBSSN := False;
-      end;
-  else
-    begin
-      GerargIBSCBS := not ((NFe.Emit.CRT in [crtSimplesNacional]) and
-                           (NFe.Emit.tpRegimeIBSCBS = trNenhum));
-
-      GerargIBSSN :=
-        ((NFe.Emit.CRT = crtSimplesNacional) and
-         (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
-        ((NFe.Emit.CRT = crtRegimeNormal) and
-         (NFe.Emit.tpRegimeIBSCBS = trNormalPendenteCRT1SemRegimeRegular));
-
-      GerargCBSSN :=
-        ((NFe.Emit.CRT in [crtSimplesNacional, crtSimplesExcessoReceita]) and
-         (NFe.Emit.tpRegimeIBSCBS = trNenhum)) or
-        ((NFe.Emit.CRT = crtRegimeNormal) and
-         (NFe.Emit.tpRegimeIBSCBS in [trNormalPendenteCRT1SemRegimeRegular,
-                                      trNormalPendenteCRT2SemRegimeRegular]));
-    end;
-  end;
-
   ListaDeAlertas.Clear;
-
-  if (TNFeXmlWriterOptions(Opcoes).GerargIBSCBSEgTribSN in [fggNunca, fggSempre])then
-    ListaDeAlertas.Add('GerargIBSCBSEgTribSN: os valores fggNunca e fggSempre estão obsoletos. Use fggPelasRegrasNT ou fggSomentegIBSCBS');
 
   FpUsar_tcDe4 := (NFe.infNFe.Versao >= 3.10);
 
@@ -2142,6 +2206,7 @@ begin
      (NFe.Det[i].Imposto.ISel.vBCIS > 0) then
     Result.AppendChild(Gerar_ISel(NFe.Det[i].Imposto.ISel));
 
+  DefineGeracaoGruposgIBSCBSgTribSN(i);
   Result.AppendChild(Gerar_IBSCBS(NFe.Det[i].Imposto.IBSCBS));
 end;
 
@@ -3789,6 +3854,8 @@ begin
 end;
 
 function TNFeXmlWriter.GerarTotal: TACBrXmlNode;
+var
+  LGerargIBSSN, LGerargCBSSN: Boolean;
 begin
   Result := FDocument.CreateElement('total');
 
@@ -3802,7 +3869,19 @@ begin
   // Reforma Tributária
   Result.AppendChild(Gerar_ISTot(NFe.Total.ISTot));
 
-  Result.AppendChild(Gerar_IBSCBSTot(NFe.Total.IBSCBSTot));
+  // Os flags guardam a decisão do último item; o gTribSN dos totais deve
+  // ser gerado se qualquer item gerou o gTribSN. Os flags são restaurados
+  // para não alterar o estado visível após GerarXml.
+  LGerargIBSSN := GerargIBSSN;
+  LGerargCBSSN := GerargCBSSN;
+  try
+    GerargIBSSN := False;
+    GerargCBSSN := FGerargTribSNTot;
+    Result.AppendChild(Gerar_IBSCBSTot(NFe.Total.IBSCBSTot));
+  finally
+    GerargIBSSN := LGerargIBSSN;
+    GerargCBSSN := LGerargCBSSN;
+  end;
 
   Result.AppendChild(AddNode(tcDe2, 'W60', 'vNFTot', 1, 15, 0,
                                                  NFe.Total.vNFTot, DSC_VNFTOT));

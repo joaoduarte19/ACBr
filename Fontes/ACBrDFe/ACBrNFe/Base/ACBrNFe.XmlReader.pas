@@ -101,6 +101,8 @@ type
     procedure LerInfNFeSupl(const ANode: TACBrXmlNode);
     procedure LerAgropecuario(const ANode: TACBrXmlNode);
     procedure LerInfPAA(const ANode: TACBrXmlNode; infPAA: TinfPAA);
+    function UsaEspelhoDevolucao: Boolean;
+    procedure DeduzirEspelhoDevolucao(const Item: TDetCollectionItem; const ANode: TACBrXmlNode);
   public
     constructor Create(AOwner: TNFe); reintroduce;
 
@@ -1402,6 +1404,67 @@ begin
   // Reforma Tributária
   Ler_ISel(ANode.Childrens.Find('IS'), Item.Imposto.ISel);
   Ler_IBSCBS(ANode.Childrens.Find('IBSCBS'), Item.Imposto.IBSCBS);
+  DeduzirEspelhoDevolucao(Item, ANode.Childrens.Find('IBSCBS'));
+end;
+
+function TNFeXmlReader.UsaEspelhoDevolucao: Boolean;
+begin
+  // Mesmos critérios de TNFeXmlWriter.UsagIBSCBSgTribSNEspelho
+  Result := (NFe.Ide.finNFe = fnDevolucao) or
+            ((NFe.Ide.finNFe = fnCredito) and (NFe.Ide.tpNFCredito in [tcRetorno, tcRetornoRecusaParcial])) or
+            ((NFe.Ide.finNFe = fnDebito) and (NFe.Ide.tpNFDebito = tdRetornoRecusaParcial));
+end;
+
+procedure TNFeXmlReader.DeduzirEspelhoDevolucao(const Item: TDetCollectionItem;
+  const ANode: TACBrXmlNode);
+var
+  LgTribSN: TACBrXmlNode;
+  LCSTComgIBSCBS, LTemgIBSCBS, LTemgIBSSN, LTemgCBSSN: Boolean;
+
+  procedure DefinirEspelho(ACRT: TCRT; ATpRegime: TtpRegimeIBSCBS);
+  begin
+    Item.Imposto.EspelhoDevolucao.CRT := ACRT;
+    Item.Imposto.EspelhoDevolucao.tpRegimeIBSCBS := ATpRegime;
+  end;
+
+begin
+  // O espelho não vai para o XML. Para que uma nota carregada de um XML seja
+  // regerada com a mesma estrutura, o espelho é deduzido pelos grupos
+  // presentes no item. A dedução reproduz a estrutura e não necessariamente
+  // o CRT/tpRegimeIBSCBS reais da nota original (ex.: CRT=2 sem tpRegimeIBSCBS
+  // e CRT=3 com tpRegimeIBSCBS=3 geram os mesmos grupos).
+  if not Assigned(ANode) then
+    Exit;
+
+  if not UsaEspelhoDevolucao then
+    Exit;
+
+  // A presença do nó é que importa: os valores podem estar zerados
+  LTemgIBSCBS := Assigned(ANode.Childrens.Find('gIBSCBS'));
+  LgTribSN := ANode.Childrens.Find('gTribSN');
+  LTemgIBSSN := Assigned(LgTribSN) and Assigned(LgTribSN.Childrens.Find('gIBSSN'));
+  LTemgCBSSN := Assigned(LgTribSN) and Assigned(LgTribSN.Childrens.Find('gCBSSN'));
+
+  // O gIBSCBS só é gerado para estes CST. Nos demais a ausência dele não
+  // indica nada sobre o espelho.
+  LCSTComgIBSCBS := Item.Imposto.IBSCBS.CST in [cst000, cst200, cst510, cst515, cst550, cst830];
+
+  if LCSTComgIBSCBS and not LTemgIBSCBS then
+  begin
+    // Sem gIBSCBS e com gTribSN completo: CRT=1 sem tpRegimeIBSCBS.
+    // Qualquer outra combinação não é gerada pelo espelho: mantém a opção.
+    if LTemgIBSSN and LTemgCBSSN then
+      DefinirEspelho(crtSimplesNacional, trNenhum);
+    Exit;
+  end;
+
+  if LTemgIBSSN and LTemgCBSSN then
+    DefinirEspelho(crtRegimeNormal, trNormalPendenteCRT1SemRegimeRegular)
+  else if LTemgCBSSN then
+    DefinirEspelho(crtRegimeNormal, trNormalPendenteCRT2SemRegimeRegular)
+  else if not LTemgIBSSN then
+    DefinirEspelho(crtRegimeNormal, trNenhum);
+  // gIBSSN sem gCBSSN não é gerado por nenhuma combinação: mantém a opção
 end;
 
 procedure TNFeXmlReader.LerDetObsItem(const Item: TDetCollectionItem;

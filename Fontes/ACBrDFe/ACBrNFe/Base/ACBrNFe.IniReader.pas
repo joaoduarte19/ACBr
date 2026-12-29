@@ -136,6 +136,7 @@ implementation
 
 uses
   StrUtils,
+  ACBrBase,
   ACBrUtil.Base,
   ACBrUtil.Strings,
   ACBrUtil.FilesIO,
@@ -1077,6 +1078,12 @@ end;
 
 procedure TNFeIniReader.Ler_ProdutoImposto(AINIRec: TMemIniFile;
   Imposto: TImposto; Idx: Integer);
+var
+  sSecao: string;
+  lCRT, ltpRegimeIBSCBS: string;
+  Ok: Boolean;
+  LChaves: TStringList;
+  LSecaoComChaves: Boolean;
 begin
   Ler_ImpostoICMS(AINIRec, Imposto.ICMS, Idx);
   Ler_ImpostoICMSUFDest(AINIRec, Imposto.ICMSUFDest, Idx);
@@ -1091,6 +1098,38 @@ begin
   // Reforma Tributária
   Ler_ISel(AINIRec, Imposto.ISel, Idx);
   Ler_IBSCBS(AINIRec, Imposto.IBSCBS, Idx, -1);
+
+  sSecao := 'EspelhoDevolucao' + IntToStrZero(Idx, 3);
+
+  // Seção sem chaves é tratada como ausente nos dois compiladores: no FPC o
+  // SectionExists já retorna False para seção vazia, no Delphi (TMemIniFile) não.
+  LChaves := TStringList.Create;
+  try
+    AINIRec.ReadSection(sSecao, LChaves);
+    LSecaoComChaves := LChaves.Count > 0;
+  finally
+    LChaves.Free;
+  end;
+
+  if LSecaoComChaves then
+  begin
+    lCRT := AINIRec.ReadString(sSecao, 'CRT', '');
+    ltpRegimeIBSCBS := AINIRec.ReadString(sSecao, 'tpRegimeIBSCBS', '');
+
+    if Trim(lCRT) = EmptyStr then
+      raise EACBrException.CreateFmt('[%s] CRT é obrigatório para gerar os grupos de espelho do Simples Nacional', [sSecao]);
+
+    Imposto.EspelhoDevolucao.CRT := StrToCRT(Ok, lCRT);
+    if not Ok then
+      raise EACBrException.CreateFmt('[%s] Valor inválido para CRT: %s', [sSecao, lCRT]);
+
+    try
+      Imposto.EspelhoDevolucao.tpRegimeIBSCBS := StrTotpRegimeIBSCBS(ltpRegimeIBSCBS);
+    except
+      on E: Exception do
+        raise EACBrException.Create('[' + sSecao + '] ' + E.Message);
+    end;
+  end;
 end;
 
 procedure TNFeIniReader.Ler_ImpostoICMS(AINIRec: TMemIniFile; ICMS: TICMS;

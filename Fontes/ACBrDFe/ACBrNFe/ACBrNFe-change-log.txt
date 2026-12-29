@@ -45,6 +45,31 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 29/12/2026
+-- ACBrNFe.Classes --
+[+] NT 2026.005 item 2.4: nova propriedade Det[i].Imposto.EspelhoDevolucao
+    (TEspelhoDevolucao), com CRT e tpRegimeIBSCBS do emitente da nota
+    original referenciada. Nas notas de devolucao (finNFe=4), credito
+    (tpNFCredito 03 e 06) e debito (tpNFDebito 09), quando informado, o
+    espelho define os grupos gIBSCBS e gTribSN de cada item no lugar da
+    configuracao GerargIBSCBSEgTribSN. A propriedade somente leitura
+    DefinidoInformacoes indica se o espelho foi informado; Resetar limpa.
+-- ACBrNFe.XmlWriter --
+[*] Geracao dos grupos gIBSCBS e gTribSN por item a partir do espelho de
+    devolucao, quando informado. O gTribSN dos totais e gerado se ao menos
+    um item gerar o gTribSN. Com CST 620 o gTribSN nao e gerado, tambem com
+    espelho.
+-- ACBrNFe.XmlReader --
+[+] Ao carregar o XML de uma nota de devolucao, credito 03/06 ou debito 09,
+    o espelho de cada item e deduzido pelos grupos gIBSCBS/gIBSSN/gCBSSN
+    presentes, para que a nota regerada (ex.: ao assinar) mantenha a mesma
+    estrutura. A deducao reproduz a estrutura, nao necessariamente o CRT e
+    o tpRegimeIBSCBS reais da nota original.
+-- ACBrNFe.IniReader / ACBrNFe.IniWriter --
+[+] Nova secao [EspelhoDevolucaoNNN] (CRT e tpRegimeIBSCBS) por item.
+    A secao so e gravada quando o espelho foi informado. Na leitura, o CRT
+    e obrigatorio quando a secao existe; secao sem chaves e ignorada. As
+    mensagens de erro indicam a secao com problema.
+   Por: Diego Folieni
 -- ACBrNFeWebServices --
 [*] ACBR-10554 - Incluída mais uma condição para determinar o uso da SVRS para os 
     contribuintes exclusivos do IBS/CBS.

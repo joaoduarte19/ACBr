@@ -1479,6 +1479,22 @@ type
     property vICMSUFRemet: Currency read FvICMSUFRemet write FvICMSUFRemet;
   end;
 
+  TEspelhoDevolucao = class(TObject)
+  private
+    FtpRegimeIBSCBS: TtpRegimeIBSCBS;
+    FCRT: TCRT;
+    FDefinidoInformacoes: Boolean;
+    procedure SetCRT(const Value: TCRT);
+    procedure SettpRegimeIBSCBS(const Value: TtpRegimeIBSCBS);
+  public
+    constructor Create;
+    procedure Assign(ASource: TEspelhoDevolucao);
+    procedure Resetar;
+    property DefinidoInformacoes: Boolean read FDefinidoInformacoes;
+    property CRT: TCRT read FCRT write SetCRT;
+    property tpRegimeIBSCBS: TtpRegimeIBSCBS read FtpRegimeIBSCBS write SettpRegimeIBSCBS;
+  end;
+
   { TImposto }
 
   TImposto = class(TObject)
@@ -1495,6 +1511,7 @@ type
     FICMSUFDest: TICMSUFDest;
     FISel: TgIS;
     FIBSCBS: TIBSCBS;
+    FEspelhoDevolucao: TEspelhoDevolucao;
   public
     constructor Create();
     destructor Destroy; override;
@@ -1514,6 +1531,7 @@ type
     // Reforma Tributária
     property ISel: TgIS read FISel write FISel;
     property IBSCBS: TIBSCBS read FIBSCBS write FIBSCBS;
+    property EspelhoDevolucao: TEspelhoDevolucao read FEspelhoDevolucao;
   end;
 
   { TobsItem }
@@ -3257,6 +3275,7 @@ begin
   ICMSUFDest.Assign(Source.ICMSUFDest);
   ISel.Assign(Source.ISel);
   IBSCBS.Assign(Source.IBSCBS);
+  EspelhoDevolucao.Assign(Source.EspelhoDevolucao);
 end;
 
 constructor TImposto.Create();
@@ -3274,6 +3293,8 @@ begin
   FICMSUFDest := TICMSUFDest.Create;
   FISel := TgIS.Create;
   FIBSCBS := TIBSCBS.Create;
+
+  FEspelhoDevolucao := TEspelhoDevolucao.Create;
 end;
 
 destructor TImposto.Destroy;
@@ -3289,6 +3310,7 @@ begin
   FICMSUFDest.Free;
   FISel.Free;
   FIBSCBS.Free;
+  FEspelhoDevolucao.Free;
 
   inherited;
 end;
@@ -4992,6 +5014,40 @@ procedure TcIdentProdCollection.SetItem(Index: Integer;
   Value: TcIdentProdCollectionItem);
 begin
   inherited Items[Index] := Value;
+end;
+
+{ TEspelhoDevolucao }
+
+procedure TEspelhoDevolucao.Assign(ASource: TEspelhoDevolucao);
+begin
+  CRT := ASource.CRT;
+  tpRegimeIBSCBS := ASource.tpRegimeIBSCBS;
+  FDefinidoInformacoes := ASource.DefinidoInformacoes;
+end;
+
+constructor TEspelhoDevolucao.Create;
+begin
+  inherited Create;
+  Resetar;
+end;
+
+procedure TEspelhoDevolucao.SetCRT(const Value: TCRT);
+begin
+  FCRT := Value;
+  FDefinidoInformacoes := True;
+end;
+
+procedure TEspelhoDevolucao.SettpRegimeIBSCBS(const Value: TtpRegimeIBSCBS);
+begin
+  FtpRegimeIBSCBS := Value;
+  FDefinidoInformacoes := True;
+end;
+
+procedure TEspelhoDevolucao.Resetar;
+begin
+  FCRT := crtRegimeNormal;
+  FtpRegimeIBSCBS := trNenhum;
+  FDefinidoInformacoes := False;
 end;
 
 end.
