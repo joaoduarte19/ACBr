@@ -192,8 +192,6 @@ var
   lRootJSONObj, lNFeJSONObj, lInfNFeJSONObj: TACBrJSONObject;
   lJSONLido: String;
 begin
-  Result := False;
-
   lJSONLido := LerArquivoOuString(AJSONString);
   if not StringIsJSON(lJSONLido) then
     raise Exception.Create('String JSON informada não é válida');

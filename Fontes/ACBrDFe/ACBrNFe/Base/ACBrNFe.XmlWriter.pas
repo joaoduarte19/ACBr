@@ -430,6 +430,16 @@ begin
       FpGerarGrupoICMS := False;
       FpGerarGrupoICMSUFDest := False;
     end;
+
+    {
+     Deve satisfazer as exceções nas regras N01-10, NA01-20 e NA01-30
+    }
+    if (Trim(OnlyNumber(NFe.Emit.IE)) = '') and
+       (Trim(NFe.Emit.IE) <> 'ISENTO') and
+       (NFe.Ide.finNFe = fnDevolucao) then
+    begin
+      FpGerarGrupoICMSUFDest := True;
+    end;
   end;
 
   DataEmissao := NFe.Ide.dEmi;
@@ -1318,6 +1328,7 @@ function TNFeXmlWriter.GerarDet: TACBrXmlNodeArray;
 var
   nodeArray: TACBrXmlNodeArray;
   i, j: integer;
+  GerarGrupoICMS: Boolean;
 begin
   SetLength(Result, NFe.Det.Count);
   for i := 0 to NFe.Det.Count - 1 do
@@ -1325,7 +1336,26 @@ begin
     Result[i] := FDocument.CreateElement('det');
     Result[i].SetAttribute('nItem', IntToStr(NFe.Det[i].Prod.nItem));
     Result[i].AppendChild(GerarDetProd(i));
+
+    {
+     Deve satisfazer a exceção 3 na regra N01-10
+    }
+    GerarGrupoICMS := FpGerarGrupoICMS;
+
+    if ModeloDF = moNFe then
+    begin
+      if (Trim(OnlyNumber(NFe.Emit.IE)) = '') and
+         (Trim(NFe.Emit.IE) <> 'ISENTO') and
+         (Copy(NFe.Det[i].Prod.CFOP, 1, 1) = '3') then
+      begin
+        FpGerarGrupoICMS := True;
+      end;
+    end;
+
     Result[i].AppendChild(GerarDetImposto(i));
+
+    // Retorna o valor original
+    FpGerarGrupoICMS := GerarGrupoICMS;
 
     if NFe.Det[i].pDevol > 0 then
       Result[i].AppendChild(GerarDetDevol(i));

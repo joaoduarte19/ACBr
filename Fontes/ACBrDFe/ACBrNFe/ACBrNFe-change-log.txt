@@ -45,6 +45,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 29/12/2026
+-- ACBrNFe.JSONReader --
+[*] Remoção de Hint.
+-- ACBrNFe.XmlWriter --
+[*] ACBR-10552 - Alterações visando gerar ou não gerar os grupos ICMS e ICMSUFDest
+    com base nas exceções acrescentadas nas regras: N01-10, NA01-20 e NA01-30.
+   Por: Italo Giurizzato Junior
 -- ACBrNFe.Classes --
 [+] NT 2026.005 item 2.4: nova propriedade Det[i].Imposto.EspelhoDevolucao
     (TEspelhoDevolucao), com CRT e tpRegimeIBSCBS do emitente da nota
