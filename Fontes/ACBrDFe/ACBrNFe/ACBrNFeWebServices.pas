@@ -1145,9 +1145,15 @@ begin
   end;
 
   // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
+  {
+   Contribuintes estabelecidos no Rio Grande do Sul devem utilizar os Web Services da SEFAZ
+   RS, enquanto Contribuintes estabelecidos nas demais Unidades Federadas (exceto RS) devem
+   utilizar os Web Services da Sefaz Virtual do Rio Grande do Sul (SVRS).
+  }
   if FNotasFiscais.Count > 0 then
     if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
-      xUF := 'SVRS';
+      if FcUF <> 43 then
+        xUF := 'SVRS';
 
   TACBrNFe(FPDFeOwner).LerServicoDeParams(
     ModeloDFToPrefixo(Modelo),
@@ -2194,9 +2200,15 @@ begin
   end;
 
   // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
+  {
+   Contribuintes estabelecidos no Rio Grande do Sul devem utilizar os Web Services da SEFAZ
+   RS, enquanto Contribuintes estabelecidos nas demais Unidades Federadas (exceto RS) devem
+   utilizar os Web Services da Sefaz Virtual do Rio Grande do Sul (SVRS).
+  }
   if FNotasFiscais.Count > 0 then
     if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
-      xUF := 'SVRS';
+      if FcUF <> 43 then
+        xUF := 'SVRS';
 
   TACBrNFe(FPDFeOwner).LerServicoDeParams(
     Modelo,
@@ -3266,9 +3278,15 @@ begin
   FPURL := '';
 
   // Se IE estiver vazia assume que o emitente é contribuinte exclusivo do IBS/CBS
+  {
+   Contribuintes estabelecidos no Rio Grande do Sul devem utilizar os Web Services da SEFAZ
+   RS, enquanto Contribuintes estabelecidos nas demais Unidades Federadas (exceto RS) devem
+   utilizar os Web Services da Sefaz Virtual do Rio Grande do Sul (SVRS).
+  }
   if FNotasFiscais.Count > 0 then
     if FNotasFiscais.Items[0].NFe.Emit.IE = '' then
-      UF := 'SVRS';
+      if FNotasFiscais.Items[0].NFe.Ide.cUF <> 43 then
+        UF := 'SVRS';
 
   TACBrNFe(FPDFeOwner).LerServicoDeParams(
     Modelo,

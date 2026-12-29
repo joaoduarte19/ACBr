@@ -44,6 +44,19 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+29/12/2026
+-- ACBrNFeWebServices --
+[*] ACBR-10554 - Incluída mais uma condição para determinar o uso da SVRS para os 
+    contribuintes exclusivos do IBS/CBS.
+    Conforme NT 2026/007 versão 1.12 Contribuintes estabelecidos no Rio Grande do Sul 
+    devem utilizar os Web Services da SEFAZ RS, enquanto Contribuintes estabelecidos 
+    nas demais Unidades Federadas (exceto RS) devem utilizar os Web Services da Sefaz 
+    Virtual do Rio Grande do Sul (SVRS).
+    Para que a consulta e envio de eventos sejam realizados no webservice correto se faz
+    necessário carregar o XML da nota que se deseja consultar ou que se pretende enviar
+    um evento.  
+   Por: Italo Giurizzato Junior
+
 28/12/2026
 -- ACBrNFeWebServices --
 [-] ACBR-10460 - DistribuicaoDFe: a propriedade ListaArqs volta a ser alimentada quando Arquivos.Salvar for False,
