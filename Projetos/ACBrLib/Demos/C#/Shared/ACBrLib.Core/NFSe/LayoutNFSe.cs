@@ -25,6 +25,12 @@ namespace ACBrLib.Core.NFSe
         /// Layout Padrão Nacional versão 1.01.
         /// </summary>
         [Description("Layout Padrão Nacional v1.01")]
-        lnfsPadraoNacionalv101 = 2
+        lnfsPadraoNacionalv101 = 2,
+
+        /// <summary>
+        /// Layout Padrão Nacional versão 1.02.
+        /// </summary>
+        [Description("Layout Padrão Nacional v1.02")]
+        lnfsPadraoNacionalv102 = 3
     }
 }

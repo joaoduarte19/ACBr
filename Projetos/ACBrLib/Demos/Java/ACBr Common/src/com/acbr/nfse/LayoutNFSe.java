@@ -11,7 +11,8 @@ import java.util.Map;
 public enum LayoutNFSe {
     Provedor(0),
     PadraoNacional(1),
-    PadraoNacionalv101(2);
+    PadraoNacionalv101(2),
+    PadraoNacionalv102(3);
     
     private static final Map<Integer, LayoutNFSe> map;
     private final int enumValue;

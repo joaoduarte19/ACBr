@@ -669,6 +669,8 @@ End Enum
 Public Enum LayoutNFSe
     lnfsProvedor = 0
     lnfsPadraoNacionalv1 = 1
+    lnfsPadraoNacionalv101 = 2
+    lnfsPadraoNacionalv102 = 3
 End Enum
 
 Public Enum AmbientePIXCD

@@ -2812,6 +2812,13 @@ Private Sub Form_Load()
     CodigoMunicipio.SaoPaulo cmbCidadeEmitente      ' SP
     CodigoMunicipio.Tocantins cmbCidadeEmitente     ' TO
          
+    ' A ordem dos itens deve seguir o Enum LayoutNFSe (ACBrComum.bas)
+    cmbLayoutNFSe.Clear
+    cmbLayoutNFSe.AddItem "Layout Provedor", LayoutNFSe.lnfsProvedor
+    cmbLayoutNFSe.AddItem "Layout Padrão Nacional", LayoutNFSe.lnfsPadraoNacionalv1
+    cmbLayoutNFSe.AddItem "Layout Padrão Nacional v1.01", LayoutNFSe.lnfsPadraoNacionalv101
+    cmbLayoutNFSe.AddItem "Layout Padrão Nacional v1.02", LayoutNFSe.lnfsPadraoNacionalv102
+
     cmbUFDestino.Text = "SP"
     cmbSSlType.ListIndex = 0
     cmbCrypt.ListIndex = 0
