@@ -88,9 +88,13 @@ namespace ACBrLibNFSe.Demo
             catch (Exception exception)
             {
                 MessageBox.Show(exception.Message, @"Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                ACBrNFSe.Config.LayoutNFSe = LayoutNFSe.lnfsPadraoNacionalv101;
-                ACBrNFSe.ConfigGravar();
-                LoadConfig();
+
+                if (exception.Message.Contains("não está associado a nenhum Provedor"))
+                {
+                    ACBrNFSe.Config.LayoutNFSe = LayoutNFSe.lnfsPadraoNacionalv101;
+                    ACBrNFSe.ConfigGravar();
+                    LoadConfig();
+                }
             }
         }
 

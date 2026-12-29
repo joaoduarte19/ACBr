@@ -84,7 +84,7 @@ namespace ACBrLib.NFSe
         /// <summary>
         /// Define o layout da NFSe utilizado.
         /// Chave: LayoutNFSe
-        /// 0 = lnfsProvedor, 1 = lnfsPadraoNacionalv1, 2 = lnfsPadraoNacionalv101
+        /// 0 = lnfsProvedor, 1 = lnfsPadraoNacionalv1, 2 = lnfsPadraoNacionalv101, 3 = lnfsPadraoNacionalv102
         /// </summary>
         public LayoutNFSe LayoutNFSe
         {
