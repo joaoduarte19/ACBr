@@ -150,6 +150,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Branquinha - AL")]
         Branquinha = 2701100,
 
+        [EnumValue("2701209")]
+        [Description("Cacimbinhas - AL")]
+        Cacimbinhas = 2701209,
+
+        [EnumValue("2701308")]
+        [Description("Cajueiro - AL")]
+        Cajueiro = 2701308,
+
         [EnumValue("2701357")]
         [Description("Campestre - AL")]
         Campestre = 2701357,
@@ -157,6 +165,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2701407")]
         [Description("Campo Alegre - AL")]
         CampoAlegre = 2701407,
+
+        [EnumValue("2701506")]
+        [Description("Campo Grande - AL")]
+        CampoGrande = 2701506,
 
         [EnumValue("2701605")]
         [Description("Canapi - AL")]
@@ -226,6 +238,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Ibateguara - AL")]
         Ibateguara = 2703007,
 
+        [EnumValue("2703106")]
+        [Description("Igaci - AL")]
+        Igaci = 2703106,
+
         [EnumValue("2703205")]
         [Description("Igreja Nova - AL")]
         IgrejaNova = 2703205,
@@ -242,6 +258,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Jacuipe - AL")]
         Jacuipe = 2703502,
 
+        [EnumValue("2703601")]
+        [Description("Japaratinga - AL")]
+        Japaratinga = 2703601,
+
+        [EnumValue("2703700")]
+        [Description("Jaramataia - AL")]
+        Jaramataia = 2703700,
+
         [EnumValue("2703759")]
         [Description("Jequia da Praia - AL")]
         JequiadaPraia = 2703759,
@@ -253,6 +277,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2703908")]
         [Description("Jundia - AL")]
         Jundia = 2703908,
+
+        [EnumValue("2704005")]
+        [Description("Junqueiro - AL")]
+        Junqueiro = 2704005,
 
         [EnumValue("2704104")]
         [Description("Lagoa da Canoa - AL")]
@@ -266,6 +294,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Maceio - AL")]
         Maceio = 2704302,
 
+        [EnumValue("2704401")]
+        [Description("Major Isidoro - AL")]
+        MajorIsidoro = 2704401,
+
         [EnumValue("2704500")]
         [Description("Maragogi - AL")]
         Maragogi = 2704500,
@@ -277,6 +309,22 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2704708")]
         [Description("Marechal Deodoro - AL")]
         MarechalDeodoro = 2704708,
+
+        [EnumValue("2704807")]
+        [Description("Maribondo - AL")]
+        Maribondo = 2704807,
+
+        [EnumValue("2704906")]
+        [Description("Mar Vermelho - AL")]
+        MarVermelho = 2704906,
+
+        [EnumValue("2705002")]
+        [Description("Mata Grande - AL")]
+        MataGrande = 2705002,
+
+        [EnumValue("2705101")]
+        [Description("Matriz de Camaragibe - AL")]
+        MatrizdeCamaragibe = 2705101,
 
         [EnumValue("2705200")]
         [Description("Messias - AL")]
@@ -306,6 +354,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Olho dAgua do Casado - AL")]
         OlhodAguadoCasado = 2705804,
 
+        [EnumValue("2705903")]
+        [Description("Olho dAgua Grande - AL")]
+        OlhodAguaGrande = 2705903,
+
         [EnumValue("2706000")]
         [Description("Olivenca - AL")]
         Olivenca = 2706000,
@@ -318,6 +370,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Palestina - AL")]
         Palestina = 2706208,
 
+        [EnumValue("2706307")]
+        [Description("Palmeira dos Indios - AL")]
+        PalmeiradosIndios = 2706307,
+
         [EnumValue("2706406")]
         [Description("Pao de Acucar - AL")]
         PaodeAcucar = 2706406,
@@ -325,6 +381,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2706422")]
         [Description("Pariconha - AL")]
         Pariconha = 2706422,
+
+        [EnumValue("2706448")]
+        [Description("Paripueira - AL")]
+        Paripueira = 2706448,
 
         [EnumValue("2706505")]
         [Description("Passo de Camaragibe - AL")]
@@ -337,6 +397,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2706703")]
         [Description("Penedo - AL")]
         Penedo = 2706703,
+
+        [EnumValue("2706802")]
+        [Description("Piacabucu - AL")]
+        Piacabucu = 2706802,
+
+        [EnumValue("2706901")]
+        [Description("Pilar - AL")]
+        Pilar = 2706901,
 
         [EnumValue("2707008")]
         [Description("Pindoba - AL")]
@@ -370,6 +438,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Rio Largo - AL")]
         RioLargo = 2707701,
 
+        [EnumValue("2707800")]
+        [Description("Roteiro - AL")]
+        Roteiro = 2707800,
+
         [EnumValue("2707909")]
         [Description("Santa Luzia do Norte - AL")]
         SantaLuziadoNorte = 2707909,
@@ -390,9 +462,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose da Laje - AL")]
         SaoJosedaLaje = 2708303,
 
+        [EnumValue("2708402")]
+        [Description("Sao Jose da Tapera - AL")]
+        SaoJosedaTapera = 2708402,
+
+        [EnumValue("2708501")]
+        [Description("Sao Luis do Quitunde - AL")]
+        SaoLuisdoQuitunde = 2708501,
+
         [EnumValue("2708600")]
         [Description("Sao Miguel dos Campos - AL")]
         SaoMigueldosCampos = 2708600,
+
+        [EnumValue("2708709")]
+        [Description("Sao Miguel dos Milagres - AL")]
+        SaoMigueldosMilagres = 2708709,
+
+        [EnumValue("2708808")]
+        [Description("Sao Sebastiao - AL")]
+        SaoSebastiao = 2708808,
+
+        [EnumValue("2708907")]
+        [Description("Satuba - AL")]
+        Satuba = 2708907,
+
+        [EnumValue("2708956")]
+        [Description("Senador Rui Palmeira - AL")]
+        SenadorRuiPalmeira = 2708956,
 
         [EnumValue("2709004")]
         [Description("Tanque dArca - AL")]
@@ -406,6 +502,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Teotonio Vilela - AL")]
         TeotonioVilela = 2709152,
 
+        [EnumValue("2709202")]
+        [Description("Traipu - AL")]
+        Traipu = 2709202,
+
         [EnumValue("2709301")]
         [Description("Uniao dos Palmares - AL")]
         UniaodosPalmares = 2709301,
@@ -415,17 +515,53 @@ namespace ACBrLib.Core.NFSe
         Vicosa = 2709400,
 
         //======Amazonas======
+        [EnumValue("1300029")]
+        [Description("Alvaraes - AM")]
+        Alvaraes = 1300029,
+
         [EnumValue("1300060")]
         [Description("Amatura - AM")]
         Amatura = 1300060,
+
+        [EnumValue("1300086")]
+        [Description("Anama - AM")]
+        Anama = 1300086,
+
+        [EnumValue("1300102")]
+        [Description("Anori - AM")]
+        Anori = 1300102,
 
         [EnumValue("1300144")]
         [Description("Apui - AM")]
         Apui = 1300144,
 
+        [EnumValue("1300201")]
+        [Description("Atalaia do Norte - AM")]
+        AtalaiadoNorte = 1300201,
+
         [EnumValue("1300300")]
         [Description("Autazes - AM")]
         Autazes = 1300300,
+
+        [EnumValue("1300409")]
+        [Description("Barcelos - AM")]
+        Barcelos = 1300409,
+
+        [EnumValue("1300508")]
+        [Description("Barreirinha - AM")]
+        Barreirinha = 1300508,
+
+        [EnumValue("1300607")]
+        [Description("Benjamin Constant - AM")]
+        BenjaminConstant = 1300607,
+
+        [EnumValue("1300631")]
+        [Description("Beruri - AM")]
+        Beruri = 1300631,
+
+        [EnumValue("1300680")]
+        [Description("Boa Vista do Ramos - AM")]
+        BoaVistadoRamos = 1300680,
 
         [EnumValue("1300706")]
         [Description("Boca do Acre - AM")]
@@ -439,6 +575,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Caapiranga - AM")]
         Caapiranga = 1300839,
 
+        [EnumValue("1300904")]
+        [Description("Canutama - AM")]
+        Canutama = 1300904,
+
+        [EnumValue("1301001")]
+        [Description("Carauari - AM")]
+        Carauari = 1301001,
+
+        [EnumValue("1301100")]
+        [Description("Careiro - AM")]
+        Careiro = 1301100,
+
         [EnumValue("1301159")]
         [Description("Careiro da Varzea - AM")]
         CareirodaVarzea = 1301159,
@@ -451,9 +599,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Codajas - AM")]
         Codajas = 1301308,
 
+        [EnumValue("1301407")]
+        [Description("Eirunepe - AM")]
+        Eirunepe = 1301407,
+
+        [EnumValue("1301506")]
+        [Description("Envira - AM")]
+        Envira = 1301506,
+
+        [EnumValue("1301605")]
+        [Description("Fonte Boa - AM")]
+        FonteBoa = 1301605,
+
+        [EnumValue("1301654")]
+        [Description("Guajara - AM")]
+        Guajara = 1301654,
+
         [EnumValue("1301704")]
         [Description("Humaita - AM")]
         Humaita = 1301704,
+
+        [EnumValue("1301803")]
+        [Description("Ipixuna - AM")]
+        Ipixuna = 1301803,
 
         [EnumValue("1301852")]
         [Description("Iranduba - AM")]
@@ -462,6 +630,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1301902")]
         [Description("Itacoatiara - AM")]
         Itacoatiara = 1301902,
+
+        [EnumValue("1301951")]
+        [Description("Itamarati - AM")]
+        Itamarati = 1301951,
 
         [EnumValue("1302009")]
         [Description("Itapiranga - AM")]
@@ -475,6 +647,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Jurua - AM")]
         Jurua = 1302207,
 
+        [EnumValue("1302306")]
+        [Description("Jutai - AM")]
+        Jutai = 1302306,
+
+        [EnumValue("1302405")]
+        [Description("Labrea - AM")]
+        Labrea = 1302405,
+
+        [EnumValue("1302504")]
+        [Description("Manacapuru - AM")]
+        Manacapuru = 1302504,
+
         [EnumValue("1302553")]
         [Description("Manaquiri - AM")]
         Manaquiri = 1302553,
@@ -487,9 +671,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Manicore - AM")]
         Manicore = 1302702,
 
+        [EnumValue("1302801")]
+        [Description("Maraa - AM")]
+        Maraa = 1302801,
+
+        [EnumValue("1302900")]
+        [Description("Maues - AM")]
+        Maues = 1302900,
+
+        [EnumValue("1303007")]
+        [Description("Nhamunda - AM")]
+        Nhamunda = 1303007,
+
+        [EnumValue("1303106")]
+        [Description("Nova Olinda do Norte - AM")]
+        NovaOlindadoNorte = 1303106,
+
         [EnumValue("1303205")]
         [Description("Novo Airao - AM")]
         NovoAirao = 1303205,
+
+        [EnumValue("1303304")]
+        [Description("Novo Aripuana - AM")]
+        NovoAripuana = 1303304,
+
+        [EnumValue("1303403")]
+        [Description("Parintins - AM")]
+        Parintins = 1303403,
+
+        [EnumValue("1303502")]
+        [Description("Pauini - AM")]
+        Pauini = 1303502,
 
         [EnumValue("1303536")]
         [Description("Presidente Figueiredo - AM")]
@@ -499,26 +711,66 @@ namespace ACBrLib.Core.NFSe
         [Description("Rio Preto da Eva - AM")]
         RioPretodaEva = 1303569,
 
+        [EnumValue("1303601")]
+        [Description("Santa Isabel do Rio Negro - AM")]
+        SantaIsabeldoRioNegro = 1303601,
+
+        [EnumValue("1303700")]
+        [Description("Santo Antonio do Ica - AM")]
+        SantoAntoniodoIca = 1303700,
+
+        [EnumValue("1303809")]
+        [Description("Sao Gabriel da Cachoeira - AM")]
+        SaoGabrieldaCachoeira = 1303809,
+
         [EnumValue("1303908")]
         [Description("Sao Paulo de Olivenca - AM")]
         SaoPaulodeOlivenca = 1303908,
+
+        [EnumValue("1303957")]
+        [Description("Sao Sebastiao do Uatuma - AM")]
+        SaoSebastiaodoUatuma = 1303957,
 
         [EnumValue("1304005")]
         [Description("Silves - AM")]
         Silves = 1304005,
 
+        [EnumValue("1304062")]
+        [Description("Tabatinga - AM")]
+        Tabatinga = 1304062,
+
+        [EnumValue("1304104")]
+        [Description("Tapaua - AM")]
+        Tapaua = 1304104,
+
         [EnumValue("1304203")]
         [Description("Tefe - AM")]
         Tefe = 1304203,
+
+        [EnumValue("1304237")]
+        [Description("Tonantins - AM")]
+        Tonantins = 1304237,
 
         [EnumValue("1304260")]
         [Description("Uarini - AM")]
         Uarini = 1304260,
 
+        [EnumValue("1304302")]
+        [Description("Urucara - AM")]
+        Urucara = 1304302,
+
+        [EnumValue("1304401")]
+        [Description("Urucurituba - AM")]
+        Urucurituba = 1304401,
+
         //======Amapá======
         [EnumValue("1600055")]
         [Description("Serra do Navio - AP")]
         SerradoNavio = 1600055,
+
+        [EnumValue("1600105")]
+        [Description("Amapa - AP")]
+        Amapa = 1600105,
 
         [EnumValue("1600154")]
         [Description("Pedra Branca do Amapari - AP")]
@@ -536,6 +788,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Ferreira Gomes - AP")]
         FerreiraGomes = 1600238,
 
+        [EnumValue("1600253")]
+        [Description("Itaubal - AP")]
+        Itaubal = 1600253,
+
+        [EnumValue("1600279")]
+        [Description("Laranjal do Jari - AP")]
+        LaranjaldoJari = 1600279,
+
         [EnumValue("1600303")]
         [Description("Macapa - AP")]
         Macapa = 1600303,
@@ -543,6 +803,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1600402")]
         [Description("Mazagao - AP")]
         Mazagao = 1600402,
+
+        [EnumValue("1600501")]
+        [Description("Oiapoque - AP")]
+        Oiapoque = 1600501,
+
+        [EnumValue("1600535")]
+        [Description("Porto Grande - AP")]
+        PortoGrande = 1600535,
 
         [EnumValue("1600550")]
         [Description("Pracuuba - AP")]
@@ -561,6 +829,14 @@ namespace ACBrLib.Core.NFSe
         VitoriadoJari = 1600808,
 
         //======Bahia======
+        [EnumValue("2900108")]
+        [Description("Abaira - BA")]
+        Abaira = 2900108,
+
+        [EnumValue("2900207")]
+        [Description("Abare - BA")]
+        Abare = 2900207,
+
         [EnumValue("2900306")]
         [Description("Acajutiba - BA")]
         Acajutiba = 2900306,
@@ -568,6 +844,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2900355")]
         [Description("Adustina - BA")]
         Adustina = 2900355,
+
+        [EnumValue("2900405")]
+        [Description("Agua Fria - BA")]
+        AguaFria = 2900405,
 
         [EnumValue("2900504")]
         [Description("Erico Cardoso - BA")]
@@ -633,6 +913,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Antonio Goncalves - BA")]
         AntonioGoncalves = 2901809,
 
+        [EnumValue("2901908")]
+        [Description("Apora - BA")]
+        Apora = 2901908,
+
         [EnumValue("2901957")]
         [Description("Apuarema - BA")]
         Apuarema = 2901957,
@@ -660,6 +944,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2902302")]
         [Description("Aratuipe - BA")]
         Aratuipe = 2902302,
+
+        [EnumValue("2902401")]
+        [Description("Aurelino Leal - BA")]
+        AurelinoLeal = 2902401,
 
         [EnumValue("2902500")]
         [Description("Baianopolis - BA")]
@@ -725,6 +1013,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Boa Nova - BA")]
         BoaNova = 2903706,
 
+        [EnumValue("2903805")]
+        [Description("Boa Vista do Tupim - BA")]
+        BoaVistadoTupim = 2903805,
+
         [EnumValue("2903904")]
         [Description("Bom Jesus da Lapa - BA")]
         BomJesusdaLapa = 2903904,
@@ -737,9 +1029,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Boninal - BA")]
         Boninal = 2904001,
 
+        [EnumValue("2904050")]
+        [Description("Bonito - BA")]
+        Bonito = 2904050,
+
         [EnumValue("2904100")]
         [Description("Boquira - BA")]
         Boquira = 2904100,
+
+        [EnumValue("2904209")]
+        [Description("Botupora - BA")]
+        Botupora = 2904209,
 
         [EnumValue("2904308")]
         [Description("Brejoes - BA")]
@@ -748,6 +1048,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2904407")]
         [Description("Brejolandia - BA")]
         Brejolandia = 2904407,
+
+        [EnumValue("2904506")]
+        [Description("Brotas de Macaubas - BA")]
+        BrotasdeMacaubas = 2904506,
 
         [EnumValue("2904605")]
         [Description("Brumado - BA")]
@@ -780,6 +1084,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2905107")]
         [Description("Caem - BA")]
         Caem = 2905107,
+
+        [EnumValue("2905156")]
+        [Description("Caetanos - BA")]
+        Caetanos = 2905156,
+
+        [EnumValue("2905206")]
+        [Description("Caetite - BA")]
+        Caetite = 2905206,
 
         [EnumValue("2905305")]
         [Description("Cafarnaum - BA")]
@@ -853,6 +1165,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Capela do Alto Alegre - BA")]
         CapeladoAltoAlegre = 2906857,
 
+        [EnumValue("2906873")]
+        [Description("Capim Grosso - BA")]
+        CapimGrosso = 2906873,
+
         [EnumValue("2906899")]
         [Description("Caraibas - BA")]
         Caraibas = 2906899,
@@ -860,6 +1176,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2906907")]
         [Description("Caravelas - BA")]
         Caravelas = 2906907,
+
+        [EnumValue("2907004")]
+        [Description("Cardeal da Silva - BA")]
+        CardealdaSilva = 2907004,
 
         [EnumValue("2907103")]
         [Description("Carinhanha - BA")]
@@ -881,6 +1201,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Catu - BA")]
         Catu = 2907509,
 
+        [EnumValue("2907558")]
+        [Description("Caturama - BA")]
+        Caturama = 2907558,
+
+        [EnumValue("2907608")]
+        [Description("Central - BA")]
+        Central = 2907608,
+
         [EnumValue("2907707")]
         [Description("Chorrocho - BA")]
         Chorrocho = 2907707,
@@ -893,9 +1221,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Cipo - BA")]
         Cipo = 2907905,
 
+        [EnumValue("2908002")]
+        [Description("Coaraci - BA")]
+        Coaraci = 2908002,
+
+        [EnumValue("2908101")]
+        [Description("Cocos - BA")]
+        Cocos = 2908101,
+
         [EnumValue("2908200")]
         [Description("Conceicao da Feira - BA")]
         ConceicaodaFeira = 2908200,
+
+        [EnumValue("2908309")]
+        [Description("Conceicao do Almeida - BA")]
+        ConceicaodoAlmeida = 2908309,
 
         [EnumValue("2908408")]
         [Description("Conceicao do Coite - BA")]
@@ -904,6 +1244,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2908507")]
         [Description("Conceicao do Jacuipe - BA")]
         ConceicaodoJacuipe = 2908507,
+
+        [EnumValue("2908606")]
+        [Description("Conde - BA")]
+        Conde = 2908606,
 
         [EnumValue("2908705")]
         [Description("Condeuba - BA")]
@@ -969,9 +1313,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Dom Basilio - BA")]
         DomBasilio = 2910107,
 
+        [EnumValue("2910206")]
+        [Description("Dom Macedo Costa - BA")]
+        DomMacedoCosta = 2910206,
+
         [EnumValue("2910305")]
         [Description("Elisio Medrado - BA")]
         ElisioMedrado = 2910305,
+
+        [EnumValue("2910404")]
+        [Description("Encruzilhada - BA")]
+        Encruzilhada = 2910404,
 
         [EnumValue("2910503")]
         [Description("Entre Rios - BA")]
@@ -1041,6 +1393,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Governador Mangabeira - BA")]
         GovernadorMangabeira = 2911600,
 
+        [EnumValue("2911659")]
+        [Description("Guajeru - BA")]
+        Guajeru = 2911659,
+
         [EnumValue("2911709")]
         [Description("Guanambi - BA")]
         Guanambi = 2911709,
@@ -1052,6 +1408,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2911857")]
         [Description("Heliopolis - BA")]
         Heliopolis = 2911857,
+
+        [EnumValue("2911907")]
+        [Description("Iacu - BA")]
+        Iacu = 2911907,
 
         [EnumValue("2912004")]
         [Description("Ibiassuce - BA")]
@@ -1065,9 +1425,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Ibicoara - BA")]
         Ibicoara = 2912202,
 
+        [EnumValue("2912301")]
+        [Description("Ibicui - BA")]
+        Ibicui = 2912301,
+
         [EnumValue("2912400")]
         [Description("Ibipeba - BA")]
         Ibipeba = 2912400,
+
+        [EnumValue("2912509")]
+        [Description("Ibipitanga - BA")]
+        Ibipitanga = 2912509,
 
         [EnumValue("2912608")]
         [Description("Ibiquera - BA")]
@@ -1080,6 +1448,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2912806")]
         [Description("Ibirapua - BA")]
         Ibirapua = 2912806,
+
+        [EnumValue("2912905")]
+        [Description("Ibirataia - BA")]
+        Ibirataia = 2912905,
 
         [EnumValue("2913002")]
         [Description("Ibitiara - BA")]
@@ -1116,6 +1488,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2913705")]
         [Description("Inhambupe - BA")]
         Inhambupe = 2913705,
+
+        [EnumValue("2913804")]
+        [Description("Ipecaeta - BA")]
+        Ipecaeta = 2913804,
 
         [EnumValue("2913903")]
         [Description("Ipiau - BA")]
@@ -1221,6 +1597,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Itape - BA")]
         Itape = 2916203,
 
+        [EnumValue("2916302")]
+        [Description("Itapebi - BA")]
+        Itapebi = 2916302,
+
         [EnumValue("2916401")]
         [Description("Itapetinga - BA")]
         Itapetinga = 2916401,
@@ -1228,6 +1608,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2916500")]
         [Description("Itapicuru - BA")]
         Itapicuru = 2916500,
+
+        [EnumValue("2916609")]
+        [Description("Itapitanga - BA")]
+        Itapitanga = 2916609,
 
         [EnumValue("2916708")]
         [Description("Itaquara - BA")]
@@ -1265,6 +1649,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Iuiu - BA")]
         Iuiu = 2917334,
 
+        [EnumValue("2917359")]
+        [Description("Jaborandi - BA")]
+        Jaborandi = 2917359,
+
+        [EnumValue("2917409")]
+        [Description("Jacaraci - BA")]
+        Jacaraci = 2917409,
+
         [EnumValue("2917508")]
         [Description("Jacobina - BA")]
         Jacobina = 2917508,
@@ -1277,6 +1669,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Jaguarari - BA")]
         Jaguarari = 2917706,
 
+        [EnumValue("2917805")]
+        [Description("Jaguaripe - BA")]
+        Jaguaripe = 2917805,
+
+        [EnumValue("2917904")]
+        [Description("Jandaira - BA")]
+        Jandaira = 2917904,
+
         [EnumValue("2918001")]
         [Description("Jequie - BA")]
         Jequie = 2918001,
@@ -1284,6 +1684,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2918100")]
         [Description("Jeremoabo - BA")]
         Jeremoabo = 2918100,
+
+        [EnumValue("2918209")]
+        [Description("Jiquirica - BA")]
+        Jiquirica = 2918209,
 
         [EnumValue("2918308")]
         [Description("Jitauna - BA")]
@@ -1317,6 +1721,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Lafaiete Coutinho - BA")]
         LafaieteCoutinho = 2918704,
 
+        [EnumValue("2918753")]
+        [Description("Lagoa Real - BA")]
+        LagoaReal = 2918753,
+
         [EnumValue("2918803")]
         [Description("Laje - BA")]
         Laje = 2918803,
@@ -1349,6 +1757,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Lencois - BA")]
         Lencois = 2919306,
 
+        [EnumValue("2919405")]
+        [Description("Licinio de Almeida - BA")]
+        LiciniodeAlmeida = 2919405,
+
         [EnumValue("2919504")]
         [Description("Livramento de Nossa Senhora - BA")]
         LivramentodeNossaSenhora = 2919504,
@@ -1364,6 +1776,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2919702")]
         [Description("Macarani - BA")]
         Macarani = 2919702,
+
+        [EnumValue("2919801")]
+        [Description("Macaubas - BA")]
+        Macaubas = 2919801,
 
         [EnumValue("2919900")]
         [Description("Macurure - BA")]
@@ -1381,9 +1797,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Maiquinique - BA")]
         Maiquinique = 2920007,
 
+        [EnumValue("2920106")]
+        [Description("Mairi - BA")]
+        Mairi = 2920106,
+
+        [EnumValue("2920205")]
+        [Description("Malhada - BA")]
+        Malhada = 2920205,
+
         [EnumValue("2920304")]
         [Description("Malhada de Pedras - BA")]
         MalhadadePedras = 2920304,
+
+        [EnumValue("2920403")]
+        [Description("Manoel Vitorino - BA")]
+        ManoelVitorino = 2920403,
 
         [EnumValue("2920452")]
         [Description("Mansidao - BA")]
@@ -1393,6 +1821,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Maracas - BA")]
         Maracas = 2920502,
 
+        [EnumValue("2920601")]
+        [Description("Maragogipe - BA")]
+        Maragogipe = 2920601,
+
+        [EnumValue("2920700")]
+        [Description("Marau - BA")]
+        Marau = 2920700,
+
         [EnumValue("2920809")]
         [Description("Marcionilio Souza - BA")]
         MarcionilioSouza = 2920809,
@@ -1400,6 +1836,26 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2920908")]
         [Description("Mascote - BA")]
         Mascote = 2920908,
+
+        [EnumValue("2921005")]
+        [Description("Mata de Sao Joao - BA")]
+        MatadeSaoJoao = 2921005,
+
+        [EnumValue("2921054")]
+        [Description("Matina - BA")]
+        Matina = 2921054,
+
+        [EnumValue("2921104")]
+        [Description("Medeiros Neto - BA")]
+        MedeirosNeto = 2921104,
+
+        [EnumValue("2921203")]
+        [Description("Miguel Calmon - BA")]
+        MiguelCalmon = 2921203,
+
+        [EnumValue("2921302")]
+        [Description("Milagres - BA")]
+        Milagres = 2921302,
 
         [EnumValue("2921401")]
         [Description("Mirangaba - BA")]
@@ -1413,9 +1869,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Monte Santo - BA")]
         MonteSanto = 2921500,
 
+        [EnumValue("2921609")]
+        [Description("Morpara - BA")]
+        Morpara = 2921609,
+
         [EnumValue("2921708")]
         [Description("Morro do Chapeu - BA")]
         MorrodoChapeu = 2921708,
+
+        [EnumValue("2921807")]
+        [Description("Mortugaba - BA")]
+        Mortugaba = 2921807,
 
         [EnumValue("2921906")]
         [Description("Mucuge - BA")]
@@ -1441,6 +1905,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Muquem do Sao Francisco - BA")]
         MuquemdoSaoFrancisco = 2922250,
 
+        [EnumValue("2922300")]
+        [Description("Muritiba - BA")]
+        Muritiba = 2922300,
+
+        [EnumValue("2922409")]
+        [Description("Mutuipe - BA")]
+        Mutuipe = 2922409,
+
         [EnumValue("2922508")]
         [Description("Nazare - BA")]
         Nazare = 2922508,
@@ -1457,9 +1929,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Nova Canaa - BA")]
         NovaCanaa = 2922706,
 
+        [EnumValue("2922730")]
+        [Description("Nova Fatima - BA")]
+        NovaFatima = 2922730,
+
         [EnumValue("2922755")]
         [Description("Nova Ibia - BA")]
         NovaIbia = 2922755,
+
+        [EnumValue("2922805")]
+        [Description("Nova Itarana - BA")]
+        NovaItarana = 2922805,
 
         [EnumValue("2922854")]
         [Description("Nova Redencao - BA")]
@@ -1481,6 +1961,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Novo Triunfo - BA")]
         NovoTriunfo = 2923050,
 
+        [EnumValue("2923100")]
+        [Description("Olindina - BA")]
+        Olindina = 2923100,
+
         [EnumValue("2923209")]
         [Description("Oliveira dos Brejinhos - BA")]
         OliveiradosBrejinhos = 2923209,
@@ -1496,6 +1980,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2923407")]
         [Description("Palmas de Monte Alto - BA")]
         PalmasdeMonteAlto = 2923407,
+
+        [EnumValue("2923506")]
+        [Description("Palmeiras - BA")]
+        Palmeiras = 2923506,
+
+        [EnumValue("2923605")]
+        [Description("Paramirim - BA")]
+        Paramirim = 2923605,
 
         [EnumValue("2923704")]
         [Description("Paratinga - BA")]
@@ -1517,9 +2009,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Pe de Serra - BA")]
         PedeSerra = 2924058,
 
+        [EnumValue("2924108")]
+        [Description("Pedrao - BA")]
+        Pedrao = 2924108,
+
         [EnumValue("2924207")]
         [Description("Pedro Alexandre - BA")]
         PedroAlexandre = 2924207,
+
+        [EnumValue("2924306")]
+        [Description("Piata - BA")]
+        Piata = 2924306,
 
         [EnumValue("2924405")]
         [Description("Pilao Arcado - BA")]
@@ -1537,9 +2037,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Pintadas - BA")]
         Pintadas = 2924652,
 
+        [EnumValue("2924678")]
+        [Description("Pirai do Norte - BA")]
+        PiraidoNorte = 2924678,
+
+        [EnumValue("2924702")]
+        [Description("Piripa - BA")]
+        Piripa = 2924702,
+
         [EnumValue("2924801")]
         [Description("Piritiba - BA")]
         Piritiba = 2924801,
+
+        [EnumValue("2924900")]
+        [Description("Planaltino - BA")]
+        Planaltino = 2924900,
+
+        [EnumValue("2925006")]
+        [Description("Planalto - BA")]
+        Planalto = 2925006,
 
         [EnumValue("2925105")]
         [Description("Pocoes - BA")]
@@ -1565,6 +2081,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Prado - BA")]
         Prado = 2925501,
 
+        [EnumValue("2925600")]
+        [Description("Presidente Dutra - BA")]
+        PresidenteDutra = 2925600,
+
         [EnumValue("2925709")]
         [Description("Presidente Janio Quadros - BA")]
         PresidenteJanioQuadros = 2925709,
@@ -1573,6 +2093,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Presidente Tancredo Neves - BA")]
         PresidenteTancredoNeves = 2925758,
 
+        [EnumValue("2925808")]
+        [Description("Queimadas - BA")]
+        Queimadas = 2925808,
+
         [EnumValue("2925907")]
         [Description("Quijingue - BA")]
         Quijingue = 2925907,
@@ -1580,6 +2104,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2925931")]
         [Description("Quixabeira - BA")]
         Quixabeira = 2925931,
+
+        [EnumValue("2925956")]
+        [Description("Rafael Jambeiro - BA")]
+        RafaelJambeiro = 2925956,
 
         [EnumValue("2926004")]
         [Description("Remanso - BA")]
@@ -1601,17 +2129,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Riacho de Santana - BA")]
         RiachodeSantana = 2926400,
 
+        [EnumValue("2926509")]
+        [Description("Ribeira do Amparo - BA")]
+        RibeiradoAmparo = 2926509,
+
+        [EnumValue("2926608")]
+        [Description("Ribeira do Pombal - BA")]
+        RibeiradoPombal = 2926608,
+
         [EnumValue("2926657")]
         [Description("Ribeirao do Largo - BA")]
         RibeiraodoLargo = 2926657,
+
+        [EnumValue("2926707")]
+        [Description("Rio de Contas - BA")]
+        RiodeContas = 2926707,
 
         [EnumValue("2926806")]
         [Description("Rio do Antonio - BA")]
         RiodoAntonio = 2926806,
 
+        [EnumValue("2926905")]
+        [Description("Rio do Pires - BA")]
+        RiodoPires = 2926905,
+
         [EnumValue("2927002")]
         [Description("Rio Real - BA")]
         RioReal = 2927002,
+
+        [EnumValue("2927101")]
+        [Description("Rodelas - BA")]
+        Rodelas = 2927101,
 
         [EnumValue("2927200")]
         [Description("Ruy Barbosa - BA")]
@@ -1624,6 +2172,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2927408")]
         [Description("Salvador - BA")]
         Salvador = 2927408,
+
+        [EnumValue("2927507")]
+        [Description("Santa Barbara - BA")]
+        SantaBarbara = 2927507,
 
         [EnumValue("2927606")]
         [Description("Santa Brigida - BA")]
@@ -1669,6 +2221,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Santa Terezinha - BA")]
         SantaTerezinha = 2928505,
 
+        [EnumValue("2928604")]
+        [Description("Santo Amaro - BA")]
+        SantoAmaro = 2928604,
+
         [EnumValue("2928703")]
         [Description("Santo Antonio de Jesus - BA")]
         SantoAntoniodeJesus = 2928703,
@@ -1680,6 +2236,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2928901")]
         [Description("Sao Desiderio - BA")]
         SaoDesiderio = 2928901,
+
+        [EnumValue("2928950")]
+        [Description("Sao Domingos - BA")]
+        SaoDomingos = 2928950,
+
+        [EnumValue("2929008")]
+        [Description("Sao Felix - BA")]
+        SaoFelix = 2929008,
 
         [EnumValue("2929057")]
         [Description("Sao Felix do Coribe - BA")]
@@ -1701,6 +2265,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Goncalo dos Campos - BA")]
         SaoGoncalodosCampos = 2929305,
 
+        [EnumValue("2929354")]
+        [Description("Sao Jose da Vitoria - BA")]
+        SaoJosedaVitoria = 2929354,
+
         [EnumValue("2929370")]
         [Description("Sao Jose do Jacuipe - BA")]
         SaoJosedoJacuipe = 2929370,
@@ -1716,6 +2284,18 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2929602")]
         [Description("Sapeacu - BA")]
         Sapeacu = 2929602,
+
+        [EnumValue("2929701")]
+        [Description("Satiro Dias - BA")]
+        SatiroDias = 2929701,
+
+        [EnumValue("2929750")]
+        [Description("Saubara - BA")]
+        Saubara = 2929750,
+
+        [EnumValue("2929800")]
+        [Description("Saude - BA")]
+        Saude = 2929800,
 
         [EnumValue("2929909")]
         [Description("Seabra - BA")]
@@ -1736,6 +2316,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2930204")]
         [Description("Sento Se - BA")]
         SentoSe = 2930204,
+
+        [EnumValue("2930303")]
+        [Description("Serra Dourada - BA")]
+        SerraDourada = 2930303,
+
+        [EnumValue("2930402")]
+        [Description("Serra Preta - BA")]
+        SerraPreta = 2930402,
 
         [EnumValue("2930501")]
         [Description("Serrinha - BA")]
@@ -1773,9 +2361,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Tanhacu - BA")]
         Tanhacu = 2931004,
 
+        [EnumValue("2931053")]
+        [Description("Tanque Novo - BA")]
+        TanqueNovo = 2931053,
+
         [EnumValue("2931103")]
         [Description("Tanquinho - BA")]
         Tanquinho = 2931103,
+
+        [EnumValue("2931202")]
+        [Description("Taperoa - BA")]
+        Taperoa = 2931202,
 
         [EnumValue("2931301")]
         [Description("Tapiramuta - BA")]
@@ -1805,9 +2401,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Tremedal - BA")]
         Tremedal = 2931806,
 
+        [EnumValue("2931905")]
+        [Description("Tucano - BA")]
+        Tucano = 2931905,
+
         [EnumValue("2932002")]
         [Description("Uaua - BA")]
         Uaua = 2932002,
+
+        [EnumValue("2932101")]
+        [Description("Ubaira - BA")]
+        Ubaira = 2932101,
 
         [EnumValue("2932200")]
         [Description("Ubaitaba - BA")]
@@ -1861,6 +2465,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Varzea Nova - BA")]
         VarzeaNova = 2933158,
 
+        [EnumValue("2933174")]
+        [Description("Varzedo - BA")]
+        Varzedo = 2933174,
+
         [EnumValue("2933208")]
         [Description("Vera Cruz - BA")]
         VeraCruz = 2933208,
@@ -1885,6 +2493,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Wenceslau Guimaraes - BA")]
         WenceslauGuimaraes = 2933505,
 
+        [EnumValue("2933604")]
+        [Description("Xique-Xique - BA")]
+        XiqueXique = 2933604,
+
         //======Ceará======
         [EnumValue("2300101")]
         [Description("Abaiara - CE")]
@@ -1898,6 +2510,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Acarau - CE")]
         Acarau = 2300200,
 
+        [EnumValue("2300309")]
+        [Description("Acopiara - CE")]
+        Acopiara = 2300309,
+
         [EnumValue("2300408")]
         [Description("Aiuaba - CE")]
         Aiuaba = 2300408,
@@ -1909,6 +2525,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2300606")]
         [Description("Altaneira - CE")]
         Altaneira = 2300606,
+
+        [EnumValue("2300705")]
+        [Description("Alto Santo - CE")]
+        AltoSanto = 2300705,
 
         [EnumValue("2300754")]
         [Description("Amontada - CE")]
@@ -1930,6 +2550,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Aracati - CE")]
         Aracati = 2301109,
 
+        [EnumValue("2301208")]
+        [Description("Aracoiaba - CE")]
+        Aracoiaba = 2301208,
+
         [EnumValue("2301257")]
         [Description("Ararenda - CE")]
         Ararenda = 2301257,
@@ -1937,6 +2561,18 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2301307")]
         [Description("Araripe - CE")]
         Araripe = 2301307,
+
+        [EnumValue("2301406")]
+        [Description("Aratuba - CE")]
+        Aratuba = 2301406,
+
+        [EnumValue("2301505")]
+        [Description("Arneiroz - CE")]
+        Arneiroz = 2301505,
+
+        [EnumValue("2301604")]
+        [Description("Assare - CE")]
+        Assare = 2301604,
 
         [EnumValue("2301703")]
         [Description("Aurora - CE")]
@@ -1953,6 +2589,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2301901")]
         [Description("Barbalha - CE")]
         Barbalha = 2301901,
+
+        [EnumValue("2301950")]
+        [Description("Barreira - CE")]
+        Barreira = 2301950,
 
         [EnumValue("2302008")]
         [Description("Barro - CE")]
@@ -1974,9 +2614,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Bela Cruz - CE")]
         BelaCruz = 2302305,
 
+        [EnumValue("2302404")]
+        [Description("Boa Viagem - CE")]
+        BoaViagem = 2302404,
+
         [EnumValue("2302503")]
         [Description("Brejo Santo - CE")]
         BrejoSanto = 2302503,
+
+        [EnumValue("2302602")]
+        [Description("Camocim - CE")]
+        Camocim = 2302602,
 
         [EnumValue("2302701")]
         [Description("Campos Sales - CE")]
@@ -1989,6 +2637,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2302909")]
         [Description("Capistrano - CE")]
         Capistrano = 2302909,
+
+        [EnumValue("2303006")]
+        [Description("Caridade - CE")]
+        Caridade = 2303006,
 
         [EnumValue("2303105")]
         [Description("Carire - CE")]
@@ -2018,6 +2670,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Catunda - CE")]
         Catunda = 2303659,
 
+        [EnumValue("2303709")]
+        [Description("Caucaia - CE")]
+        Caucaia = 2303709,
+
         [EnumValue("2303808")]
         [Description("Cedro - CE")]
         Cedro = 2303808,
@@ -2026,9 +2682,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Chaval - CE")]
         Chaval = 2303907,
 
+        [EnumValue("2303931")]
+        [Description("Choro - CE")]
+        Choro = 2303931,
+
         [EnumValue("2303956")]
         [Description("Chorozinho - CE")]
         Chorozinho = 2303956,
+
+        [EnumValue("2304004")]
+        [Description("Coreau - CE")]
+        Coreau = 2304004,
 
         [EnumValue("2304103")]
         [Description("Crateus - CE")]
@@ -2050,9 +2714,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Deputado Irapuan Pinheiro - CE")]
         DeputadoIrapuanPinheiro = 2304269,
 
+        [EnumValue("2304277")]
+        [Description("Erere - CE")]
+        Erere = 2304277,
+
         [EnumValue("2304285")]
         [Description("Eusebio - CE")]
         Eusebio = 2304285,
+
+        [EnumValue("2304301")]
+        [Description("Farias Brito - CE")]
+        FariasBrito = 2304301,
 
         [EnumValue("2304350")]
         [Description("Forquilha - CE")]
@@ -2062,9 +2734,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Fortaleza - CE")]
         Fortaleza = 2304400,
 
+        [EnumValue("2304459")]
+        [Description("Fortim - CE")]
+        Fortim = 2304459,
+
         [EnumValue("2304509")]
         [Description("Frecheirinha - CE")]
         Frecheirinha = 2304509,
+
+        [EnumValue("2304608")]
+        [Description("General Sampaio - CE")]
+        GeneralSampaio = 2304608,
+
+        [EnumValue("2304657")]
+        [Description("Graca - CE")]
+        Graca = 2304657,
+
+        [EnumValue("2304707")]
+        [Description("Granja - CE")]
+        Granja = 2304707,
+
+        [EnumValue("2304806")]
+        [Description("Granjeiro - CE")]
+        Granjeiro = 2304806,
 
         [EnumValue("2304905")]
         [Description("Groairas - CE")]
@@ -2078,9 +2770,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Guaraciaba do Norte - CE")]
         GuaraciabadoNorte = 2305001,
 
+        [EnumValue("2305100")]
+        [Description("Guaramiranga - CE")]
+        Guaramiranga = 2305100,
+
+        [EnumValue("2305209")]
+        [Description("Hidrolandia - CE")]
+        Hidrolandia = 2305209,
+
         [EnumValue("2305233")]
         [Description("Horizonte - CE")]
         Horizonte = 2305233,
+
+        [EnumValue("2305266")]
+        [Description("Ibaretama - CE")]
+        Ibaretama = 2305266,
 
         [EnumValue("2305308")]
         [Description("Ibiapina - CE")]
@@ -2089,6 +2793,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2305332")]
         [Description("Ibicuitinga - CE")]
         Ibicuitinga = 2305332,
+
+        [EnumValue("2305357")]
+        [Description("Icapui - CE")]
+        Icapui = 2305357,
 
         [EnumValue("2305407")]
         [Description("Ico - CE")]
@@ -2110,9 +2818,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Ipaumirim - CE")]
         Ipaumirim = 2305704,
 
+        [EnumValue("2305803")]
+        [Description("Ipu - CE")]
+        Ipu = 2305803,
+
+        [EnumValue("2305902")]
+        [Description("Ipueiras - CE")]
+        Ipueiras = 2305902,
+
         [EnumValue("2306009")]
         [Description("Iracema - CE")]
         Iracema = 2306009,
+
+        [EnumValue("2306108")]
+        [Description("Iraucuba - CE")]
+        Iraucuba = 2306108,
 
         [EnumValue("2306207")]
         [Description("Itaicaba - CE")]
@@ -2130,13 +2850,41 @@ namespace ACBrLib.Core.NFSe
         [Description("Itapipoca - CE")]
         Itapipoca = 2306405,
 
+        [EnumValue("2306504")]
+        [Description("Itapiuna - CE")]
+        Itapiuna = 2306504,
+
+        [EnumValue("2306553")]
+        [Description("Itarema - CE")]
+        Itarema = 2306553,
+
+        [EnumValue("2306603")]
+        [Description("Itatira - CE")]
+        Itatira = 2306603,
+
         [EnumValue("2306702")]
         [Description("Jaguaretama - CE")]
         Jaguaretama = 2306702,
 
+        [EnumValue("2306801")]
+        [Description("Jaguaribara - CE")]
+        Jaguaribara = 2306801,
+
+        [EnumValue("2306900")]
+        [Description("Jaguaribe - CE")]
+        Jaguaribe = 2306900,
+
         [EnumValue("2307007")]
         [Description("Jaguaruana - CE")]
         Jaguaruana = 2307007,
+
+        [EnumValue("2307106")]
+        [Description("Jardim - CE")]
+        Jardim = 2307106,
+
+        [EnumValue("2307205")]
+        [Description("Jati - CE")]
+        Jati = 2307205,
 
         [EnumValue("2307254")]
         [Description("Jijoca de Jericoacoara - CE")]
@@ -2145,6 +2893,22 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2307304")]
         [Description("Juazeiro do Norte - CE")]
         JuazeirodoNorte = 2307304,
+
+        [EnumValue("2307403")]
+        [Description("Jucas - CE")]
+        Jucas = 2307403,
+
+        [EnumValue("2307502")]
+        [Description("Lavras da Mangabeira - CE")]
+        LavrasdaMangabeira = 2307502,
+
+        [EnumValue("2307601")]
+        [Description("Limoeiro do Norte - CE")]
+        LimoeirodoNorte = 2307601,
+
+        [EnumValue("2307635")]
+        [Description("Madalena - CE")]
+        Madalena = 2307635,
 
         [EnumValue("2307650")]
         [Description("Maracanau - CE")]
@@ -2162,9 +2926,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Martinopole - CE")]
         Martinopole = 2307908,
 
+        [EnumValue("2308005")]
+        [Description("Massape - CE")]
+        Massape = 2308005,
+
+        [EnumValue("2308104")]
+        [Description("Mauriti - CE")]
+        Mauriti = 2308104,
+
         [EnumValue("2308203")]
         [Description("Meruoca - CE")]
         Meruoca = 2308203,
+
+        [EnumValue("2308302")]
+        [Description("Milagres - CE")]
+        Milagres_CE = 2308302,
 
         [EnumValue("2308351")]
         [Description("Milha - CE")]
@@ -2174,9 +2950,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Miraima - CE")]
         Miraima = 2308377,
 
+        [EnumValue("2308401")]
+        [Description("Missao Velha - CE")]
+        MissaoVelha = 2308401,
+
+        [EnumValue("2308500")]
+        [Description("Mombaca - CE")]
+        Mombaca = 2308500,
+
         [EnumValue("2308609")]
         [Description("Monsenhor Tabosa - CE")]
         MonsenhorTabosa = 2308609,
+
+        [EnumValue("2308708")]
+        [Description("Morada Nova - CE")]
+        MoradaNova = 2308708,
 
         [EnumValue("2308807")]
         [Description("Moraujo - CE")]
@@ -2194,6 +2982,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Mulungu - CE")]
         Mulungu = 2309102,
 
+        [EnumValue("2309201")]
+        [Description("Nova Olinda - CE")]
+        NovaOlinda = 2309201,
+
         [EnumValue("2309300")]
         [Description("Nova Russas - CE")]
         NovaRussas = 2309300,
@@ -2210,9 +3002,53 @@ namespace ACBrLib.Core.NFSe
         [Description("Oros - CE")]
         Oros = 2309508,
 
+        [EnumValue("2309607")]
+        [Description("Pacajus - CE")]
+        Pacajus = 2309607,
+
+        [EnumValue("2309706")]
+        [Description("Pacatuba - CE")]
+        Pacatuba = 2309706,
+
+        [EnumValue("2309805")]
+        [Description("Pacoti - CE")]
+        Pacoti = 2309805,
+
+        [EnumValue("2309904")]
+        [Description("Pacuja - CE")]
+        Pacuja = 2309904,
+
+        [EnumValue("2310001")]
+        [Description("Palhano - CE")]
+        Palhano = 2310001,
+
+        [EnumValue("2310100")]
+        [Description("Palmacia - CE")]
+        Palmacia = 2310100,
+
         [EnumValue("2310209")]
         [Description("Paracuru - CE")]
         Paracuru = 2310209,
+
+        [EnumValue("2310258")]
+        [Description("Paraipaba - CE")]
+        Paraipaba = 2310258,
+
+        [EnumValue("2310308")]
+        [Description("Parambu - CE")]
+        Parambu = 2310308,
+
+        [EnumValue("2310407")]
+        [Description("Paramoti - CE")]
+        Paramoti = 2310407,
+
+        [EnumValue("2310506")]
+        [Description("Pedra Branca - CE")]
+        PedraBranca = 2310506,
+
+        [EnumValue("2310605")]
+        [Description("Penaforte - CE")]
+        Penaforte = 2310605,
 
         [EnumValue("2310704")]
         [Description("Pentecoste - CE")]
@@ -2238,9 +3074,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Poranga - CE")]
         Poranga = 2311009,
 
+        [EnumValue("2311108")]
+        [Description("Porteiras - CE")]
+        Porteiras = 2311108,
+
+        [EnumValue("2311207")]
+        [Description("Potengi - CE")]
+        Potengi = 2311207,
+
         [EnumValue("2311231")]
         [Description("Potiretama - CE")]
         Potiretama = 2311231,
+
+        [EnumValue("2311264")]
+        [Description("Quiterianopolis - CE")]
+        Quiterianopolis = 2311264,
+
+        [EnumValue("2311306")]
+        [Description("Quixada - CE")]
+        Quixada = 2311306,
+
+        [EnumValue("2311355")]
+        [Description("Quixelo - CE")]
+        Quixelo = 2311355,
 
         [EnumValue("2311405")]
         [Description("Quixeramobim - CE")]
@@ -2249,6 +3105,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2311504")]
         [Description("Quixere - CE")]
         Quixere = 2311504,
+
+        [EnumValue("2311603")]
+        [Description("Redencao - CE")]
+        Redencao = 2311603,
+
+        [EnumValue("2311702")]
+        [Description("Reriutaba - CE")]
+        Reriutaba = 2311702,
 
         [EnumValue("2311801")]
         [Description("Russas - CE")]
@@ -2262,6 +3126,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Salitre - CE")]
         Salitre = 2311959,
 
+        [EnumValue("2312007")]
+        [Description("Santana do Acarau - CE")]
+        SantanadoAcarau = 2312007,
+
+        [EnumValue("2312106")]
+        [Description("Santana do Cariri - CE")]
+        SantanadoCariri = 2312106,
+
         [EnumValue("2312205")]
         [Description("Santa Quiteria - CE")]
         SantaQuiteria = 2312205,
@@ -2269,6 +3141,22 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2312304")]
         [Description("Sao Benedito - CE")]
         SaoBenedito = 2312304,
+
+        [EnumValue("2312403")]
+        [Description("Sao Goncalo do Amarante - CE")]
+        SaoGoncalodoAmarante = 2312403,
+
+        [EnumValue("2312502")]
+        [Description("Sao Joao do Jaguaribe - CE")]
+        SaoJoaodoJaguaribe = 2312502,
+
+        [EnumValue("2312601")]
+        [Description("Sao Luis do Curu - CE")]
+        SaoLuisdoCuru = 2312601,
+
+        [EnumValue("2312700")]
+        [Description("Senador Pompeu - CE")]
+        SenadorPompeu = 2312700,
 
         [EnumValue("2312809")]
         [Description("Senador Sa - CE")]
@@ -2278,6 +3166,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Sobral - CE")]
         Sobral = 2312908,
 
+        [EnumValue("2313005")]
+        [Description("Solonopole - CE")]
+        Solonopole = 2313005,
+
+        [EnumValue("2313104")]
+        [Description("Tabuleiro do Norte - CE")]
+        TabuleirodoNorte = 2313104,
+
+        [EnumValue("2313203")]
+        [Description("Tamboril - CE")]
+        Tamboril = 2313203,
+
         [EnumValue("2313252")]
         [Description("Tarrafas - CE")]
         Tarrafas = 2313252,
@@ -2285,6 +3185,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2313302")]
         [Description("Taua - CE")]
         Taua = 2313302,
+
+        [EnumValue("2313351")]
+        [Description("Tejucuoca - CE")]
+        Tejucuoca = 2313351,
 
         [EnumValue("2313401")]
         [Description("Tiangua - CE")]
@@ -2294,13 +3198,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Trairi - CE")]
         Trairi = 2313500,
 
+        [EnumValue("2313559")]
+        [Description("Tururu - CE")]
+        Tururu = 2313559,
+
         [EnumValue("2313609")]
         [Description("Ubajara - CE")]
         Ubajara = 2313609,
 
+        [EnumValue("2313708")]
+        [Description("Umari - CE")]
+        Umari = 2313708,
+
         [EnumValue("2313757")]
         [Description("Umirim - CE")]
         Umirim = 2313757,
+
+        [EnumValue("2313807")]
+        [Description("Uruburetama - CE")]
+        Uruburetama = 2313807,
+
+        [EnumValue("2313906")]
+        [Description("Uruoca - CE")]
+        Uruoca = 2313906,
+
+        [EnumValue("2313955")]
+        [Description("Varjota - CE")]
+        Varjota = 2313955,
+
+        [EnumValue("2314003")]
+        [Description("Varzea Alegre - CE")]
+        VarzeaAlegre = 2314003,
 
         [EnumValue("2314102")]
         [Description("Vicosa do Ceara - CE")]
@@ -2442,6 +3370,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3202652")]
         [Description("Irupi - ES")]
         Irupi = 3202652,
+
+        [EnumValue("3202702")]
+        [Description("Itaguacu - ES")]
+        Itaguacu = 3202702,
 
         [EnumValue("3202801")]
         [Description("Itapemirim - ES")]
@@ -2599,6 +3531,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Viana - ES")]
         Viana = 3205101,
 
+        [EnumValue("3205150")]
+        [Description("Vila Pavao - ES")]
+        VilaPavao = 3205150,
+
         [EnumValue("3205176")]
         [Description("Vila Valerio - ES")]
         VilaValerio = 3205176,
@@ -2627,6 +3563,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5200159")]
         [Description("Adelandia - GO")]
         Adelandia = 5200159,
+
+        [EnumValue("5200175")]
+        [Description("Agua Fria de Goias - GO")]
+        AguaFriadeGoias = 5200175,
 
         [EnumValue("5200209")]
         [Description("Agua Limpa - GO")]
@@ -2659,6 +3599,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5200829")]
         [Description("Amaralina - GO")]
         Amaralina = 5200829,
+
+        [EnumValue("5200852")]
+        [Description("Americano do Brasil - GO")]
+        AmericanodoBrasil = 5200852,
 
         [EnumValue("5200902")]
         [Description("Amorinopolis - GO")]
@@ -2700,6 +3644,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Aragoiania - GO")]
         Aragoiania = 5201801,
 
+        [EnumValue("5202155")]
+        [Description("Araguapaz - GO")]
+        Araguapaz = 5202155,
+
         [EnumValue("5202353")]
         [Description("Arenopolis - GO")]
         Arenopolis = 5202353,
@@ -2719,6 +3667,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5203104")]
         [Description("Baliza - GO")]
         Baliza = 5203104,
+
+        [EnumValue("5203203")]
+        [Description("Barro Alto - GO")]
+        BarroAlto_GO = 5203203,
 
         [EnumValue("5203302")]
         [Description("Bela Vista de Goias - GO")]
@@ -2772,6 +3724,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Cachoeira de Goias - GO")]
         CachoeiradeGoias = 5204201,
 
+        [EnumValue("5204250")]
+        [Description("Cachoeira Dourada - GO")]
+        CachoeiraDourada = 5204250,
+
         [EnumValue("5204300")]
         [Description("Cacu - GO")]
         Cacu = 5204300,
@@ -2792,6 +3748,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Campestre de Goias - GO")]
         CampestredeGoias = 5204607,
 
+        [EnumValue("5204656")]
+        [Description("Campinacu - GO")]
+        Campinacu = 5204656,
+
         [EnumValue("5204706")]
         [Description("Campinorte - GO")]
         Campinorte = 5204706,
@@ -2800,9 +3760,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Campo Alegre de Goias - GO")]
         CampoAlegredeGoias = 5204805,
 
+        [EnumValue("5204854")]
+        [Description("Campo Limpo de Goias - GO")]
+        CampoLimpodeGoias = 5204854,
+
         [EnumValue("5204904")]
         [Description("Campos Belos - GO")]
         CamposBelos = 5204904,
+
+        [EnumValue("5204953")]
+        [Description("Campos Verdes - GO")]
+        CamposVerdes = 5204953,
 
         [EnumValue("5205000")]
         [Description("Carmo do Rio Verde - GO")]
@@ -2971,6 +3939,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5209101")]
         [Description("Goiatuba - GO")]
         Goiatuba = 5209101,
+
+        [EnumValue("5209150")]
+        [Description("Gouvelandia - GO")]
+        Gouvelandia = 5209150,
+
+        [EnumValue("5209200")]
+        [Description("Guapo - GO")]
+        Guapo = 5209200,
 
         [EnumValue("5209291")]
         [Description("Guaraita - GO")]
@@ -3276,6 +4252,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Palminopolis - GO")]
         Palminopolis = 5215900,
 
+        [EnumValue("5216007")]
+        [Description("Panama - GO")]
+        Panama = 5216007,
+
         [EnumValue("5216304")]
         [Description("Paranaiguara - GO")]
         Paranaiguara = 5216304,
@@ -3291,6 +4271,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5216809")]
         [Description("Petrolina de Goias - GO")]
         PetrolinadeGoias = 5216809,
+
+        [EnumValue("5216908")]
+        [Description("Pilar de Goias - GO")]
+        PilardeGoias = 5216908,
 
         [EnumValue("5217104")]
         [Description("Piracanjuba - GO")]
@@ -3553,6 +4537,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Acailandia - MA")]
         Acailandia = 2100055,
 
+        [EnumValue("2100105")]
+        [Description("Afonso Cunha - MA")]
+        AfonsoCunha = 2100105,
+
+        [EnumValue("2100154")]
+        [Description("Agua Doce do Maranhao - MA")]
+        AguaDocedoMaranhao = 2100154,
+
         [EnumValue("2100204")]
         [Description("Alcantara - MA")]
         Alcantara = 2100204,
@@ -3577,6 +4569,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Alto Parnaiba - MA")]
         AltoParnaiba = 2100501,
 
+        [EnumValue("2100550")]
+        [Description("Amapa do Maranhao - MA")]
+        AmapadoMaranhao = 2100550,
+
         [EnumValue("2100600")]
         [Description("Amarante do Maranhao - MA")]
         AmarantedoMaranhao = 2100600,
@@ -3585,9 +4581,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Anajatuba - MA")]
         Anajatuba = 2100709,
 
+        [EnumValue("2100808")]
+        [Description("Anapurus - MA")]
+        Anapurus = 2100808,
+
+        [EnumValue("2100832")]
+        [Description("Apicum-Acu - MA")]
+        ApicumAcu = 2100832,
+
         [EnumValue("2100873")]
         [Description("Araguana - MA")]
         Araguana = 2100873,
+
+        [EnumValue("2100907")]
+        [Description("Araioses - MA")]
+        Araioses = 2100907,
 
         [EnumValue("2100956")]
         [Description("Arame - MA")]
@@ -3605,13 +4613,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Bacabal - MA")]
         Bacabal = 2101202,
 
+        [EnumValue("2101251")]
+        [Description("Bacabeira - MA")]
+        Bacabeira = 2101251,
+
+        [EnumValue("2101301")]
+        [Description("Bacuri - MA")]
+        Bacuri = 2101301,
+
+        [EnumValue("2101350")]
+        [Description("Bacurituba - MA")]
+        Bacurituba = 2101350,
+
         [EnumValue("2101400")]
         [Description("Balsas - MA")]
         Balsas = 2101400,
 
+        [EnumValue("2101509")]
+        [Description("Barao de Grajau - MA")]
+        BaraodeGrajau = 2101509,
+
         [EnumValue("2101608")]
         [Description("Barra do Corda - MA")]
         BarradoCorda = 2101608,
+
+        [EnumValue("2101707")]
+        [Description("Barreirinhas - MA")]
+        Barreirinhas = 2101707,
 
         [EnumValue("2101731")]
         [Description("Belagua - MA")]
@@ -3629,9 +4657,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Bequimao - MA")]
         Bequimao = 2101905,
 
+        [EnumValue("2101939")]
+        [Description("Bernardo do Mearim - MA")]
+        BernardodoMearim = 2101939,
+
         [EnumValue("2101970")]
         [Description("Boa Vista do Gurupi - MA")]
         BoaVistadoGurupi = 2101970,
+
+        [EnumValue("2102002")]
+        [Description("Bom Jardim - MA")]
+        BomJardim = 2102002,
 
         [EnumValue("2102036")]
         [Description("Bom Jesus das Selvas - MA")]
@@ -3641,21 +4677,53 @@ namespace ACBrLib.Core.NFSe
         [Description("Bom Lugar - MA")]
         BomLugar = 2102077,
 
+        [EnumValue("2102101")]
+        [Description("Brejo - MA")]
+        Brejo = 2102101,
+
+        [EnumValue("2102150")]
+        [Description("Brejo de Areia - MA")]
+        BrejodeAreia = 2102150,
+
+        [EnumValue("2102200")]
+        [Description("Buriti - MA")]
+        Buriti = 2102200,
+
         [EnumValue("2102309")]
         [Description("Buriti Bravo - MA")]
         BuritiBravo = 2102309,
+
+        [EnumValue("2102325")]
+        [Description("Buriticupu - MA")]
+        Buriticupu = 2102325,
 
         [EnumValue("2102358")]
         [Description("Buritirana - MA")]
         Buritirana = 2102358,
 
+        [EnumValue("2102374")]
+        [Description("Cachoeira Grande - MA")]
+        CachoeiraGrande = 2102374,
+
         [EnumValue("2102408")]
         [Description("Cajapio - MA")]
         Cajapio = 2102408,
 
+        [EnumValue("2102507")]
+        [Description("Cajari - MA")]
+        Cajari = 2102507,
+
         [EnumValue("2102556")]
         [Description("Campestre do Maranhao - MA")]
         CampestredoMaranhao = 2102556,
+
+        [EnumValue("2102606")]
+        [Description("Candido Mendes - MA")]
+        CandidoMendes = 2102606,
+
+        [EnumValue("2102705")]
+        [Description("Cantanhede - MA")]
+        Cantanhede = 2102705,
 
         [EnumValue("2102754")]
         [Description("Capinzal do Norte - MA")]
@@ -3677,9 +4745,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Cedral - MA")]
         Cedral = 2103109,
 
+        [EnumValue("2103125")]
+        [Description("Central do Maranhao - MA")]
+        CentraldoMaranhao = 2103125,
+
         [EnumValue("2103158")]
         [Description("Centro do Guilherme - MA")]
         CentrodoGuilherme = 2103158,
+
+        [EnumValue("2103174")]
+        [Description("Centro Novo do Maranhao - MA")]
+        CentroNovodoMaranhao = 2103174,
+
+        [EnumValue("2103208")]
+        [Description("Chapadinha - MA")]
+        Chapadinha = 2103208,
 
         [EnumValue("2103257")]
         [Description("Cidelandia - MA")]
@@ -3693,6 +4773,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Coelho Neto - MA")]
         CoelhoNeto = 2103406,
 
+        [EnumValue("2103505")]
+        [Description("Colinas - MA")]
+        Colinas = 2103505,
+
+        [EnumValue("2103554")]
+        [Description("Conceicao do Lago-Acu - MA")]
+        ConceicaodoLagoAcu = 2103554,
+
         [EnumValue("2103604")]
         [Description("Coroata - MA")]
         Coroata = 2103604,
@@ -3701,9 +4789,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Cururupu - MA")]
         Cururupu = 2103703,
 
+        [EnumValue("2103752")]
+        [Description("Davinopolis - MA")]
+        Davinopolis_MA = 2103752,
+
         [EnumValue("2103802")]
         [Description("Dom Pedro - MA")]
         DomPedro = 2103802,
+
+        [EnumValue("2103901")]
+        [Description("Duque Bacelar - MA")]
+        DuqueBacelar = 2103901,
 
         [EnumValue("2104008")]
         [Description("Esperantinopolis - MA")]
@@ -3713,13 +4809,49 @@ namespace ACBrLib.Core.NFSe
         [Description("Estreito - MA")]
         Estreito = 2104057,
 
+        [EnumValue("2104073")]
+        [Description("Feira Nova do Maranhao - MA")]
+        FeiraNovadoMaranhao = 2104073,
+
+        [EnumValue("2104081")]
+        [Description("Fernando Falcao - MA")]
+        FernandoFalcao = 2104081,
+
         [EnumValue("2104099")]
         [Description("Formosa da Serra Negra - MA")]
         FormosadaSerraNegra = 2104099,
 
+        [EnumValue("2104107")]
+        [Description("Fortaleza dos Nogueiras - MA")]
+        FortalezadosNogueiras = 2104107,
+
+        [EnumValue("2104206")]
+        [Description("Fortuna - MA")]
+        Fortuna = 2104206,
+
+        [EnumValue("2104305")]
+        [Description("Godofredo Viana - MA")]
+        GodofredoViana = 2104305,
+
+        [EnumValue("2104404")]
+        [Description("Goncalves Dias - MA")]
+        GoncalvesDias = 2104404,
+
+        [EnumValue("2104503")]
+        [Description("Governador Archer - MA")]
+        GovernadorArcher = 2104503,
+
         [EnumValue("2104552")]
         [Description("Governador Edison Lobao - MA")]
         GovernadorEdisonLobao = 2104552,
+
+        [EnumValue("2104602")]
+        [Description("Governador Eugenio Barros - MA")]
+        GovernadorEugenioBarros = 2104602,
+
+        [EnumValue("2104628")]
+        [Description("Governador Luiz Rocha - MA")]
+        GovernadorLuizRocha = 2104628,
 
         [EnumValue("2104651")]
         [Description("Governador Newton Bello - MA")]
@@ -3737,17 +4869,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Grajau - MA")]
         Grajau = 2104800,
 
+        [EnumValue("2104909")]
+        [Description("Guimaraes - MA")]
+        Guimaraes = 2104909,
+
         [EnumValue("2105005")]
         [Description("Humberto de Campos - MA")]
         HumbertodeCampos = 2105005,
+
+        [EnumValue("2105104")]
+        [Description("Icatu - MA")]
+        Icatu = 2105104,
 
         [EnumValue("2105153")]
         [Description("Igarape do Meio - MA")]
         IgarapedoMeio = 2105153,
 
+        [EnumValue("2105203")]
+        [Description("Igarape Grande - MA")]
+        IgarapeGrande = 2105203,
+
         [EnumValue("2105302")]
         [Description("Imperatriz - MA")]
         Imperatriz = 2105302,
+
+        [EnumValue("2105351")]
+        [Description("Itaipava do Grajau - MA")]
+        ItaipavadoGrajau = 2105351,
 
         [EnumValue("2105401")]
         [Description("Itapecuru Mirim - MA")]
@@ -3757,21 +4905,85 @@ namespace ACBrLib.Core.NFSe
         [Description("Itinga do Maranhao - MA")]
         ItingadoMaranhao = 2105427,
 
+        [EnumValue("2105450")]
+        [Description("Jatoba - MA")]
+        Jatoba = 2105450,
+
+        [EnumValue("2105476")]
+        [Description("Jenipapo dos Vieiras - MA")]
+        JenipapodosVieiras = 2105476,
+
+        [EnumValue("2105500")]
+        [Description("Joao Lisboa - MA")]
+        JoaoLisboa = 2105500,
+
+        [EnumValue("2105609")]
+        [Description("Joselandia - MA")]
+        Joselandia = 2105609,
+
+        [EnumValue("2105658")]
+        [Description("Junco do Maranhao - MA")]
+        JuncodoMaranhao = 2105658,
+
         [EnumValue("2105708")]
         [Description("Lago da Pedra - MA")]
         LagodaPedra = 2105708,
+
+        [EnumValue("2105807")]
+        [Description("Lago do Junco - MA")]
+        LagodoJunco = 2105807,
+
+        [EnumValue("2105906")]
+        [Description("Lago Verde - MA")]
+        LagoVerde = 2105906,
+
+        [EnumValue("2105922")]
+        [Description("Lagoa do Mato - MA")]
+        LagoadoMato = 2105922,
 
         [EnumValue("2105948")]
         [Description("Lago dos Rodrigues - MA")]
         LagodosRodrigues = 2105948,
 
+        [EnumValue("2105963")]
+        [Description("Lagoa Grande do Maranhao - MA")]
+        LagoaGrandedoMaranhao = 2105963,
+
+        [EnumValue("2105989")]
+        [Description("Lajeado Novo - MA")]
+        LajeadoNovo = 2105989,
+
+        [EnumValue("2106003")]
+        [Description("Lima Campos - MA")]
+        LimaCampos = 2106003,
+
+        [EnumValue("2106102")]
+        [Description("Loreto - MA")]
+        Loreto = 2106102,
+
+        [EnumValue("2106201")]
+        [Description("Luis Domingues - MA")]
+        LuisDomingues = 2106201,
+
+        [EnumValue("2106300")]
+        [Description("Magalhaes de Almeida - MA")]
+        MagalhaesdeAlmeida = 2106300,
+
         [EnumValue("2106326")]
         [Description("Maracacume - MA")]
         Maracacume = 2106326,
 
+        [EnumValue("2106359")]
+        [Description("Maraja do Sena - MA")]
+        MarajadoSena = 2106359,
+
         [EnumValue("2106375")]
         [Description("Maranhaozinho - MA")]
         Maranhaozinho = 2106375,
+
+        [EnumValue("2106409")]
+        [Description("Mata Roma - MA")]
+        MataRoma = 2106409,
 
         [EnumValue("2106508")]
         [Description("Matinha - MA")]
@@ -3785,6 +4997,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Matoes do Norte - MA")]
         MatoesdoNorte = 2106631,
 
+        [EnumValue("2106672")]
+        [Description("Milagres do Maranhao - MA")]
+        MilagresdoMaranhao = 2106672,
+
         [EnumValue("2106706")]
         [Description("Mirador - MA")]
         Mirador = 2106706,
@@ -3792,6 +5008,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2106755")]
         [Description("Miranda do Norte - MA")]
         MirandadoNorte = 2106755,
+
+        [EnumValue("2106805")]
+        [Description("Mirinzal - MA")]
+        Mirinzal = 2106805,
+
+        [EnumValue("2106904")]
+        [Description("Moncao - MA")]
+        Moncao = 2106904,
 
         [EnumValue("2107001")]
         [Description("Montes Altos - MA")]
@@ -3801,6 +5025,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Morros - MA")]
         Morros = 2107100,
 
+        [EnumValue("2107209")]
+        [Description("Nina Rodrigues - MA")]
+        NinaRodrigues = 2107209,
+
+        [EnumValue("2107258")]
+        [Description("Nova Colinas - MA")]
+        NovaColinas = 2107258,
+
+        [EnumValue("2107308")]
+        [Description("Nova Iorque - MA")]
+        NovaIorque = 2107308,
+
         [EnumValue("2107357")]
         [Description("Nova Olinda do Maranhao - MA")]
         NovaOlindadoMaranhao = 2107357,
@@ -3809,9 +5045,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Olho dAgua das Cunhas - MA")]
         OlhodAguadasCunhas = 2107407,
 
+        [EnumValue("2107456")]
+        [Description("Olinda Nova do Maranhao - MA")]
+        OlindaNovadoMaranhao = 2107456,
+
         [EnumValue("2107506")]
         [Description("Paco do Lumiar - MA")]
         PacodoLumiar = 2107506,
+
+        [EnumValue("2107605")]
+        [Description("Palmeirandia - MA")]
+        Palmeirandia = 2107605,
 
         [EnumValue("2107704")]
         [Description("Paraibano - MA")]
@@ -3829,17 +5073,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Pastos Bons - MA")]
         PastosBons = 2108009,
 
+        [EnumValue("2108058")]
+        [Description("Paulino Neves - MA")]
+        PaulinoNeves = 2108058,
+
+        [EnumValue("2108108")]
+        [Description("Paulo Ramos - MA")]
+        PauloRamos = 2108108,
+
         [EnumValue("2108207")]
         [Description("Pedreiras - MA")]
         Pedreiras = 2108207,
+
+        [EnumValue("2108256")]
+        [Description("Pedro do Rosario - MA")]
+        PedrodoRosario = 2108256,
 
         [EnumValue("2108306")]
         [Description("Penalva - MA")]
         Penalva = 2108306,
 
+        [EnumValue("2108405")]
+        [Description("Peri Mirim - MA")]
+        PeriMirim = 2108405,
+
         [EnumValue("2108454")]
         [Description("Peritoro - MA")]
         Peritoro = 2108454,
+
+        [EnumValue("2108504")]
+        [Description("Pindare-Mirim - MA")]
+        PindareMirim = 2108504,
 
         [EnumValue("2108603")]
         [Description("Pinheiro - MA")]
@@ -3849,9 +5113,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Pio XII - MA")]
         PioXII = 2108702,
 
+        [EnumValue("2108801")]
+        [Description("Pirapemas - MA")]
+        Pirapemas = 2108801,
+
         [EnumValue("2108900")]
         [Description("Pocao de Pedras - MA")]
         PocaodePedras = 2108900,
+
+        [EnumValue("2109007")]
+        [Description("Porto Franco - MA")]
+        PortoFranco = 2109007,
 
         [EnumValue("2109056")]
         [Description("Porto Rico do Maranhao - MA")]
@@ -3865,6 +5137,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Presidente Juscelino - MA")]
         PresidenteJuscelino = 2109205,
 
+        [EnumValue("2109239")]
+        [Description("Presidente Medici - MA")]
+        PresidenteMedici = 2109239,
+
+        [EnumValue("2109270")]
+        [Description("Presidente Sarney - MA")]
+        PresidenteSarney = 2109270,
+
         [EnumValue("2109304")]
         [Description("Presidente Vargas - MA")]
         PresidenteVargas = 2109304,
@@ -3877,6 +5157,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Raposa - MA")]
         Raposa = 2109452,
 
+        [EnumValue("2109502")]
+        [Description("Riachao - MA")]
+        Riachao = 2109502,
+
+        [EnumValue("2109551")]
+        [Description("Ribamar Fiquene - MA")]
+        RibamarFiquene = 2109551,
+
         [EnumValue("2109601")]
         [Description("Rosario - MA")]
         Rosario = 2109601,
@@ -3885,9 +5173,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Sambaiba - MA")]
         Sambaiba = 2109700,
 
+        [EnumValue("2109759")]
+        [Description("Santa Filomena do Maranhao - MA")]
+        SantaFilomenadoMaranhao = 2109759,
+
         [EnumValue("2109809")]
         [Description("Santa Helena - MA")]
         SantaHelena = 2109809,
+
+        [EnumValue("2109908")]
+        [Description("Santa Ines - MA")]
+        SantaInes_MA = 2109908,
 
         [EnumValue("2110005")]
         [Description("Santa Luzia - MA")]
@@ -3896,6 +5192,18 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2110039")]
         [Description("Santa Luzia do Parua - MA")]
         SantaLuziadoParua = 2110039,
+
+        [EnumValue("2110104")]
+        [Description("Santa Quiteria do Maranhao - MA")]
+        SantaQuiteriadoMaranhao = 2110104,
+
+        [EnumValue("2110203")]
+        [Description("Santa Rita - MA")]
+        SantaRita = 2110203,
+
+        [EnumValue("2110237")]
+        [Description("Santana do Maranhao - MA")]
+        SantanadoMaranhao = 2110237,
 
         [EnumValue("2110278")]
         [Description("Santo Amaro do Maranhao - MA")]
@@ -3913,9 +5221,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Bento - MA")]
         SaoBento = 2110500,
 
+        [EnumValue("2110609")]
+        [Description("Sao Bernardo - MA")]
+        SaoBernardo = 2110609,
+
         [EnumValue("2110658")]
         [Description("Sao Domingos do Azeitao - MA")]
         SaoDomingosdoAzeitao = 2110658,
+
+        [EnumValue("2110708")]
+        [Description("Sao Domingos do Maranhao - MA")]
+        SaoDomingosdoMaranhao = 2110708,
 
         [EnumValue("2110807")]
         [Description("Sao Felix de Balsas - MA")]
@@ -3925,9 +5241,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Francisco do Brejao - MA")]
         SaoFranciscodoBrejao = 2110856,
 
+        [EnumValue("2110906")]
+        [Description("Sao Francisco do Maranhao - MA")]
+        SaoFranciscodoMaranhao = 2110906,
+
+        [EnumValue("2111003")]
+        [Description("Sao Joao Batista - MA")]
+        SaoJoaoBatista = 2111003,
+
         [EnumValue("2111029")]
         [Description("Sao Joao do Caru - MA")]
         SaoJoaodoCaru = 2111029,
+
+        [EnumValue("2111052")]
+        [Description("Sao Joao do Paraiso - MA")]
+        SaoJoaodoParaiso = 2111052,
 
         [EnumValue("2111078")]
         [Description("Sao Joao do Soter - MA")]
@@ -3941,6 +5269,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose de Ribamar - MA")]
         SaoJosedeRibamar = 2111201,
 
+        [EnumValue("2111250")]
+        [Description("Sao Jose dos Basilios - MA")]
+        SaoJosedosBasilios = 2111250,
+
         [EnumValue("2111300")]
         [Description("Sao Luis - MA")]
         SaoLuis = 2111300,
@@ -3952,6 +5284,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2111508")]
         [Description("Sao Mateus do Maranhao - MA")]
         SaoMateusdoMaranhao = 2111508,
+
+        [EnumValue("2111532")]
+        [Description("Sao Pedro da Agua Branca - MA")]
+        SaoPedrodaAguaBranca = 2111532,
 
         [EnumValue("2111573")]
         [Description("Sao Pedro dos Crentes - MA")]
@@ -3969,13 +5305,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Roberto - MA")]
         SaoRoberto = 2111672,
 
+        [EnumValue("2111706")]
+        [Description("Sao Vicente Ferrer - MA")]
+        SaoVicenteFerrer = 2111706,
+
+        [EnumValue("2111722")]
+        [Description("Satubinha - MA")]
+        Satubinha = 2111722,
+
+        [EnumValue("2111748")]
+        [Description("Senador Alexandre Costa - MA")]
+        SenadorAlexandreCosta = 2111748,
+
         [EnumValue("2111763")]
         [Description("Senador La Rocque - MA")]
         SenadorLaRocque = 2111763,
 
+        [EnumValue("2111789")]
+        [Description("Serrano do Maranhao - MA")]
+        SerranodoMaranhao = 2111789,
+
         [EnumValue("2111805")]
         [Description("Sitio Novo - MA")]
         SitioNovo = 2111805,
+
+        [EnumValue("2111904")]
+        [Description("Sucupira do Norte - MA")]
+        SucupiradoNorte = 2111904,
 
         [EnumValue("2111953")]
         [Description("Sucupira do Riachao - MA")]
@@ -3997,6 +5353,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Trizidela do Vale - MA")]
         TrizideladoVale = 2112233,
 
+        [EnumValue("2112274")]
+        [Description("Tufilandia - MA")]
+        Tufilandia = 2112274,
+
+        [EnumValue("2112308")]
+        [Description("Tuntum - MA")]
+        Tuntum = 2112308,
+
         [EnumValue("2112407")]
         [Description("Turiacu - MA")]
         Turiacu = 2112407,
@@ -4008,6 +5372,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2112506")]
         [Description("Tutoia - MA")]
         Tutoia = 2112506,
+
+        [EnumValue("2112605")]
+        [Description("Urbano Santos - MA")]
+        UrbanoSantos = 2112605,
 
         [EnumValue("2112704")]
         [Description("Vargem Grande - MA")]
@@ -4024,6 +5392,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2112902")]
         [Description("Vitoria do Mearim - MA")]
         VitoriadoMearim = 2112902,
+
+        [EnumValue("2113009")]
+        [Description("Vitorino Freire - MA")]
+        VitorinoFreire = 2113009,
 
         [EnumValue("2114007")]
         [Description("Ze Doca - MA")]
@@ -4042,6 +5414,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Abre Campo - MG")]
         AbreCampo = 3100302,
 
+        [EnumValue("3100401")]
+        [Description("Acaiaca - MG")]
+        Acaiaca = 3100401,
+
         [EnumValue("3100500")]
         [Description("Acucena - MG")]
         Acucena = 3100500,
@@ -4049,6 +5425,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3100609")]
         [Description("Agua Boa - MG")]
         AguaBoa = 3100609,
+
+        [EnumValue("3100708")]
+        [Description("Agua Comprida - MG")]
+        AguaComprida = 3100708,
 
         [EnumValue("3100807")]
         [Description("Aguanil - MG")]
@@ -4061,6 +5441,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3101003")]
         [Description("Aguas Vermelhas - MG")]
         AguasVermelhas = 3101003,
+
+        [EnumValue("3101102")]
+        [Description("Aimores - MG")]
+        Aimores = 3101102,
 
         [EnumValue("3101201")]
         [Description("Aiuruoca - MG")]
@@ -4086,6 +5470,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Alfredo Vasconcelos - MG")]
         AlfredoVasconcelos = 3101631,
 
+        [EnumValue("3101706")]
+        [Description("Almenara - MG")]
+        Almenara = 3101706,
+
         [EnumValue("3101805")]
         [Description("Alpercata - MG")]
         Alpercata = 3101805,
@@ -4101,6 +5489,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3102050")]
         [Description("Alto Caparao - MG")]
         AltoCaparao = 3102050,
+
+        [EnumValue("3102100")]
+        [Description("Alto Rio Doce - MG")]
+        AltoRioDoce = 3102100,
 
         [EnumValue("3102209")]
         [Description("Alvarenga - MG")]
@@ -4306,6 +5698,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Bicas - MG")]
         Bicas = 3106903,
 
+        [EnumValue("3107000")]
+        [Description("Biquinhas - MG")]
+        Biquinhas = 3107000,
+
         [EnumValue("3107109")]
         [Description("Boa Esperanca - MG")]
         BoaEsperanca_MG = 3107109,
@@ -4333,6 +5729,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3107703")]
         [Description("Bom Jesus do Amparo - MG")]
         BomJesusdoAmparo = 3107703,
+
+        [EnumValue("3107802")]
+        [Description("Bom Jesus do Galho - MG")]
+        BomJesusdoGalho = 3107802,
 
         [EnumValue("3107901")]
         [Description("Bom Repouso - MG")]
@@ -4362,6 +5762,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Botelhos - MG")]
         Botelhos = 3108404,
 
+        [EnumValue("3108503")]
+        [Description("Botumirim - MG")]
+        Botumirim = 3108503,
+
         [EnumValue("3108552")]
         [Description("Brasilandia de Minas - MG")]
         BrasilandiadeMinas = 3108552,
@@ -4378,6 +5782,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Braunas - MG")]
         Braunas = 3108800,
 
+        [EnumValue("3108909")]
+        [Description("Brasopolis - MG")]
+        Brasopolis = 3108909,
+
         [EnumValue("3109006")]
         [Description("Brumadinho - MG")]
         Brumadinho = 3109006,
@@ -4389,6 +5797,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3109204")]
         [Description("Buenopolis - MG")]
         Buenopolis = 3109204,
+
+        [EnumValue("3109253")]
+        [Description("Bugre - MG")]
+        Bugre = 3109253,
 
         [EnumValue("3109303")]
         [Description("Buritis - MG")]
@@ -4498,6 +5910,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Canaa - MG")]
         Canaa = 3111705,
 
+        [EnumValue("3111804")]
+        [Description("Canapolis - MG")]
+        Canapolis_MG = 3111804,
+
         [EnumValue("3111903")]
         [Description("Cana Verde - MG")]
         CanaVerde = 3111903,
@@ -4533,6 +5949,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3112604")]
         [Description("Capinopolis - MG")]
         Capinopolis = 3112604,
+
+        [EnumValue("3112653")]
+        [Description("Capitao Andrade - MG")]
+        CapitaoAndrade = 3112653,
 
         [EnumValue("3112703")]
         [Description("Capitao Eneas - MG")]
@@ -4610,6 +6030,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Carmopolis de Minas - MG")]
         CarmopolisdeMinas = 3114501,
 
+        [EnumValue("3114550")]
+        [Description("Carneirinho - MG")]
+        Carneirinho = 3114550,
+
         [EnumValue("3114600")]
         [Description("Carrancas - MG")]
         Carrancas = 3114600,
@@ -4629,6 +6053,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3115003")]
         [Description("Cascalho Rico - MG")]
         CascalhoRico = 3115003,
+
+        [EnumValue("3115102")]
+        [Description("Cassia - MG")]
+        Cassia = 3115102,
 
         [EnumValue("3115201")]
         [Description("Conceicao da Barra de Minas - MG")]
@@ -4926,6 +6354,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Desterro de Entre Rios - MG")]
         DesterrodeEntreRios = 3121407,
 
+        [EnumValue("3121506")]
+        [Description("Desterro do Melo - MG")]
+        DesterrodoMelo = 3121506,
+
         [EnumValue("3121605")]
         [Description("Diamantina - MG")]
         Diamantina = 3121605,
@@ -4973,6 +6405,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3122470")]
         [Description("Dom Bosco - MG")]
         DomBosco = 3122470,
+
+        [EnumValue("3122504")]
+        [Description("Dom Cavati - MG")]
+        DomCavati = 3122504,
 
         [EnumValue("3122603")]
         [Description("Dom Joaquim - MG")]
@@ -5022,9 +6458,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Eloi Mendes - MG")]
         EloiMendes = 3123601,
 
+        [EnumValue("3123700")]
+        [Description("Engenheiro Caldas - MG")]
+        EngenheiroCaldas = 3123700,
+
         [EnumValue("3123809")]
         [Description("Engenheiro Navarro - MG")]
         EngenheiroNavarro = 3123809,
+
+        [EnumValue("3123858")]
+        [Description("Entre Folhas - MG")]
+        EntreFolhas = 3123858,
 
         [EnumValue("3123908")]
         [Description("Entre Rios de Minas - MG")]
@@ -5058,6 +6502,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Estrela Dalva - MG")]
         EstrelaDalva = 3124609,
 
+        [EnumValue("3124708")]
+        [Description("Estrela do Indaia - MG")]
+        EstreladoIndaia = 3124708,
+
         [EnumValue("3124807")]
         [Description("Estrela do Sul - MG")]
         EstreladoSul = 3124807,
@@ -5082,6 +6530,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Faria Lemos - MG")]
         FariaLemos = 3125309,
 
+        [EnumValue("3125408")]
+        [Description("Felicio dos Santos - MG")]
+        FeliciodosSantos = 3125408,
+
         [EnumValue("3125507")]
         [Description("Sao Goncalo do Rio Preto - MG")]
         SaoGoncalodoRioPreto = 3125507,
@@ -5093,6 +6545,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3125705")]
         [Description("Felixlandia - MG")]
         Felixlandia = 3125705,
+
+        [EnumValue("3125804")]
+        [Description("Fernandes Tourinho - MG")]
+        FernandesTourinho = 3125804,
 
         [EnumValue("3125903")]
         [Description("Ferros - MG")]
@@ -5262,6 +6718,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Guiricema - MG")]
         Guiricema = 3129004,
 
+        [EnumValue("3129103")]
+        [Description("Gurinhata - MG")]
+        Gurinhata = 3129103,
+
+        [EnumValue("3129202")]
+        [Description("Heliodora - MG")]
+        Heliodora = 3129202,
+
         [EnumValue("3129301")]
         [Description("Iapu - MG")]
         Iapu = 3129301,
@@ -5329,6 +6793,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3130606")]
         [Description("Inconfidentes - MG")]
         Inconfidentes = 3130606,
+
+        [EnumValue("3130655")]
+        [Description("Indaiabira - MG")]
+        Indaiabira = 3130655,
 
         [EnumValue("3130705")]
         [Description("Indianopolis - MG")]
@@ -5409,6 +6877,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3132503")]
         [Description("Itamarandiba - MG")]
         Itamarandiba = 3132503,
+
+        [EnumValue("3132602")]
+        [Description("Itamarati de Minas - MG")]
+        ItamaratideMinas = 3132602,
 
         [EnumValue("3132701")]
         [Description("Itambacuri - MG")]
@@ -5506,6 +6978,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jacutinga - MG")]
         Jacutinga = 3134905,
 
+        [EnumValue("3135001")]
+        [Description("Jaguaracu - MG")]
+        Jaguaracu = 3135001,
+
         [EnumValue("3135050")]
         [Description("Jaiba - MG")]
         Jaiba = 3135050,
@@ -5538,6 +7014,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jenipapo de Minas - MG")]
         JenipapodeMinas = 3135456,
 
+        [EnumValue("3135506")]
+        [Description("Jequeri - MG")]
+        Jequeri = 3135506,
+
         [EnumValue("3135605")]
         [Description("Jequitai - MG")]
         Jequitai = 3135605,
@@ -5549,6 +7029,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3135803")]
         [Description("Jequitinhonha - MG")]
         Jequitinhonha = 3135803,
+
+        [EnumValue("3135902")]
+        [Description("Jesuania - MG")]
+        Jesuania = 3135902,
 
         [EnumValue("3136009")]
         [Description("Joaima - MG")]
@@ -5666,6 +7150,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Lavras - MG")]
         Lavras = 3138203,
 
+        [EnumValue("3138302")]
+        [Description("Leandro Ferreira - MG")]
+        LeandroFerreira = 3138302,
+
         [EnumValue("3138351")]
         [Description("Leme do Prado - MG")]
         LemedoPrado = 3138351,
@@ -5693,6 +7181,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3138674")]
         [Description("Luisburgo - MG")]
         Luisburgo = 3138674,
+
+        [EnumValue("3138682")]
+        [Description("Luislandia - MG")]
+        Luislandia = 3138682,
 
         [EnumValue("3138708")]
         [Description("Luminarias - MG")]
@@ -5782,6 +7274,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Martins Soares - MG")]
         MartinsSoares = 3140530,
 
+        [EnumValue("3140555")]
+        [Description("Mata Verde - MG")]
+        MataVerde = 3140555,
+
         [EnumValue("3140605")]
         [Description("Materlandia - MG")]
         Materlandia = 3140605,
@@ -5797,6 +7293,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3140852")]
         [Description("Matias Cardoso - MG")]
         MatiasCardoso = 3140852,
+
+        [EnumValue("3140902")]
+        [Description("Matipo - MG")]
+        Matipo = 3140902,
 
         [EnumValue("3141009")]
         [Description("Mato Verde - MG")]
@@ -5817,6 +7317,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3141405")]
         [Description("Medina - MG")]
         Medina = 3141405,
+
+        [EnumValue("3141504")]
+        [Description("Mendes Pimentel - MG")]
+        MendesPimentel = 3141504,
 
         [EnumValue("3141603")]
         [Description("Merces - MG")]
@@ -5886,6 +7390,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Monte Carmelo - MG")]
         MonteCarmelo = 3143104,
 
+        [EnumValue("3143153")]
+        [Description("Monte Formoso - MG")]
+        MonteFormoso = 3143153,
+
         [EnumValue("3143203")]
         [Description("Monte Santo de Minas - MG")]
         MonteSantodeMinas = 3143203,
@@ -5914,6 +7422,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Morro do Pilar - MG")]
         MorrodoPilar = 3143708,
 
+        [EnumValue("3143807")]
+        [Description("Munhoz - MG")]
+        Munhoz = 3143807,
+
         [EnumValue("3143906")]
         [Description("Muriae - MG")]
         Muriae = 3143906,
@@ -5929,6 +7441,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3144201")]
         [Description("Nacip Raydan - MG")]
         NacipRaydan = 3144201,
+
+        [EnumValue("3144300")]
+        [Description("Nanuque - MG")]
+        Nanuque = 3144300,
 
         [EnumValue("3144359")]
         [Description("Naque - MG")]
@@ -6018,6 +7534,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Oliveira Fortes - MG")]
         OliveiraFortes = 3145703,
 
+        [EnumValue("3145802")]
+        [Description("Onca de Pitangui - MG")]
+        OncadePitangui = 3145802,
+
         [EnumValue("3145851")]
         [Description("Oratorios - MG")]
         Oratorios = 3145851,
@@ -6037,6 +7557,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3146107")]
         [Description("Ouro Preto - MG")]
         OuroPreto = 3146107,
+
+        [EnumValue("3146206")]
+        [Description("Ouro Verde de Minas - MG")]
+        OuroVerdedeMinas = 3146206,
 
         [EnumValue("3146255")]
         [Description("Padre Carvalho - MG")]
@@ -6062,6 +7586,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Paiva - MG")]
         Paiva = 3146602,
 
+        [EnumValue("3146701")]
+        [Description("Palma - MG")]
+        Palma = 3146701,
+
         [EnumValue("3146750")]
         [Description("Palmopolis - MG")]
         Palmopolis = 3146750,
@@ -6081,6 +7609,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3147204")]
         [Description("Paraguacu - MG")]
         Paraguacu = 3147204,
+
+        [EnumValue("3147303")]
+        [Description("Paraisopolis - MG")]
+        Paraisopolis = 3147303,
 
         [EnumValue("3147402")]
         [Description("Paraopeba - MG")]
@@ -6798,9 +8330,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Joao do Manteninha - MG")]
         SaoJoaodoManteninha = 3162575,
 
+        [EnumValue("3162609")]
+        [Description("Sao Joao do Oriente - MG")]
+        SaoJoaodoOriente = 3162609,
+
         [EnumValue("3162658")]
         [Description("Sao Joao do Pacui - MG")]
         SaoJoaodoPacui = 3162658,
+
+        [EnumValue("3162708")]
+        [Description("Sao Joao do Paraiso - MG")]
+        SaoJoaodoParaiso_MG = 3162708,
 
         [EnumValue("3162807")]
         [Description("Sao Joao Evangelista - MG")]
@@ -6822,6 +8362,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose da Lapa - MG")]
         SaoJosedaLapa = 3162955,
 
+        [EnumValue("3163003")]
+        [Description("Sao Jose da Safira - MG")]
+        SaoJosedaSafira = 3163003,
+
         [EnumValue("3163102")]
         [Description("Sao Jose da Varginha - MG")]
         SaoJosedaVarginha = 3163102,
@@ -6841,6 +8385,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3163508")]
         [Description("Sao Jose do Jacuri - MG")]
         SaoJosedoJacuri = 3163508,
+
+        [EnumValue("3163607")]
+        [Description("Sao Jose do Mantimento - MG")]
+        SaoJosedoMantimento = 3163607,
 
         [EnumValue("3163706")]
         [Description("Sao Lourenco - MG")]
@@ -6877,6 +8425,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3164431")]
         [Description("Sao Sebastiao da Vargem Alegre - MG")]
         SaoSebastiaodaVargemAlegre = 3164431,
+
+        [EnumValue("3164472")]
+        [Description("Sao Sebastiao do Anta - MG")]
+        SaoSebastiaodoAnta = 3164472,
 
         [EnumValue("3164506")]
         [Description("Sao Sebastiao do Maranhao - MG")]
@@ -6938,6 +8490,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Senador Amaral - MG")]
         SenadorAmaral = 3165578,
 
+        [EnumValue("3165602")]
+        [Description("Senador Cortes - MG")]
+        SenadorCortes = 3165602,
+
         [EnumValue("3165701")]
         [Description("Senador Firmino - MG")]
         SenadorFirmino = 3165701,
@@ -6953,6 +8509,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3166006")]
         [Description("Senhora de Oliveira - MG")]
         SenhoradeOliveira = 3166006,
+
+        [EnumValue("3166105")]
+        [Description("Senhora do Porto - MG")]
+        SenhoradoPorto = 3166105,
 
         [EnumValue("3166204")]
         [Description("Senhora dos Remedios - MG")]
@@ -7018,6 +8578,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Simonesia - MG")]
         Simonesia = 3167608,
 
+        [EnumValue("3167707")]
+        [Description("Sobralia - MG")]
+        Sobralia = 3167707,
+
         [EnumValue("3167806")]
         [Description("Soledade de Minas - MG")]
         SoledadedeMinas = 3167806,
@@ -7029,6 +8593,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3168002")]
         [Description("Taiobeiras - MG")]
         Taiobeiras = 3168002,
+
+        [EnumValue("3168051")]
+        [Description("Taparuba - MG")]
+        Taparuba = 3168051,
 
         [EnumValue("3168101")]
         [Description("Tapira - MG")]
@@ -7070,9 +8638,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Tocantins - MG")]
         Tocantins = 3169000,
 
+        [EnumValue("3169059")]
+        [Description("Tocos do Moji - MG")]
+        TocosdoMoji = 3169059,
+
         [EnumValue("3169109")]
         [Description("Toledo - MG")]
         Toledo = 3169109,
+
+        [EnumValue("3169208")]
+        [Description("Tombos - MG")]
+        Tombos = 3169208,
 
         [EnumValue("3169307")]
         [Description("Tres Coracoes - MG")]
@@ -7097,6 +8673,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3169703")]
         [Description("Turmalina - MG")]
         Turmalina = 3169703,
+
+        [EnumValue("3169802")]
+        [Description("Turvolandia - MG")]
+        Turvolandia = 3169802,
 
         [EnumValue("3169901")]
         [Description("Uba - MG")]
@@ -7217,6 +8797,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3171808")]
         [Description("Virginopolis - MG")]
         Virginopolis = 3171808,
+
+        [EnumValue("3171907")]
+        [Description("Virgolandia - MG")]
+        Virgolandia = 3171907,
 
         [EnumValue("3172004")]
         [Description("Visconde do Rio Branco - MG")]
@@ -7351,6 +8935,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Dois Irmaos do Buriti - MS")]
         DoisIrmaosdoBuriti = 5003488,
 
+        [EnumValue("5003504")]
+        [Description("Douradina - MS")]
+        Douradina = 5003504,
+
         [EnumValue("5003702")]
         [Description("Dourados - MS")]
         Dourados = 5003702,
@@ -7406,6 +8994,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5005004")]
         [Description("Jardim - MS")]
         Jardim_MS = 5005004,
+
+        [EnumValue("5005103")]
+        [Description("Jatei - MS")]
+        Jatei = 5005103,
 
         [EnumValue("5005152")]
         [Description("Juti - MS")]
@@ -7535,6 +9127,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tres Lagoas - MS")]
         TresLagoas = 5008305,
 
+        [EnumValue("5008404")]
+        [Description("Vicentina - MS")]
+        Vicentina = 5008404,
+
         //======Mato Grosso======
         [EnumValue("5100102")]
         [Description("Acorizal - MT")]
@@ -7552,9 +9148,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Alto Araguaia - MT")]
         AltoAraguaia = 5100300,
 
+        [EnumValue("5100359")]
+        [Description("Alto Boa Vista - MT")]
+        AltoBoaVista = 5100359,
+
         [EnumValue("5100409")]
         [Description("Alto Garcas - MT")]
         AltoGarcas = 5100409,
+
+        [EnumValue("5100508")]
+        [Description("Alto Paraguai - MT")]
+        AltoParaguai = 5100508,
 
         [EnumValue("5100607")]
         [Description("Alto Taquari - MT")]
@@ -7583,6 +9187,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5101407")]
         [Description("Aripuana - MT")]
         Aripuana = 5101407,
+
+        [EnumValue("5101605")]
+        [Description("Barao de Melgaco - MT")]
+        BaraodeMelgaco = 5101605,
 
         [EnumValue("5101704")]
         [Description("Barra do Bugres - MT")]
@@ -7624,6 +9232,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Campos de Julio - MT")]
         CamposdeJulio = 5102686,
 
+        [EnumValue("5102694")]
+        [Description("Canabrava do Norte - MT")]
+        CanabravadoNorte = 5102694,
+
         [EnumValue("5102702")]
         [Description("Canarana - MT")]
         Canarana_MT = 5102702,
@@ -7631,6 +9243,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5102793")]
         [Description("Carlinda - MT")]
         Carlinda = 5102793,
+
+        [EnumValue("5102850")]
+        [Description("Castanheira - MT")]
+        Castanheira = 5102850,
 
         [EnumValue("5103007")]
         [Description("Chapada dos Guimaraes - MT")]
@@ -7740,6 +9356,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jaciara - MT")]
         Jaciara = 5104807,
 
+        [EnumValue("5104906")]
+        [Description("Jangada - MT")]
+        Jangada = 5104906,
+
         [EnumValue("5105002")]
         [Description("Jauru - MT")]
         Jauru = 5105002,
@@ -7751,6 +9371,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5105150")]
         [Description("Juina - MT")]
         Juina = 5105150,
+
+        [EnumValue("5105176")]
+        [Description("Juruena - MT")]
+        Juruena = 5105176,
 
         [EnumValue("5105200")]
         [Description("Juscimeira - MT")]
@@ -7772,6 +9396,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Vila Bela da Santissima Trindade - MT")]
         VilaBeladaSantissimaTrindade = 5105507,
 
+        [EnumValue("5105580")]
+        [Description("Marcelandia - MT")]
+        Marcelandia = 5105580,
+
         [EnumValue("5105606")]
         [Description("Matupa - MT")]
         Matupa = 5105606,
@@ -7791,6 +9419,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5106109")]
         [Description("Nossa Senhora do Livramento - MT")]
         NossaSenhoradoLivramento = 5106109,
+
+        [EnumValue("5106158")]
+        [Description("Nova Bandeirantes - MT")]
+        NovaBandeirantes = 5106158,
+
+        [EnumValue("5106174")]
+        [Description("Nova Nazare - MT")]
+        NovaNazare = 5106174,
 
         [EnumValue("5106182")]
         [Description("Nova Lacerda - MT")]
@@ -7824,9 +9460,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Nova Xavantina - MT")]
         NovaXavantina = 5106257,
 
+        [EnumValue("5106265")]
+        [Description("Novo Mundo - MT")]
+        NovoMundo = 5106265,
+
+        [EnumValue("5106273")]
+        [Description("Novo Horizonte do Norte - MT")]
+        NovoHorizontedoNorte = 5106273,
+
         [EnumValue("5106281")]
         [Description("Novo Sao Joaquim - MT")]
         NovoSaoJoaquim = 5106281,
+
+        [EnumValue("5106299")]
+        [Description("Paranaita - MT")]
+        Paranaita = 5106299,
 
         [EnumValue("5106307")]
         [Description("Paranatinga - MT")]
@@ -7916,6 +9564,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Santa Carmem - MT")]
         SantaCarmem = 5107248,
 
+        [EnumValue("5107263")]
+        [Description("Santo Afonso - MT")]
+        SantoAfonso = 5107263,
+
         [EnumValue("5107297")]
         [Description("Sao Jose do Povo - MT")]
         SaoJosedoPovo = 5107297,
@@ -7943,6 +9595,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5107701")]
         [Description("Rosario Oeste - MT")]
         RosarioOeste = 5107701,
+
+        [EnumValue("5107743")]
+        [Description("Santa Cruz do Xingu - MT")]
+        SantaCruzdoXingu = 5107743,
 
         [EnumValue("5107750")]
         [Description("Salto do Ceu - MT")]
@@ -7996,6 +9652,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tapurah - MT")]
         Tapurah = 5108006,
 
+        [EnumValue("5108055")]
+        [Description("Terra Nova do Norte - MT")]
+        TerraNovadoNorte = 5108055,
+
         [EnumValue("5108105")]
         [Description("Tesouro - MT")]
         Tesouro = 5108105,
@@ -8003,6 +9663,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5108204")]
         [Description("Torixoreu - MT")]
         Torixoreu = 5108204,
+
+        [EnumValue("5108303")]
+        [Description("Uniao do Sul - MT")]
+        UniaodoSul = 5108303,
 
         [EnumValue("5108352")]
         [Description("Vale de Sao Domingos - MT")]
@@ -8019,6 +9683,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("5108600")]
         [Description("Vila Rica - MT")]
         VilaRica = 5108600,
+
+        [EnumValue("5108808")]
+        [Description("Nova Guarita - MT")]
+        NovaGuarita = 5108808,
 
         [EnumValue("5108857")]
         [Description("Nova Marilandia - MT")]
@@ -8045,6 +9713,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Acara - PA")]
         Acara = 1500206,
 
+        [EnumValue("1500305")]
+        [Description("Afua - PA")]
+        Afua = 1500305,
+
         [EnumValue("1500347")]
         [Description("Agua Azul do Norte - PA")]
         AguaAzuldoNorte = 1500347,
@@ -8053,9 +9725,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Alenquer - PA")]
         Alenquer = 1500404,
 
+        [EnumValue("1500503")]
+        [Description("Almeirim - PA")]
+        Almeirim = 1500503,
+
         [EnumValue("1500602")]
         [Description("Altamira - PA")]
         Altamira = 1500602,
+
+        [EnumValue("1500701")]
+        [Description("Anajas - PA")]
+        Anajas = 1500701,
 
         [EnumValue("1500800")]
         [Description("Ananindeua - PA")]
@@ -8165,6 +9845,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Castanhal - PA")]
         Castanhal = 1502400,
 
+        [EnumValue("1502509")]
+        [Description("Chaves - PA")]
+        Chaves = 1502509,
+
+        [EnumValue("1502608")]
+        [Description("Colares - PA")]
+        Colares = 1502608,
+
         [EnumValue("1502707")]
         [Description("Conceicao do Araguaia - PA")]
         ConceicaodoAraguaia = 1502707,
@@ -8201,9 +9889,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Eldorado do Carajas - PA")]
         EldoradodoCarajas = 1502954,
 
+        [EnumValue("1503002")]
+        [Description("Faro - PA")]
+        Faro = 1503002,
+
+        [EnumValue("1503044")]
+        [Description("Floresta do Araguaia - PA")]
+        FlorestadoAraguaia = 1503044,
+
         [EnumValue("1503077")]
         [Description("Garrafao do Norte - PA")]
         GarrafaodoNorte = 1503077,
+
+        [EnumValue("1503093")]
+        [Description("Goianesia do Para - PA")]
+        GoianesiadoPara = 1503093,
 
         [EnumValue("1503101")]
         [Description("Gurupa - PA")]
@@ -8264,6 +9964,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1504208")]
         [Description("Maraba - PA")]
         Maraba = 1504208,
+
+        [EnumValue("1504307")]
+        [Description("Maracana - PA")]
+        Maracana = 1504307,
+
+        [EnumValue("1504406")]
+        [Description("Marapanim - PA")]
+        Marapanim = 1504406,
 
         [EnumValue("1504422")]
         [Description("Marituba - PA")]
@@ -8329,6 +10037,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Oriximina - PA")]
         Oriximina = 1505304,
 
+        [EnumValue("1505403")]
+        [Description("Ourem - PA")]
+        Ourem = 1505403,
+
         [EnumValue("1505437")]
         [Description("Ourilandia do Norte - PA")]
         OurilandiadoNorte = 1505437,
@@ -8385,6 +10097,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Primavera - PA")]
         Primavera = 1506104,
 
+        [EnumValue("1506112")]
+        [Description("Quatipuru - PA")]
+        Quatipuru = 1506112,
+
         [EnumValue("1506138")]
         [Description("Redencao - PA")]
         Redencao_PA = 1506138,
@@ -8408,6 +10124,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1506302")]
         [Description("Salvaterra - PA")]
         Salvaterra = 1506302,
+
+        [EnumValue("1506351")]
+        [Description("Santa Barbara do Para - PA")]
+        SantaBarbaradoPara = 1506351,
 
         [EnumValue("1506401")]
         [Description("Santa Cruz do Arari - PA")]
@@ -8476,6 +10196,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1507474")]
         [Description("Sao Joao de Pirabas - PA")]
         SaoJoaodePirabas = 1507474,
+
+        [EnumValue("1507508")]
+        [Description("Sao Joao do Araguaia - PA")]
+        SaoJoaodoAraguaia = 1507508,
 
         [EnumValue("1507607")]
         [Description("Sao Miguel do Guama - PA")]
@@ -8570,6 +10294,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Alagoa Nova - PB")]
         AlagoaNova = 2500403,
 
+        [EnumValue("2500502")]
+        [Description("Alagoinha - PB")]
+        Alagoinha = 2500502,
+
         [EnumValue("2500536")]
         [Description("Alcantil - PB")]
         Alcantil = 2500536,
@@ -8582,6 +10310,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Alhandra - PB")]
         Alhandra = 2500601,
 
+        [EnumValue("2500700")]
+        [Description("Sao Joao do Rio do Peixe - PB")]
+        SaoJoaodoRiodoPeixe = 2500700,
+
+        [EnumValue("2500734")]
+        [Description("Amparo - PB")]
+        Amparo = 2500734,
+
         [EnumValue("2500775")]
         [Description("Aparecida - PB")]
         Aparecida = 2500775,
@@ -8590,9 +10326,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Aracagi - PB")]
         Aracagi = 2500809,
 
+        [EnumValue("2500908")]
+        [Description("Arara - PB")]
+        Arara = 2500908,
+
         [EnumValue("2501005")]
         [Description("Araruna - PB")]
         Araruna = 2501005,
+
+        [EnumValue("2501104")]
+        [Description("Areia - PB")]
+        Areia = 2501104,
 
         [EnumValue("2501153")]
         [Description("Areia de Baraunas - PB")]
@@ -8606,13 +10350,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Aroeiras - PB")]
         Aroeiras = 2501302,
 
+        [EnumValue("2501351")]
+        [Description("Assuncao - PB")]
+        Assuncao = 2501351,
+
+        [EnumValue("2501401")]
+        [Description("Baia da Traicao - PB")]
+        BaiadaTraicao = 2501401,
+
+        [EnumValue("2501500")]
+        [Description("Bananeiras - PB")]
+        Bananeiras = 2501500,
+
         [EnumValue("2501534")]
         [Description("Barauna - PB")]
         Barauna = 2501534,
 
+        [EnumValue("2501575")]
+        [Description("Barra de Santana - PB")]
+        BarradeSantana = 2501575,
+
         [EnumValue("2501609")]
         [Description("Barra de Santa Rosa - PB")]
         BarradeSantaRosa = 2501609,
+
+        [EnumValue("2501708")]
+        [Description("Barra de Sao Miguel - PB")]
+        BarradeSaoMiguel_PB = 2501708,
 
         [EnumValue("2501807")]
         [Description("Bayeux - PB")]
@@ -8634,6 +10398,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Boa Ventura - PB")]
         BoaVentura = 2502102,
 
+        [EnumValue("2502151")]
+        [Description("Boa Vista - PB")]
+        BoaVista = 2502151,
+
         [EnumValue("2502201")]
         [Description("Bom Jesus - PB")]
         BomJesus = 2502201,
@@ -8645,6 +10413,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2502409")]
         [Description("Bonito de Santa Fe - PB")]
         BonitodeSantaFe = 2502409,
+
+        [EnumValue("2502508")]
+        [Description("Boqueirao - PB")]
+        Boqueirao = 2502508,
 
         [EnumValue("2502607")]
         [Description("Igaracy - PB")]
@@ -8666,6 +10438,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Caapora - PB")]
         Caapora = 2503001,
 
+        [EnumValue("2503100")]
+        [Description("Cabaceiras - PB")]
+        Cabaceiras = 2503100,
+
         [EnumValue("2503209")]
         [Description("Cabedelo - PB")]
         Cabedelo = 2503209,
@@ -8681,6 +10457,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2503506")]
         [Description("Cacimba de Dentro - PB")]
         CacimbadeDentro = 2503506,
+
+        [EnumValue("2503555")]
+        [Description("Cacimbas - PB")]
+        Cacimbas = 2503555,
+
+        [EnumValue("2503605")]
+        [Description("Caicara - PB")]
+        Caicara = 2503605,
 
         [EnumValue("2503704")]
         [Description("Cajazeiras - PB")]
@@ -8702,6 +10486,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Campina Grande - PB")]
         CampinaGrande = 2504009,
 
+        [EnumValue("2504033")]
+        [Description("Capim - PB")]
+        Capim = 2504033,
+
         [EnumValue("2504074")]
         [Description("Caraubas - PB")]
         Caraubas = 2504074,
@@ -8709,6 +10497,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2504108")]
         [Description("Carrapateira - PB")]
         Carrapateira = 2504108,
+
+        [EnumValue("2504157")]
+        [Description("Casserengue - PB")]
+        Casserengue = 2504157,
 
         [EnumValue("2504207")]
         [Description("Catingueira - PB")]
@@ -8726,6 +10518,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Conceicao - PB")]
         Conceicao = 2504405,
 
+        [EnumValue("2504504")]
+        [Description("Condado - PB")]
+        Condado = 2504504,
+
         [EnumValue("2504603")]
         [Description("Conde - PB")]
         Conde_PB = 2504603,
@@ -8733,6 +10529,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2504702")]
         [Description("Congo - PB")]
         Congo = 2504702,
+
+        [EnumValue("2504801")]
+        [Description("Coremas - PB")]
+        Coremas = 2504801,
+
+        [EnumValue("2504850")]
+        [Description("Coxixola - PB")]
+        Coxixola = 2504850,
 
         [EnumValue("2504900")]
         [Description("Cruz do Espirito Santo - PB")]
@@ -8742,6 +10546,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Cubati - PB")]
         Cubati = 2505006,
 
+        [EnumValue("2505105")]
+        [Description("Cuite - PB")]
+        Cuite = 2505105,
+
         [EnumValue("2505204")]
         [Description("Cuitegi - PB")]
         Cuitegi = 2505204,
@@ -8749,6 +10557,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2505238")]
         [Description("Cuite de Mamanguape - PB")]
         CuitedeMamanguape = 2505238,
+
+        [EnumValue("2505279")]
+        [Description("Curral de Cima - PB")]
+        CurraldeCima = 2505279,
 
         [EnumValue("2505303")]
         [Description("Curral Velho - PB")]
@@ -8762,6 +10574,22 @@ namespace ACBrLib.Core.NFSe
         [Description("Desterro - PB")]
         Desterro = 2505402,
 
+        [EnumValue("2505501")]
+        [Description("Vista Serrana - PB")]
+        VistaSerrana = 2505501,
+
+        [EnumValue("2505600")]
+        [Description("Diamante - PB")]
+        Diamante = 2505600,
+
+        [EnumValue("2505709")]
+        [Description("Dona Ines - PB")]
+        DonaInes = 2505709,
+
+        [EnumValue("2505808")]
+        [Description("Duas Estradas - PB")]
+        DuasEstradas = 2505808,
+
         [EnumValue("2505907")]
         [Description("Emas - PB")]
         Emas = 2505907,
@@ -8769,6 +10597,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2506004")]
         [Description("Esperanca - PB")]
         Esperanca = 2506004,
+
+        [EnumValue("2506103")]
+        [Description("Fagundes - PB")]
+        Fagundes = 2506103,
 
         [EnumValue("2506202")]
         [Description("Frei Martinho - PB")]
@@ -8790,6 +10622,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Gurjao - PB")]
         Gurjao = 2506509,
 
+        [EnumValue("2506608")]
+        [Description("Ibiara - PB")]
+        Ibiara = 2506608,
+
+        [EnumValue("2506707")]
+        [Description("Imaculada - PB")]
+        Imaculada = 2506707,
+
+        [EnumValue("2506806")]
+        [Description("Inga - PB")]
+        Inga = 2506806,
+
         [EnumValue("2506905")]
         [Description("Itabaiana - PB")]
         Itabaiana = 2506905,
@@ -8806,6 +10650,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Itatuba - PB")]
         Itatuba = 2507200,
 
+        [EnumValue("2507309")]
+        [Description("Jacarau - PB")]
+        Jacarau = 2507309,
+
         [EnumValue("2507408")]
         [Description("Jerico - PB")]
         Jerico = 2507408,
@@ -8813,6 +10661,18 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2507507")]
         [Description("Joao Pessoa - PB")]
         JoaoPessoa = 2507507,
+
+        [EnumValue("2507606")]
+        [Description("Juarez Tavora - PB")]
+        JuarezTavora = 2507606,
+
+        [EnumValue("2507705")]
+        [Description("Juazeirinho - PB")]
+        Juazeirinho = 2507705,
+
+        [EnumValue("2507804")]
+        [Description("Junco do Serido - PB")]
+        JuncodoSerido = 2507804,
 
         [EnumValue("2507903")]
         [Description("Juripiranga - PB")]
@@ -8829,6 +10689,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2508208")]
         [Description("Lagoa de Dentro - PB")]
         LagoadeDentro = 2508208,
+
+        [EnumValue("2508307")]
+        [Description("Lagoa Seca - PB")]
+        LagoaSeca = 2508307,
+
+        [EnumValue("2508406")]
+        [Description("Lastro - PB")]
+        Lastro = 2508406,
 
         [EnumValue("2508505")]
         [Description("Livramento - PB")]
@@ -8858,9 +10726,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Manaira - PB")]
         Manaira = 2509008,
 
+        [EnumValue("2509057")]
+        [Description("Marcacao - PB")]
+        Marcacao = 2509057,
+
         [EnumValue("2509107")]
         [Description("Mari - PB")]
         Mari = 2509107,
+
+        [EnumValue("2509156")]
+        [Description("Marizopolis - PB")]
+        Marizopolis = 2509156,
 
         [EnumValue("2509206")]
         [Description("Massaranduba - PB")]
@@ -8870,6 +10746,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Mataraca - PB")]
         Mataraca = 2509305,
 
+        [EnumValue("2509339")]
+        [Description("Matinhas - PB")]
+        Matinhas = 2509339,
+
+        [EnumValue("2509370")]
+        [Description("Mato Grosso - PB")]
+        MatoGrosso = 2509370,
+
+        [EnumValue("2509396")]
+        [Description("Matureia - PB")]
+        Matureia = 2509396,
+
         [EnumValue("2509404")]
         [Description("Mogeiro - PB")]
         Mogeiro = 2509404,
@@ -8878,9 +10766,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Montadas - PB")]
         Montadas = 2509503,
 
+        [EnumValue("2509602")]
+        [Description("Monte Horebe - PB")]
+        MonteHorebe = 2509602,
+
         [EnumValue("2509701")]
         [Description("Monteiro - PB")]
         Monteiro = 2509701,
+
+        [EnumValue("2509800")]
+        [Description("Mulungu - PB")]
+        Mulungu_PB = 2509800,
+
+        [EnumValue("2509909")]
+        [Description("Natuba - PB")]
+        Natuba = 2509909,
 
         [EnumValue("2510006")]
         [Description("Nazarezinho - PB")]
@@ -8893,6 +10793,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2510204")]
         [Description("Nova Olinda - PB")]
         NovaOlinda_PB = 2510204,
+
+        [EnumValue("2510303")]
+        [Description("Nova Palmeira - PB")]
+        NovaPalmeira = 2510303,
 
         [EnumValue("2510402")]
         [Description("Olho dAgua - PB")]
@@ -8909,6 +10813,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2510659")]
         [Description("Parari - PB")]
         Parari = 2510659,
+
+        [EnumValue("2510709")]
+        [Description("Passagem - PB")]
+        Passagem = 2510709,
 
         [EnumValue("2510808")]
         [Description("Patos - PB")]
@@ -8938,6 +10846,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Picui - PB")]
         Picui = 2511400,
 
+        [EnumValue("2511509")]
+        [Description("Pilar - PB")]
+        Pilar_PB = 2511509,
+
         [EnumValue("2511608")]
         [Description("Piloes - PB")]
         Piloes = 2511608,
@@ -8950,6 +10862,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Pirpirituba - PB")]
         Pirpirituba = 2511806,
 
+        [EnumValue("2511905")]
+        [Description("Pitimbu - PB")]
+        Pitimbu = 2511905,
+
         [EnumValue("2512002")]
         [Description("Pocinhos - PB")]
         Pocinhos = 2512002,
@@ -8957,6 +10873,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2512036")]
         [Description("Poco Dantas - PB")]
         PocoDantas = 2512036,
+
+        [EnumValue("2512077")]
+        [Description("Poco de Jose de Moura - PB")]
+        PocodeJosedeMoura = 2512077,
 
         [EnumValue("2512101")]
         [Description("Pombal - PB")]
@@ -8974,6 +10894,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Puxinana - PB")]
         Puxinana = 2512408,
 
+        [EnumValue("2512507")]
+        [Description("Queimadas - PB")]
+        Queimadas_PB = 2512507,
+
         [EnumValue("2512606")]
         [Description("Quixaba - PB")]
         Quixaba = 2512606,
@@ -8990,6 +10914,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Riachao - PB")]
         Riachao_PB = 2512747,
 
+        [EnumValue("2512754")]
+        [Description("Riachao do Bacamarte - PB")]
+        RiachaodoBacamarte = 2512754,
+
         [EnumValue("2512762")]
         [Description("Riachao do Poco - PB")]
         RiachaodoPoco = 2512762,
@@ -9005,6 +10933,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2512903")]
         [Description("Rio Tinto - PB")]
         RioTinto = 2512903,
+
+        [EnumValue("2513000")]
+        [Description("Salgadinho - PB")]
+        Salgadinho = 2513000,
+
+        [EnumValue("2513109")]
+        [Description("Salgado de Sao Felix - PB")]
+        SalgadodeSaoFelix = 2513109,
 
         [EnumValue("2513158")]
         [Description("Santa Cecilia - PB")]
@@ -9030,9 +10966,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Santana de Mangueira - PB")]
         SantanadeMangueira = 2513505,
 
+        [EnumValue("2513604")]
+        [Description("Santana dos Garrotes - PB")]
+        SantanadosGarrotes = 2513604,
+
         [EnumValue("2513653")]
         [Description("Joca Claudino - PB")]
         JocaClaudino = 2513653,
+
+        [EnumValue("2513703")]
+        [Description("Santa Rita - PB")]
+        SantaRita_PB = 2513703,
+
+        [EnumValue("2513802")]
+        [Description("Santa Teresinha - PB")]
+        SantaTeresinha = 2513802,
+
+        [EnumValue("2513851")]
+        [Description("Santo Andre - PB")]
+        SantoAndre = 2513851,
+
+        [EnumValue("2513901")]
+        [Description("Sao Bento - PB")]
+        SaoBento_PB = 2513901,
+
+        [EnumValue("2513927")]
+        [Description("Sao Bentinho - PB")]
+        SaoBentinho = 2513927,
+
+        [EnumValue("2513943")]
+        [Description("Sao Domingos do Cariri - PB")]
+        SaoDomingosdoCariri = 2513943,
 
         [EnumValue("2513968")]
         [Description("Sao Domingos - PB")]
@@ -9054,6 +11018,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose da Lagoa Tapada - PB")]
         SaoJosedaLagoaTapada = 2514206,
 
+        [EnumValue("2514305")]
+        [Description("Sao Jose de Caiana - PB")]
+        SaoJosedeCaiana = 2514305,
+
+        [EnumValue("2514404")]
+        [Description("Sao Jose de Espinharas - PB")]
+        SaoJosedeEspinharas = 2514404,
+
         [EnumValue("2514453")]
         [Description("Sao Jose dos Ramos - PB")]
         SaoJosedosRamos = 2514453,
@@ -9061,6 +11033,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2514503")]
         [Description("Sao Jose de Piranhas - PB")]
         SaoJosedePiranhas = 2514503,
+
+        [EnumValue("2514552")]
+        [Description("Sao Jose de Princesa - PB")]
+        SaoJosedePrincesa = 2514552,
 
         [EnumValue("2514602")]
         [Description("Sao Jose do Bonfim - PB")]
@@ -9070,9 +11046,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose do Brejo do Cruz - PB")]
         SaoJosedoBrejodoCruz = 2514651,
 
+        [EnumValue("2514701")]
+        [Description("Sao Jose do Sabugi - PB")]
+        SaoJosedoSabugi = 2514701,
+
         [EnumValue("2514800")]
         [Description("Sao Jose dos Cordeiros - PB")]
         SaoJosedosCordeiros = 2514800,
+
+        [EnumValue("2514909")]
+        [Description("Sao Mamede - PB")]
+        SaoMamede = 2514909,
 
         [EnumValue("2515005")]
         [Description("Sao Miguel de Taipu - PB")]
@@ -9101,6 +11085,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2515609")]
         [Description("Serra da Raiz - PB")]
         SerradaRaiz = 2515609,
+
+        [EnumValue("2515708")]
+        [Description("Serra Grande - PB")]
+        SerraGrande = 2515708,
 
         [EnumValue("2515807")]
         [Description("Serra Redonda - PB")]
@@ -9134,6 +11122,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Sousa - PB")]
         Sousa = 2516201,
 
+        [EnumValue("2516300")]
+        [Description("Sume - PB")]
+        Sume = 2516300,
+
+        [EnumValue("2516409")]
+        [Description("Campo de Santana - PB")]
+        CampodeSantana = 2516409,
+
         [EnumValue("2516508")]
         [Description("Taperoa - PB")]
         Taperoa_PB = 2516508,
@@ -9162,9 +11158,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Umbuzeiro - PB")]
         Umbuzeiro = 2517001,
 
+        [EnumValue("2517100")]
+        [Description("Varzea - PB")]
+        Varzea = 2517100,
+
         [EnumValue("2517209")]
         [Description("Vieiropolis - PB")]
         Vieiropolis = 2517209,
+
+        [EnumValue("2517407")]
+        [Description("Zabele - PB")]
+        Zabele = 2517407,
 
         //======Pernambuco======
         [EnumValue("2600054")]
@@ -9191,6 +11195,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Aguas Belas - PE")]
         AguasBelas = 2600500,
 
+        [EnumValue("2600609")]
+        [Description("Alagoinha - PE")]
+        Alagoinha_PE = 2600609,
+
+        [EnumValue("2600708")]
+        [Description("Alianca - PE")]
+        Alianca = 2600708,
+
         [EnumValue("2600807")]
         [Description("Altinho - PE")]
         Altinho = 2600807,
@@ -9207,6 +11219,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Aracoiaba - PE")]
         Aracoiaba_PE = 2601052,
 
+        [EnumValue("2601102")]
+        [Description("Araripina - PE")]
+        Araripina = 2601102,
+
         [EnumValue("2601201")]
         [Description("Arcoverde - PE")]
         Arcoverde = 2601201,
@@ -9215,9 +11231,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Barra de Guabiraba - PE")]
         BarradeGuabiraba = 2601300,
 
+        [EnumValue("2601409")]
+        [Description("Barreiros - PE")]
+        Barreiros = 2601409,
+
         [EnumValue("2601508")]
         [Description("Belem de Maria - PE")]
         BelemdeMaria = 2601508,
+
+        [EnumValue("2601607")]
+        [Description("Belem de Sao Francisco - PE")]
+        BelemdeSaoFrancisco = 2601607,
 
         [EnumValue("2601706")]
         [Description("Belo Jardim - PE")]
@@ -9230,6 +11254,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2601904")]
         [Description("Bezerros - PE")]
         Bezerros = 2601904,
+
+        [EnumValue("2602001")]
+        [Description("Bodoco - PE")]
+        Bodoco = 2602001,
 
         [EnumValue("2602100")]
         [Description("Bom Conselho - PE")]
@@ -9247,9 +11275,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Brejao - PE")]
         Brejao = 2602407,
 
+        [EnumValue("2602506")]
+        [Description("Brejinho - PE")]
+        Brejinho = 2602506,
+
         [EnumValue("2602605")]
         [Description("Brejo da Madre de Deus - PE")]
         BrejodaMadredeDeus = 2602605,
+
+        [EnumValue("2602704")]
+        [Description("Buenos Aires - PE")]
+        BuenosAires = 2602704,
 
         [EnumValue("2602803")]
         [Description("Buique - PE")]
@@ -9259,6 +11295,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Cabo de Santo Agostinho - PE")]
         CabodeSantoAgostinho = 2602902,
 
+        [EnumValue("2603009")]
+        [Description("Cabrobo - PE")]
+        Cabrobo = 2603009,
+
+        [EnumValue("2603108")]
+        [Description("Cachoeirinha - PE")]
+        Cachoeirinha = 2603108,
+
         [EnumValue("2603207")]
         [Description("Caetes - PE")]
         Caetes = 2603207,
@@ -9266,6 +11310,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2603306")]
         [Description("Calcado - PE")]
         Calcado = 2603306,
+
+        [EnumValue("2603405")]
+        [Description("Calumbi - PE")]
+        Calumbi = 2603405,
 
         [EnumValue("2603454")]
         [Description("Camaragibe - PE")]
@@ -9311,6 +11359,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Catende - PE")]
         Catende = 2604205,
 
+        [EnumValue("2604304")]
+        [Description("Cedro - PE")]
+        Cedro_PE = 2604304,
+
+        [EnumValue("2604403")]
+        [Description("Cha de Alegria - PE")]
+        ChadeAlegria = 2604403,
+
         [EnumValue("2604502")]
         [Description("Cha Grande - PE")]
         ChaGrande = 2604502,
@@ -9323,9 +11379,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Correntes - PE")]
         Correntes = 2604700,
 
+        [EnumValue("2604809")]
+        [Description("Cortes - PE")]
+        Cortes = 2604809,
+
+        [EnumValue("2604908")]
+        [Description("Cumaru - PE")]
+        Cumaru = 2604908,
+
         [EnumValue("2605004")]
         [Description("Cupira - PE")]
         Cupira = 2605004,
+
+        [EnumValue("2605103")]
+        [Description("Custodia - PE")]
+        Custodia = 2605103,
+
+        [EnumValue("2605152")]
+        [Description("Dormentes - PE")]
+        Dormentes = 2605152,
 
         [EnumValue("2605202")]
         [Description("Escada - PE")]
@@ -9339,6 +11411,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Feira Nova - PE")]
         FeiraNova = 2605400,
 
+        [EnumValue("2605459")]
+        [Description("Fernando de Noronha - PE")]
+        FernandodeNoronha = 2605459,
+
         [EnumValue("2605509")]
         [Description("Ferreiros - PE")]
         Ferreiros = 2605509,
@@ -9350,6 +11426,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2605707")]
         [Description("Floresta - PE")]
         Floresta = 2605707,
+
+        [EnumValue("2605806")]
+        [Description("Frei Miguelinho - PE")]
+        FreiMiguelinho = 2605806,
+
+        [EnumValue("2605905")]
+        [Description("Gameleira - PE")]
+        Gameleira = 2605905,
 
         [EnumValue("2606002")]
         [Description("Garanhuns - PE")]
@@ -9374,6 +11458,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2606507")]
         [Description("Iati - PE")]
         Iati = 2606507,
+
+        [EnumValue("2606606")]
+        [Description("Ibimirim - PE")]
+        Ibimirim = 2606606,
 
         [EnumValue("2606705")]
         [Description("Ibirajuba - PE")]
@@ -9411,9 +11499,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Itaiba - PE")]
         Itaiba = 2607505,
 
+        [EnumValue("2607604")]
+        [Description("Ilha de Itamaraca - PE")]
+        IlhadeItamaraca = 2607604,
+
         [EnumValue("2607653")]
         [Description("Itambe - PE")]
         Itambe_PE = 2607653,
+
+        [EnumValue("2607703")]
+        [Description("Itapetim - PE")]
+        Itapetim = 2607703,
+
+        [EnumValue("2607752")]
+        [Description("Itapissuma - PE")]
+        Itapissuma = 2607752,
 
         [EnumValue("2607802")]
         [Description("Itaquitinga - PE")]
@@ -9431,6 +11531,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jatauba - PE")]
         Jatauba = 2608008,
 
+        [EnumValue("2608057")]
+        [Description("Jatoba - PE")]
+        Jatoba_PE = 2608057,
+
         [EnumValue("2608107")]
         [Description("Joao Alfredo - PE")]
         JoaoAlfredo = 2608107,
@@ -9447,6 +11551,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jupi - PE")]
         Jupi = 2608305,
 
+        [EnumValue("2608404")]
+        [Description("Jurema - PE")]
+        Jurema = 2608404,
+
         [EnumValue("2608453")]
         [Description("Lagoa do Carro - PE")]
         LagoadoCarro = 2608453,
@@ -9454,6 +11562,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2608503")]
         [Description("Lagoa de Itaenga - PE")]
         LagoadeItaenga = 2608503,
+
+        [EnumValue("2608602")]
+        [Description("Lagoa do Ouro - PE")]
+        LagoadoOuro = 2608602,
 
         [EnumValue("2608701")]
         [Description("Lagoa dos Gatos - PE")]
@@ -9467,13 +11579,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Lajedo - PE")]
         Lajedo = 2608800,
 
+        [EnumValue("2608909")]
+        [Description("Limoeiro - PE")]
+        Limoeiro = 2608909,
+
+        [EnumValue("2609006")]
+        [Description("Macaparana - PE")]
+        Macaparana = 2609006,
+
         [EnumValue("2609105")]
         [Description("Machados - PE")]
         Machados = 2609105,
 
+        [EnumValue("2609154")]
+        [Description("Manari - PE")]
+        Manari = 2609154,
+
+        [EnumValue("2609204")]
+        [Description("Maraial - PE")]
+        Maraial = 2609204,
+
+        [EnumValue("2609303")]
+        [Description("Mirandiba - PE")]
+        Mirandiba = 2609303,
+
         [EnumValue("2609402")]
         [Description("Moreno - PE")]
         Moreno = 2609402,
+
+        [EnumValue("2609501")]
+        [Description("Nazare da Mata - PE")]
+        NazaredaMata = 2609501,
 
         [EnumValue("2609600")]
         [Description("Olinda - PE")]
@@ -9495,6 +11631,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Palmares - PE")]
         Palmares = 2610004,
 
+        [EnumValue("2610103")]
+        [Description("Palmeirina - PE")]
+        Palmeirina = 2610103,
+
         [EnumValue("2610202")]
         [Description("Panelas - PE")]
         Panelas = 2610202,
@@ -9502,6 +11642,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2610301")]
         [Description("Paranatama - PE")]
         Paranatama = 2610301,
+
+        [EnumValue("2610400")]
+        [Description("Parnamirim - PE")]
+        Parnamirim = 2610400,
 
         [EnumValue("2610509")]
         [Description("Passira - PE")]
@@ -9514,6 +11658,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2610707")]
         [Description("Paulista - PE")]
         Paulista_PE = 2610707,
+
+        [EnumValue("2610806")]
+        [Description("Pedra - PE")]
+        Pedra = 2610806,
 
         [EnumValue("2610905")]
         [Description("Pesqueira - PE")]
@@ -9538,6 +11686,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2611408")]
         [Description("Primavera - PE")]
         Primavera_PE = 2611408,
+
+        [EnumValue("2611507")]
+        [Description("Quipapa - PE")]
+        Quipapa = 2611507,
 
         [EnumValue("2611533")]
         [Description("Quixaba - PE")]
@@ -9567,13 +11719,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Salgadinho - PE")]
         Salgadinho_PE = 2612109,
 
+        [EnumValue("2612208")]
+        [Description("Salgueiro - PE")]
+        Salgueiro = 2612208,
+
         [EnumValue("2612307")]
         [Description("Saloa - PE")]
         Saloa = 2612307,
 
+        [EnumValue("2612406")]
+        [Description("Sanharo - PE")]
+        Sanharo = 2612406,
+
         [EnumValue("2612455")]
         [Description("Santa Cruz - PE")]
         SantaCruz_PE = 2612455,
+
+        [EnumValue("2612471")]
+        [Description("Santa Cruz da Baixa Verde - PE")]
+        SantaCruzdaBaixaVerde = 2612471,
 
         [EnumValue("2612505")]
         [Description("Santa Cruz do Capibaribe - PE")]
@@ -9582,6 +11746,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2612554")]
         [Description("Santa Filomena - PE")]
         SantaFilomena = 2612554,
+
+        [EnumValue("2612604")]
+        [Description("Santa Maria da Boa Vista - PE")]
+        SantaMariadaBoaVista = 2612604,
 
         [EnumValue("2612703")]
         [Description("Santa Maria do Cambuca - PE")]
@@ -9595,6 +11763,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Benedito do Sul - PE")]
         SaoBeneditodoSul = 2612901,
 
+        [EnumValue("2613008")]
+        [Description("Sao Bento do Una - PE")]
+        SaoBentodoUna = 2613008,
+
         [EnumValue("2613107")]
         [Description("Sao Caitano - PE")]
         SaoCaitano = 2613107,
@@ -9603,9 +11775,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Joao - PE")]
         SaoJoao = 2613206,
 
+        [EnumValue("2613305")]
+        [Description("Sao Joaquim do Monte - PE")]
+        SaoJoaquimdoMonte = 2613305,
+
+        [EnumValue("2613404")]
+        [Description("Sao Jose da Coroa Grande - PE")]
+        SaoJosedaCoroaGrande = 2613404,
+
+        [EnumValue("2613503")]
+        [Description("Sao Jose do Belmonte - PE")]
+        SaoJosedoBelmonte = 2613503,
+
+        [EnumValue("2613602")]
+        [Description("Sao Jose do Egito - PE")]
+        SaoJosedoEgito = 2613602,
+
         [EnumValue("2613701")]
         [Description("Sao Lourenco da Mata - PE")]
         SaoLourencodaMata = 2613701,
+
+        [EnumValue("2613800")]
+        [Description("Sao Vicente Ferrer - PE")]
+        SaoVicenteFerrer_PE = 2613800,
 
         [EnumValue("2613909")]
         [Description("Serra Talhada - PE")]
@@ -9627,6 +11819,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Moreilandia - PE")]
         Moreilandia = 2614303,
 
+        [EnumValue("2614402")]
+        [Description("Solidao - PE")]
+        Solidao = 2614402,
+
+        [EnumValue("2614501")]
+        [Description("Surubim - PE")]
+        Surubim = 2614501,
+
         [EnumValue("2614600")]
         [Description("Tabira - PE")]
         Tabira = 2614600,
@@ -9635,13 +11835,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Tacaimbo - PE")]
         Tacaimbo = 2614709,
 
+        [EnumValue("2614808")]
+        [Description("Tacaratu - PE")]
+        Tacaratu = 2614808,
+
         [EnumValue("2614857")]
         [Description("Tamandare - PE")]
         Tamandare = 2614857,
 
+        [EnumValue("2615003")]
+        [Description("Taquaritinga do Norte - PE")]
+        TaquaritingadoNorte = 2615003,
+
         [EnumValue("2615102")]
         [Description("Terezinha - PE")]
         Terezinha = 2615102,
+
+        [EnumValue("2615201")]
+        [Description("Terra Nova - PE")]
+        TerraNova_PE = 2615201,
 
         [EnumValue("2615300")]
         [Description("Timbauba - PE")]
@@ -9659,6 +11871,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Trindade - PE")]
         Trindade_PE = 2615607,
 
+        [EnumValue("2615706")]
+        [Description("Triunfo - PE")]
+        Triunfo_PE = 2615706,
+
+        [EnumValue("2615805")]
+        [Description("Tupanatinga - PE")]
+        Tupanatinga = 2615805,
+
         [EnumValue("2615904")]
         [Description("Tuparetama - PE")]
         Tuparetama = 2615904,
@@ -9670,6 +11890,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2616100")]
         [Description("Verdejante - PE")]
         Verdejante = 2616100,
+
+        [EnumValue("2616183")]
+        [Description("Vertente do Lerio - PE")]
+        VertentedoLerio = 2616183,
 
         [EnumValue("2616209")]
         [Description("Vertentes - PE")]
@@ -9696,6 +11920,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Agricolandia - PI")]
         Agricolandia = 2200103,
 
+        [EnumValue("2200202")]
+        [Description("Agua Branca - PI")]
+        AguaBranca_PI = 2200202,
+
         [EnumValue("2200251")]
         [Description("Alagoinha do Piaui - PI")]
         AlagoinhadoPiaui = 2200251,
@@ -9716,9 +11944,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Alvorada do Gurgueia - PI")]
         AlvoradadoGurgueia = 2200459,
 
+        [EnumValue("2200509")]
+        [Description("Amarante - PI")]
+        Amarante = 2200509,
+
+        [EnumValue("2200608")]
+        [Description("Angical do Piaui - PI")]
+        AngicaldoPiaui = 2200608,
+
+        [EnumValue("2200707")]
+        [Description("Anisio de Abreu - PI")]
+        AnisiodeAbreu = 2200707,
+
+        [EnumValue("2200806")]
+        [Description("Antonio Almeida - PI")]
+        AntonioAlmeida = 2200806,
+
         [EnumValue("2200905")]
         [Description("Aroazes - PI")]
         Aroazes = 2200905,
+
+        [EnumValue("2200954")]
+        [Description("Aroeiras do Itaim - PI")]
+        AroeirasdoItaim = 2200954,
+
+        [EnumValue("2201002")]
+        [Description("Arraial - PI")]
+        Arraial = 2201002,
+
+        [EnumValue("2201051")]
+        [Description("Assuncao do Piaui - PI")]
+        AssuncaodoPiaui = 2201051,
 
         [EnumValue("2201101")]
         [Description("Avelino Lopes - PI")]
@@ -9735,6 +11991,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2201200")]
         [Description("Barras - PI")]
         Barras = 2201200,
+
+        [EnumValue("2201309")]
+        [Description("Barreiras do Piaui - PI")]
+        BarreirasdoPiaui = 2201309,
+
+        [EnumValue("2201408")]
+        [Description("Barro Duro - PI")]
+        BarroDuro = 2201408,
 
         [EnumValue("2201507")]
         [Description("Batalha - PI")]
@@ -9764,6 +12028,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Boa Hora - PI")]
         BoaHora = 2201770,
 
+        [EnumValue("2201804")]
+        [Description("Bocaina - PI")]
+        Bocaina = 2201804,
+
         [EnumValue("2201903")]
         [Description("Bom Jesus - PI")]
         BomJesus_PI = 2201903,
@@ -9784,13 +12052,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Brasileira - PI")]
         Brasileira = 2201960,
 
+        [EnumValue("2201988")]
+        [Description("Brejo do Piaui - PI")]
+        BrejodoPiaui = 2201988,
+
         [EnumValue("2202000")]
         [Description("Buriti dos Lopes - PI")]
         BuritidosLopes = 2202000,
 
+        [EnumValue("2202026")]
+        [Description("Buriti dos Montes - PI")]
+        BuritidosMontes = 2202026,
+
         [EnumValue("2202059")]
         [Description("Cabeceiras do Piaui - PI")]
         CabeceirasdoPiaui = 2202059,
+
+        [EnumValue("2202075")]
+        [Description("Cajazeiras do Piaui - PI")]
+        CajazeirasdoPiaui = 2202075,
 
         [EnumValue("2202083")]
         [Description("Cajueiro da Praia - PI")]
@@ -9800,6 +12080,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Caldeirao Grande do Piaui - PI")]
         CaldeiraoGrandedoPiaui = 2202091,
 
+        [EnumValue("2202109")]
+        [Description("Campinas do Piaui - PI")]
+        CampinasdoPiaui = 2202109,
+
         [EnumValue("2202117")]
         [Description("Campo Alegre do Fidalgo - PI")]
         CampoAlegredoFidalgo = 2202117,
@@ -9807,6 +12091,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2202133")]
         [Description("Campo Grande do Piaui - PI")]
         CampoGrandedoPiaui = 2202133,
+
+        [EnumValue("2202174")]
+        [Description("Campo Largo do Piaui - PI")]
+        CampoLargodoPiaui = 2202174,
 
         [EnumValue("2202208")]
         [Description("Campo Maior - PI")]
@@ -9840,6 +12128,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Caridade do Piaui - PI")]
         CaridadedoPiaui = 2202554,
 
+        [EnumValue("2202604")]
+        [Description("Castelo do Piaui - PI")]
+        CastelodoPiaui = 2202604,
+
         [EnumValue("2202653")]
         [Description("Caxingo - PI")]
         Caxingo = 2202653,
@@ -9860,13 +12152,41 @@ namespace ACBrLib.Core.NFSe
         [Description("Coivaras - PI")]
         Coivaras = 2202737,
 
+        [EnumValue("2202752")]
+        [Description("Colonia do Gurgueia - PI")]
+        ColoniadoGurgueia = 2202752,
+
+        [EnumValue("2202778")]
+        [Description("Colonia do Piaui - PI")]
+        ColoniadoPiaui = 2202778,
+
+        [EnumValue("2202802")]
+        [Description("Conceicao do Caninde - PI")]
+        ConceicaodoCaninde = 2202802,
+
         [EnumValue("2202851")]
         [Description("Coronel Jose Dias - PI")]
         CoronelJoseDias = 2202851,
 
+        [EnumValue("2202901")]
+        [Description("Corrente - PI")]
+        Corrente = 2202901,
+
+        [EnumValue("2203008")]
+        [Description("Cristalandia do Piaui - PI")]
+        CristalandiadoPiaui = 2203008,
+
         [EnumValue("2203107")]
         [Description("Cristino Castro - PI")]
         CristinoCastro = 2203107,
+
+        [EnumValue("2203206")]
+        [Description("Curimata - PI")]
+        Curimata = 2203206,
+
+        [EnumValue("2203230")]
+        [Description("Currais - PI")]
+        Currais = 2203230,
 
         [EnumValue("2203255")]
         [Description("Curralinhos - PI")]
@@ -9888,6 +12208,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Dom Expedito Lopes - PI")]
         DomExpeditoLopes = 2203404,
 
+        [EnumValue("2203420")]
+        [Description("Domingos Mourao - PI")]
+        DomingosMourao = 2203420,
+
         [EnumValue("2203453")]
         [Description("Dom Inocencio - PI")]
         DomInocencio = 2203453,
@@ -9896,9 +12220,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Elesbao Veloso - PI")]
         ElesbaoVeloso = 2203503,
 
+        [EnumValue("2203602")]
+        [Description("Eliseu Martins - PI")]
+        EliseuMartins = 2203602,
+
+        [EnumValue("2203701")]
+        [Description("Esperantina - PI")]
+        Esperantina = 2203701,
+
+        [EnumValue("2203750")]
+        [Description("Fartura do Piaui - PI")]
+        FarturadoPiaui = 2203750,
+
         [EnumValue("2203800")]
         [Description("Flores do Piaui - PI")]
         FloresdoPiaui = 2203800,
+
+        [EnumValue("2203859")]
+        [Description("Floresta do Piaui - PI")]
+        FlorestadoPiaui = 2203859,
+
+        [EnumValue("2203909")]
+        [Description("Floriano - PI")]
+        Floriano = 2203909,
 
         [EnumValue("2204006")]
         [Description("Francinopolis - PI")]
@@ -9920,13 +12264,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Fronteiras - PI")]
         Fronteiras = 2204303,
 
+        [EnumValue("2204352")]
+        [Description("Geminiano - PI")]
+        Geminiano = 2204352,
+
         [EnumValue("2204402")]
         [Description("Gilbues - PI")]
         Gilbues = 2204402,
 
+        [EnumValue("2204501")]
+        [Description("Guadalupe - PI")]
+        Guadalupe = 2204501,
+
+        [EnumValue("2204550")]
+        [Description("Guaribas - PI")]
+        Guaribas = 2204550,
+
+        [EnumValue("2204600")]
+        [Description("Hugo Napoleao - PI")]
+        HugoNapoleao = 2204600,
+
         [EnumValue("2204659")]
         [Description("Ilha Grande - PI")]
         IlhaGrande = 2204659,
+
+        [EnumValue("2204709")]
+        [Description("Inhuma - PI")]
+        Inhuma = 2204709,
 
         [EnumValue("2204808")]
         [Description("Ipiranga do Piaui - PI")]
@@ -9940,9 +12304,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Itainopolis - PI")]
         Itainopolis = 2205003,
 
+        [EnumValue("2205102")]
+        [Description("Itaueira - PI")]
+        Itaueira = 2205102,
+
         [EnumValue("2205151")]
         [Description("Jacobina do Piaui - PI")]
         JacobinadoPiaui = 2205151,
+
+        [EnumValue("2205201")]
+        [Description("Jaicos - PI")]
+        Jaicos = 2205201,
 
         [EnumValue("2205250")]
         [Description("Jardim do Mulato - PI")]
@@ -9955,6 +12327,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2205300")]
         [Description("Jerumenha - PI")]
         Jerumenha = 2205300,
+
+        [EnumValue("2205359")]
+        [Description("Joao Costa - PI")]
+        JoaoCosta = 2205359,
 
         [EnumValue("2205409")]
         [Description("Joaquim Pires - PI")]
@@ -9976,6 +12352,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Julio Borges - PI")]
         JulioBorges = 2205524,
 
+        [EnumValue("2205532")]
+        [Description("Jurema - PI")]
+        Jurema_PI = 2205532,
+
         [EnumValue("2205540")]
         [Description("Lagoinha do Piaui - PI")]
         LagoinhadoPiaui = 2205540,
@@ -9987,6 +12367,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2205565")]
         [Description("Lagoa do Barro do Piaui - PI")]
         LagoadoBarrodoPiaui = 2205565,
+
+        [EnumValue("2205573")]
+        [Description("Lagoa de Sao Francisco - PI")]
+        LagoadeSaoFrancisco = 2205573,
 
         [EnumValue("2205581")]
         [Description("Lagoa do Piaui - PI")]
@@ -10004,6 +12388,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Luis Correia - PI")]
         LuisCorreia = 2205706,
 
+        [EnumValue("2205805")]
+        [Description("Luzilandia - PI")]
+        Luzilandia = 2205805,
+
         [EnumValue("2205854")]
         [Description("Madeiro - PI")]
         Madeiro = 2205854,
@@ -10020,9 +12408,41 @@ namespace ACBrLib.Core.NFSe
         [Description("Marcos Parente - PI")]
         MarcosParente = 2206001,
 
+        [EnumValue("2206050")]
+        [Description("Massape do Piaui - PI")]
+        MassapedoPiaui = 2206050,
+
+        [EnumValue("2206100")]
+        [Description("Matias Olimpio - PI")]
+        MatiasOlimpio = 2206100,
+
         [EnumValue("2206209")]
         [Description("Miguel Alves - PI")]
         MiguelAlves = 2206209,
+
+        [EnumValue("2206308")]
+        [Description("Miguel Leao - PI")]
+        MiguelLeao = 2206308,
+
+        [EnumValue("2206357")]
+        [Description("Milton Brandao - PI")]
+        MiltonBrandao = 2206357,
+
+        [EnumValue("2206407")]
+        [Description("Monsenhor Gil - PI")]
+        MonsenhorGil = 2206407,
+
+        [EnumValue("2206506")]
+        [Description("Monsenhor Hipolito - PI")]
+        MonsenhorHipolito = 2206506,
+
+        [EnumValue("2206605")]
+        [Description("Monte Alegre do Piaui - PI")]
+        MonteAlegredoPiaui = 2206605,
+
+        [EnumValue("2206654")]
+        [Description("Morro Cabeca No Tempo - PI")]
+        MorroCabecaNoTempo = 2206654,
 
         [EnumValue("2206670")]
         [Description("Morro do Chapeu do Piaui - PI")]
@@ -10036,6 +12456,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Nazare do Piaui - PI")]
         NazaredoPiaui = 2206704,
 
+        [EnumValue("2206720")]
+        [Description("Nazaria - PI")]
+        Nazaria = 2206720,
+
         [EnumValue("2206753")]
         [Description("Nossa Senhora de Nazare - PI")]
         NossaSenhoradeNazare = 2206753,
@@ -10048,13 +12472,41 @@ namespace ACBrLib.Core.NFSe
         [Description("Novo Oriente do Piaui - PI")]
         NovoOrientedoPiaui = 2206902,
 
+        [EnumValue("2206951")]
+        [Description("Novo Santo Antonio - PI")]
+        NovoSantoAntonio_PI = 2206951,
+
         [EnumValue("2207009")]
         [Description("Oeiras - PI")]
         Oeiras = 2207009,
 
+        [EnumValue("2207108")]
+        [Description("Olho dAgua do Piaui - PI")]
+        OlhodAguadoPiaui = 2207108,
+
         [EnumValue("2207207")]
         [Description("Padre Marcos - PI")]
         PadreMarcos = 2207207,
+
+        [EnumValue("2207306")]
+        [Description("Paes Landim - PI")]
+        PaesLandim = 2207306,
+
+        [EnumValue("2207355")]
+        [Description("Pajeu do Piaui - PI")]
+        PajeudoPiaui = 2207355,
+
+        [EnumValue("2207405")]
+        [Description("Palmeira do Piaui - PI")]
+        PalmeiradoPiaui = 2207405,
+
+        [EnumValue("2207504")]
+        [Description("Palmeirais - PI")]
+        Palmeirais = 2207504,
+
+        [EnumValue("2207553")]
+        [Description("Paqueta - PI")]
+        Paqueta = 2207553,
 
         [EnumValue("2207603")]
         [Description("Parnagua - PI")]
@@ -10068,6 +12520,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Passagem Franca do Piaui - PI")]
         PassagemFrancadoPiaui = 2207751,
 
+        [EnumValue("2207777")]
+        [Description("Patos do Piaui - PI")]
+        PatosdoPiaui = 2207777,
+
+        [EnumValue("2207793")]
+        [Description("Pau DArco do Piaui - PI")]
+        PauDArcodoPiaui = 2207793,
+
+        [EnumValue("2207801")]
+        [Description("Paulistana - PI")]
+        Paulistana = 2207801,
+
         [EnumValue("2207850")]
         [Description("Pavussu - PI")]
         Pavussu = 2207850,
@@ -10079,6 +12543,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2207934")]
         [Description("Pedro Laurentino - PI")]
         PedroLaurentino = 2207934,
+
+        [EnumValue("2207959")]
+        [Description("Nova Santa Rita - PI")]
+        NovaSantaRita = 2207959,
 
         [EnumValue("2208007")]
         [Description("Picos - PI")]
@@ -10092,6 +12560,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Pio IX - PI")]
         PioIX = 2208205,
 
+        [EnumValue("2208304")]
+        [Description("Piracuruca - PI")]
+        Piracuruca = 2208304,
+
         [EnumValue("2208403")]
         [Description("Piripiri - PI")]
         Piripiri = 2208403,
@@ -10104,6 +12576,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Porto Alegre do Piaui - PI")]
         PortoAlegredoPiaui = 2208551,
 
+        [EnumValue("2208601")]
+        [Description("Prata do Piaui - PI")]
+        PratadoPiaui = 2208601,
+
         [EnumValue("2208650")]
         [Description("Queimada Nova - PI")]
         QueimadaNova = 2208650,
@@ -10111,6 +12587,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2208700")]
         [Description("Redencao do Gurgueia - PI")]
         RedencaodoGurgueia = 2208700,
+
+        [EnumValue("2208809")]
+        [Description("Regeneracao - PI")]
+        Regeneracao = 2208809,
+
+        [EnumValue("2208858")]
+        [Description("Riacho Frio - PI")]
+        RiachoFrio = 2208858,
 
         [EnumValue("2208874")]
         [Description("Ribeira do Piaui - PI")]
@@ -10120,17 +12604,37 @@ namespace ACBrLib.Core.NFSe
         [Description("Ribeiro Goncalves - PI")]
         RibeiroGoncalves = 2208908,
 
+        [EnumValue("2209005")]
+        [Description("Rio Grande do Piaui - PI")]
+        RioGrandedoPiaui = 2209005,
+
         [EnumValue("2209104")]
         [Description("Santa Cruz do Piaui - PI")]
         SantaCruzdoPiaui = 2209104,
+
+        [EnumValue("2209153")]
+        [Description("Santa Cruz dos Milagres - PI")]
+        SantaCruzdosMilagres = 2209153,
 
         [EnumValue("2209203")]
         [Description("Santa Filomena - PI")]
         SantaFilomena_PI = 2209203,
 
+        [EnumValue("2209302")]
+        [Description("Santa Luz - PI")]
+        SantaLuz_PI = 2209302,
+
+        [EnumValue("2209351")]
+        [Description("Santana do Piaui - PI")]
+        SantanadoPiaui = 2209351,
+
         [EnumValue("2209377")]
         [Description("Santa Rosa do Piaui - PI")]
         SantaRosadoPiaui = 2209377,
+
+        [EnumValue("2209401")]
+        [Description("Santo Antonio de Lisboa - PI")]
+        SantoAntoniodeLisboa = 2209401,
 
         [EnumValue("2209450")]
         [Description("Santo Antonio dos Milagres - PI")]
@@ -10140,9 +12644,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Santo Inacio do Piaui - PI")]
         SantoInaciodoPiaui = 2209500,
 
+        [EnumValue("2209559")]
+        [Description("Sao Braz do Piaui - PI")]
+        SaoBrazdoPiaui = 2209559,
+
+        [EnumValue("2209609")]
+        [Description("Sao Felix do Piaui - PI")]
+        SaoFelixdoPiaui = 2209609,
+
         [EnumValue("2209658")]
         [Description("Sao Francisco de Assis do Piaui - PI")]
         SaoFranciscodeAssisdoPiaui = 2209658,
+
+        [EnumValue("2209708")]
+        [Description("Sao Francisco do Piaui - PI")]
+        SaoFranciscodoPiaui = 2209708,
 
         [EnumValue("2209757")]
         [Description("Sao Goncalo do Gurgueia - PI")]
@@ -10151,6 +12667,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2209807")]
         [Description("Sao Goncalo do Piaui - PI")]
         SaoGoncalodoPiaui = 2209807,
+
+        [EnumValue("2209856")]
+        [Description("Sao Joao da Canabrava - PI")]
+        SaoJoaodaCanabrava = 2209856,
 
         [EnumValue("2209872")]
         [Description("Sao Joao da Fronteira - PI")]
@@ -10164,6 +12684,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Joao da Varjota - PI")]
         SaoJoaodaVarjota = 2209955,
 
+        [EnumValue("2209971")]
+        [Description("Sao Joao do Arraial - PI")]
+        SaoJoaodoArraial = 2209971,
+
         [EnumValue("2210003")]
         [Description("Sao Joao do Piaui - PI")]
         SaoJoaodoPiaui = 2210003,
@@ -10172,13 +12696,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose do Divino - PI")]
         SaoJosedoDivino_PI = 2210052,
 
+        [EnumValue("2210102")]
+        [Description("Sao Jose do Peixe - PI")]
+        SaoJosedoPeixe = 2210102,
+
+        [EnumValue("2210201")]
+        [Description("Sao Jose do Piaui - PI")]
+        SaoJosedoPiaui = 2210201,
+
         [EnumValue("2210300")]
         [Description("Sao Juliao - PI")]
         SaoJuliao = 2210300,
 
+        [EnumValue("2210359")]
+        [Description("Sao Lourenco do Piaui - PI")]
+        SaoLourencodoPiaui = 2210359,
+
         [EnumValue("2210375")]
         [Description("Sao Luis do Piaui - PI")]
         SaoLuisdoPiaui = 2210375,
+
+        [EnumValue("2210383")]
+        [Description("Sao Miguel da Baixa Grande - PI")]
+        SaoMigueldaBaixaGrande = 2210383,
 
         [EnumValue("2210391")]
         [Description("Sao Miguel do Fidalgo - PI")]
@@ -10188,9 +12728,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Miguel do Tapuio - PI")]
         SaoMigueldoTapuio = 2210409,
 
+        [EnumValue("2210508")]
+        [Description("Sao Pedro do Piaui - PI")]
+        SaoPedrodoPiaui = 2210508,
+
         [EnumValue("2210607")]
         [Description("Sao Raimundo Nonato - PI")]
         SaoRaimundoNonato = 2210607,
+
+        [EnumValue("2210623")]
+        [Description("Sebastiao Barros - PI")]
+        SebastiaoBarros = 2210623,
 
         [EnumValue("2210631")]
         [Description("Sebastiao Leal - PI")]
@@ -10200,9 +12748,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Sigefredo Pacheco - PI")]
         SigefredoPacheco = 2210656,
 
+        [EnumValue("2210706")]
+        [Description("Simoes - PI")]
+        Simoes = 2210706,
+
+        [EnumValue("2210805")]
+        [Description("Simplicio Mendes - PI")]
+        SimplicioMendes = 2210805,
+
+        [EnumValue("2210904")]
+        [Description("Socorro do Piaui - PI")]
+        SocorrodoPiaui = 2210904,
+
         [EnumValue("2210938")]
         [Description("Sussuapara - PI")]
         Sussuapara = 2210938,
+
+        [EnumValue("2210953")]
+        [Description("Tamboril do Piaui - PI")]
+        TamborildoPiaui = 2210953,
 
         [EnumValue("2210979")]
         [Description("Tanque do Piaui - PI")]
@@ -10228,11 +12792,27 @@ namespace ACBrLib.Core.NFSe
         [Description("Varzea Branca - PI")]
         VarzeaBranca = 2211357,
 
+        [EnumValue("2211407")]
+        [Description("Varzea Grande - PI")]
+        VarzeaGrande_PI = 2211407,
+
+        [EnumValue("2211506")]
+        [Description("Vera Mendes - PI")]
+        VeraMendes = 2211506,
+
+        [EnumValue("2211605")]
+        [Description("Vila Nova do Piaui - PI")]
+        VilaNovadoPiaui = 2211605,
+
         [EnumValue("2211704")]
         [Description("Wall Ferraz - PI")]
         WallFerraz = 2211704,
 
         //======Paraná======
+        [EnumValue("4100103")]
+        [Description("Abatia - PR")]
+        Abatia = 4100103,
+
         [EnumValue("4100202")]
         [Description("Adrianopolis - PR")]
         Adrianopolis = 4100202,
@@ -10305,6 +12885,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Arapoti - PR")]
         Arapoti = 4101606,
 
+        [EnumValue("4101655")]
+        [Description("Arapua - PR")]
+        Arapua_PR = 4101655,
+
         [EnumValue("4101705")]
         [Description("Araruna - PR")]
         Araruna_PR = 4101705,
@@ -10372,6 +12956,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4103024")]
         [Description("Boa Esperanca do Iguacu - PR")]
         BoaEsperancadoIguacu = 4103024,
+
+        [EnumValue("4103040")]
+        [Description("Boa Ventura de Sao Roque - PR")]
+        BoaVenturadeSaoRoque = 4103040,
 
         [EnumValue("4103057")]
         [Description("Boa Vista da Aparecida - PR")]
@@ -10449,6 +13037,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Campo Bonito - PR")]
         CampoBonito = 4104055,
 
+        [EnumValue("4104105")]
+        [Description("Campo do Tenente - PR")]
+        CampodoTenente = 4104105,
+
         [EnumValue("4104204")]
         [Description("Campo Largo - PR")]
         CampoLargo = 4104204,
@@ -10460,6 +13052,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4104303")]
         [Description("Campo Mourao - PR")]
         CampoMourao = 4104303,
+
+        [EnumValue("4104402")]
+        [Description("Candido de Abreu - PR")]
+        CandidodeAbreu = 4104402,
 
         [EnumValue("4104428")]
         [Description("Candoi - PR")]
@@ -10533,6 +13129,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Colorado - PR")]
         Colorado = 4105904,
 
+        [EnumValue("4106001")]
+        [Description("Congonhinhas - PR")]
+        Congonhinhas = 4106001,
+
+        [EnumValue("4106100")]
+        [Description("Conselheiro Mairinck - PR")]
+        ConselheiroMairinck = 4106100,
+
         [EnumValue("4106209")]
         [Description("Contenda - PR")]
         Contenda = 4106209,
@@ -10545,6 +13149,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Cornelio Procopio - PR")]
         CornelioProcopio = 4106407,
 
+        [EnumValue("4106456")]
+        [Description("Coronel Domingos Soares - PR")]
+        CoronelDomingosSoares = 4106456,
+
         [EnumValue("4106506")]
         [Description("Coronel Vivida - PR")]
         CoronelVivida = 4106506,
@@ -10552,6 +13160,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4106555")]
         [Description("Corumbatai do Sul - PR")]
         CorumbataidoSul = 4106555,
+
+        [EnumValue("4106571")]
+        [Description("Cruzeiro do Iguacu - PR")]
+        CruzeirodoIguacu = 4106571,
 
         [EnumValue("4106605")]
         [Description("Cruzeiro do Oeste - PR")]
@@ -10580,6 +13192,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4107108")]
         [Description("Diamante do Norte - PR")]
         DiamantedoNorte = 4107108,
+
+        [EnumValue("4107124")]
+        [Description("Diamante do Sul - PR")]
+        DiamantedoSul = 4107124,
 
         [EnumValue("4107157")]
         [Description("Diamante DOeste - PR")]
@@ -10612,6 +13228,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4107538")]
         [Description("Entre Rios do Oeste - PR")]
         EntreRiosdoOeste = 4107538,
+
+        [EnumValue("4107546")]
+        [Description("Espigao Alto do Iguacu - PR")]
+        EspigaoAltodoIguacu = 4107546,
 
         [EnumValue("4107553")]
         [Description("Farol - PR")]
@@ -10673,6 +13293,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Francisco Beltrao - PR")]
         FranciscoBeltrao = 4108403,
 
+        [EnumValue("4108452")]
+        [Description("Foz do Jordao - PR")]
+        FozdoJordao = 4108452,
+
         [EnumValue("4108502")]
         [Description("General Carneiro - PR")]
         GeneralCarneiro_PR = 4108502,
@@ -10697,6 +13321,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Guaira - PR")]
         Guaira = 4108809,
 
+        [EnumValue("4108908")]
+        [Description("Guairaca - PR")]
+        Guairaca = 4108908,
+
         [EnumValue("4108957")]
         [Description("Guamiranga - PR")]
         Guamiranga = 4108957,
@@ -10704,6 +13332,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4109005")]
         [Description("Guapirama - PR")]
         Guapirama = 4109005,
+
+        [EnumValue("4109104")]
+        [Description("Guaporema - PR")]
+        Guaporema = 4109104,
 
         [EnumValue("4109203")]
         [Description("Guaraci - PR")]
@@ -10729,6 +13361,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Honorio Serpa - PR")]
         HonorioSerpa = 4109658,
 
+        [EnumValue("4109708")]
+        [Description("Ibaiti - PR")]
+        Ibaiti = 4109708,
+
         [EnumValue("4109757")]
         [Description("Ibema - PR")]
         Ibema = 4109757,
@@ -10745,9 +13381,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Iguaracu - PR")]
         Iguaracu = 4110003,
 
+        [EnumValue("4110052")]
+        [Description("Iguatu - PR")]
+        Iguatu_PR = 4110052,
+
         [EnumValue("4110078")]
         [Description("Imbau - PR")]
         Imbau = 4110078,
+
+        [EnumValue("4110102")]
+        [Description("Imbituva - PR")]
+        Imbituva = 4110102,
 
         [EnumValue("4110201")]
         [Description("Inacio Martins - PR")]
@@ -10756,6 +13400,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4110300")]
         [Description("Inaja - PR")]
         Inaja_PR = 4110300,
+
+        [EnumValue("4110409")]
+        [Description("Indianopolis - PR")]
+        Indianopolis_PR = 4110409,
 
         [EnumValue("4110508")]
         [Description("Ipiranga - PR")]
@@ -10801,6 +13449,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Itaperucu - PR")]
         Itaperucu = 4111258,
 
+        [EnumValue("4111308")]
+        [Description("Itauna do Sul - PR")]
+        ItaunadoSul = 4111308,
+
         [EnumValue("4111407")]
         [Description("Ivai - PR")]
         Ivai = 4111407,
@@ -10841,6 +13493,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Janiopolis - PR")]
         Janiopolis = 4112207,
 
+        [EnumValue("4112306")]
+        [Description("Japira - PR")]
+        Japira = 4112306,
+
+        [EnumValue("4112405")]
+        [Description("Japura - PR")]
+        Japura_PR = 4112405,
+
         [EnumValue("4112504")]
         [Description("Jardim Alegre - PR")]
         JardimAlegre = 4112504,
@@ -10856,6 +13516,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4112751")]
         [Description("Jesuitas - PR")]
         Jesuitas = 4112751,
+
+        [EnumValue("4112801")]
+        [Description("Joaquim Tavora - PR")]
+        JoaquimTavora = 4112801,
 
         [EnumValue("4112900")]
         [Description("Jundiai do Sul - PR")]
@@ -10877,9 +13541,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Lapa - PR")]
         Lapa = 4113205,
 
+        [EnumValue("4113254")]
+        [Description("Laranjal - PR")]
+        Laranjal_PR = 4113254,
+
         [EnumValue("4113304")]
         [Description("Laranjeiras do Sul - PR")]
         LaranjeirasdoSul = 4113304,
+
+        [EnumValue("4113403")]
+        [Description("Leopolis - PR")]
+        Leopolis = 4113403,
 
         [EnumValue("4113429")]
         [Description("Lidianopolis - PR")]
@@ -10941,6 +13613,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Mangueirinha - PR")]
         Mangueirinha = 4114401,
 
+        [EnumValue("4114500")]
+        [Description("Manoel Ribas - PR")]
+        ManoelRibas = 4114500,
+
         [EnumValue("4114609")]
         [Description("Marechal Candido Rondon - PR")]
         MarechalCandidoRondon = 4114609,
@@ -10973,6 +13649,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Mariopolis - PR")]
         Mariopolis = 4115309,
 
+        [EnumValue("4115358")]
+        [Description("Maripa - PR")]
+        Maripa = 4115358,
+
         [EnumValue("4115408")]
         [Description("Marmeleiro - PR")]
         Marmeleiro = 4115408,
@@ -10980,6 +13660,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4115457")]
         [Description("Marquinho - PR")]
         Marquinho = 4115457,
+
+        [EnumValue("4115507")]
+        [Description("Marumbi - PR")]
+        Marumbi = 4115507,
+
+        [EnumValue("4115606")]
+        [Description("Matelandia - PR")]
+        Matelandia = 4115606,
 
         [EnumValue("4115705")]
         [Description("Matinhos - PR")]
@@ -11001,6 +13689,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Mercedes - PR")]
         Mercedes = 4115853,
 
+        [EnumValue("4115903")]
+        [Description("Mirador - PR")]
+        Mirador_PR = 4115903,
+
+        [EnumValue("4116000")]
+        [Description("Miraselva - PR")]
+        Miraselva = 4116000,
+
+        [EnumValue("4116059")]
+        [Description("Missal - PR")]
+        Missal = 4116059,
+
         [EnumValue("4116109")]
         [Description("Moreira Sales - PR")]
         MoreiraSales = 4116109,
@@ -11016,6 +13716,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4116406")]
         [Description("Nossa Senhora das Gracas - PR")]
         NossaSenhoradasGracas = 4116406,
+
+        [EnumValue("4116505")]
+        [Description("Nova Alianca do Ivai - PR")]
+        NovaAliancadoIvai = 4116505,
 
         [EnumValue("4116604")]
         [Description("Nova America da Colina - PR")]
@@ -11040,6 +13744,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4117008")]
         [Description("Nova Fatima - PR")]
         NovaFatima_PR = 4117008,
+
+        [EnumValue("4117057")]
+        [Description("Nova Laranjeiras - PR")]
+        NovaLaranjeiras = 4117057,
 
         [EnumValue("4117107")]
         [Description("Nova Londrina - PR")]
@@ -11092,6 +13800,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4117701")]
         [Description("Palmeira - PR")]
         Palmeira = 4117701,
+
+        [EnumValue("4117800")]
+        [Description("Palmital - PR")]
+        Palmital = 4117800,
 
         [EnumValue("4117909")]
         [Description("Palotina - PR")]
@@ -11149,6 +13861,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Perola dOeste - PR")]
         PeroladOeste = 4119004,
 
+        [EnumValue("4119103")]
+        [Description("Pien - PR")]
+        Pien = 4119103,
+
         [EnumValue("4119152")]
         [Description("Pinhais - PR")]
         Pinhais = 4119152,
@@ -11201,6 +13917,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Porecatu - PR")]
         Porecatu = 4120002,
 
+        [EnumValue("4120101")]
+        [Description("Porto Amazonas - PR")]
+        PortoAmazonas = 4120101,
+
         [EnumValue("4120150")]
         [Description("Porto Barreiro - PR")]
         PortoBarreiro = 4120150,
@@ -11216,6 +13936,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4120333")]
         [Description("Prado Ferreira - PR")]
         PradoFerreira = 4120333,
+
+        [EnumValue("4120358")]
+        [Description("Pranchita - PR")]
+        Pranchita = 4120358,
+
+        [EnumValue("4120408")]
+        [Description("Presidente Castelo Branco - PR")]
+        PresidenteCasteloBranco = 4120408,
 
         [EnumValue("4120507")]
         [Description("Primeiro de Maio - PR")]
@@ -11241,6 +13969,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Quatro Pontes - PR")]
         QuatroPontes = 4120853,
 
+        [EnumValue("4120903")]
+        [Description("Quedas do Iguacu - PR")]
+        QuedasdoIguacu = 4120903,
+
         [EnumValue("4121000")]
         [Description("Querencia do Norte - PR")]
         QuerenciadoNorte = 4121000,
@@ -11248,6 +13980,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4121109")]
         [Description("Quinta do Sol - PR")]
         QuintadoSol = 4121109,
+
+        [EnumValue("4121208")]
+        [Description("Quitandinha - PR")]
+        Quitandinha = 4121208,
 
         [EnumValue("4121257")]
         [Description("Ramilandia - PR")]
@@ -11284,6 +14020,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4121802")]
         [Description("Ribeirao Claro - PR")]
         RibeiraoClaro = 4121802,
+
+        [EnumValue("4121901")]
+        [Description("Ribeirao do Pinhal - PR")]
+        RibeiraodoPinhal = 4121901,
 
         [EnumValue("4122008")]
         [Description("Rio Azul - PR")]
@@ -11337,6 +14077,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Salto do Itarare - PR")]
         SaltodoItarare = 4122909,
 
+        [EnumValue("4123006")]
+        [Description("Salto do Lontra - PR")]
+        SaltodoLontra = 4123006,
+
+        [EnumValue("4123105")]
+        [Description("Santa Amelia - PR")]
+        SantaAmelia = 4123105,
+
+        [EnumValue("4123204")]
+        [Description("Santa Cecilia do Pavao - PR")]
+        SantaCeciliadoPavao = 4123204,
+
         [EnumValue("4123303")]
         [Description("Santa Cruz de Monte Castelo - PR")]
         SantaCruzdeMonteCastelo = 4123303,
@@ -11364,6 +14116,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4123824")]
         [Description("Santa Lucia - PR")]
         SantaLucia = 4123824,
+
+        [EnumValue("4123857")]
+        [Description("Santa Maria do Oeste - PR")]
+        SantaMariadoOeste = 4123857,
+
+        [EnumValue("4123907")]
+        [Description("Santa Mariana - PR")]
+        SantaMariana = 4123907,
 
         [EnumValue("4123956")]
         [Description("Santa Monica - PR")]
@@ -11397,9 +14157,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Santo Antonio do Sudoeste - PR")]
         SantoAntoniodoSudoeste = 4124400,
 
+        [EnumValue("4124509")]
+        [Description("Santo Inacio - PR")]
+        SantoInacio = 4124509,
+
         [EnumValue("4124608")]
         [Description("Sao Carlos do Ivai - PR")]
         SaoCarlosdoIvai = 4124608,
+
+        [EnumValue("4124707")]
+        [Description("Sao Jeronimo da Serra - PR")]
+        SaoJeronimodaSerra = 4124707,
 
         [EnumValue("4124806")]
         [Description("Sao Joao - PR")]
@@ -11441,6 +14209,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Jose dos Pinhais - PR")]
         SaoJosedosPinhais = 4125506,
 
+        [EnumValue("4125555")]
+        [Description("Sao Manoel do Parana - PR")]
+        SaoManoeldoParana = 4125555,
+
         [EnumValue("4125605")]
         [Description("Sao Mateus do Sul - PR")]
         SaoMateusdoSul = 4125605,
@@ -11465,6 +14237,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Sebastiao da Amoreira - PR")]
         SaoSebastiaodaAmoreira = 4126009,
 
+        [EnumValue("4126108")]
+        [Description("Sao Tome - PR")]
+        SaoTome = 4126108,
+
         [EnumValue("4126207")]
         [Description("Sapopema - PR")]
         Sapopema = 4126207,
@@ -11472,6 +14248,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4126256")]
         [Description("Sarandi - PR")]
         Sarandi = 4126256,
+
+        [EnumValue("4126272")]
+        [Description("Saudade do Iguacu - PR")]
+        SaudadedoIguacu = 4126272,
 
         [EnumValue("4126306")]
         [Description("Senges - PR")]
@@ -11525,6 +14305,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Terra Boa - PR")]
         TerraBoa = 4127205,
 
+        [EnumValue("4127304")]
+        [Description("Terra Rica - PR")]
+        TerraRica = 4127304,
+
         [EnumValue("4127403")]
         [Description("Terra Roxa - PR")]
         TerraRoxa = 4127403,
@@ -11553,6 +14337,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tunas do Parana - PR")]
         TunasdoParana = 4127882,
 
+        [EnumValue("4127908")]
+        [Description("Tuneiras do Oeste - PR")]
+        TuneirasdoOeste = 4127908,
+
         [EnumValue("4127957")]
         [Description("Tupassi - PR")]
         Tupassi = 4127957,
@@ -11573,13 +14361,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Uniao da Vitoria - PR")]
         UniaodaVitoria = 4128203,
 
+        [EnumValue("4128302")]
+        [Description("Uniflor - PR")]
+        Uniflor = 4128302,
+
+        [EnumValue("4128401")]
+        [Description("Urai - PR")]
+        Urai = 4128401,
+
         [EnumValue("4128500")]
         [Description("Wenceslau Braz - PR")]
         WenceslauBraz_PR = 4128500,
 
+        [EnumValue("4128534")]
+        [Description("Ventania - PR")]
+        Ventania = 4128534,
+
         [EnumValue("4128559")]
         [Description("Vera Cruz do Oeste - PR")]
         VeraCruzdoOeste = 4128559,
+
+        [EnumValue("4128609")]
+        [Description("Vere - PR")]
+        Vere = 4128609,
 
         [EnumValue("4128625")]
         [Description("Alto Paraiso - PR")]
@@ -11621,6 +14425,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3300233")]
         [Description("Armacao dos Buzios - RJ")]
         ArmacaodosBuzios = 3300233,
+
+        [EnumValue("3300258")]
+        [Description("Arraial do Cabo - RJ")]
+        ArraialdoCabo = 3300258,
 
         [EnumValue("3300308")]
         [Description("Barra do Pirai - RJ")]
@@ -11934,6 +14742,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sumidouro - RJ")]
         Sumidouro = 3305703,
 
+        [EnumValue("3305752")]
+        [Description("Tangua - RJ")]
+        Tangua = 3305752,
+
         [EnumValue("3305802")]
         [Description("Teresopolis - RJ")]
         Teresopolis = 3305802,
@@ -11971,6 +14783,30 @@ namespace ACBrLib.Core.NFSe
         [Description("Assu - RN")]
         Assu = 2400208,
 
+        [EnumValue("2400307")]
+        [Description("Afonso Bezerra - RN")]
+        AfonsoBezerra = 2400307,
+
+        [EnumValue("2400406")]
+        [Description("Agua Nova - RN")]
+        AguaNova = 2400406,
+
+        [EnumValue("2400505")]
+        [Description("Alexandria - RN")]
+        Alexandria = 2400505,
+
+        [EnumValue("2400604")]
+        [Description("Almino Afonso - RN")]
+        AlminoAfonso = 2400604,
+
+        [EnumValue("2400703")]
+        [Description("Alto do Rodrigues - RN")]
+        AltodoRodrigues = 2400703,
+
+        [EnumValue("2400802")]
+        [Description("Angicos - RN")]
+        Angicos = 2400802,
+
         [EnumValue("2400901")]
         [Description("Antonio Martins - RN")]
         AntonioMartins = 2400901,
@@ -11979,9 +14815,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Apodi - RN")]
         Apodi = 2401008,
 
+        [EnumValue("2401107")]
+        [Description("Areia Branca - RN")]
+        AreiaBranca = 2401107,
+
+        [EnumValue("2401206")]
+        [Description("Ares - RN")]
+        Ares = 2401206,
+
+        [EnumValue("2401305")]
+        [Description("Augusto Severo - RN")]
+        AugustoSevero = 2401305,
+
         [EnumValue("2401404")]
         [Description("Baia Formosa - RN")]
         BaiaFormosa = 2401404,
+
+        [EnumValue("2401453")]
+        [Description("Barauna - RN")]
+        Barauna_RN = 2401453,
 
         [EnumValue("2401503")]
         [Description("Barcelona - RN")]
@@ -11990,6 +14842,22 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2401602")]
         [Description("Bento Fernandes - RN")]
         BentoFernandes = 2401602,
+
+        [EnumValue("2401651")]
+        [Description("Bodo - RN")]
+        Bodo = 2401651,
+
+        [EnumValue("2401701")]
+        [Description("Bom Jesus - RN")]
+        BomJesus_RN = 2401701,
+
+        [EnumValue("2401800")]
+        [Description("Brejinho - RN")]
+        Brejinho_RN = 2401800,
+
+        [EnumValue("2401859")]
+        [Description("Caicara do Norte - RN")]
+        CaicaradoNorte = 2401859,
 
         [EnumValue("2401909")]
         [Description("Caicara do Rio do Vento - RN")]
@@ -12006,6 +14874,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2402204")]
         [Description("Canguaretama - RN")]
         Canguaretama = 2402204,
+
+        [EnumValue("2402303")]
+        [Description("Caraubas - RN")]
+        Caraubas_RN = 2402303,
 
         [EnumValue("2402402")]
         [Description("Carnauba dos Dantas - RN")]
@@ -12038,6 +14910,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2403103")]
         [Description("Currais Novos - RN")]
         CurraisNovos = 2403103,
+
+        [EnumValue("2403202")]
+        [Description("Doutor Severiano - RN")]
+        DoutorSeveriano = 2403202,
 
         [EnumValue("2403251")]
         [Description("Parnamirim - RN")]
@@ -12079,9 +14955,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Frutuoso Gomes - RN")]
         FrutuosoGomes = 2404002,
 
+        [EnumValue("2404101")]
+        [Description("Galinhos - RN")]
+        Galinhos = 2404101,
+
         [EnumValue("2404200")]
         [Description("Goianinha - RN")]
         Goianinha = 2404200,
+
+        [EnumValue("2404309")]
+        [Description("Governador Dix-Sept Rosado - RN")]
+        GovernadorDixSeptRosado = 2404309,
+
+        [EnumValue("2404408")]
+        [Description("Grossos - RN")]
+        Grossos = 2404408,
+
+        [EnumValue("2404507")]
+        [Description("Guamare - RN")]
+        Guamare = 2404507,
 
         [EnumValue("2404606")]
         [Description("Ielmo Marinho - RN")]
@@ -12098,6 +14990,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2404853")]
         [Description("Itaja - RN")]
         Itaja_RN = 2404853,
+
+        [EnumValue("2404903")]
+        [Description("Itau - RN")]
+        Itau = 2404903,
+
+        [EnumValue("2405009")]
+        [Description("Jacana - RN")]
+        Jacana = 2405009,
 
         [EnumValue("2405108")]
         [Description("Jandaira - RN")]
@@ -12127,6 +15027,22 @@ namespace ACBrLib.Core.NFSe
         [Description("Jardim do Serido - RN")]
         JardimdoSerido = 2405702,
 
+        [EnumValue("2405801")]
+        [Description("Joao Camara - RN")]
+        JoaoCamara = 2405801,
+
+        [EnumValue("2405900")]
+        [Description("Joao Dias - RN")]
+        JoaoDias = 2405900,
+
+        [EnumValue("2406007")]
+        [Description("Jose da Penha - RN")]
+        JosedaPenha = 2406007,
+
+        [EnumValue("2406106")]
+        [Description("Jucurutu - RN")]
+        Jucurutu = 2406106,
+
         [EnumValue("2406155")]
         [Description("Jundia - RN")]
         Jundia_RN = 2406155,
@@ -12151,6 +15067,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Lagoa Salgada - RN")]
         LagoaSalgada = 2406601,
 
+        [EnumValue("2406700")]
+        [Description("Lajes - RN")]
+        Lajes = 2406700,
+
+        [EnumValue("2406809")]
+        [Description("Lajes Pintadas - RN")]
+        LajesPintadas = 2406809,
+
         [EnumValue("2406908")]
         [Description("Lucrecia - RN")]
         Lucrecia = 2406908,
@@ -12162,6 +15086,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2407104")]
         [Description("Macaiba - RN")]
         Macaiba = 2407104,
+
+        [EnumValue("2407203")]
+        [Description("Macau - RN")]
+        Macau = 2407203,
 
         [EnumValue("2407252")]
         [Description("Major Sales - RN")]
@@ -12175,6 +15103,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Martins - RN")]
         Martins = 2407401,
 
+        [EnumValue("2407500")]
+        [Description("Maxaranguape - RN")]
+        Maxaranguape = 2407500,
+
+        [EnumValue("2407609")]
+        [Description("Messias Targino - RN")]
+        MessiasTargino = 2407609,
+
         [EnumValue("2407708")]
         [Description("Montanhas - RN")]
         Montanhas = 2407708,
@@ -12182,6 +15118,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2407807")]
         [Description("Monte Alegre - RN")]
         MonteAlegre_RN = 2407807,
+
+        [EnumValue("2407906")]
+        [Description("Monte das Gameleiras - RN")]
+        MontedasGameleiras = 2407906,
 
         [EnumValue("2408003")]
         [Description("Mossoro - RN")]
@@ -12195,9 +15135,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Nisia Floresta - RN")]
         NisiaFloresta = 2408201,
 
+        [EnumValue("2408300")]
+        [Description("Nova Cruz - RN")]
+        NovaCruz = 2408300,
+
         [EnumValue("2408409")]
         [Description("Olho dAgua do Borges - RN")]
         OlhodAguadoBorges = 2408409,
+
+        [EnumValue("2408508")]
+        [Description("Ouro Branco - RN")]
+        OuroBranco_RN = 2408508,
 
         [EnumValue("2408607")]
         [Description("Parana - RN")]
@@ -12207,6 +15155,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Parau - RN")]
         Parau = 2408706,
 
+        [EnumValue("2408805")]
+        [Description("Parazinho - RN")]
+        Parazinho = 2408805,
+
         [EnumValue("2408904")]
         [Description("Parelhas - RN")]
         Parelhas = 2408904,
@@ -12215,9 +15167,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Rio do Fogo - RN")]
         RiodoFogo = 2408953,
 
+        [EnumValue("2409100")]
+        [Description("Passa E Fica - RN")]
+        PassaEFica = 2409100,
+
         [EnumValue("2409209")]
         [Description("Passagem - RN")]
         Passagem_RN = 2409209,
+
+        [EnumValue("2409308")]
+        [Description("Patu - RN")]
+        Patu = 2409308,
 
         [EnumValue("2409332")]
         [Description("Santa Maria - RN")]
@@ -12243,9 +15203,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Pedro Velho - RN")]
         PedroVelho = 2409803,
 
+        [EnumValue("2409902")]
+        [Description("Pendencias - RN")]
+        Pendencias = 2409902,
+
+        [EnumValue("2410009")]
+        [Description("Piloes - RN")]
+        Piloes_RN = 2410009,
+
+        [EnumValue("2410108")]
+        [Description("Poco Branco - RN")]
+        PocoBranco = 2410108,
+
         [EnumValue("2410207")]
         [Description("Portalegre - RN")]
         Portalegre = 2410207,
+
+        [EnumValue("2410256")]
+        [Description("Porto do Mangue - RN")]
+        PortodoMangue = 2410256,
 
         [EnumValue("2410306")]
         [Description("Serra Caiada - RN")]
@@ -12259,9 +15235,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Rafael Fernandes - RN")]
         RafaelFernandes = 2410504,
 
+        [EnumValue("2410603")]
+        [Description("Rafael Godeiro - RN")]
+        RafaelGodeiro = 2410603,
+
         [EnumValue("2410702")]
         [Description("Riacho da Cruz - RN")]
         RiachodaCruz = 2410702,
+
+        [EnumValue("2410801")]
+        [Description("Riacho de Santana - RN")]
+        RiachodeSantana_RN = 2410801,
 
         [EnumValue("2410900")]
         [Description("Riachuelo - RN")]
@@ -12275,17 +15259,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Tibau - RN")]
         Tibau = 2411056,
 
+        [EnumValue("2411106")]
+        [Description("Ruy Barbosa - RN")]
+        RuyBarbosa_RN = 2411106,
+
         [EnumValue("2411205")]
         [Description("Santa Cruz - RN")]
         SantaCruz_RN = 2411205,
+
+        [EnumValue("2411403")]
+        [Description("Santana do Matos - RN")]
+        SantanadoMatos = 2411403,
 
         [EnumValue("2411429")]
         [Description("Santana do Serido - RN")]
         SantanadoSerido = 2411429,
 
+        [EnumValue("2411502")]
+        [Description("Santo Antonio - RN")]
+        SantoAntonio = 2411502,
+
         [EnumValue("2411601")]
         [Description("Sao Bento do Norte - RN")]
         SaoBentodoNorte = 2411601,
+
+        [EnumValue("2411700")]
+        [Description("Sao Bento do Trairi - RN")]
+        SaoBentodoTrairi = 2411700,
 
         [EnumValue("2411809")]
         [Description("Sao Fernando - RN")]
@@ -12383,6 +15383,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Taboleiro Grande - RN")]
         TaboleiroGrande = 2413805,
 
+        [EnumValue("2413904")]
+        [Description("Taipu - RN")]
+        Taipu = 2413904,
+
         [EnumValue("2414001")]
         [Description("Tangara - RN")]
         Tangara = 2414001,
@@ -12434,6 +15438,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2414902")]
         [Description("Vicosa - RN")]
         Vicosa_RN = 2414902,
+
+        [EnumValue("2415008")]
+        [Description("Vila Flor - RN")]
+        VilaFlor = 2415008,
 
         //======Rondônia======
         [EnumValue("1100015")]
@@ -12722,9 +15730,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Ajuricaba - RS")]
         Ajuricaba = 4300208,
 
+        [EnumValue("4300307")]
+        [Description("Alecrim - RS")]
+        Alecrim = 4300307,
+
         [EnumValue("4300406")]
         [Description("Alegrete - RS")]
         Alegrete = 4300406,
+
+        [EnumValue("4300455")]
+        [Description("Alegria - RS")]
+        Alegria = 4300455,
 
         [EnumValue("4300471")]
         [Description("Almirante Tamandare do Sul - RS")]
@@ -12746,6 +15762,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Alvorada - RS")]
         Alvorada = 4300604,
 
+        [EnumValue("4300638")]
+        [Description("Amaral Ferrador - RS")]
+        AmaralFerrador = 4300638,
+
         [EnumValue("4300646")]
         [Description("Ametista do Sul - RS")]
         AmetistadoSul = 4300646,
@@ -12761,6 +15781,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4300802")]
         [Description("Antonio Prado - RS")]
         AntonioPrado = 4300802,
+
+        [EnumValue("4300851")]
+        [Description("Arambare - RS")]
+        Arambare = 4300851,
 
         [EnumValue("4300877")]
         [Description("Ararica - RS")]
@@ -12826,9 +15850,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Barao do Triunfo - RS")]
         BaraodoTriunfo = 4301750,
 
+        [EnumValue("4301800")]
+        [Description("Barracao - RS")]
+        Barracao_RS = 4301800,
+
         [EnumValue("4301859")]
         [Description("Barra do Guarita - RS")]
         BarradoGuarita = 4301859,
+
+        [EnumValue("4301875")]
+        [Description("Barra do Quarai - RS")]
+        BarradoQuarai = 4301875,
 
         [EnumValue("4301909")]
         [Description("Barra do Ribeiro - RS")]
@@ -13017,6 +16049,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4304655")]
         [Description("Capao do Cipo - RS")]
         CapaodoCipo = 4304655,
+
+        [EnumValue("4304663")]
+        [Description("Capao do Leao - RS")]
+        CapaodoLeao = 4304663,
 
         [EnumValue("4304671")]
         [Description("Capivari do Sul - RS")]
@@ -13226,6 +16262,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Dom Pedrito - RS")]
         DomPedrito = 4306601,
 
+        [EnumValue("4306700")]
+        [Description("Dona Francisca - RS")]
+        DonaFrancisca = 4306700,
+
         [EnumValue("4306734")]
         [Description("Doutor Mauricio Cardoso - RS")]
         DoutorMauricioCardoso = 4306734,
@@ -13274,9 +16314,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Herval - RS")]
         Herval = 4307104,
 
+        [EnumValue("4307203")]
+        [Description("Erval Grande - RS")]
+        ErvalGrande = 4307203,
+
         [EnumValue("4307302")]
         [Description("Erval Seco - RS")]
         ErvalSeco = 4307302,
+
+        [EnumValue("4307401")]
+        [Description("Esmeralda - RS")]
+        Esmeralda = 4307401,
 
         [EnumValue("4307450")]
         [Description("Esperanca do Sul - RS")]
@@ -13377,6 +16425,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4308805")]
         [Description("General Camara - RS")]
         GeneralCamara = 4308805,
+
+        [EnumValue("4308854")]
+        [Description("Gentil - RS")]
+        Gentil = 4308854,
 
         [EnumValue("4308904")]
         [Description("Getulio Vargas - RS")]
@@ -13522,6 +16574,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Itati - RS")]
         Itati = 4310652,
 
+        [EnumValue("4310702")]
+        [Description("Itatiba do Sul - RS")]
+        ItatibadoSul = 4310702,
+
         [EnumValue("4310751")]
         [Description("Ivora - RS")]
         Ivora = 4310751,
@@ -13558,6 +16614,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Jari - RS")]
         Jari = 4311130,
 
+        [EnumValue("4311155")]
+        [Description("Joia - RS")]
+        Joia = 4311155,
+
         [EnumValue("4311205")]
         [Description("Julio de Castilhos - RS")]
         JuliodeCastilhos = 4311205,
@@ -13565,6 +16625,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4311239")]
         [Description("Lagoa Bonita do Sul - RS")]
         LagoaBonitadoSul = 4311239,
+
+        [EnumValue("4311254")]
+        [Description("Lagoao - RS")]
+        Lagoao = 4311254,
 
         [EnumValue("4311270")]
         [Description("Lagoa dos Tres Cantos - RS")]
@@ -13670,6 +16734,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Miraguai - RS")]
         Miraguai = 4312302,
 
+        [EnumValue("4312351")]
+        [Description("Montauri - RS")]
+        Montauri = 4312351,
+
         [EnumValue("4312377")]
         [Description("Monte Alegre dos Campos - RS")]
         MonteAlegredosCampos = 4312377,
@@ -13709,6 +16777,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4312617")]
         [Description("Muitos Capoes - RS")]
         MuitosCapoes = 4312617,
+
+        [EnumValue("4312625")]
+        [Description("Muliterno - RS")]
+        Muliterno = 4312625,
 
         [EnumValue("4312658")]
         [Description("Nao-Me-Toque - RS")]
@@ -13770,6 +16842,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Nova Prata - RS")]
         NovaPrata = 4313300,
 
+        [EnumValue("4313334")]
+        [Description("Nova Ramada - RS")]
+        NovaRamada = 4313334,
+
         [EnumValue("4313359")]
         [Description("Nova Roma do Sul - RS")]
         NovaRomadoSul = 4313359,
@@ -13806,6 +16882,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Osorio - RS")]
         Osorio = 4313508,
 
+        [EnumValue("4313607")]
+        [Description("Paim Filho - RS")]
+        PaimFilho = 4313607,
+
         [EnumValue("4313656")]
         [Description("Palmares do Sul - RS")]
         PalmaresdoSul = 4313656,
@@ -13841,6 +16921,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4314050")]
         [Description("Parobe - RS")]
         Parobe = 4314050,
+
+        [EnumValue("4314068")]
+        [Description("Passa Sete - RS")]
+        PassaSete = 4314068,
 
         [EnumValue("4314076")]
         [Description("Passo do Sobrado - RS")]
@@ -13978,6 +17062,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Quatro Irmaos - RS")]
         QuatroIrmaos = 4315313,
 
+        [EnumValue("4315321")]
+        [Description("Quevedos - RS")]
+        Quevedos = 4315321,
+
         [EnumValue("4315354")]
         [Description("Quinze de Novembro - RS")]
         QuinzedeNovembro = 4315354,
@@ -14066,6 +17154,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sananduva - RS")]
         Sananduva = 4316600,
 
+        [EnumValue("4316709")]
+        [Description("Santa Barbara do Sul - RS")]
+        SantaBarbaradoSul = 4316709,
+
         [EnumValue("4316733")]
         [Description("Santa Cecilia do Sul - RS")]
         SantaCeciliadoSul = 4316733,
@@ -14141,6 +17233,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4317905")]
         [Description("Santo Cristo - RS")]
         SantoCristo = 4317905,
+
+        [EnumValue("4317954")]
+        [Description("Santo Expedito do Sul - RS")]
+        SantoExpeditodoSul = 4317954,
 
         [EnumValue("4318002")]
         [Description("Sao Borja - RS")]
@@ -14278,6 +17374,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Valentim do Sul - RS")]
         SaoValentimdoSul = 4319711,
 
+        [EnumValue("4319737")]
+        [Description("Sao Valerio do Sul - RS")]
+        SaoValeriodoSul = 4319737,
+
         [EnumValue("4319752")]
         [Description("Sao Vendelino - RS")]
         SaoVendelino = 4319752,
@@ -14361,6 +17461,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4320800")]
         [Description("Soledade - RS")]
         Soledade_RS = 4320800,
+
+        [EnumValue("4320859")]
+        [Description("Tabai - RS")]
+        Tabai = 4320859,
 
         [EnumValue("4320909")]
         [Description("Tapejara - RS")]
@@ -14446,6 +17550,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tres Forquilhas - RS")]
         TresForquilhas = 4321832,
 
+        [EnumValue("4321857")]
+        [Description("Tres Palmeiras - RS")]
+        TresPalmeiras = 4321857,
+
         [EnumValue("4321907")]
         [Description("Tres Passos - RS")]
         TresPassos = 4321907,
@@ -14461,6 +17569,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4322103")]
         [Description("Tucunduva - RS")]
         Tucunduva = 4322103,
+
+        [EnumValue("4322152")]
+        [Description("Tunas - RS")]
+        Tunas = 4322152,
+
+        [EnumValue("4322186")]
+        [Description("Tupanci do Sul - RS")]
+        TupancidoSul = 4322186,
 
         [EnumValue("4322202")]
         [Description("Tupancireta - RS")]
@@ -14911,6 +18027,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Dona Emma - SC")]
         DonaEmma = 4205100,
 
+        [EnumValue("4205159")]
+        [Description("Doutor Pedrinho - SC")]
+        DoutorPedrinho = 4205159,
+
         [EnumValue("4205175")]
         [Description("Entre Rios - SC")]
         EntreRios_SC = 4205175,
@@ -15291,6 +18411,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Ouro - SC")]
         Ouro = 4211801,
 
+        [EnumValue("4211850")]
+        [Description("Ouro Verde - SC")]
+        OuroVerde = 4211850,
+
         [EnumValue("4211876")]
         [Description("Paial - SC")]
         Paial = 4211876,
@@ -15466,6 +18590,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("4215075")]
         [Description("Riqueza - SC")]
         Riqueza = 4215075,
+
+        [EnumValue("4215109")]
+        [Description("Rodeio - SC")]
+        Rodeio = 4215109,
 
         [EnumValue("4215208")]
         [Description("Romelandia - SC")]
@@ -15647,6 +18775,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tijucas - SC")]
         Tijucas = 4218004,
 
+        [EnumValue("4218103")]
+        [Description("Timbe do Sul - SC")]
+        TimbedoSul = 4218103,
+
         [EnumValue("4218202")]
         [Description("Timbo - SC")]
         Timbo = 4218202,
@@ -15752,6 +18884,10 @@ namespace ACBrLib.Core.NFSe
         BalnearioRincao = 4220000,
 
         //======Sergipe======
+        [EnumValue("2800100")]
+        [Description("Amparo de Sao Francisco - SE")]
+        AmparodeSaoFrancisco = 2800100,
+
         [EnumValue("2800209")]
         [Description("Aquidaba - SE")]
         Aquidaba = 2800209,
@@ -15759,6 +18895,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2800308")]
         [Description("Aracaju - SE")]
         Aracaju = 2800308,
+
+        [EnumValue("2800407")]
+        [Description("Araua - SE")]
+        Araua = 2800407,
 
         [EnumValue("2800506")]
         [Description("Areia Branca - SE")]
@@ -15768,6 +18908,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Barra dos Coqueiros - SE")]
         BarradosCoqueiros = 2800605,
 
+        [EnumValue("2800670")]
+        [Description("Boquim - SE")]
+        Boquim = 2800670,
+
+        [EnumValue("2800704")]
+        [Description("Brejo Grande - SE")]
+        BrejoGrande = 2800704,
+
         [EnumValue("2801009")]
         [Description("Campo do Brito - SE")]
         CampodoBrito = 2801009,
@@ -15776,6 +18924,18 @@ namespace ACBrLib.Core.NFSe
         [Description("Canhoba - SE")]
         Canhoba = 2801108,
 
+        [EnumValue("2801207")]
+        [Description("Caninde de Sao Francisco - SE")]
+        CanindedeSaoFrancisco = 2801207,
+
+        [EnumValue("2801306")]
+        [Description("Capela - SE")]
+        Capela_SE = 2801306,
+
+        [EnumValue("2801405")]
+        [Description("Carira - SE")]
+        Carira = 2801405,
+
         [EnumValue("2801504")]
         [Description("Carmopolis - SE")]
         Carmopolis = 2801504,
@@ -15783,6 +18943,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2801603")]
         [Description("Cedro de Sao Joao - SE")]
         CedrodeSaoJoao = 2801603,
+
+        [EnumValue("2801702")]
+        [Description("Cristinapolis - SE")]
+        Cristinapolis = 2801702,
 
         [EnumValue("2801900")]
         [Description("Cumbe - SE")]
@@ -15796,13 +18960,29 @@ namespace ACBrLib.Core.NFSe
         [Description("Estancia - SE")]
         Estancia = 2802106,
 
+        [EnumValue("2802205")]
+        [Description("Feira Nova - SE")]
+        FeiraNova_SE = 2802205,
+
         [EnumValue("2802304")]
         [Description("Frei Paulo - SE")]
         FreiPaulo = 2802304,
 
+        [EnumValue("2802403")]
+        [Description("Gararu - SE")]
+        Gararu = 2802403,
+
+        [EnumValue("2802502")]
+        [Description("General Maynard - SE")]
+        GeneralMaynard = 2802502,
+
         [EnumValue("2802601")]
         [Description("Graccho Cardoso - SE")]
         GracchoCardoso = 2802601,
+
+        [EnumValue("2802700")]
+        [Description("Ilha das Flores - SE")]
+        IlhadasFlores = 2802700,
 
         [EnumValue("2802809")]
         [Description("Indiaroba - SE")]
@@ -15812,9 +18992,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Itabaiana - SE")]
         Itabaiana_SE = 2802908,
 
+        [EnumValue("2803005")]
+        [Description("Itabaianinha - SE")]
+        Itabaianinha = 2803005,
+
         [EnumValue("2803104")]
         [Description("Itabi - SE")]
         Itabi = 2803104,
+
+        [EnumValue("2803203")]
+        [Description("Itaporanga dAjuda - SE")]
+        ItaporangadAjuda = 2803203,
 
         [EnumValue("2803302")]
         [Description("Japaratuba - SE")]
@@ -15836,6 +19024,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Macambira - SE")]
         Macambira = 2803708,
 
+        [EnumValue("2803807")]
+        [Description("Malhada dos Bois - SE")]
+        MalhadadosBois = 2803807,
+
         [EnumValue("2803906")]
         [Description("Malhador - SE")]
         Malhador = 2803906,
@@ -15856,6 +19048,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Muribeca - SE")]
         Muribeca = 2804300,
 
+        [EnumValue("2804409")]
+        [Description("Neopolis - SE")]
+        Neopolis = 2804409,
+
+        [EnumValue("2804458")]
+        [Description("Nossa Senhora Aparecida - SE")]
+        NossaSenhoraAparecida = 2804458,
+
         [EnumValue("2804508")]
         [Description("Nossa Senhora da Gloria - SE")]
         NossaSenhoradaGloria = 2804508,
@@ -15863,6 +19063,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("2804607")]
         [Description("Nossa Senhora das Dores - SE")]
         NossaSenhoradasDores = 2804607,
+
+        [EnumValue("2804706")]
+        [Description("Nossa Senhora de Lourdes - SE")]
+        NossaSenhoradeLourdes = 2804706,
 
         [EnumValue("2804805")]
         [Description("Nossa Senhora do Socorro - SE")]
@@ -15872,25 +19076,57 @@ namespace ACBrLib.Core.NFSe
         [Description("Pacatuba - SE")]
         Pacatuba_SE = 2804904,
 
+        [EnumValue("2805000")]
+        [Description("Pedra Mole - SE")]
+        PedraMole = 2805000,
+
+        [EnumValue("2805109")]
+        [Description("Pedrinhas - SE")]
+        Pedrinhas = 2805109,
+
         [EnumValue("2805208")]
         [Description("Pinhao - SE")]
         Pinhao_SE = 2805208,
+
+        [EnumValue("2805307")]
+        [Description("Pirambu - SE")]
+        Pirambu = 2805307,
 
         [EnumValue("2805406")]
         [Description("Poco Redondo - SE")]
         PocoRedondo = 2805406,
 
+        [EnumValue("2805505")]
+        [Description("Poco Verde - SE")]
+        PocoVerde = 2805505,
+
         [EnumValue("2805604")]
         [Description("Porto da Folha - SE")]
         PortodaFolha = 2805604,
+
+        [EnumValue("2805703")]
+        [Description("Propria - SE")]
+        Propria = 2805703,
 
         [EnumValue("2805802")]
         [Description("Riachao do Dantas - SE")]
         RiachaodoDantas = 2805802,
 
+        [EnumValue("2805901")]
+        [Description("Riachuelo - SE")]
+        Riachuelo_SE = 2805901,
+
+        [EnumValue("2806008")]
+        [Description("Ribeiropolis - SE")]
+        Ribeiropolis = 2806008,
+
         [EnumValue("2806107")]
         [Description("Rosario do Catete - SE")]
         RosariodoCatete = 2806107,
+
+        [EnumValue("2806206")]
+        [Description("Salgado - SE")]
+        Salgado = 2806206,
 
         [EnumValue("2806305")]
         [Description("Santa Luzia do Itanhy - SE")]
@@ -15920,13 +19156,33 @@ namespace ACBrLib.Core.NFSe
         [Description("Sao Francisco - SE")]
         SaoFrancisco_SE = 2806909,
 
+        [EnumValue("2807006")]
+        [Description("Sao Miguel do Aleixo - SE")]
+        SaoMigueldoAleixo = 2807006,
+
+        [EnumValue("2807105")]
+        [Description("Simao Dias - SE")]
+        SimaoDias = 2807105,
+
         [EnumValue("2807204")]
         [Description("Siriri - SE")]
         Siriri = 2807204,
 
+        [EnumValue("2807303")]
+        [Description("Telha - SE")]
+        Telha = 2807303,
+
         [EnumValue("2807402")]
         [Description("Tobias Barreto - SE")]
         TobiasBarreto = 2807402,
+
+        [EnumValue("2807501")]
+        [Description("Tomar do Geru - SE")]
+        TomardoGeru = 2807501,
+
+        [EnumValue("2807600")]
+        [Description("Umbauba - SE")]
+        Umbauba = 2807600,
 
         //======São Paulo======
         [EnumValue("3500105")]
@@ -15964,6 +19220,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3500758")]
         [Description("Alambari - SP")]
         Alambari = 3500758,
+
+        [EnumValue("3500808")]
+        [Description("Alfredo Marcondes - SP")]
+        AlfredoMarcondes = 3500808,
 
         [EnumValue("3500907")]
         [Description("Altair - SP")]
@@ -16104,6 +19364,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3503901")]
         [Description("Aruja - SP")]
         Aruja = 3503901,
+
+        [EnumValue("3503950")]
+        [Description("Aspasia - SP")]
+        Aspasia = 3503950,
 
         [EnumValue("3504008")]
         [Description("Assis - SP")]
@@ -16509,6 +19773,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Cristais Paulista - SP")]
         CristaisPaulista = 3513207,
 
+        [EnumValue("3513306")]
+        [Description("Cruzalia - SP")]
+        Cruzalia = 3513306,
+
         [EnumValue("3513405")]
         [Description("Cruzeiro - SP")]
         Cruzeiro = 3513405,
@@ -16613,6 +19881,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Estrela dOeste - SP")]
         EstreladOeste = 3515202,
 
+        [EnumValue("3515301")]
+        [Description("Estrela do Norte - SP")]
+        EstreladoNorte_SP = 3515301,
+
         [EnumValue("3515350")]
         [Description("Euclides da Cunha Paulista - SP")]
         EuclidesdaCunhaPaulista = 3515350,
@@ -16641,6 +19913,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Flora Rica - SP")]
         FloraRica = 3515806,
 
+        [EnumValue("3515905")]
+        [Description("Floreal - SP")]
+        Floreal = 3515905,
+
         [EnumValue("3516002")]
         [Description("Florida Paulista - SP")]
         FloridaPaulista = 3516002,
@@ -16661,6 +19937,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Franco da Rocha - SP")]
         FrancodaRocha = 3516408,
 
+        [EnumValue("3516507")]
+        [Description("Gabriel Monteiro - SP")]
+        GabrielMonteiro = 3516507,
+
         [EnumValue("3516606")]
         [Description("Galia - SP")]
         Galia = 3516606,
@@ -16668,6 +19948,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3516705")]
         [Description("Garca - SP")]
         Garca = 3516705,
+
+        [EnumValue("3516804")]
+        [Description("Gastao Vidigal - SP")]
+        GastaoVidigal = 3516804,
 
         [EnumValue("3516853")]
         [Description("Gaviao Peixoto - SP")]
@@ -16709,9 +19993,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Guara - SP")]
         Guara = 3517703,
 
+        [EnumValue("3517802")]
+        [Description("Guaracai - SP")]
+        Guaracai = 3517802,
+
         [EnumValue("3517901")]
         [Description("Guaraci - SP")]
         Guaraci_SP = 3517901,
+
+        [EnumValue("3518008")]
+        [Description("Guarani DOeste - SP")]
+        GuaraniDOeste = 3518008,
+
+        [EnumValue("3518107")]
+        [Description("Guaranta - SP")]
+        Guaranta = 3518107,
 
         [EnumValue("3518206")]
         [Description("Guararapes - SP")]
@@ -16817,6 +20113,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Iguape - SP")]
         Iguape = 3520301,
 
+        [EnumValue("3520400")]
+        [Description("Ilhabela - SP")]
+        Ilhabela = 3520400,
+
         [EnumValue("3520426")]
         [Description("Ilha Comprida - SP")]
         IlhaComprida = 3520426,
@@ -16852,6 +20152,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3521101")]
         [Description("Ipeuna - SP")]
         Ipeuna = 3521101,
+
+        [EnumValue("3521150")]
+        [Description("Ipigua - SP")]
+        Ipigua = 3521150,
 
         [EnumValue("3521200")]
         [Description("Iporanga - SP")]
@@ -16964,6 +20268,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3523701")]
         [Description("Itirapua - SP")]
         Itirapua = 3523701,
+
+        [EnumValue("3523800")]
+        [Description("Itobi - SP")]
+        Itobi = 3523800,
 
         [EnumValue("3523909")]
         [Description("Itu - SP")]
@@ -17209,6 +20517,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Meridiano - SP")]
         Meridiano = 3529609,
 
+        [EnumValue("3529658")]
+        [Description("Mesopolis - SP")]
+        Mesopolis = 3529658,
+
         [EnumValue("3529708")]
         [Description("Miguelopolis - SP")]
         Miguelopolis = 3529708,
@@ -17261,9 +20573,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Mombuca - SP")]
         Mombuca = 3530904,
 
+        [EnumValue("3531001")]
+        [Description("Moncoes - SP")]
+        Moncoes = 3531001,
+
         [EnumValue("3531100")]
         [Description("Mongagua - SP")]
         Mongagua = 3531100,
+
+        [EnumValue("3531209")]
+        [Description("Monte Alegre do Sul - SP")]
+        MonteAlegredoSul = 3531209,
 
         [EnumValue("3531308")]
         [Description("Monte Alto - SP")]
@@ -17305,6 +20625,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Murutinga do Sul - SP")]
         MurutingadoSul = 3532108,
 
+        [EnumValue("3532157")]
+        [Description("Nantes - SP")]
+        Nantes = 3532157,
+
         [EnumValue("3532207")]
         [Description("Narandiba - SP")]
         Narandiba = 3532207,
@@ -17325,6 +20649,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Nhandeara - SP")]
         Nhandeara = 3532603,
 
+        [EnumValue("3532702")]
+        [Description("Nipoa - SP")]
+        Nipoa = 3532702,
+
         [EnumValue("3532801")]
         [Description("Nova Alianca - SP")]
         NovaAlianca = 3532801,
@@ -17336,6 +20664,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3532843")]
         [Description("Nova Canaa Paulista - SP")]
         NovaCanaaPaulista = 3532843,
+
+        [EnumValue("3532868")]
+        [Description("Nova Castilho - SP")]
+        NovaCastilho = 3532868,
 
         [EnumValue("3532900")]
         [Description("Nova Europa - SP")]
@@ -17405,6 +20737,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Osasco - SP")]
         Osasco = 3534401,
 
+        [EnumValue("3534500")]
+        [Description("Oscar Bressane - SP")]
+        OscarBressane = 3534500,
+
         [EnumValue("3534609")]
         [Description("Osvaldo Cruz - SP")]
         OsvaldoCruz = 3534609,
@@ -17424,6 +20760,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3534906")]
         [Description("Pacaembu - SP")]
         Pacaembu = 3534906,
+
+        [EnumValue("3535002")]
+        [Description("Palestina - SP")]
+        Palestina_SP = 3535002,
 
         [EnumValue("3535101")]
         [Description("Palmares Paulista - SP")]
@@ -17457,6 +20797,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Paranapanema - SP")]
         Paranapanema = 3535804,
 
+        [EnumValue("3535903")]
+        [Description("Paranapua - SP")]
+        Paranapua = 3535903,
+
         [EnumValue("3536000")]
         [Description("Parapua - SP")]
         Parapua = 3536000,
@@ -17473,6 +20817,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Parisi - SP")]
         Parisi = 3536257,
 
+        [EnumValue("3536307")]
+        [Description("Patrocinio Paulista - SP")]
+        PatrocinioPaulista = 3536307,
+
         [EnumValue("3536406")]
         [Description("Pauliceia - SP")]
         Pauliceia = 3536406,
@@ -17484,6 +20832,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3536570")]
         [Description("Paulistania - SP")]
         Paulistania = 3536570,
+
+        [EnumValue("3536604")]
+        [Description("Paulo de Faria - SP")]
+        PaulodeFaria = 3536604,
 
         [EnumValue("3536703")]
         [Description("Pederneiras - SP")]
@@ -17529,6 +20881,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Peruibe - SP")]
         Peruibe = 3537602,
 
+        [EnumValue("3537701")]
+        [Description("Piacatu - SP")]
+        Piacatu = 3537701,
+
         [EnumValue("3537800")]
         [Description("Piedade - SP")]
         Piedade = 3537800,
@@ -17552,6 +20908,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3538303")]
         [Description("Piquerobi - SP")]
         Piquerobi = 3538303,
+
+        [EnumValue("3538501")]
+        [Description("Piquete - SP")]
+        Piquete = 3538501,
+
+        [EnumValue("3538600")]
+        [Description("Piracaia - SP")]
+        Piracaia = 3538600,
 
         [EnumValue("3538709")]
         [Description("Piracicaba - SP")]
@@ -17589,6 +20953,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Pitangueiras - SP")]
         Pitangueiras_SP = 3539509,
 
+        [EnumValue("3539608")]
+        [Description("Planalto - SP")]
+        Planalto_SP = 3539608,
+
         [EnumValue("3539707")]
         [Description("Platina - SP")]
         Platina = 3539707,
@@ -17620,6 +20988,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3540309")]
         [Description("Pontes Gestal - SP")]
         PontesGestal = 3540309,
+
+        [EnumValue("3540408")]
+        [Description("Populina - SP")]
+        Populina = 3540408,
 
         [EnumValue("3540507")]
         [Description("Porangaba - SP")]
@@ -17729,6 +21101,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Restinga - SP")]
         Restinga = 3542701,
 
+        [EnumValue("3542800")]
+        [Description("Ribeira - SP")]
+        Ribeira = 3542800,
+
         [EnumValue("3542909")]
         [Description("Ribeirao Bonito - SP")]
         RibeiraoBonito = 3542909,
@@ -17784,6 +21160,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3544004")]
         [Description("Rio das Pedras - SP")]
         RiodasPedras = 3544004,
+
+        [EnumValue("3544103")]
+        [Description("Rio Grande da Serra - SP")]
+        RioGrandedaSerra = 3544103,
 
         [EnumValue("3544202")]
         [Description("Riolandia - SP")]
@@ -17853,6 +21233,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Santa Adelia - SP")]
         SantaAdelia = 3545605,
 
+        [EnumValue("3545704")]
+        [Description("Santa Albertina - SP")]
+        SantaAlbertina = 3545704,
+
         [EnumValue("3545803")]
         [Description("Santa Barbara dOeste - SP")]
         SantaBarbaradOeste = 3545803,
@@ -17868,6 +21252,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3546207")]
         [Description("Santa Cruz da Conceicao - SP")]
         SantaCruzdaConceicao = 3546207,
+
+        [EnumValue("3546256")]
+        [Description("Santa Cruz da Esperanca - SP")]
+        SantaCruzdaEsperanca = 3546256,
 
         [EnumValue("3546306")]
         [Description("Santa Cruz das Palmeiras - SP")]
@@ -17912,6 +21300,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3547304")]
         [Description("Santana de Parnaiba - SP")]
         SantanadeParnaiba = 3547304,
+
+        [EnumValue("3547403")]
+        [Description("Santa Rita DOeste - SP")]
+        SantaRitaDOeste = 3547403,
 
         [EnumValue("3547502")]
         [Description("Santa Rita do Passa Quatro - SP")]
@@ -17992,6 +21384,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3549201")]
         [Description("Sao Joao das Duas Pontes - SP")]
         SaoJoaodasDuasPontes = 3549201,
+
+        [EnumValue("3549250")]
+        [Description("Sao Joao de Iracema - SP")]
+        SaoJoaodeIracema = 3549250,
 
         [EnumValue("3549300")]
         [Description("Sao Joao do Pau dAlho - SP")]
@@ -18165,6 +21561,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tambau - SP")]
         Tambau = 3553302,
 
+        [EnumValue("3553401")]
+        [Description("Tanabi - SP")]
+        Tanabi = 3553401,
+
         [EnumValue("3553500")]
         [Description("Tapirai - SP")]
         Tapirai_SP = 3553500,
@@ -18188,6 +21588,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3553856")]
         [Description("Taquarivai - SP")]
         Taquarivai = 3553856,
+
+        [EnumValue("3553906")]
+        [Description("Tarabai - SP")]
+        Tarabai = 3553906,
 
         [EnumValue("3553955")]
         [Description("Taruma - SP")]
@@ -18237,6 +21641,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Tremembe - SP")]
         Tremembe = 3554805,
 
+        [EnumValue("3554904")]
+        [Description("Tres Fronteiras - SP")]
+        TresFronteiras = 3554904,
+
         [EnumValue("3554953")]
         [Description("Tuiuti - SP")]
         Tuiuti = 3554953,
@@ -18248,6 +21656,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("3555109")]
         [Description("Tupi Paulista - SP")]
         TupiPaulista = 3555109,
+
+        [EnumValue("3555208")]
+        [Description("Turiuba - SP")]
+        Turiuba = 3555208,
+
+        [EnumValue("3555307")]
+        [Description("Turmalina - SP")]
+        Turmalina_SP = 3555307,
 
         [EnumValue("3555356")]
         [Description("Ubarana - SP")]
@@ -18265,9 +21681,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Uchoa - SP")]
         Uchoa = 3555604,
 
+        [EnumValue("3555703")]
+        [Description("Uniao Paulista - SP")]
+        UniaoPaulista = 3555703,
+
         [EnumValue("3555802")]
         [Description("Urania - SP")]
         Urania = 3555802,
+
+        [EnumValue("3555901")]
+        [Description("Uru - SP")]
+        Uru = 3555901,
 
         [EnumValue("3556008")]
         [Description("Urupes - SP")]
@@ -18317,6 +21741,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Vista Alegre do Alto - SP")]
         VistaAlegredoAlto = 3556909,
 
+        [EnumValue("3556958")]
+        [Description("Vitoria Brasil - SP")]
+        VitoriaBrasil = 3556958,
+
         [EnumValue("3557006")]
         [Description("Votorantim - SP")]
         Votorantim = 3557006,
@@ -18346,9 +21774,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Aguiarnopolis - TO")]
         Aguiarnopolis = 1700301,
 
+        [EnumValue("1700350")]
+        [Description("Alianca do Tocantins - TO")]
+        AliancadoTocantins = 1700350,
+
         [EnumValue("1700400")]
         [Description("Almas - TO")]
         Almas = 1700400,
+
+        [EnumValue("1700707")]
+        [Description("Alvorada - TO")]
+        Alvorada_TO = 1700707,
 
         [EnumValue("1701002")]
         [Description("Ananas - TO")]
@@ -18365,6 +21801,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1701309")]
         [Description("Aragominas - TO")]
         Aragominas = 1701309,
+
+        [EnumValue("1701903")]
+        [Description("Araguacema - TO")]
+        Araguacema = 1701903,
+
+        [EnumValue("1702000")]
+        [Description("Araguacu - TO")]
+        Araguacu = 1702000,
 
         [EnumValue("1702109")]
         [Description("Araguaina - TO")]
@@ -18390,6 +21834,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Augustinopolis - TO")]
         Augustinopolis = 1702554,
 
+        [EnumValue("1702703")]
+        [Description("Aurora do Tocantins - TO")]
+        AuroradoTocantins = 1702703,
+
         [EnumValue("1702901")]
         [Description("Axixa do Tocantins - TO")]
         AxixadoTocantins = 1702901,
@@ -18410,13 +21858,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Barrolandia - TO")]
         Barrolandia = 1703107,
 
+        [EnumValue("1703206")]
+        [Description("Bernardo Sayao - TO")]
+        BernardoSayao = 1703206,
+
         [EnumValue("1703305")]
         [Description("Bom Jesus do Tocantins - TO")]
         BomJesusdoTocantins_TO = 1703305,
 
+        [EnumValue("1703602")]
+        [Description("Brasilandia do Tocantins - TO")]
+        BrasilandiadoTocantins = 1703602,
+
         [EnumValue("1703701")]
         [Description("Brejinho de Nazare - TO")]
         BrejinhodeNazare = 1703701,
+
+        [EnumValue("1703800")]
+        [Description("Buriti do Tocantins - TO")]
+        BuritidoTocantins = 1703800,
 
         [EnumValue("1703826")]
         [Description("Cachoeirinha - TO")]
@@ -18434,9 +21894,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Carmolandia - TO")]
         Carmolandia = 1703883,
 
+        [EnumValue("1703891")]
+        [Description("Carrasco Bonito - TO")]
+        CarrascoBonito = 1703891,
+
         [EnumValue("1703909")]
         [Description("Caseara - TO")]
         Caseara = 1703909,
+
+        [EnumValue("1704105")]
+        [Description("Centenario - TO")]
+        Centenario_TO = 1704105,
+
+        [EnumValue("1704600")]
+        [Description("Chapada de Areia - TO")]
+        ChapadadeAreia = 1704600,
+
+        [EnumValue("1705102")]
+        [Description("Chapada da Natividade - TO")]
+        ChapadadaNatividade = 1705102,
 
         [EnumValue("1705508")]
         [Description("Colinas do Tocantins - TO")]
@@ -18458,6 +21934,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Cristalandia - TO")]
         Cristalandia = 1706100,
 
+        [EnumValue("1706258")]
+        [Description("Crixas do Tocantins - TO")]
+        CrixasdoTocantins = 1706258,
+
         [EnumValue("1706506")]
         [Description("Darcinopolis - TO")]
         Darcinopolis = 1706506,
@@ -18474,9 +21954,21 @@ namespace ACBrLib.Core.NFSe
         [Description("Dois Irmaos do Tocantins - TO")]
         DoisIrmaosdoTocantins = 1707207,
 
+        [EnumValue("1707306")]
+        [Description("Duere - TO")]
+        Duere = 1707306,
+
+        [EnumValue("1707405")]
+        [Description("Esperantina - TO")]
+        Esperantina_TO = 1707405,
+
         [EnumValue("1707553")]
         [Description("Fatima - TO")]
         Fatima_TO = 1707553,
+
+        [EnumValue("1707652")]
+        [Description("Figueiropolis - TO")]
+        Figueiropolis = 1707652,
 
         [EnumValue("1707702")]
         [Description("Filadelfia - TO")]
@@ -18510,13 +22002,25 @@ namespace ACBrLib.Core.NFSe
         [Description("Ipueiras - TO")]
         Ipueiras_TO = 1709807,
 
+        [EnumValue("1710508")]
+        [Description("Itacaja - TO")]
+        Itacaja = 1710508,
+
         [EnumValue("1710706")]
         [Description("Itaguatins - TO")]
         Itaguatins = 1710706,
 
+        [EnumValue("1710904")]
+        [Description("Itapiratins - TO")]
+        Itapiratins = 1710904,
+
         [EnumValue("1711100")]
         [Description("Itapora do Tocantins - TO")]
         ItaporadoTocantins = 1711100,
+
+        [EnumValue("1711506")]
+        [Description("Jau do Tocantins - TO")]
+        JaudoTocantins = 1711506,
 
         [EnumValue("1711803")]
         [Description("Juarina - TO")]
@@ -18525,6 +22029,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1711902")]
         [Description("Lagoa da Confusao - TO")]
         LagoadaConfusao = 1711902,
+
+        [EnumValue("1711951")]
+        [Description("Lagoa do Tocantins - TO")]
+        LagoadoTocantins = 1711951,
 
         [EnumValue("1712009")]
         [Description("Lajeado - TO")]
@@ -18537,6 +22045,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1712405")]
         [Description("Lizarda - TO")]
         Lizarda = 1712405,
+
+        [EnumValue("1712454")]
+        [Description("Luzinopolis - TO")]
+        Luzinopolis = 1712454,
 
         [EnumValue("1712504")]
         [Description("Marianopolis do Tocantins - TO")]
@@ -18594,9 +22106,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Novo Acordo - TO")]
         NovoAcordo = 1715101,
 
+        [EnumValue("1715150")]
+        [Description("Novo Alegre - TO")]
+        NovoAlegre = 1715150,
+
         [EnumValue("1715259")]
         [Description("Novo Jardim - TO")]
         NovoJardim = 1715259,
+
+        [EnumValue("1715507")]
+        [Description("Oliveira de Fatima - TO")]
+        OliveiradeFatima = 1715507,
 
         [EnumValue("1715705")]
         [Description("Palmeirante - TO")]
@@ -18609,6 +22129,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1716109")]
         [Description("Paraiso do Tocantins - TO")]
         ParaisodoTocantins = 1716109,
+
+        [EnumValue("1716208")]
+        [Description("Parana - TO")]
+        Parana_TO = 1716208,
 
         [EnumValue("1716307")]
         [Description("Pau DArco - TO")]
@@ -18638,6 +22162,14 @@ namespace ACBrLib.Core.NFSe
         [Description("Piraque - TO")]
         Piraque = 1717206,
 
+        [EnumValue("1717503")]
+        [Description("Pium - TO")]
+        Pium = 1717503,
+
+        [EnumValue("1717800")]
+        [Description("Ponte Alta do Bom Jesus - TO")]
+        PonteAltadoBomJesus = 1717800,
+
         [EnumValue("1717909")]
         [Description("Ponte Alta do Tocantins - TO")]
         PonteAltadoTocantins = 1717909,
@@ -18658,6 +22190,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Presidente Kennedy - TO")]
         PresidenteKennedy_TO = 1718402,
 
+        [EnumValue("1718451")]
+        [Description("Pugmil - TO")]
+        Pugmil = 1718451,
+
         [EnumValue("1718501")]
         [Description("Recursolandia - TO")]
         Recursolandia = 1718501,
@@ -18669,6 +22205,18 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1718659")]
         [Description("Rio da Conceicao - TO")]
         RiodaConceicao = 1718659,
+
+        [EnumValue("1718709")]
+        [Description("Rio dos Bois - TO")]
+        RiodosBois = 1718709,
+
+        [EnumValue("1718758")]
+        [Description("Rio Sono - TO")]
+        RioSono = 1718758,
+
+        [EnumValue("1718808")]
+        [Description("Sampaio - TO")]
+        Sampaio = 1718808,
 
         [EnumValue("1718840")]
         [Description("Sandolandia - TO")]
@@ -18686,6 +22234,10 @@ namespace ACBrLib.Core.NFSe
         [Description("Santa Rita do Tocantins - TO")]
         SantaRitadoTocantins = 1718899,
 
+        [EnumValue("1718907")]
+        [Description("Santa Rosa do Tocantins - TO")]
+        SantaRosadoTocantins = 1718907,
+
         [EnumValue("1719004")]
         [Description("Santa Tereza do Tocantins - TO")]
         SantaTerezadoTocantins = 1719004,
@@ -18694,9 +22246,17 @@ namespace ACBrLib.Core.NFSe
         [Description("Santa Terezinha do Tocantins - TO")]
         SantaTerezinhadoTocantins = 1720002,
 
+        [EnumValue("1720101")]
+        [Description("Sao Bento do Tocantins - TO")]
+        SaoBentodoTocantins = 1720101,
+
         [EnumValue("1720150")]
         [Description("Sao Felix do Tocantins - TO")]
         SaoFelixdoTocantins = 1720150,
+
+        [EnumValue("1720200")]
+        [Description("Sao Miguel do Tocantins - TO")]
+        SaoMigueldoTocantins = 1720200,
 
         [EnumValue("1720259")]
         [Description("Sao Salvador do Tocantins - TO")]
@@ -18713,6 +22273,14 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1720655")]
         [Description("Silvanopolis - TO")]
         Silvanopolis = 1720655,
+
+        [EnumValue("1720804")]
+        [Description("Sitio Novo do Tocantins - TO")]
+        SitioNovodoTocantins = 1720804,
+
+        [EnumValue("1720853")]
+        [Description("Sucupira - TO")]
+        Sucupira = 1720853,
 
         [EnumValue("1720903")]
         [Description("Taguatinga - TO")]
@@ -18737,6 +22305,10 @@ namespace ACBrLib.Core.NFSe
         [EnumValue("1721208")]
         [Description("Tocantinopolis - TO")]
         Tocantinopolis = 1721208,
+
+        [EnumValue("1721257")]
+        [Description("Tupirama - TO")]
+        Tupirama = 1721257,
 
         [EnumValue("1721307")]
         [Description("Tupiratins - TO")]
