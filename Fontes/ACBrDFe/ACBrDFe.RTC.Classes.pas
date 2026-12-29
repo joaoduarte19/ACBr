@@ -55,11 +55,13 @@ type
   private
     FchDFePagAnt: string;
     FnItemPagAnt: Integer;
+    FcMunTer: Integer;
   public
     procedure Assign(Source: TgPagAntecipadoProd);
 
     property chDFePagAnt: string read FchDFePagAnt write FchDFePagAnt;
     property nItemPagAnt: Integer read FnItemPagAnt write FnItemPagAnt;
+    property cMunTer: Integer read FcMunTer write FcMunTer;
   end;
 
   { TrefDFePagAntCollectionItem }
@@ -1981,6 +1983,7 @@ procedure TgPagAntecipadoProd.Assign(Source: TgPagAntecipadoProd);
 begin
   chDFePagAnt := Source.chDFePagAnt;
   nItemPagAnt := Source.nItemPagAnt;
+  cMunTer := Source.cMunTer;
 end;
 
 { TDFErefAntCollectionItem }

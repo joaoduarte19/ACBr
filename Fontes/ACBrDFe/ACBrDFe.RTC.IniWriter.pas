@@ -121,23 +121,25 @@ type
     procedure Gerar_gMonoPadraoIBSQtde(AINIRec: TMemIniFile; gMonoPadrao: TgMonoPadraoIBSQtde; Idx: Integer);
     procedure Gerar_gMonoRetenIBSQtde(AINIRec: TMemIniFile; gMonoReten: TgMonoRetenIBSQtde; Idx: Integer);
     procedure Gerar_gMonoRetIBSQtde(AINIRec: TMemIniFile; gMonoRet: TgMonoRetIBS; Idx: Integer);
-    procedure Gerar_gpBioDiferencaIBS(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaIBS; Idx: Integer);
+    procedure Gerar_gpBioDiferencaIBSAdRem(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaIBS; Idx: Integer);
 
     procedure Gerar_gIBSMonoAdValorem(AINIRec: TMemIniFile; gIBSMonoAdValorem: TgIBSMonoAdValorem; Idx: Integer);
     procedure Gerar_gMonoPadraoIBSAliq(AINIRec: TMemIniFile; gMonoPadrao: TgMonoPadraoIBSAliq; Idx: Integer);
     procedure Gerar_gMonoRetenIBSAliq(AINIRec: TMemIniFile; gMonoReten: TgMonoRetenIBSAliq; Idx: Integer);
     procedure Gerar_gMonoRetIBSAliq(AINIRec: TMemIniFile; gMonoRet: TgMonoRetIBS; Idx: Integer);
+    procedure Gerar_gpBioDiferencaIBSAdValorem(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaIBS; Idx: Integer);
 
     procedure Gerar_gCBSMonoAdRem(AINIRec: TMemIniFile; gCBSMonoAdRem: TgCBSMonoAdRem; Idx: Integer);
     procedure Gerar_gMonoPadraoCBSQtde(AINIRec: TMemIniFile; gMonoPadrao: TgMonoPadraoCBSQtde; Idx: Integer);
     procedure Gerar_gMonoRetenCBSQtde(AINIRec: TMemIniFile; gMonoReten: TgMonoRetenCBSQtde; Idx: Integer);
     procedure Gerar_gMonoRetCBSQtde(AINIRec: TMemIniFile; gMonoRet: TgMonoRetCBS; Idx: Integer);
-    procedure Gerar_gpBioDiferencaCBS(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaCBS; Idx: Integer);
+    procedure Gerar_gpBioDiferencaCBSAdRem(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaCBS; Idx: Integer);
 
     procedure Gerar_gCBSMonoAdValorem(AINIRec: TMemIniFile; gCBSMonoAdValorem: TgCBSMonoAdValorem; Idx: Integer);
     procedure Gerar_gMonoPadraoCBSAliq(AINIRec: TMemIniFile; gMonoPadrao: TgMonoPadraoCBSAliq; Idx: Integer);
     procedure Gerar_gMonoRetenCBSAliq(AINIRec: TMemIniFile; gMonoReten: TgMonoRetenCBSAliq; Idx: Integer);
     procedure Gerar_gMonoRetCBSAliq(AINIRec: TMemIniFile; gMonoRet: TgMonoRetCBS; Idx: Integer);
+    procedure Gerar_gpBioDiferencaCBSAdValorem(AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaCBS; Idx: Integer);
 
     procedure Gerar_gTransfCred(AINIRec: TMemIniFile; gTransfCred: TgTransfCred; Idx: Integer);
     procedure Gerar_gCredPresIBSZFM(AINIRec: TMemIniFile; gCredPresIBSZFM: TCredPresIBSZFM; Idx: Integer);
@@ -205,6 +207,7 @@ begin
 
   AINIRec.WriteString(sSecao, 'chDFePagAnt', gPagAntecipado.chDFePagAnt);
   AINIRec.WriteInteger(sSecao, 'nItemPagAnt', gPagAntecipado.nItemPagAnt);
+  AINIRec.WriteInteger(sSecao, 'cMunTer', gPagAntecipado.cMunTer);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gPagAntecipadoIde(AINIRec: TMemIniFile;
@@ -954,7 +957,7 @@ begin
   Gerar_gMonoPadraoIBSQtde(AINIRec, gIBSMonoAdRem.gMonoPadrao, Idx);
   Gerar_gMonoRetenIBSQtde(AINIRec, gIBSMonoAdRem.gMonoReten, Idx);
   Gerar_gMonoRetIBSQtde(AINIRec, gIBSMonoAdRem.gMonoRet, Idx);
-  Gerar_gpBioDiferencaIBS(AINIRec, gIBSMonoAdRem.gpBioDiferenca, Idx);
+  Gerar_gpBioDiferencaIBSAdRem(AINIRec, gIBSMonoAdRem.gpBioDiferenca, Idx);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gMonoPadraoIBSQtde(AINIRec: TMemIniFile;
@@ -991,12 +994,23 @@ begin
   AINIRec.WriteFloat(sSecao, 'vIBSMonoRet', gMonoRet.vIBSMonoRet);
 end;
 
-procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaIBS(AINIRec: TMemIniFile;
+procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaIBSAdRem(AINIRec: TMemIniFile;
   gpBioDiferenca: TgpBioDiferencaIBS; Idx: Integer);
 var
   sSecao: string;
 begin
-  sSecao := 'gpBioDiferencaIBS' + IntToStrZero(Idx + 1, 3);
+  sSecao := 'gpBioDiferencaIBSAdRem' + IntToStrZero(Idx + 1, 3);
+
+  AINIRec.WriteFloat(sSecao, 'qBCBioComb', gpBioDiferenca.qBCBioComb);
+  AINIRec.WriteFloat(sSecao, 'vIBSDiferenca', gpBioDiferenca.vIBSDiferenca);
+end;
+
+procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaIBSAdValorem(
+  AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaIBS; Idx: Integer);
+var
+  sSecao: string;
+begin
+  sSecao := 'gpBioDiferencaIBSAdValorem' + IntToStrZero(Idx + 1, 3);
 
   AINIRec.WriteFloat(sSecao, 'qBCBioComb', gpBioDiferenca.qBCBioComb);
   AINIRec.WriteFloat(sSecao, 'vIBSDiferenca', gpBioDiferenca.vIBSDiferenca);
@@ -1008,7 +1022,7 @@ begin
   Gerar_gMonoPadraoIBSAliq(AINIRec, gIBSMonoAdValorem.gMonoPadrao, Idx);
   Gerar_gMonoRetenIBSAliq(AINIRec, gIBSMonoAdValorem.gMonoReten, Idx);
   Gerar_gMonoRetIBSAliq(AINIRec, gIBSMonoAdValorem.gMonoRet, Idx);
-  Gerar_gpBioDiferencaIBS(AINIRec, gIBSMonoAdValorem.gpBioDiferenca, Idx);
+  Gerar_gpBioDiferencaIBSAdValorem(AINIRec, gIBSMonoAdValorem.gpBioDiferenca, Idx);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gMonoPadraoIBSAliq(AINIRec: TMemIniFile;
@@ -1054,7 +1068,7 @@ begin
   Gerar_gMonoPadraoCBSQtde(AINIRec, gCBSMonoAdRem.gMonoPadrao, Idx);
   Gerar_gMonoRetenCBSQtde(AINIRec, gCBSMonoAdRem.gMonoReten, Idx);
   Gerar_gMonoRetCBSQtde(AINIRec, gCBSMonoAdRem.gMonoRet, Idx);
-  Gerar_gpBioDiferencaCBS(AINIRec, gCBSMonoAdRem.gpBioDiferenca, Idx);
+  Gerar_gpBioDiferencaCBSAdRem(AINIRec, gCBSMonoAdRem.gpBioDiferenca, Idx);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gMonoPadraoCBSQtde(AINIRec: TMemIniFile;
@@ -1091,12 +1105,23 @@ begin
   AINIRec.WriteFloat(sSecao, 'vCBSMonoRet', gMonoRet.vCBSMonoRet);
 end;
 
-procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaCBS(AINIRec: TMemIniFile;
+procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaCBSAdRem(AINIRec: TMemIniFile;
   gpBioDiferenca: TgpBioDiferencaCBS; Idx: Integer);
 var
   sSecao: string;
 begin
-  sSecao := 'gpBioDiferencaCBS' + IntToStrZero(Idx + 1, 3);
+  sSecao := 'gpBioDiferencaCBSAdRem' + IntToStrZero(Idx + 1, 3);
+
+  AINIRec.WriteFloat(sSecao, 'qBCBioComb', gpBioDiferenca.qBCBioComb);
+  AINIRec.WriteFloat(sSecao, 'vIBSDiferenca', gpBioDiferenca.vCBSDiferenca);
+end;
+
+procedure TDFeRTCIniWriter.Gerar_gpBioDiferencaCBSAdValorem(
+  AINIRec: TMemIniFile; gpBioDiferenca: TgpBioDiferencaCBS; Idx: Integer);
+var
+  sSecao: string;
+begin
+  sSecao := 'gpBioDiferencaCBSAdValorem' + IntToStrZero(Idx + 1, 3);
 
   AINIRec.WriteFloat(sSecao, 'qBCBioComb', gpBioDiferenca.qBCBioComb);
   AINIRec.WriteFloat(sSecao, 'vIBSDiferenca', gpBioDiferenca.vCBSDiferenca);
@@ -1108,7 +1133,7 @@ begin
   Gerar_gMonoPadraoCBSAliq(AINIRec, gCBSMonoAdValorem.gMonoPadrao, Idx);
   Gerar_gMonoRetenCBSAliq(AINIRec, gCBSMonoAdValorem.gMonoReten, Idx);
   Gerar_gMonoRetCBSAliq(AINIRec, gCBSMonoAdValorem.gMonoRet, Idx);
-  Gerar_gpBioDiferencaCBS(AINIRec, gCBSMonoAdValorem.gpBioDiferenca, Idx);
+  Gerar_gpBioDiferencaCBSAdValorem(AINIRec, gCBSMonoAdValorem.gpBioDiferenca, Idx);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gMonoPadraoCBSAliq(AINIRec: TMemIniFile;

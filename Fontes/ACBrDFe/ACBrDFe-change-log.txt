@@ -39,6 +39,48 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+29/12/2026
+-- ACBrDFe.Conversao --
+[*] Alterado os enumerados e as string de conversão do tipo TCSTIS a ser utilizado pelo IS
+    Imposto Seletivo.
+-- ACBrDFe.RTC.Classes --
+[+] Incluído o campo cMunTer na classe TgPagAntecipadoProd.
+-- ACBrDFe.RTC.IniReader --
+[*] A procedure Ler_gpBioDiferencaIBS agora se chama Ler_gpBioDiferencaIBSAdRem e
+    foi criada a procedure Ler_gpBioDiferencaIBSAdValorem para que a leitura do arquivo INI
+    seja feita corretamente, pois a seção gpBioDiferencaIBS passou a se chamar gpBioDiferencaIBSAdRem e
+    foi criado a nova seção gpBioDiferencaIBSAdValorem.
+    A procedure Ler_gpBioDiferencaCBS agora se chama Ler_gpBioDiferencaCBSAdRem e
+    foi criada a procedure Ler_gpBioDiferencaCBSAdValorem para que a leitura do arquivo INI
+    seja feita corretamente, pois a seção gpBioDiferencaCBS passou a se chamar gpBioDiferencaCBSAdRem e
+    foi criado a nova seção gpBioDiferencaCBSAdValorem.
+[+] Incluída a leitura do campo cMunTer.
+-- ACBrDFe.RTC.IniWriter --
+[*] A procedure Gerar_gpBioDiferencaIBS agora se chama Gerar_gpBioDiferencaIBSAdRem e
+    foi criada a procedure Gerar_gpBioDiferencaIBSAdValorem para que a escrita no arquivo INI
+    seja feita corretamente, pois a seção gpBioDiferencaIBS passou a se chamar gpBioDiferencaIBSAdRem e
+    foi criado a nova seção gpBioDiferencaIBSAdValorem.
+    A procedure Gerar_gpBioDiferencaCBS agora se chama Gerar_gpBioDiferencaCBSAdRem e
+    foi criada a procedure Gerar_gpBioDiferencaCBSAdValorem para que a escrita no arquivo INI
+    seja feita corretamente, pois a seção gpBioDiferencaCBS passou a se chamar gpBioDiferencaCBSAdRem e
+    foi criado a nova seção gpBioDiferencaCBSAdValorem.
+[+] Incluída a escrita do campo cMunTer.
+-- ACBrDFe.RTC.XmlReader --
+[+] Incluída a leitura do campo cMunTer.
+-- ACBrDFe.RTC.XmlWriter --
+[*] Diversas alterações visando a correta geração dos grupos da Tributação Monofásica.
+    A function ConsultarMonofasia passou a ser uma procedure.
+    Implementada a procedure DefinirModalidadeMono.
+    Removido as propriedades GerargIBSMonoAdValorem e GerargCBSMonoAdValorem.
+    Utilização dos Indicadores: FpIndicadores.Padrao, FpIndicadores.Retencao, FpIndicadores.Retido e 
+    FpIndicadores.BioDiferenca nas condições para decidir se devem gerar os grupos: gModoPadrao,
+    gMonoReten, gMonoRet e gpBioDiferenca do IBS e do CBS.
+    Alguns campos que estavam como opcionais passaram a ser obrigatórios conforme esta no Schema.
+[+] Incluída a escrita do campo cMunTer.
+-- ACBrDFeConsts --
+[+] Incluída a constante DSC_CMUNTER.
+  Por: Italo Giurizzato Junior
+
 16/12/2026
 -- ACBrDFeException --
 [+] Nova exceção EACBrDFeReportException, herdada de EACBrDFeException, para separar os erros de

@@ -255,6 +255,7 @@ resourcestring
   DSC_VTRIBREGCBS = 'Valor efetivo sem a redução';
   DSC_CHDFEPAGANT = 'Chave de acesso do DF-e de antecipação de pagamento';
   DSC_NITEMPAGANT = 'Nùmero do item do DF-e de antecipação para refência direta a um item';
+  DSC_CMUNTER = 'Código do município do terminal';
 
   DSC_TPREGIMEIBSCBS = 'Tipo de Regime de Apuração do IBS e da CBS';
   DSC_VICMSPREVISTO = 'Valor do ICMS Previsto';

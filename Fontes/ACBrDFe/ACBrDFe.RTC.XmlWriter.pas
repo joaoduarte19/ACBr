@@ -89,14 +89,16 @@ type
     FGerargIBSCBS: Boolean;
     FGerargIBSSN: Boolean;
     FGerargCBSSN: Boolean;
-    FGerargIBSMonoAdValorem: Boolean;
-    FGerargCBSMonoAdValorem: Boolean;
     FDataEmissao: TDateTime;
+    FpIndicadores: TNFeIndicadoresMonofasia;
+    FpAno: Word;
   protected
     function CreateOptions: TACBrXmlWriterOptions; override;
 
-    function ConsultarMonofasia(const IBSCBS: TIBSCBS;
-      out Indicadores: TNFeIndicadoresMonofasia): Boolean;
+    procedure ConsultarMonofasia(const IBSCBS: TIBSCBS);
+    procedure DefinirModalidadeMono(const ValorAdRem, ValorAdValorem,
+      BioAdRem, BioAdValorem, Forcar: Boolean; const AnoInicioAdRem: Word;
+      out GerarAdRem, GerarAdValorem: Boolean);
   public
     constructor Create;
 
@@ -201,33 +203,32 @@ type
     property GerargIBSCBS: Boolean read FGerargIBSCBS write FGerargIBSCBS;
     property GerargIBSSN: Boolean read FGerargIBSSN write FGerargIBSSN;
     property GerargCBSSN: Boolean read FGerargCBSSN write FGerargCBSSN;
-    property GerargIBSMonoAdValorem: Boolean read FGerargIBSMonoAdValorem write FGerargIBSMonoAdValorem;
-    property GerargCBSMonoAdValorem: Boolean read FGerargCBSMonoAdValorem write FGerargCBSMonoAdValorem;
     property DataEmissao: TDateTime read FDataEmissao write FDataEmissao;
   end;
 
 implementation
 
 uses
+  DateUtils,
   ACBrDFeConsts,
   ACBrUtil.Strings,
   ACBrDFeUtil;
 
 { TDFeRTCXmlWriter }
 
-function TDFeRTCXmlWriter.ConsultarMonofasia(const IBSCBS: TIBSCBS;
-  out Indicadores: TNFeIndicadoresMonofasia): Boolean;
+procedure TDFeRTCXmlWriter.ConsultarMonofasia(const IBSCBS: TIBSCBS);
 var
   J: Integer;
   Data: string;
 begin
-  Result := False;
-  FillChar(Indicadores, SizeOf(Indicadores), 0);
+  FillChar(FpIndicadores, SizeOf(FpIndicadores), 0);
+  Data := FormatDateTime('yyyy-mm-dd', DataEmissao);
+  FpAno := YearOf(DataEmissao);
 
   if not (ModelosDFe in [mdfNFe, mdfNFCe]) then Exit;
   // NT 2025.002: perda em estoque nao obriga o grupo monofasico.
   if tpNFDebito = tdPerdaEmEstoque then Exit;
-  Data := FormatDateTime('yyyy-mm-dd', DataEmissao);
+
   for J := Low(CIndicadoresMonofasia) to High(CIndicadoresMonofasia) do
     with CIndicadoresMonofasia[J] do
       if (CST = CSTIBSCBSToStr(IBSCBS.CST)) and
@@ -235,10 +236,31 @@ begin
          Monofasica and (Data >= Inicio) and ((Fim = '') or (Data <= Fim)) and
          (((ModelosDFe = mdfNFe) and NFe) or ((ModelosDFe = mdfNFCe) and NFCe)) then
       begin
-        Indicadores := CIndicadoresMonofasia[J];
-        Result := True;
+        FpIndicadores := CIndicadoresMonofasia[J];
         Exit;
       end;
+end;
+
+procedure TDFeRTCXmlWriter.DefinirModalidadeMono(const ValorAdRem,
+  ValorAdValorem, BioAdRem, BioAdValorem, Forcar: Boolean;
+  const AnoInicioAdRem: Word; out GerarAdRem, GerarAdValorem: Boolean);
+begin
+  // Valor informado sempre prevalece
+  GerarAdRem := ValorAdRem;
+  GerarAdValorem := ValorAdValorem;
+  if ValorAdRem or ValorAdValorem then
+    Exit;
+
+  if BioAdRem <> BioAdValorem then
+  begin
+    GerarAdRem := BioAdRem;
+    GerarAdValorem := BioAdValorem;
+  end
+  else if BioAdRem or Forcar then
+  begin
+    GerarAdRem := (FpAno >= AnoInicioAdRem);
+    GerarAdValorem := not GerarAdRem;
+  end;
 end;
 
 constructor TDFeRTCXmlWriter.Create;
@@ -251,8 +273,6 @@ begin
   FGerargIBSCBS := True;
   FGerargIBSSN := False;
   FGerargCBSSN := False;
-  FGerargIBSMonoAdValorem := False;
-  FGerargCBSMonoAdValorem := False;
 end;
 
 function TDFeRTCXmlWriter.CreateOptions: TACBrXmlWriterOptions;
@@ -302,6 +322,9 @@ begin
 
   Result.AppendChild(AddNode(tcInt, '#172', 'nItemPagAnt', 1, 3, 0,
                                   gPagAntecipado.nItemPagAnt, DSC_NITEMPAGANT));
+
+  Result.AppendChild(AddNode(tcInt, '#173', 'cMunTer', 7, 7, 0,
+                                          gPagAntecipado.cMunTer, DSC_CMUNTER));
 end;
 
 function TDFeRTCXmlWriter.Gerar_gPagAntecipadoIde(
@@ -454,8 +477,6 @@ begin
 end;
 
 function TDFeRTCXmlWriter.Gerar_IBSCBSNFe(IBSCBS: TIBSCBS): TACBrXmlNode;
-var
-  Indicadores: TNFeIndicadoresMonofasia;
 begin
   Result := nil;
 
@@ -468,6 +489,7 @@ begin
 
           cst620:
           begin
+            ConsultarMonofasia(IBSCBS);
             Result := Gerar_gIBSCBSMono(IBSCBS.gIBSCBSMono);
           end;
 
@@ -487,6 +509,7 @@ begin
 
           cst620:
           begin
+            ConsultarMonofasia(IBSCBS);
             Result := Gerar_gIBSCBSMono(IBSCBS.gIBSCBSMono);
           end;
         end;
@@ -1134,25 +1157,63 @@ end;
 function TDFeRTCXmlWriter.Gerar_gIBSCBSMono(gIBSCBSMono: TgIBSCBSMono): TACBrXmlNode;
 var
   lGerargIBSCBSMono, lGerarIBSMonoAdRem, lGerarIBSMonoAdValorem,
-  lGerarCBSMonoAdRem, lGerarCBSMonoAdValorem: Boolean;
+  lGerarCBSMonoAdRem, lGerarCBSMonoAdValorem, lIndicadores,
+  lGerarIBSAdRem, lGerarIBSAdValorem, lGerarCBSAdRem, lGerarCBSAdValorem: Boolean;
 begin
+  {
+    Nota Técnica 2025/002 Versão 1.61 - Página 66 - Regra de Validação: UB85a-10
+    Observação: Tributação Monofásica do IBS/CBS
+    Ano 2026: IBS gerar AdValorem, CBS gerar AdValorem
+    Ano 2027: IBS gerar AdValorem, CBS gerar AdRem
+    Ano 2028: IBS gerar AdValorem, CBS gerar AdRem
+    Ano 2029: IBS gerar AdRem,     CBS gerar AdRem
+  }
   Result := nil;
+
+  lIndicadores := FpIndicadores.Padrao or FpIndicadores.Retencao or
+                  FpIndicadores.Retido or FpIndicadores.BioDiferenca;
 
   lGerarIBSMonoAdRem := (gIBSCBSMono.gIBSMonoAdRem.gMonoPadrao.qBCMono > 0) or
                         (gIBSCBSMono.gIBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or
                         (gIBSCBSMono.gIBSMonoAdRem.gMonoRet.vIBSMonoRet > 0);
+//                         or
+//                        (gIBSCBSMono.gIBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or
+//                         lIndicadores and (FpAno >= 2029);
 
   lGerarIBSMonoAdValorem := (gIBSCBSMono.gIBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or
                             (gIBSCBSMono.gIBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or
                             (gIBSCBSMono.gIBSMonoAdValorem.gMonoRet.vIBSMonoRet > 0);
+//                             or
+//                            (gIBSCBSMono.gIBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or
+//                             lIndicadores and (FpAno >= 2026) and (FpAno < 2029);
+
+//  if FpAno = 2029 then
+    DefinirModalidadeMono(lGerarIBSMonoAdRem, lGerarIBSMonoAdValorem,
+                          (gIBSCBSMono.gIBSMonoAdRem.gpBioDiferenca.vIBSDiferenca > 0),
+                          (gIBSCBSMono.gIBSMonoAdValorem.gpBioDiferenca.vIBSDiferenca > 0),
+                          (lIndicadores and (FpAno >=2026)), FpAno,
+                          lGerarIBSAdRem, lGerarIBSAdValorem);
 
   lGerarCBSMonoAdRem := (gIBSCBSMono.gCBSMonoAdRem.gMonoPadrao.qBCMono > 0) or
                         (gIBSCBSMono.gCBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or
                         (gIBSCBSMono.gCBSMonoAdRem.gMonoRet.vCBSMonoRet > 0);
+//                         or
+//                        (gIBSCBSMono.gCBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or
+//                         lIndicadores and (FpAno >= 2027);
 
   lGerarCBSMonoAdValorem := (gIBSCBSMono.gCBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or
                             (gIBSCBSMono.gCBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or
                             (gIBSCBSMono.gCBSMonoAdValorem.gMonoRet.vCBSMonoRet > 0);
+//                             or
+//                            (gIBSCBSMono.gCBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or
+//                             lIndicadores and (FpAno = 2026);
+
+//  if FpAno = 2027 then
+    DefinirModalidadeMono(lGerarCBSMonoAdRem, lGerarCBSMonoAdValorem,
+                          (gIBSCBSMono.gCBSMonoAdRem.gpBioDiferenca.vCBSDiferenca > 0),
+                          (gIBSCBSMono.gCBSMonoAdValorem.gpBioDiferenca.vCBSDiferenca > 0),
+                          (lIndicadores and (FpAno >=2026)), FpAno,
+                          lGerarCBSAdRem, lGerarCBSAdValorem);
 
   lGerargIBSCBSMono := lGerarIBSMonoAdRem or
                        lGerarIBSMonoAdValorem or
@@ -1163,19 +1224,19 @@ begin
   begin
     Result := FDocument.CreateElement('gIBSCBSMono');
 
-    if lGerarIBSMonoAdRem then
+    if {lGerarIBSMonoAdRem} lGerarIBSAdRem then
       Result.AppendChild(Gerar_gIBSMonoAdRem(gIBSCBSMono.gIBSMonoAdRem))
     else
     begin
-      if lGerarIBSMonoAdValorem then
+      if {lGerarIBSMonoAdValorem} lGerarIBSAdValorem then
         Result.AppendChild(Gerar_gIBSMonoAdValorem(gIBSCBSMono.gIBSMonoAdValorem));
     end;
 
-    if lGerarCBSMonoAdRem then
+    if {lGerarCBSMonoAdRem} lGerarCBSAdRem then
       Result.AppendChild(Gerar_gCBSMonoAdRem(gIBSCBSMono.gCBSMonoAdRem))
     else
     begin
-      if lGerarCBSMonoAdValorem then
+      if {lGerarCBSMonoAdValorem} lGerarCBSAdValorem then
         Result.AppendChild(Gerar_gCBSMonoAdValorem(gIBSCBSMono.gCBSMonoAdValorem));
     end;
 
@@ -1191,16 +1252,16 @@ function TDFeRTCXmlWriter.Gerar_gIBSMonoAdRem(gIBSMonoAdRem: TgIBSMonoAdRem): TA
 begin
   Result := FDocument.CreateElement('gIBSMonoAdRem');
 
-  if (gIBSMonoAdRem.gMonoPadrao.qBCMono > 0) then
+  if (gIBSMonoAdRem.gMonoPadrao.qBCMono > 0) or FpIndicadores.Padrao then
     Result.AppendChild(Gerar_gMonoPadraoIBSQtde(gIBSMonoAdRem.gMonoPadrao));
 
-  if (gIBSMonoAdRem.gMonoReten.qBCMonoReten > 0) then
+  if (gIBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or FpIndicadores.Retencao then
     Result.AppendChild(Gerar_gMonoRetenIBSQtde(gIBSMonoAdRem.gMonoReten));
 
-  if (gIBSMonoAdRem.gMonoRet.vIBSMonoRet > 0) then
+  if (gIBSMonoAdRem.gMonoRet.vIBSMonoRet > 0) or FpIndicadores.Retido then
     Result.AppendChild(Gerar_gMonoRetIBS(gIBSMonoAdRem.gMonoRet));
 
-  if (gIBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) then
+  if (gIBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or FpIndicadores.BioDiferenca then
     Result.AppendChild(Gerar_gpBioDiferencaIBS(gIBSMonoAdRem.gpBioDiferenca));
 end;
 
@@ -1209,7 +1270,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoPadraoIBSQtde(
 begin
   Result := FDocument.CreateElement('gMonoPadrao');
 
-  Result.AppendChild(AddNode(tcDe4, 'UB85', 'qBCMono', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe4, 'UB85', 'qBCMono', 1, 15, 1,
                                              gMonoPadrao.qBCMono, DSC_QBCMONO));
 
   Result.AppendChild(AddNode(tcDe4, 'UB86', 'adRemIBS', 1, 7, 1,
@@ -1224,7 +1285,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoRetenIBSQtde(
 begin
   Result := FDocument.CreateElement('gMonoReten');
 
-  Result.AppendChild(AddNode(tcDe4, 'UB91', 'qBCMonoReten', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe4, 'UB91', 'qBCMonoReten', 1, 15, 1,
                                     gMonoReten.qBCMonoReten, DSC_QBCMONORETEN));
 
   Result.AppendChild(AddNode(tcDe4, 'UB92', 'adRemIBSReten', 1, 7, 1,
@@ -1259,16 +1320,16 @@ function TDFeRTCXmlWriter.Gerar_gIBSMonoAdValorem(gIBSMonoAdValorem: TgIBSMonoAd
 begin
   Result := FDocument.CreateElement('gIBSMonoAdValorem');
 
-  if (gIBSMonoAdValorem.gMonoPadrao.vBCMono > 0) then
+  if (gIBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or FpIndicadores.Padrao then
     Result.AppendChild(Gerar_gMonoPadraoIBSAliq(gIBSMonoAdValorem.gMonoPadrao));
 
-  if (gIBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) then
+  if (gIBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or FpIndicadores.Retencao then
     Result.AppendChild(Gerar_gMonoRetenIBSAliq(gIBSMonoAdValorem.gMonoReten));
 
-  if (gIBSMonoAdValorem.gMonoRet.vIBSMonoRet > 0) then
+  if (gIBSMonoAdValorem.gMonoRet.vIBSMonoRet > 0) or FpIndicadores.Retido then
     Result.AppendChild(Gerar_gMonoRetIBS(gIBSMonoAdValorem.gMonoRet));
 
-  if (gIBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) then
+  if (gIBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or FpIndicadores.BioDiferenca then
     Result.AppendChild(Gerar_gpBioDiferencaIBS(gIBSMonoAdValorem.gpBioDiferenca));
 end;
 
@@ -1277,7 +1338,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoPadraoIBSAliq(
 begin
   Result := FDocument.CreateElement('gMonoPadrao');
 
-  Result.AppendChild(AddNode(tcDe2, 'UB85', 'vBCMono', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe2, 'UB85', 'vBCMono', 1, 15, 1,
                                              gMonoPadrao.vBCMono, DSC_VBCMONO));
 
   Result.AppendChild(AddNode(tcDe4, 'UB86', 'pAliqMonoUF', 1, 7, 1,
@@ -1301,7 +1362,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoRetenIBSAliq(
 begin
   Result := FDocument.CreateElement('gMonoReten');
 
-  Result.AppendChild(AddNode(tcDe2, 'UB91', 'vBCMonoReten', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe2, 'UB91', 'vBCMonoReten', 1, 15, 1,
                                     gMonoReten.vBCMonoReten, DSC_VBCMONORETEN));
 
   Result.AppendChild(AddNode(tcDe4, 'UB92', 'pAliqMonoReten', 1, 7, 1,
@@ -1315,16 +1376,16 @@ function TDFeRTCXmlWriter.Gerar_gCBSMonoAdRem(gCBSMonoAdRem: TgCBSMonoAdRem): TA
 begin
   Result := FDocument.CreateElement('gCBSMonoAdRem');
 
-  if (gCBSMonoAdRem.gMonoPadrao.qBCMono > 0) then
+  if (gCBSMonoAdRem.gMonoPadrao.qBCMono > 0) or FpIndicadores.Padrao then
     Result.AppendChild(Gerar_gMonoPadraoCBSQtde(gCBSMonoAdRem.gMonoPadrao));
 
-  if (gCBSMonoAdRem.gMonoReten.qBCMonoReten > 0) then
+  if (gCBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or FpIndicadores.Retencao then
     Result.AppendChild(Gerar_gMonoRetenCBSQtde(gCBSMonoAdRem.gMonoReten));
 
-  if (gCBSMonoAdRem.gMonoRet.vCBSMonoRet > 0) then
+  if (gCBSMonoAdRem.gMonoRet.vCBSMonoRet > 0) or FpIndicadores.Retido then
     Result.AppendChild(Gerar_gMonoRetCBS(gCBSMonoAdRem.gMonoRet));
 
-  if (gCBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) then
+  if (gCBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or FpIndicadores.BioDiferenca then
     Result.AppendChild(Gerar_gpBioDiferencaCBS(gCBSMonoAdRem.gpBioDiferenca));
 end;
 
@@ -1333,7 +1394,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoPadraoCBSQtde(
 begin
   Result := FDocument.CreateElement('gMonoPadrao');
 
-  Result.AppendChild(AddNode(tcDe4, 'UB85', 'qBCMono', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe4, 'UB85', 'qBCMono', 1, 15, 1,
                                              gMonoPadrao.qBCMono, DSC_QBCMONO));
 
   Result.AppendChild(AddNode(tcDe4, 'UB86', 'adRemCBS', 1, 7, 1,
@@ -1348,7 +1409,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoRetenCBSQtde(
 begin
   Result := FDocument.CreateElement('gMonoReten');
 
-  Result.AppendChild(AddNode(tcDe4, 'UB91', 'qBCMonoReten', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe4, 'UB91', 'qBCMonoReten', 1, 15, 1,
                                     gMonoReten.qBCMonoReten, DSC_QBCMONORETEN));
 
   Result.AppendChild(AddNode(tcDe4, 'UB92', 'adRemCBSReten', 1, 7, 1,
@@ -1383,16 +1444,16 @@ function TDFeRTCXmlWriter.Gerar_gCBSMonoAdValorem(gCBSMonoAdValorem: TgCBSMonoAd
 begin
   Result := FDocument.CreateElement('gCBSMonoAdValorem');
 
-  if (gCBSMonoAdValorem.gMonoPadrao.vBCMono > 0) then
+  if (gCBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or FpIndicadores.Padrao then
     Result.AppendChild(Gerar_gMonoPadraoCBSAliq(gCBSMonoAdValorem.gMonoPadrao));
 
-  if (gCBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) then
+  if (gCBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or FpIndicadores.Retencao then
     Result.AppendChild(Gerar_gMonoRetenCBSAliq(gCBSMonoAdValorem.gMonoReten));
 
-  if (gCBSMonoAdValorem.gMonoRet.vCBSMonoRet > 0) then
+  if (gCBSMonoAdValorem.gMonoRet.vCBSMonoRet > 0) or FpIndicadores.Retido then
     Result.AppendChild(Gerar_gMonoRetCBS(gCBSMonoAdValorem.gMonoRet));
 
-  if (gCBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) then
+  if (gCBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or FpIndicadores.BioDiferenca then
     Result.AppendChild(Gerar_gpBioDiferencaCBS(gCBSMonoAdValorem.gpBioDiferenca));
 end;
 
@@ -1401,7 +1462,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoPadraoCBSAliq(
 begin
   Result := FDocument.CreateElement('gMonoPadrao');
 
-  Result.AppendChild(AddNode(tcDe2, 'UB85', 'vBCMono', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe2, 'UB85', 'vBCMono', 1, 15, 1,
                                              gMonoPadrao.vBCMono, DSC_VBCMONO));
 
   Result.AppendChild(AddNode(tcDe4, 'UB86', 'pAliqMonoCBS', 1, 7, 1,
@@ -1416,7 +1477,7 @@ function TDFeRTCXmlWriter.Gerar_gMonoRetenCBSAliq(
 begin
   Result := FDocument.CreateElement('gMonoReten');
 
-  Result.AppendChild(AddNode(tcDe2, 'UB91', 'vBCMonoReten', 1, 15, 0,
+  Result.AppendChild(AddNode(tcDe2, 'UB91', 'vBCMonoReten', 1, 15, 1,
                                     gMonoReten.vBCMonoReten, DSC_VBCMONORETEN));
 
   Result.AppendChild(AddNode(tcDe4, 'UB92', 'pAliqMonoReten', 1, 7, 1,

@@ -659,20 +659,18 @@ const
 
 type
   {
-   000 = Tributado com Imposto Seletivo
-   100 = Imunidade
-   200 = Não ocorrencia do Fato Gerador
-   300 = Devolução
-   400 = Suspensão
-   500 = Aliquota zero
-   600 = Isenção
+   000 = Tributação Integral
+   200 = Aliquota Reduzida
+   400 = Isenção
+   410 = Imunidade e não incidência
+   550 = Suspensão
   }
   TCSTIS = (cstisNenhum,
-            cstis000, cstis100, cstis200, cstis300, cstis400, cstis500, cstis600);
+            cstis000, cstis200, cstis400, cstis410, cstis550);
 
 const
   TCSTISArrayStrings: array[TCSTIS] of string = ('',
-    '000', '100', '200', '300', '400','500', '600');
+    '000', '200', '400','410', '550');
 
 type
   TtpRegimeIBSCBS = (trNenhum, trSNRegimeRegular,

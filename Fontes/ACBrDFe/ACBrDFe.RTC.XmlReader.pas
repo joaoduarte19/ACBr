@@ -170,6 +170,7 @@ begin
 
   gPagAntecipado.chDFePagAnt := ObterConteudo(ANode.Childrens.FindAnyNs('chDFePagAnt'), tcStr);
   gPagAntecipado.nItemPagAnt := ObterConteudo(ANode.Childrens.FindAnyNs('nItemPagAnt'), tcInt);
+  gPagAntecipado.cMunTer := ObterConteudo(ANode.Childrens.FindAnyNs('cMunTer'), tcInt);
 end;
 
 procedure TDFeRTCXmlReader.Ler_gPagAntecipadoIde(const ANode: TACBrXmlNode;
