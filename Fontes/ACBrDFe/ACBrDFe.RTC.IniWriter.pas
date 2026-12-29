@@ -1124,7 +1124,7 @@ begin
   sSecao := 'gpBioDiferencaCBSAdValorem' + IntToStrZero(Idx + 1, 3);
 
   AINIRec.WriteFloat(sSecao, 'qBCBioComb', gpBioDiferenca.qBCBioComb);
-  AINIRec.WriteFloat(sSecao, 'vIBSDiferenca', gpBioDiferenca.vCBSDiferenca);
+  AINIRec.WriteFloat(sSecao, 'vCBSDiferenca', gpBioDiferenca.vCBSDiferenca);
 end;
 
 procedure TDFeRTCIniWriter.Gerar_gCBSMonoAdValorem(AINIRec: TMemIniFile;

@@ -1176,67 +1176,55 @@ begin
   lGerarIBSMonoAdRem := (gIBSCBSMono.gIBSMonoAdRem.gMonoPadrao.qBCMono > 0) or
                         (gIBSCBSMono.gIBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or
                         (gIBSCBSMono.gIBSMonoAdRem.gMonoRet.vIBSMonoRet > 0);
-//                         or
-//                        (gIBSCBSMono.gIBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or
-//                         lIndicadores and (FpAno >= 2029);
 
   lGerarIBSMonoAdValorem := (gIBSCBSMono.gIBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or
                             (gIBSCBSMono.gIBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or
                             (gIBSCBSMono.gIBSMonoAdValorem.gMonoRet.vIBSMonoRet > 0);
-//                             or
-//                            (gIBSCBSMono.gIBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or
-//                             lIndicadores and (FpAno >= 2026) and (FpAno < 2029);
 
-//  if FpAno = 2029 then
-    DefinirModalidadeMono(lGerarIBSMonoAdRem, lGerarIBSMonoAdValorem,
+  DefinirModalidadeMono(lGerarIBSMonoAdRem, lGerarIBSMonoAdValorem,
                           (gIBSCBSMono.gIBSMonoAdRem.gpBioDiferenca.vIBSDiferenca > 0),
                           (gIBSCBSMono.gIBSMonoAdValorem.gpBioDiferenca.vIBSDiferenca > 0),
-                          (lIndicadores and (FpAno >=2026)), FpAno,
+                          (lIndicadores and (FpAno >=2029)), FpAno,
                           lGerarIBSAdRem, lGerarIBSAdValorem);
 
   lGerarCBSMonoAdRem := (gIBSCBSMono.gCBSMonoAdRem.gMonoPadrao.qBCMono > 0) or
                         (gIBSCBSMono.gCBSMonoAdRem.gMonoReten.qBCMonoReten > 0) or
                         (gIBSCBSMono.gCBSMonoAdRem.gMonoRet.vCBSMonoRet > 0);
-//                         or
-//                        (gIBSCBSMono.gCBSMonoAdRem.gpBioDiferenca.qBCBioComb > 0) or
-//                         lIndicadores and (FpAno >= 2027);
 
   lGerarCBSMonoAdValorem := (gIBSCBSMono.gCBSMonoAdValorem.gMonoPadrao.vBCMono > 0) or
                             (gIBSCBSMono.gCBSMonoAdValorem.gMonoReten.vBCMonoReten > 0) or
                             (gIBSCBSMono.gCBSMonoAdValorem.gMonoRet.vCBSMonoRet > 0);
-//                             or
-//                            (gIBSCBSMono.gCBSMonoAdValorem.gpBioDiferenca.qBCBioComb > 0) or
-//                             lIndicadores and (FpAno = 2026);
 
-//  if FpAno = 2027 then
-    DefinirModalidadeMono(lGerarCBSMonoAdRem, lGerarCBSMonoAdValorem,
+  DefinirModalidadeMono(lGerarCBSMonoAdRem, lGerarCBSMonoAdValorem,
                           (gIBSCBSMono.gCBSMonoAdRem.gpBioDiferenca.vCBSDiferenca > 0),
                           (gIBSCBSMono.gCBSMonoAdValorem.gpBioDiferenca.vCBSDiferenca > 0),
-                          (lIndicadores and (FpAno >=2026)), FpAno,
+                          (lIndicadores and (FpAno >=2027)), FpAno,
                           lGerarCBSAdRem, lGerarCBSAdValorem);
 
   lGerargIBSCBSMono := lGerarIBSMonoAdRem or
                        lGerarIBSMonoAdValorem or
                        lGerarCBSMonoAdRem or
-                       lGerarCBSMonoAdValorem;
+                       lGerarCBSMonoAdValorem or
+                       lGerarIBSAdRem or lGerarIBSAdValorem or
+                       lGerarCBSAdRem or lGerarCBSAdValorem;
 
   if lGerargIBSCBSMono then
   begin
     Result := FDocument.CreateElement('gIBSCBSMono');
 
-    if {lGerarIBSMonoAdRem} lGerarIBSAdRem then
+    if lGerarIBSAdRem then
       Result.AppendChild(Gerar_gIBSMonoAdRem(gIBSCBSMono.gIBSMonoAdRem))
     else
     begin
-      if {lGerarIBSMonoAdValorem} lGerarIBSAdValorem then
+      if lGerarIBSAdValorem then
         Result.AppendChild(Gerar_gIBSMonoAdValorem(gIBSCBSMono.gIBSMonoAdValorem));
     end;
 
-    if {lGerarCBSMonoAdRem} lGerarCBSAdRem then
+    if lGerarCBSAdRem then
       Result.AppendChild(Gerar_gCBSMonoAdRem(gIBSCBSMono.gCBSMonoAdRem))
     else
     begin
-      if {lGerarCBSMonoAdValorem} lGerarCBSAdValorem then
+      if lGerarCBSAdValorem then
         Result.AppendChild(Gerar_gCBSMonoAdValorem(gIBSCBSMono.gCBSMonoAdValorem));
     end;
 

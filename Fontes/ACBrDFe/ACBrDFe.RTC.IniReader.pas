@@ -860,6 +860,8 @@ var
   sSecao: string;
 begin
   sSecao := 'gpBioDiferencaIBSAdRem' + IntToStrZero(Idx, 3);
+  if AINIRec.SectionExists(sSecao) then
+    sSecao := 'gpBioDiferencaIBS' + IntToStrZero(Idx, 3);
 
   if AINIRec.SectionExists(sSecao) then
   begin
@@ -874,6 +876,8 @@ var
   sSecao: string;
 begin
   sSecao := 'gpBioDiferencaIBSAdValorem' + IntToStrZero(Idx, 3);
+  if AINIRec.SectionExists(sSecao) then
+    sSecao := 'gpBioDiferencaIBS' + IntToStrZero(Idx, 3);
 
   if AINIRec.SectionExists(sSecao) then
   begin
@@ -995,6 +999,8 @@ var
   sSecao: string;
 begin
   sSecao := 'gpBioDiferencaCBSAdRem' + IntToStrZero(Idx, 3);
+  if AINIRec.SectionExists(sSecao) then
+    sSecao := 'gpBioDiferencaCBS' + IntToStrZero(Idx, 3);
 
   if AINIRec.SectionExists(sSecao) then
   begin
@@ -1009,6 +1015,8 @@ var
   sSecao: string;
 begin
   sSecao := 'gpBioDiferencaCBSAdValorem' + IntToStrZero(Idx, 3);
+  if AINIRec.SectionExists(sSecao) then
+    sSecao := 'gpBioDiferencaCBS' + IntToStrZero(Idx, 3);
 
   if AINIRec.SectionExists(sSecao) then
   begin

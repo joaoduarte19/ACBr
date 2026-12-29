@@ -41,6 +41,9 @@ Símbolo : Significado
 
 
 29/12/2026
+-- ACBrDFe.RTC.IniReader/ACBrDFe.RTC.IniWriter/ACBrDFe.RTC.XmlWriter --
+[*] Alterações realizadas com base na analise realizada por: acbr-squad.
+   Por: Italo Giurizzato Junior
 -- ACBrDFeUtil --
 [*] Adicionado suporte a Multithread em consultas do IBGE
     http://www.projetoacbr.com.br/forum/index.php?showtopic=96763
