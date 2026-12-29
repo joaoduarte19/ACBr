@@ -1145,10 +1145,15 @@ begin
   ;
 end;
 
+initialization
+{$IFDEF MT}
+  IsMultiThread := True;
+{$ENDIF}
+
 finalization
-  {$IFDEF DEMO}
+{$IFDEF DEMO}
   if Assigned(FPDemo) then
     FreeAndNil(FPDemo);
-    {$ENDIF}
+{$ENDIF}
 
 end.
