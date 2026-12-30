@@ -242,7 +242,7 @@
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="C:\ACBr\Projetos\ACBrLib\Testes\ConsultaCNPJ\bin\ACBrConsultaCNPJ32"/>
+            <Filename Value="..\..\Testes\ConsultaCNPJ\bin\ACBrConsultaCNPJ32"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir);..\Comum"/>

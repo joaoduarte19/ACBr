@@ -242,7 +242,7 @@
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="C:\ACBr\Projetos\ACBrLib\Testes\GTIN\bin\ACBrGTIN32"/>
+            <Filename Value="..\..\Testes\GTIN\bin\ACBrGTIN32"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir);..\Comum"/>

@@ -71,7 +71,7 @@
     <Version Value="11"/>
     <PathDelim Value="\"/>
     <Target>
-      <Filename Value="C:\ACBr\Projetos\ACBrLib\Testes\GTIN\bin\ACBrLibGTINTest"/>
+      <Filename Value="bin\ACBrLibGTINTest"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);..\..\Fontes\Comum"/>

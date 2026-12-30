@@ -237,7 +237,7 @@
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="C:\ProjetoACBr\ACBr\Projetos\ACBrLib\Testes\PIXCD\bin\ACBrPIXCD32"/>
+            <Filename Value="..\..\Testes\PIXCD\bin\ACBrPIXCD32"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir);..\Comum"/>
