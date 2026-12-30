@@ -43,6 +43,12 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 30/12/2026
+-- SigCorp.Provider --
+[-] ACBR-10088 - Corrigido o retorno do método EnviarEvento na API própria: o cancelamento só é
+    considerado com sucesso quando o provedor retorna o status "cancelamento_registrado". Nos
+    demais casos os erros retornados pelo provedor são carregados na lista de Erros.
+   Por: Victor H Gonzales - Pandaaa
+   Veja: https://www.projetoacbr.com.br/forum/topic/95655-acbr-10088-sigcorp-caraguatatubasp-3510500-cancelamento-de-nfs-e-n%C3%A3o-implementado/
 -- ACBrNFSeXServicos --
 [*] ACBR-10593 - Alteração de URL para o município de Barbalha/CE
 	Veja: https://www.projetoacbr.com.br/forum/topic/96980-acbr-10593atualiza%C3%A7%C3%A3o-barbalha-ce-speedgov/
