@@ -2886,6 +2886,7 @@ begin
 
           ForceDirectories(ExtractFilePath(LPath));
           Engine.SaveToFile(LPath);
+          FPArquivoPDF := LPath;
         end;
       finally
         Engine.Free;
