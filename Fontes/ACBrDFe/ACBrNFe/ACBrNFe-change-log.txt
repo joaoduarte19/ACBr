@@ -44,6 +44,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/12/2026
+-- ACBrNFeWebServices --
+[*] ACBR-10589 - DistribuicaoDFe: a propriedade ListaArqs passa a retornar o path completo + nome do arquivo também
+    quando Arquivos.Salvar for False.
+   Por: Daniel de Morais InfoCotidiano
+   Veja: https://www.projetoacbr.com.br/forum/topic/96448-df-e-lib-retorna-erro-list-index-0-out-of-bounds/
+
 29/12/2026
 -- ACBrNFe.JSONReader --
 [*] Remoção de Hint.

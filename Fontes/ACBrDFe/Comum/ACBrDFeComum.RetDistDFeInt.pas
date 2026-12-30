@@ -1009,7 +1009,7 @@ begin
       Result := AItem.resDFe.chDFe + '-resNFe.xml';
 
     schresEvento:
-      Result := OnlyNumber(TpEventoToStr(AItem.resEvento.tpEvento) +
+      Result := OnlyAlphaNum(TpEventoToStr(AItem.resEvento.tpEvento) +
                   AItem.resEvento.chDFe +
                   Format('%.2d', [AItem.resEvento.nSeqEvento])) +
                   '-resEventoNFe.xml';

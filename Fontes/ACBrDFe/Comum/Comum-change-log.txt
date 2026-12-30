@@ -42,6 +42,11 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/12/2026
+-- ACBrDFeComum.RetDistDFeInt --
+[-] ACBR-10589 - Corrigido o nome do arquivo de resEvento quando a chave de acesso possui CNPJ alfanumérico.
+   Por: Daniel de Morais InfoCotidiano
+
 23/11/2026
 -- ACBrDFeComum.RetDistDFeInt --
 [-] ACBr-10279 Imposta uma condição para a leitura da tag tpNF uma vez que ela não existe no CT-e e MDF-e.
