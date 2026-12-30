@@ -1320,6 +1320,7 @@ initialization
 finalization;
   if Assigned(ACBrIBGE1) then
     FreeAndNil(ACBrIBGE1);
+  FreeAndNil(TravaIBGE);
 
 end.
 
