@@ -68,12 +68,6 @@ exports
 
 begin
   {$IfDef FPC}
-  {$IFDEF DEBUG}
-   HeapTraceFile := ExtractFilePath(ParamStr(0))+ 'heaptrclog.trc';
-   DeleteFile( HeapTraceFile );
-   SetHeapTraceOutput( HeapTraceFile );
-  {$EndIf}
-
   MainThreadID := GetCurrentThreadId();
   {$EndIf}
 end.
