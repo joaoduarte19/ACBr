@@ -44,6 +44,19 @@ Símbolo : Significado
 
 30/12/2026
 -- ACBrNFSeXServicos --
+[*] ACBR-10593 - Alteração de URL para o município de Barbalha/CE
+	Veja: https://www.projetoacbr.com.br/forum/topic/96980-acbr-10593atualiza%C3%A7%C3%A3o-barbalha-ce-speedgov/
+	Por: Eduardo Zils
+[*] ACBR-10592 - O município de Sapiranga/RS aderiu ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/96986-acbr-10592sapiranga-rs-agora-%C3%A9-nacional/
+	Por: dsky
+[*] ACBR-10590 - O município de Arroio do Meio/RS aderiu ao Padrão Nacional
+	Veja: https://www.projetoacbr.com.br/forum/topic/96983-acbr-10590-arroio-do-meio-rs-agora-%C3%A9-nacional/
+	Por: dsky
+[*] ACBR-10582 - Alteração de provedor Padrão Nacional para Pronim no município de Piratini/RS
+	Veja: https://www.projetoacbr.com.br/forum/topic/96963-provedor-correto-para-piratini-rs/
+	Por: dsky
+-- ACBrNFSeXServicos --
 [*] As cidades atendidas pelo provedor SigCorp que estão utilizando a nova API tem
     URLs de homologação e de produção iguais para todas as cidades, incluído as
     URLs na seção do provedor e removido das cidades.
