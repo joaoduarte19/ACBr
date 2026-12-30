@@ -43,6 +43,12 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+30/12/2026
+-- ACBrNFeWebServices --
+  [*] ACBR-10600 - DistribuicaoDFe: a propriedade ListaArqs volta a retornar somente o nome do arquivo
+   e deixamos igual aos outros documentos fiscais quando Arquivos.Salvar = 0
+   Alterações realizadas com base na analise realizada por: acbr-squad.
+   Por: Daniel de Morais InfoCotidiano
 
 30/12/2026
 -- ACBrNFe.EventoClass --
@@ -59,6 +65,7 @@ Símbolo : Significado
     totais também passa a ser gerado quando há apenas valores de monofasia
     sujeita a retenção ou retida anteriormente.
    Por: Diego Folieni
+
 
 29/12/2026
 -- ACBrNFe.JSONReader --

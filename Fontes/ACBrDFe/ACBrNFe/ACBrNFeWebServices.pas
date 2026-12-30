@@ -4256,7 +4256,7 @@ begin
           FPDFeOwner.Gravar(NomeArq, AXML, aPath);
       end
       else if NaoEstaVazio(NomeArq) then
-        FlistaArqs.Add(GerarPathDistribuicao(FretDistDFeInt.docZip.Items[I]) + PathDelim + FNomeArq);
+        FlistaArqs.Add(FNomeArq);
     end;
   end;
 
