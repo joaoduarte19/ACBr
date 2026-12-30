@@ -714,6 +714,9 @@ type
 
     procedure Itens;
     procedure DefinirAltura;
+    procedure AdicionarComponente(const AIndice: Integer; const ANome: string;
+      const AValor: Currency);
+    procedure ImprimirComponentesCTeSimplificado;
   public
     constructor Create(TheOwner: TComponent); override;
 
@@ -1355,10 +1358,85 @@ begin
   end;
 end;
 
+procedure TfrmDACTeRLRetrato.AdicionarComponente(const AIndice: Integer;
+  const ANome: string; const AValor: Currency);
+begin
+  // Distribui os componentes entre as 3 colunas do quadro
+  case AIndice mod 3 of
+    0:
+      begin
+        rlmCompNome1.Lines.Add(ANome);
+        rlmCompValor1.Lines.Add(FormatFloatBr(msk10x2, AValor));
+      end;
+    1:
+      begin
+        rlmCompNome2.Lines.Add(ANome);
+        rlmCompValor2.Lines.Add(FormatFloatBr(msk10x2, AValor));
+      end;
+    2:
+      begin
+        rlmCompNome3.Lines.Add(ANome);
+        rlmCompValor3.Lines.Add(FormatFloatBr(msk10x2, AValor));
+      end;
+  end;
+end;
+
+procedure TfrmDACTeRLRetrato.ImprimirComponentesCTeSimplificado;
+const
+  CMaxComponentes = 12;
+var
+  Nomes: TStringList;
+  Valores: array of Currency;
+  ValorOutros: Currency;
+  Nome: string;
+  i, j, Indice, QtdeIndividual: Integer;
+begin
+  Nomes := TStringList.Create;
+  try
+    // Soma os componentes de mesmo nome informados em cada det
+    for i := 0 to fpCTe.det.Count - 1 do
+    begin
+      for j := 0 to fpCTe.det[i].Comp.Count - 1 do
+      begin
+        Nome := Trim(fpCTe.det[i].Comp[j].xNome);
+        Indice := Nomes.IndexOf(Nome);
+
+        if Indice < 0 then
+        begin
+          Indice := Nomes.Add(Nome);
+          SetLength(Valores, Nomes.Count);
+          Valores[Indice] := 0;
+        end;
+
+        Valores[Indice] := Valores[Indice] + fpCTe.det[i].Comp[j].vComp;
+      end;
+    end;
+
+    QtdeIndividual := Nomes.Count;
+    if QtdeIndividual > CMaxComponentes then
+      QtdeIndividual := CMaxComponentes - 1;
+
+    for i := 0 to QtdeIndividual - 1 do
+      AdicionarComponente(i, Nomes[i], Valores[i]);
+
+    // O excedente vai para a última posição, para o quadro fechar com o total
+    if Nomes.Count > QtdeIndividual then
+    begin
+      ValorOutros := 0;
+      for i := QtdeIndividual to Nomes.Count - 1 do
+        ValorOutros := ValorOutros + Valores[i];
+
+      AdicionarComponente(QtdeIndividual, 'OUTROS', ValorOutros);
+    end;
+  finally
+    Nomes.Free;
+  end;
+end;
+
 procedure TfrmDACTeRLRetrato.rlb_03_DadosDACTeBeforePrint(Sender: TObject;
   var PrintIt: boolean);
 var
-  i, j, Altura, contador, coluna: integer;
+  i, Altura: integer;
   infCarga: TInfCarga;
 begin
   rlb_03_DadosDACTe.Enabled := not (fpCTe.ide.modelo = 67) and not
@@ -1624,38 +1702,7 @@ begin
 
   if fpCTe.ide.tpCTe in [tcCTeSimp, tcSubstCTeSimpl] then
   begin
-    contador := 0;
-    for i := 0 to (fpCTe.det.Count - 1) do
-    begin
-      for j := 0 to (fpCTe.det[i].Comp.Count - 1) do
-      begin
-        // Se já atingiu 12 itens, sai dos loops
-        if contador >= 12 then
-          Exit;
-
-        coluna := contador mod 3;   // distribui entre 3 colunas
-
-        case coluna of
-          0:
-            begin
-              rlmCompNome1.Lines.Add(fpCTe.det[i].comp[j].xNome);
-              rlmCompValor1.Lines.Add(FormatFloatBr(msk10x2, fpCTe.det[i].comp[j].vComp));
-            end;
-          1:
-            begin
-              rlmCompNome2.Lines.Add(fpCTe.det[i].comp[j].xNome);
-              rlmCompValor2.Lines.Add(FormatFloatBr(msk10x2, fpCTe.det[i].comp[j].vComp));
-            end;
-          2:
-            begin
-              rlmCompNome3.Lines.Add(fpCTe.det[i].comp[j].xNome);
-              rlmCompValor3.Lines.Add(FormatFloatBr(msk10x2, fpCTe.det[i].comp[j].vComp));
-            end;
-        end;
-
-        Inc(contador);
-      end;
-    end;
+    ImprimirComponentesCTeSimplificado;
 
     rllVlrTotServico.Caption := FormatFloatBr(msk13x2, fpCTe.total.vTPrest);
     rllVlrTotReceber.Caption := FormatFloatBr(msk13x2, fpCTe.total.vTRec);
