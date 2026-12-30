@@ -1,9 +1,5 @@
 unit ACBrBALI9ID12BTest;
 
-{$IFDEF FPC}
-{$mode objfpc}{$H+}
-{$ENDIF}
-
 {$I ACBr.inc}
 
 interface
