@@ -563,6 +563,7 @@ const
   cTopoCelulas = 15;
   cEspacoEntreLinhasVolume = 3;
   cAlturaMinimaItem = 38;
+  cFolgaVersoCanhoto = 19; // 5 mm
 
 { TfrlDANFeRLRetratoRTC }
 
@@ -580,7 +581,13 @@ end;
 
 procedure TfrlDANFeRLRetratoRTC.rlbCanhotoBeforePrint(Sender: TObject; var PrintIt: Boolean);
 begin
-  PrintIt := (RLNFe.PageNumber = 1);
+  // Frente e verso: na folha 2 a banda só reserva o espaço do verso do canhoto
+  PrintIt := (RLNFe.PageNumber = 1) or
+    (fpDANFe.FrenteVerso and (RLNFe.PageNumber = 2) and (rlbCanhoto.BandType = btHeader));
+  TRLBand(Sender).Enabled := (RLNFe.PageNumber = 1);
+
+  if PrintIt and (RLNFe.PageNumber = 2) and (Sender = rlbDivisaoCanhoto) then
+    rlbDivisaoCanhoto.Height := rlbDivisaoCanhoto.Height + cFolgaVersoCanhoto;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.rlbEmitenteBeforePrint(Sender: TObject; var PrintIt: Boolean);
@@ -733,8 +740,12 @@ end;
 function TfrlDANFeRLRetratoRTC.AlturaLivreFatura: Integer;
 begin
   Result := RLNFe.ClientHeight - rlbEmitente.Height - rlbRodape.Height;
-  if (rlbCanhoto.BandType = btFooter) then
+  if (rlbCanhoto.BandType = btFooter) or
+     (fpDANFe.FrenteVerso and (RLNFe.PageNumber <= 1)) then
     Result := Result - rlbDivisaoCanhoto.Height - rlbCanhoto.Height;
+
+  if fpDANFe.FrenteVerso and (RLNFe.PageNumber <= 1) and (rlbCanhoto.BandType = btHeader) then
+    Result := Result - cFolgaVersoCanhoto;
 end;
 
 procedure TfrlDANFeRLRetratoRTC.InicializarDados;

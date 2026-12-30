@@ -46,6 +46,12 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+30/12/2026
+-- ACBrNFeDANFeRLRetratoRTC, ACBrNFeDANFeRLPaisagemRTC --
+[-] ACBR-10591 - DANFE RTC retrato com FrenteVerso = True e canhoto no cabeçalho: a página 2 reserva em branco
+    o espaço do canhoto, com folga de 5 mm, para o cabeçalho do verso não ser cortado ao destacá-lo.
+   Por: Daniel Morais InfoCotidiano
+
 28/12/2026
 -- ACBrNFeDANFeRLRTC --
 [*] ACBR-10511 - Com a fonte dos valores alterada, protocolo de autorização e CNPJ do emitente passam a ser

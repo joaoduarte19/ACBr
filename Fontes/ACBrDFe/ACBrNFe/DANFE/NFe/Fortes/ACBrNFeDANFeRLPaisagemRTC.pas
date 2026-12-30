@@ -503,6 +503,7 @@ type
     procedure InicializarDados;
     procedure ExpandirLargura(AControle: TWinControl; ALarguraNova, ALarguraOriginal: Integer);
     procedure OcuparLarguraDoCanhoto;
+    procedure rlbRodapeAfterPrint(Sender: TObject);
     function DividirContinuacao(const ATexto: String; AAlturaLivre: Integer): Boolean;
     function AlturaLivreNovaFolha: Integer;
     procedure MapearTributosItem;
@@ -594,7 +595,10 @@ begin
   begin
     rllSecItens.Caption := ACBrStr(' CONTINUAÇÃO DOS DADOS DOS PRODUTOS / SERVIÇOS');
     rlbCabecalhoItens.Visible := not FItensImpressos;
-    OcuparLarguraDoCanhoto;
+
+    // Frente e verso: a folha 2 mantém livre o verso do canhoto
+    if (not fpDANFe.FrenteVerso) or (RLNFe.PageNumber > 2) then
+      OcuparLarguraDoCanhoto;
   end;
 end;
 
@@ -603,8 +607,27 @@ procedure TfrlDANFeRLPaisagemRTC.rlbDadosAdicionaisBeforePrint(Sender: TObject;
 begin
   PrintIt := (RLNFe.PageNumber = 1);
 
-  rlpCanhoto.Visible := False;
-  rlpDivisaoCanhoto.Visible := False;
+  // Frente e verso: na folha 2 o canhoto só reserva o espaço, sem imprimir
+  if fpDANFe.FrenteVerso then
+  begin
+    rlpCanhoto.Enabled := False;
+    rlpDivisaoCanhoto.Enabled := False;
+  end
+  else
+  begin
+    rlpCanhoto.Visible := False;
+    rlpDivisaoCanhoto.Visible := False;
+  end;
+end;
+
+procedure TfrlDANFeRLPaisagemRTC.rlbRodapeAfterPrint(Sender: TObject);
+begin
+  // Da folha 3 em diante o espaço do canhoto é ocupado
+  if (RLNFe.PageNumber = 2) then
+  begin
+    rlpCanhoto.Visible := False;
+    rlpDivisaoCanhoto.Visible := False;
+  end;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.rlbContinuacaoBeforePrint(Sender: TObject;
@@ -891,6 +914,9 @@ begin
   DefinirQRCode;
   DefinirRodape;
   PrepararTitulos(rlbFatura, cTopoCelulas, cAlturaCelula);
+
+  if fpDANFe.FrenteVerso then
+    rlbRodape.AfterPrint := rlbRodapeAfterPrint;
 end;
 
 procedure TfrlDANFeRLPaisagemRTC.MapearTributosItem;
