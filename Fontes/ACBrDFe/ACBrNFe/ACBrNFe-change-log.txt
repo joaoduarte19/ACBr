@@ -44,6 +44,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 30/12/2026
+-- DANFeRetrato_RTC.fr3 --
+[-] ACBR-10350 - DANFE RTC (Fast): corrigido o espaço em branco no topo da folha 2, antes dos
+    itens, quando a folha 1 fica cheia (ex.: nota com muitas parcelas). Se não houver espaço na
+    folha 1 para o cabeçalho dos produtos, um item e o rodapé, os produtos começam na folha 2.
+    Os Dados Adicionais e o canhoto só são impressos na folha 1 se couberem inteiros; caso
+    contrário, são impressos na folha 2.
+   Por: Fenix / Valter Patrick
+   Veja: https://www.projetoacbr.com.br/forum/topic/96319-ajuste-no-danferetrato_rtcfr3-para-corrigi-um-erro-na-exibi%C3%A7%C3%A3o-do-item-quando-tem-muitas-parcelas/
+
+30/12/2026
 -- ACBrNFeWebServices --
   [*] ACBR-10600 - DistribuicaoDFe: a propriedade ListaArqs volta a retornar somente o nome do arquivo
    e deixamos igual aos outros documentos fiscais quando Arquivos.Salvar = 0
