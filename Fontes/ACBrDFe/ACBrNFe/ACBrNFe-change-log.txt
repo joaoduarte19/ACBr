@@ -45,6 +45,9 @@ Símbolo : Significado
 [-]     : Correção de Bug (assim esperamos)
 
 30/12/2026
+-- ACBrNFe.EventoClass --
+[*] Alterações realizadas com base na analise realizada por: acbr-squad.
+   Por: Italo Giurizzato Junior
 -- ACBrNFeWebServices --
 [*] ACBR-10589 - DistribuicaoDFe: a propriedade ListaArqs passa a retornar o path completo + nome do arquivo também
     quando Arquivos.Salvar for False.

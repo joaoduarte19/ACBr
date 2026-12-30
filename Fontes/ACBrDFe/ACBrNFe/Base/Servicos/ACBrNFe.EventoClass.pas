@@ -786,8 +786,8 @@ begin
     teImobilizacaoItem       : Result := ACBrStr('Imobilização de Item');
     teSolicApropCredCombustivel : Result := ACBrStr('Solicitação de Apropriação de Crédito de Combustível');
     teSolicApropCredBensServicos : Result := ACBrStr('Solicitação de Apropriação de Crédito para bens e serviços que dependem de atividade do adquirente');
-    teManifPedTransfCredIBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de IBS em Operação de Sucessão');
-    teManifPedTransfCredCBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão');
+    teManifPedTransfCredIBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de IBS em Operações de Sucessão');
+    teManifPedTransfCredCBSSucessao : Result := ACBrStr('Manifestação sobre Pedido de Transferência de Crédito de CBS em Operações de Sucessão');
     teAtualizacaoDataPrevisaoEntrega : Result := ACBrStr('Atualização da Data de Previsão de Entrega');
   else
     Result := '';
@@ -864,8 +864,8 @@ begin
     teImobilizacaoItem       : Result := 'Imobilização de Item';
     teSolicApropCredCombustivel : Result := 'Solicitação de Apropriação de Crédito de Combustível';
     teSolicApropCredBensServicos : Result := 'Solicitação de Apropriação de Crédito para bens e serviços que dependem de atividade do adquirente';
-    teManifPedTransfCredIBSSucessao : Result := 'Manifestação sobre Pedido de Transferência de Crédito de IBS em Operação de Sucessão';
-    teManifPedTransfCredCBSSucessao : Result := 'Manifestação sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão';
+    teManifPedTransfCredIBSSucessao : Result := 'Manifestação sobre Pedido de Transferência de Crédito de IBS em Operações de Sucessão';
+    teManifPedTransfCredCBSSucessao : Result := 'Manifestação sobre Pedido de Transferência de Crédito de CBS em Operações de Sucessão';
   else
     Result := 'Não Definido';
   end;
