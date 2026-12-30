@@ -609,7 +609,7 @@
 			<xs:documentation>Grupo de informações de totais da CBS/IBS com monofasia</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="vBCIBSCBS" type="TDec1302RTC">
+			<xs:element name="vBCIBSCBS" type="TDec1302RTC" minOccurs="0">
 				<xs:annotation>
 					<xs:documentation>Total Base de Calculo</xs:documentation>
 				</xs:annotation>
@@ -824,7 +824,7 @@
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
-			<xs:element name="gCBSSN" minOccurs="0">
+			<xs:element name="gCBSSN">
 				<xs:annotation>
 					<xs:documentation>Grupo de informações da composição do valor da CBS para o Simples Nacional</xs:documentation>
 				</xs:annotation>
