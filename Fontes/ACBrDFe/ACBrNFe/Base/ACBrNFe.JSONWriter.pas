@@ -3097,7 +3097,15 @@ procedure TNFeJSONWriter.Gerar_IBSCBSTot(const AIBSCBSTot: TIBSCBSTot; AJSONObje
 var
   lIBSCBSTotJSONObj: TACBrJSONObject;
 begin
-  if AIBSCBSTot.vBCIBSCBS = 0 then
+  // Uma nota somente com monofasia, por exemplo, tem os totais sem a vBCIBSCBS
+  if (AIBSCBSTot.vBCIBSCBS = 0) and
+     (AIBSCBSTot.gIBS.vIBS = 0) and
+     (AIBSCBSTot.gCBS.vCBS = 0) and
+     (AIBSCBSTot.gMono.vIBSMono = 0) and (AIBSCBSTot.gMono.vCBSMono = 0) and
+     (AIBSCBSTot.gMono.vIBSMonoReten = 0) and (AIBSCBSTot.gMono.vCBSMonoReten = 0) and
+     (AIBSCBSTot.gMono.vIBSMonoRet = 0) and (AIBSCBSTot.gMono.vCBSMonoRet = 0) and
+     (AIBSCBSTot.gEstornoCred.vIBSEstCred <= 0) and
+     (AIBSCBSTot.gEstornoCred.vCBSEstCred <= 0) then
     exit;
 
   lIBSCBSTotJSONObj := TACBrJSONObject.Create;
@@ -3194,7 +3202,9 @@ procedure TNFeJSONWriter.Gerar_IBSCBSTot_gMono(const AGMono: TgMono; AJSONObject
 var
   lGMonoJSONObj: TACBrJSONObject;
 begin
-  if (AGMono.vIBSMono = 0) and (AGMono.vCBSMono = 0) then
+  if (AGMono.vIBSMono = 0) and (AGMono.vCBSMono = 0) and
+     (AGMono.vIBSMonoReten = 0) and (AGMono.vCBSMonoReten = 0) and
+     (AGMono.vIBSMonoRet = 0) and (AGMono.vCBSMonoRet = 0) then
     exit;
 
   lGMonoJSONObj := TACBrJSONObject.Create;

@@ -53,6 +53,12 @@ Símbolo : Significado
     quando Arquivos.Salvar for False.
    Por: Daniel de Morais InfoCotidiano
    Veja: https://www.projetoacbr.com.br/forum/topic/96448-df-e-lib-retorna-erro-list-index-0-out-of-bounds/
+-- ACBrNFe.JSONWriter --
+[-] ACBR-10567 - O grupo IBSCBSTot não era gerado quando a vBCIBSCBS estava zerada,
+    perdendo os totais de notas somente com tributação monofásica. O gMono dos
+    totais também passa a ser gerado quando há apenas valores de monofasia
+    sujeita a retenção ou retida anteriormente.
+   Por: Diego Folieni
 
 29/12/2026
 -- ACBrNFe.JSONReader --
