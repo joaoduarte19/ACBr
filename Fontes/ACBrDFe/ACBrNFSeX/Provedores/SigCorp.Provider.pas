@@ -1572,11 +1572,13 @@ begin
   else
     URL := GetWebServiceURL(AMetodo);
 
-  if AMetodo in [tmRecepcionar, tmGerar, tmRecepcionarSincrono] then
+  if AMetodo in [tmRecepcionar, tmGerar, tmRecepcionarSincrono, tmEnviarEvento] then
   begin
     ConfigGeral.FormatoArqEnvio := tfaXml;
     AMimeType := 'application/xml';
     Method := 'POST';
+    if Path <> '' then
+      URL := URL + Path;
   end
   else if AMetodo in [tmConsultarLote, tmConsultarSituacao, tmConsultarNFSePorRps, tmConsultarNFSePorChave] then
   begin
@@ -1798,13 +1800,13 @@ end;
 
 function TACBrNFSeProviderSigCorpAPIPropria.PrepararArquivoEnvio(const aXml: string; aMetodo: TMetodo): string;
 begin
-  if aMetodo in [tmGerar, tmRecepcionar, tmRecepcionarSincrono] then
-  begin
-    Result := aXml;
-    Method := 'POST';
-  end
-  else
-    Result := inherited PrepararArquivoEnvio(aXml, aMetodo);
+  Result := aXml;
+  Method := 'POST';
+
+  case aMetodo of
+    tmGerar, tmRecepcionar, tmRecepcionarSincrono : Path := '/recepcao';
+    tmEnviarEvento  : Path := '/evento';
+  end;
 end;
 
 procedure TACBrNFSeProviderSigCorpAPIPropria.PrepararConsultaNFSeporRps(
@@ -1832,7 +1834,7 @@ begin
   end;
 
   Response.Protocolo := FUltimoProtocolo;
-  Path := '/' + FUltimoProtocolo;
+  Path := '/consulta/' + FUltimoProtocolo;
   Response.ArquivoEnvio := Path;
   Method := 'GET';
 end;
@@ -1857,7 +1859,7 @@ begin
     Exit;
   end;
 
-  Path := '/' + Trim(Response.Protocolo);
+  Path := '/consulta/' + Trim(Response.Protocolo);
   Response.ArquivoEnvio := Path;
   Method := 'GET';
 end;
