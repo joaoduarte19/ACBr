@@ -238,7 +238,7 @@
           <Version Value="11"/>
           <PathDelim Value="\"/>
           <Target>
-            <Filename Value="..\..\Testes\PosPrinter\bin\acbrposprinter64"/>
+            <Filename Value="..\..\Testes\PosPrinter\bin\ACBrPosPrinter32"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir);..\Comum"/>
@@ -251,12 +251,13 @@
             </SyntaxOptions>
           </Parsing>
           <CodeGeneration>
-            <TargetCPU Value="x86_64"/>
-            <TargetOS Value="linux"/>
+            <TargetCPU Value="i386"/>
+            <TargetOS Value="win32"/>
           </CodeGeneration>
           <Linking>
             <Debugging>
               <TrashVariables Value="True"/>
+              <UseHeaptrc Value="True"/>
             </Debugging>
             <Options>
               <ExecutableType Value="Library"/>
