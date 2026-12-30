@@ -10,11 +10,19 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, datetimectrls,uPrincipal, uResposta;
+  Forms, datetimectrls,uPrincipal, uResposta, SysUtils;
 
 {$R *.res}
 
 begin
+  {$if declared(UseHeapTrace)}
+  GlobalSkipIfNoLeaks := True; // supported as of debugger version 3.2.0
+  {$ifdef CI}
+  SysUtils.DeleteFile(ParamStr(0) + '.heaptrc.log'); // se nao conseguir apagar, segue normalmente
+  SetHeapTraceOutput(ParamStr(0) + '.heaptrc.log'); // supported as of debugger version 3.2.0
+  {$endIf CI}
+  {$endIf}
+
   RequireDerivedFormResource:=True;
   Application.Scaled:=True;
   {$PUSH}{$WARN 5044 OFF}

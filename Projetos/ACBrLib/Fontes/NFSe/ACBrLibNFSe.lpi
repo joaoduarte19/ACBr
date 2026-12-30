@@ -563,7 +563,6 @@
           <Linking>
             <Debugging>
               <UseLineInfoUnit Value="False"/>
-              <UseHeaptrc Value="True"/>
               <StripSymbols Value="True"/>
             </Debugging>
             <LinkSmart Value="True"/>

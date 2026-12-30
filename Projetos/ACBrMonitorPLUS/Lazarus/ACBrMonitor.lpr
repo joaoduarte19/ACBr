@@ -32,14 +32,20 @@ var
   Ini : TIniFile;
   UmaInstancia : Boolean;
 begin
+  {$if declared(UseHeapTrace)}
+  GlobalSkipIfNoLeaks := True; // supported as of debugger version 3.2.0
+  {$ifdef CI}
+  SysUtils.DeleteFile(ParamStr(0) + '.heaptrc.log'); // se nao conseguir apagar, segue normalmente
+  SetHeapTraceOutput(ParamStr(0) + '.heaptrc.log'); // supported as of debugger version 3.2.0
+  {$endIf CI}
+  {$endIf}
+
   Ini := TIniFile.Create(  ExtractFilePath(Application.ExeName)+ 'ACBrMonitor.ini' ) ;
   try
      UmaInstancia := Ini.ReadBool('ACBrMonitor','Uma_Instancia',false);
   finally
      Ini.Free;
   end;
-  //DeleteFile( 'c:\temp\heaptrclog.trc');
-  //SetHeapTraceOutput( 'c:\temp\heaptrclog.trc');
   Application.Initialize;
 
   {$IFDEF MSWINDOWS}

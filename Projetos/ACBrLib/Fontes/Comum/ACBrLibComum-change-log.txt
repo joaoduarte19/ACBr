@@ -41,6 +41,15 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+30/12/2026
+-- ACBrLib*.lpr, ACBrLib*.lpi --
+[*] HeapTrc: removido o código antigo ({$IFDEF DEBUG} + SetHeapTraceOutput) dos .lpr. O log de
+    vazamento agora só é configurado quando a opção -gh está ativa ({$if declared(UseHeapTrace)}),
+    sai só se houver vazamento e é gravado em <Lib>.heaptrc.log ao lado do executável host.
+    Nos .lpi, -gh só nos modos debug (sem -gh onde há cmem) e TargetOS=win32 fixado no modo
+    i386-CDECL-DEBUG dos projetos ConsoleMT.
+  Por: Elton Barbosa
+
 
 29/12/2026
 -- ACBrLibComum --

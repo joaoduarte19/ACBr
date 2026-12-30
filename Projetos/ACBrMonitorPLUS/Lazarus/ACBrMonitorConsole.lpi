@@ -556,6 +556,11 @@
       <OtherUnitFiles Value="..\..\..\Fontes\ACBrSerial;..\..\..\Fontes\ACBrTCP;..\..\..\Fontes\ACBrComum;..\..\..\Fontes\ACBrDiversos;..\..\..\Fontes\synalist"/>
       <UnitOutputDirectory Value="ACBrMonitorConsoleLib\$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
+    <Linking>
+      <Debugging>
+        <UseHeaptrc Value="True"/>
+      </Debugging>
+    </Linking>
     <Other>
       <CustomOptions Value="-dCONSOLE
 -dUseCThreads"/>

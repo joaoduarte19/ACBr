@@ -16,11 +16,6 @@ uses
 
 {$R *.res}
 
-{$IFDEF DEBUG}
-var
-   HeapTraceFile : String ;
-{$ENDIF}
-
 exports
   // Importadas de ACBrLibComum
   GNRE_Inicializar,
@@ -56,11 +51,11 @@ exports
   GNRE_ObterCertificados;
 
 begin
-  {$IFDEF DEBUG}
-   HeapTraceFile := ExtractFilePath(ParamStr(0))+ 'heaptrclog.trc' ;
-   DeleteFile( HeapTraceFile );
-   SetHeapTraceOutput( HeapTraceFile );
-  {$ENDIF}
+  {$if declared(UseHeapTrace)}
+  GlobalSkipIfNoLeaks := True; // supported as of debugger version 3.2.0
+  SysUtils.DeleteFile(ExtractFilePath(ParamStr(0)) + 'ACBrLibGNRe.heaptrc.log'); // se nao conseguir apagar, segue normalmente
+  SetHeapTraceOutput(ExtractFilePath(ParamStr(0)) + 'ACBrLibGNRe.heaptrc.log'); // supported as of debugger version 3.2.0
+  {$endIf}
 
   MainThreadID := GetCurrentThreadId();
   Application.FindGlobalComponentEnabled := False;

@@ -44,6 +44,13 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+25/12/2026
+-- ACBrMonitor.lpr, ACBrMonitorConsole.lpr, ACBrMonitorConsole.lpi --
+[*] HeapTrc: o log de vazamento só é configurado quando a opção -gh está ativa
+    ({$if declared(UseHeapTrace)}) e só é gravado em arquivo (<exe>.heaptrc.log) com -dCI.
+    Adicionado -gh ao modo Debug do ACBrMonitorConsole.
+   Por: Elton Barbosa
+
 23/12/2026
 -- ACBrMonitor.lpi, ACBrMonitor.lpr, ACBrMonitor1 --
 [*] ACBR-10550 - Removidas dependências não utilizadas do projeto: lazreportpdfexport (LazReport/PowerPDF) e TurboPowerIPro
