@@ -22,7 +22,7 @@
       <BuildNr Value="406"/>
       <Language Value="0416"/>
       <Attributes pvaPreRelease="True"/>
-      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrCHQ - Biblioteca para impressão de Cheque" InternalName="ACBrLibCHQ" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="CHQ" ProductVersion="0.2.1.1"/>
+      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrCHQ - Biblioteca para impressÃ£o de Cheque" InternalName="ACBrLibCHQ" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="CHQ" ProductVersion="0.2.1.1"/>
       <MajorVersionNr Value="0"/>
     </VersionInfo>
     <BuildModes Count="13">

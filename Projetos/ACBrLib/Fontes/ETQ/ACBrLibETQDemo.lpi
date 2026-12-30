@@ -23,7 +23,7 @@
       <BuildNr Value="733"/>
       <Language Value="0416"/>
       <Attributes pvaPreRelease="True"/>
-      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrETQ - Biblioteca para impressão de Etiquetas" InternalName="ACBrLibETQ" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="ETQ" ProductVersion="0.0.1.30"/>
+      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrETQ - Biblioteca para impressÃ£o de Etiquetas" InternalName="ACBrLibETQ" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="ETQ" ProductVersion="0.0.1.30"/>
     </VersionInfo>
     <BuildModes Count="13">
       <Item1 Name="Win32-i386-CDECL" Default="True"/>

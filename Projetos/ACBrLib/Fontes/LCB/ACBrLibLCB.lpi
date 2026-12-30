@@ -20,7 +20,7 @@
       <RevisionNr Value="1"/>
       <BuildNr Value="32"/>
       <Language Value="0416"/>
-      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrLCB - Biblioteca para Leitor de Código de Barras" InternalName="ACBrLibLCB" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="LCB" ProductVersion="0.0.1.30"/>
+      <StringTable CompanyName="Projeto ACBr" FileDescription="ACBrLCB - Biblioteca para Leitor de CÃ³digo de Barras" InternalName="ACBrLibLCB" LegalCopyright="Projeto ACBr" LegalTrademarks="Projeto ACBr" ProductName="LCB" ProductVersion="0.0.1.30"/>
     </VersionInfo>
     <BuildModes Count="5">
       <Item1 Name="x86 - CDECL" Default="True"/>
