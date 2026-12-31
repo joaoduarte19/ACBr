@@ -204,14 +204,14 @@ function Reinf_CriarEventoReinf(const libHandle: PLibHandle; const eArqIni: PAns
  {$IfDef STDCALL} stdcall{$Else} cdecl{$EndIf};
 begin
   try
-  VerificarLibInicializada(libHandle);
-  Result := TACBrLibReinf(libHandle^.Lib).CriarEventoReinf(eArqIni);
+    VerificarLibInicializada(libHandle);
+    Result := TACBrLibReinf(libHandle^.Lib).CriarEventoReinf(eArqIni);
   except
-  on E: EACBrLibException do
-     Result := E.Erro;
+    on E: EACBrLibException do
+       Result := E.Erro;
 
-  on E: Exception do
-     Result := ErrExecutandoMetodo;
+    on E: Exception do
+       Result := ErrExecutandoMetodo;
   end;
 end;
 

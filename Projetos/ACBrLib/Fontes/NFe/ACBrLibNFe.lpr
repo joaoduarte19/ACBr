@@ -37,6 +37,9 @@ library ACBrLibNFe;
 
 uses
   {$IFDEF MT}
+   {$if not declared(UseHeapTrace)}
+    cmem, // the c memory manager is on some systems much faster for multi-threading
+   {$ENDIF}
    {$IFDEF UNIX}
     cthreads,
    {$ENDIF}

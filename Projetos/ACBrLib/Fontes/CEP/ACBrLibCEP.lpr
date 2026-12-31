@@ -36,9 +36,11 @@ library ACBrLibCEP;
 
 uses
   {$IFDEF MT}
+   {$if not declared(UseHeapTrace)}
+    cmem, // the c memory manager is on some systems much faster for multi-threading
+   {$ENDIF}
    {$IFDEF UNIX}
     cthreads,
-    cmem, // the c memory manager is on some systems much faster for multi-threading
    {$ENDIF}
   {$ENDIF}
   Interfaces, sysutils, Classes, Forms, ACBrLibConfig, ACBrLibComum,
@@ -76,6 +78,5 @@ begin
   MainThreadID := GetCurrentThreadId();
   Application.FindGlobalComponentEnabled:= false;
   Application.Initialize;
-
 end.
 

@@ -35,10 +35,14 @@
 library ACBrLibMail;
 
 uses
-  {$ifdef unix}
-    cthreads,
+  {$IFDEF MT}
+   {$if not declared(UseHeapTrace)}
     cmem, // the c memory manager is on some systems much faster for multi-threading
-  {$endif}
+   {$ENDIF}
+   {$IFDEF UNIX}
+    cthreads,
+   {$ENDIF}
+  {$ENDIF}
   Interfaces, sysutils, Classes, Forms,
   ACBrLibConfig, ACBrLibComum,
   {$IFDEF MT}ACBrLibMailMT{$ELSE}ACBrLibMailST{$ENDIF},
