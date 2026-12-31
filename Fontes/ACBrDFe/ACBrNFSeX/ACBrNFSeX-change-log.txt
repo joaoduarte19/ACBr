@@ -42,6 +42,15 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+31/12/2026
+-- ACBrNFSeXServicos --
+[*] ACBR-10359 - O município de Navegantes/SC aderiu ao Padrão Nacional, inicio 01/01/2027
+   Por: Bob - Eliseu
+[*] ACBR-10519 - O município de Jandira/SP aderiu ao Padrão Nacional, inicio 01/01/2027
+   Por: Alexandre Tymoszenko
+[*] ACBR-10573 - O município de Saudades/SC aderiu ao Padrão Nacional, inicio 01/01/2027
+   Por: Léo - Info ON Sistemas
+
 30/12/2026
 -- SigCorp.Provider --
 [-] ACBR-10088 - Corrigido o retorno do método EnviarEvento na API própria: o cancelamento só é
