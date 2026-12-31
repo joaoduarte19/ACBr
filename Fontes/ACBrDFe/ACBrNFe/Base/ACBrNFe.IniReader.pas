@@ -537,6 +537,8 @@ begin
       Prod.vProd    := StringToFloatDef( AINIRec.ReadString(sSecao,'vProd'  ,AINIRec.ReadString(sSecao,'ValorTotal' ,'')) ,0);
       Prod.vUnComLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vUnComLiq', ''), 0);
       Prod.vProdLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vProdLiq', ''), 0);
+      Prod.vUnComFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vUnComFinal', ''), 0);
+      Prod.vProdFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vProdFinal', ''), 0);
 
       if Length(AINIRec.ReadString( sSecao,'cEANTrib','')) > 0 then
         Prod.cEANTrib      := AINIRec.ReadString( sSecao,'cEANTrib'      ,'');
@@ -546,9 +548,17 @@ begin
       Prod.qTrib     := StringToFloatDef( AINIRec.ReadString(sSecao,'qTrib'  ,''), Prod.qCom);
       Prod.vUnTrib   := StringToFloatDef( AINIRec.ReadString(sSecao,'vUnTrib','') ,Prod.vUnCom);
       Prod.vFrete    := StringToFloatDef( AINIRec.ReadString(sSecao,'vFrete','') ,0);
+      Prod.vFreteLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vFreteLiq', ''), 0);
+      Prod.vFreteFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vFreteFinal', ''), 0);
       Prod.vSeg      := StringToFloatDef( AINIRec.ReadString(sSecao,'vSeg','') ,0);
+      Prod.vSegLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vSegLiq', ''), 0);
+      Prod.vSegFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vSegFinal', ''), 0);
       Prod.vDesc     := StringToFloatDef( AINIRec.ReadString(sSecao,'vDesc',AINIRec.ReadString(sSecao,'ValorDesconto','')) ,0);
+      Prod.vDescLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vDescLiq', ''), 0);
+      Prod.vDescFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vDescFinal', ''), 0);
       Prod.vOutro    := StringToFloatDef( AINIRec.ReadString(sSecao,'vOutro','') ,0);
+      Prod.vOutroLiq := StringToFloatDef(AINIRec.ReadString(sSecao,'vOutroLiq', ''), 0);
+      Prod.vOutroFinal := StringToFloatDef(AINIRec.ReadString(sSecao,'vOutroFinal', ''), 0);
       Prod.IndTot    := StrToindTot(OK,AINIRec.ReadString(sSecao,'indTot','1'));
       Prod.xPed      := AINIRec.ReadString( sSecao,'xPed'    ,'');
       Prod.nItemPed  := AINIRec.ReadString( sSecao,'nItemPed','');
@@ -1425,6 +1435,16 @@ end;
 procedure TNFeIniReader.Ler_Total(AINIRec: TMemIniFile; ICMSTot: TICMSTot);
 begin
   FNFe.Total.vProdLiqTot := StringToFloatDef( AINIRec.ReadString('Total','vProdLiqTot',''),0);
+  FNFe.Total.vProdFinalTot := StringToFloatDef( AINIRec.ReadString('Total','vProdFinalTot',''),0);
+  FNFe.Total.vDescLiqTot := StringToFloatDef( AINIRec.ReadString('Total','vDescLiqTot',''),0);
+  FNFe.Total.vDescFinalTot := StringToFloatDef( AINIRec.ReadString('Total','vDescFinalTot',''),0);
+  FNFe.Total.vFreteLiqTot := StringToFloatDef( AINIRec.ReadString('Total','vFreteLiqTot',''),0);
+  FNFe.Total.vFreteFinalTot := StringToFloatDef( AINIRec.ReadString('Total','vFreteFinalTot',''),0);
+  FNFe.Total.vSegLiqTot := StringToFloatDef( AINIRec.ReadString('Total','vSegLiqTot',''),0);
+  FNFe.Total.vSegFinalTot := StringToFloatDef( AINIRec.ReadString('Total','vSegFinalTot',''),0);
+  FNFe.Total.vOutroLiqTot := StringToFloatDef( AINIRec.ReadString('Total','vOutroLiqTot',''),0);
+  FNFe.Total.vOutroFinalTot := StringToFloatDef( AINIRec.ReadString('Total','vOutroFinalTot',''),0);
+
   ICMSTot.vBC     := StringToFloatDef( AINIRec.ReadString('Total','vBC'       ,AINIRec.ReadString('Total','BaseICMS','')) ,0);
   ICMSTot.vICMS   := StringToFloatDef( AINIRec.ReadString('Total','vICMS'     ,AINIRec.ReadString('Total','ValorICMS','')) ,0);
   ICMSTot.vICMSDeson := StringToFloatDef( AINIRec.ReadString('Total','vICMSDeson',''),0);
@@ -1456,6 +1476,7 @@ begin
   ICMSTot.vFCPUFDest  := StringToFloatDef( AINIRec.ReadString('Total','vFCPUFDest',''),0);
   ICMSTot.vICMSUFDest := StringToFloatDef( AINIRec.ReadString('Total','vICMSUFDest',''),0);
   ICMSTot.vICMSUFRemet:= StringToFloatDef( AINIRec.ReadString('Total','vICMSUFRemet',''),0);
+
   FNFe.Total.vNFTot := StringToFloatDef( AINIRec.ReadString('Total','vNFTot',''),0);
 
   // Reforma Tributária

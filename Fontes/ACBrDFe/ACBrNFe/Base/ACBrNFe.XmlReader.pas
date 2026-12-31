@@ -713,15 +713,25 @@ begin
   Item.Prod.vProd    := ObterConteudo(ANode.Childrens.Find('vProd'), tcDe2);
   Item.Prod.vUnComLiq := ObterConteudo(ANode.Childrens.Find('vUnComLiq'), tcDe10);
   Item.Prod.vProdLiq := ObterConteudo(ANode.Childrens.Find('vProdLiq'), tcDe2);
+  Item.Prod.vUnComFinal := ObterConteudo(ANode.Childrens.Find('vUnComFinal'), tcDe10);
+  Item.Prod.vProdFinal := ObterConteudo(ANode.Childrens.Find('vProdFinal'), tcDe2);
   Item.Prod.cEANTrib := ObterConteudo(ANode.Childrens.Find('cEANTrib'), tcStr);
   Item.Prod.cBarraTrib := ObterConteudo(ANode.Childrens.Find('cBarraTrib'), tcStr);
   Item.Prod.uTrib    := ObterConteudo(ANode.Childrens.Find('uTrib'), tcStr);
   Item.Prod.qTrib    := ObterConteudo(ANode.Childrens.Find('qTrib'), tcDe4);
   Item.Prod.vUnTrib  := ObterConteudo(ANode.Childrens.Find('vUnTrib'), tcDe10);
   Item.Prod.vFrete   := ObterConteudo(ANode.Childrens.Find('vFrete'), tcDe2);
+  Item.Prod.vFreteLiq := ObterConteudo(ANode.Childrens.Find('vFreteLiq'), tcDe2);
+  Item.Prod.vFreteFinal := ObterConteudo(ANode.Childrens.Find('vFreteFinal'), tcDe2);
   Item.Prod.vSeg     := ObterConteudo(ANode.Childrens.Find('vSeg'), tcDe2);
+  Item.Prod.vSegLiq := ObterConteudo(ANode.Childrens.Find('vSegLiq'), tcDe2);
+  Item.Prod.vSegFinal := ObterConteudo(ANode.Childrens.Find('vSegFinal'), tcDe2);
   Item.Prod.vDesc    := ObterConteudo(ANode.Childrens.Find('vDesc'), tcDe2);
+  Item.Prod.vDescLiq := ObterConteudo(ANode.Childrens.Find('vDescLiq'), tcDe2);
+  Item.Prod.vDescFinal := ObterConteudo(ANode.Childrens.Find('vDescFinal'), tcDe2);
   Item.Prod.vOutro  := ObterConteudo(ANode.Childrens.Find('vOutro'), tcDe2);
+  Item.Prod.vOutroLiq := ObterConteudo(ANode.Childrens.Find('vOutroLiq'), tcDe2);
+  Item.Prod.vOutroFinal := ObterConteudo(ANode.Childrens.Find('vOutroFinal'), tcDe2);
   Item.Prod.IndTot  := StrToindTot(ok,ObterConteudo(ANode.Childrens.Find('indTot'), tcStr));
   Item.Prod.xPed     := ObterConteudo(ANode.Childrens.Find('xPed'), tcStr);
   Item.Prod.nItemPed := ObterConteudo(ANode.Childrens.Find('nItemPed'), tcStr);
@@ -1586,6 +1596,16 @@ begin
   Ler_IBSCBSTot(ANode.Childrens.Find('IBSCBSTot'), NFe.Total.IBSCBSTot);
 
   NFe.Total.vProdLiqTot := ObterConteudo(ANode.Childrens.Find('vProdLiqTot'), tcDe2);
+  NFe.Total.vProdFinalTot := ObterConteudo(ANode.Childrens.Find('vProdFinalTot'), tcDe2);
+  NFe.Total.vDescLiqTot := ObterConteudo(ANode.Childrens.Find('vDescLiqTot'), tcDe2);
+  NFe.Total.vDescFinalTot := ObterConteudo(ANode.Childrens.Find('vDescFinalTot'), tcDe2);
+  NFe.Total.vFreteLiqTot := ObterConteudo(ANode.Childrens.Find('vFreteLiqTot'), tcDe2);
+  NFe.Total.vFreteFinalTot := ObterConteudo(ANode.Childrens.Find('vFreteFinalTot'), tcDe2);
+  NFe.Total.vSegLiqTot := ObterConteudo(ANode.Childrens.Find('vSegLiqTot'), tcDe2);
+  NFe.Total.vSegFinalTot := ObterConteudo(ANode.Childrens.Find('vSegFinalTot'), tcDe2);
+  NFe.Total.vOutroLiqTot := ObterConteudo(ANode.Childrens.Find('vOutroLiqTot'), tcDe2);
+  NFe.Total.vOutroFinalTot := ObterConteudo(ANode.Childrens.Find('vOutroFinalTot'), tcDe2);
+
   NFe.Total.vNFTot := ObterConteudo(ANode.Childrens.Find('vNFTot'), tcDe2);
 end;
 

@@ -665,15 +665,25 @@ begin
   lProdJSONObj.AddPair('vProd', AProd.vProd);
   lProdJSONObj.AddPair('vUnComLiq', AProd.vUnComLiq);
   lProdJSONObj.AddPair('vProdLiq', AProd.vProdLiq);
+  lProdJSONObj.AddPair('vUnComFinal', AProd.vUnComFinal);
+  lProdJSONObj.AddPair('vProdFinal', AProd.vProdFinal);
   lProdJSONObj.AddPair('cEANTrib', AProd.cEANTrib);
   lProdJSONObj.AddPair('cBarraTrib', AProd.cBarraTrib);
   lProdJSONObj.AddPair('uTrib', AProd.uTrib);
   lProdJSONObj.AddPair('qTrib', AProd.qTrib);
   lProdJSONObj.AddPair('vUnTrib', AProd.vUnTrib);
   lProdJSONObj.AddPair('vFrete', AProd.vFrete);
+  lProdJSONObj.AddPair('vFreteLiq', AProd.vFreteLiq);
+  lProdJSONObj.AddPair('vFreteFinal', AProd.vFreteFinal);
   lProdJSONObj.AddPair('vSeg', AProd.vSeg);
+  lProdJSONObj.AddPair('vSegLiq', AProd.vSegLiq);
+  lProdJSONObj.AddPair('vSegFinal', AProd.vSegFinal);
   lProdJSONObj.AddPair('vDesc', AProd.vDesc);
+  lProdJSONObj.AddPair('vDescLiq', AProd.vDescLiq);
+  lProdJSONObj.AddPair('vDescFinal', AProd.vDescFinal);
   lProdJSONObj.AddPair('vOutro', AProd.vOutro);
+  lProdJSONObj.AddPair('vOutroLiq', AProd.vOutroLiq);
+  lProdJSONObj.AddPair('vOutroFinal', AProd.vOutroFinal);
   lProdJSONObj.AddPair('indTot', indTotToStr(AProd.IndTot));
   lProdJSONObj.AddPair('xPed', AProd.xPed);
   lProdJSONObj.AddPair('nItemPed', AProd.nItemPed);
@@ -1876,6 +1886,15 @@ begin
   lTotalJSONObj := TACBrJSONObject.Create;
 
   lTotalJSONObj.AddPair('vProdLiqTot', ATotal.vProdLiqTot);
+  lTotalJSONObj.AddPair('vProdFinalTot', ATotal.vProdFinalTot);
+  lTotalJSONObj.AddPair('vDescLiqTot', ATotal.vDescLiqTot);
+  lTotalJSONObj.AddPair('vDescFinalTot', ATotal.vDescFinalTot);
+  lTotalJSONObj.AddPair('vFreteLiqTot', ATotal.vFreteLiqTot);
+  lTotalJSONObj.AddPair('vFreteFinalTot', ATotal.vFreteFinalTot);
+  lTotalJSONObj.AddPair('vSegLiqTot', ATotal.vSegLiqTot);
+  lTotalJSONObj.AddPair('vSegFinalTot', ATotal.vSegFinalTot);
+  lTotalJSONObj.AddPair('vOutroLiqTot', ATotal.vOutroLiqTot);
+  lTotalJSONObj.AddPair('vOutroFinalTot', ATotal.vOutroFinalTot);
 
   GerarTotal_ICMSTot(ATotal.ICMSTot, lTotalJSONObj);
   GerarTotal_ISSQNTot(ATotal.ISSQNtot, lTotalJSONObj);

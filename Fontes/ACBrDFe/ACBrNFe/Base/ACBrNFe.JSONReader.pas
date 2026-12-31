@@ -633,15 +633,25 @@ begin
   AProd.vProd    := AJSONObject.AsFloat['vProd'];
   AProd.vUnComLiq    := AJSONObject.AsFloat['vUnComLiq'];
   AProd.vProdLiq    := AJSONObject.AsFloat['vProdLiq'];
+  AProd.vUnComFinal := AJSONObject.AsFloat['vUnComFinal'];
+  AProd.vProdFinal := AJSONObject.AsFloat['vProdFinal'];
   AProd.cEANTrib := AJSONObject.AsString['cEANTrib'];
   AProd.cBarraTrib := AJSONObject.AsString['cBarraTrib'];
   AProd.uTrib    := AJSONObject.AsString['uTrib'];
   AProd.qTrib    := AJSONObject.AsFloat['qTrib'];
   AProd.vUnTrib := AJSONObject.AsFloat['vUnTrib'];
   AProd.vFrete   := AJSONObject.AsFloat['vFrete'];
+  AProd.vFreteLiq := AJSONObject.AsFloat['vFreteLiq'];
+  AProd.vFreteFinal := AJSONObject.AsFloat['vFreteFinal'];
   AProd.vSeg     := AJSONObject.AsFloat['vSeg'];
+  AProd.vSegLiq := AJSONObject.AsFloat['vSegLiq'];
+  AProd.vSegFinal := AJSONObject.AsFloat['vSegFinal'];
   AProd.vDesc    := AJSONObject.AsFloat['vDesc'];
+  AProd.vDescLiq := AJSONObject.AsFloat['vDescLiq'];
+  AProd.vDescFinal := AJSONObject.AsFloat['vDescFinal'];
   AProd.vOutro  := AJSONObject.AsFloat['vOutro'];
+  AProd.vOutroLiq := AJSONObject.AsFloat['vOutroLiq'];
+  AProd.vOutroFinal := AJSONObject.AsFloat['vOutroFinal'];
   AProd.IndTot  := StrToindTot(ok, AJSONObject.AsString['indTot']);
   AProd.xPed     := AJSONObject.AsString['xPed'];
   AProd.nItemPed := AJSONObject.AsString['nItemPed'];
@@ -1346,6 +1356,15 @@ begin
     Exit;
 
   ATotal.vProdLiqTot := AJSONObject.AsFloat['vProdLiqTot'];
+  ATotal.vProdFinalTot := AJSONObject.AsFloat['vProdFinalTot'];
+  ATotal.vDescLiqTot := AJSONObject.AsFloat['vDescLiqTot'];
+  ATotal.vDescFinalTot := AJSONObject.AsFloat['vDescFinalTot'];
+  ATotal.vFreteLiqTot := AJSONObject.AsFloat['vFreteLiqTot'];
+  ATotal.vFreteFinalTot := AJSONObject.AsFloat['vFreteFinalTot'];
+  ATotal.vSegLiqTot := AJSONObject.AsFloat['vSegLiqTot'];
+  ATotal.vSegFinalTot := AJSONObject.AsFloat['vSegFinalTot'];
+  ATotal.vOutroLiqTot := AJSONObject.AsFloat['vOutroLiqTot'];
+  ATotal.vOutroFinalTot := AJSONObject.AsFloat['vOutroFinalTot'];
 
   LerTotal_ICMSTot(AJSONObject.AsJSONObject['ICMSTot'], ATotal.ICMSTot);
   LerTotal_ISSQNTot(AJSONObject.AsJSONObject['ISSQNtot'], ATotal.ISSQNtot);

@@ -43,6 +43,18 @@ Símbolo : Significado
 [+]     : Novo recurso
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
+
+31/12/2026
+-- Diversos --
+[*] Alterações visando a NT 2026/012, foi implementado os novos campos nas classes,
+    foi alterado as units responsáveis pela leitura e escrita do INI e do Json, com
+    relação ao XML somente a unit responsável pela leitura, falta a unit da escrita.
+    Não temos ainda os Schemas. Segundo a NT somente a partir de 25/01/2027 o ambiente
+    de homologação vai estar disponível e somente a partir de 15/03/2027 o de produção.
+    Quando for liberado os Schemas a unit de escrita de XML vai ser disponibilizada junto
+    com os Schemas.
+   Por: Italo Giurizzato Junior
+
 30/12/2026
 -- DANFeRetrato_RTC.fr3 --
 [-] ACBR-10350 - DANFE RTC (Fast): corrigido o espaço em branco no topo da folha 2, antes dos

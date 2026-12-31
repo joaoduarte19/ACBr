@@ -1069,6 +1069,16 @@ type
     FcAtivSN: TcAtivSN;
     FnDPI: string;
     FidentProd: TidentProd;
+    FvUnComFinal: Double;
+    FvProdFinal: Currency;
+    FvFreteLiq: Currency;
+    FvFreteFinal: Currency;
+    FvSegLiq: Currency;
+    FvSegFinal: Currency;
+    FvDescLiq: Currency;
+    FvDescFinal: Currency;
+    FvOutroLiq: Currency;
+    FvOutroFinal: Currency;
 
     procedure SetDI(Value: TDICollection);
     procedure SetRastro(Value: TRastroCollection);
@@ -1131,6 +1141,16 @@ type
     property cAtivSN: TcAtivSN read FcAtivSN write FcAtivSN;
     property nDPI: string read FnDPI write FnDPI;
     property identProd: TidentProd read FidentProd write FidentProd;
+    property vUnComFinal: Double read FvUnComFinal write FvUnComFinal;
+    property vProdFinal: Currency read FvProdFinal write FvProdFinal;
+    property vFreteLiq: Currency read FvFreteLiq write FvFreteLiq;
+    property vFreteFinal: Currency read FvFreteFinal write FvFreteFinal;
+    property vSegLiq: Currency read FvSegLiq write FvSegLiq;
+    property vSegFinal: Currency read FvSegFinal write FvSegFinal;
+    property vDescLiq: Currency read FvDescLiq write FvDescLiq;
+    property vDescFinal: Currency read FvDescFinal write FvDescFinal;
+    property vOutroLiq: Currency read FvOutroLiq write FvOutroLiq;
+    property vOutroFinal: Currency read FvOutroFinal write FvOutroFinal;
   end;
 
   { TICMS }
@@ -1750,6 +1770,15 @@ type
     FIBSCBSTot: TIBSCBSTot;
     FvNFTot: Double;
     FvProdLiqTot: Double;
+    FvProdFinalTot: Double;
+    FvDescLiqTot: Double;
+    FvDescFinalTot: Double;
+    FvFreteLiqTot: Double;
+    FvFreteFinalTot: Double;
+    FvSegLiqTot: Double;
+    FvSegFinalTot: Double;
+    FvOutroLiqTot: Double;
+    FvOutroFinalTot: Double;
   public
     constructor Create();
     destructor Destroy; override;
@@ -1764,6 +1793,15 @@ type
     property IBSCBSTot: TIBSCBSTot read FIBSCBSTot write FIBSCBSTot;
     property vNFTot: Double read FvNFTot write FvNFTot;
     property vProdLiqTot: Double read FvProdLiqTot write FvProdLiqTot;
+    property vProdFinalTot: Double read FvProdFinalTot write FvProdFinalTot;
+    property vDescLiqTot: Double read FvDescLiqTot write FvDescLiqTot;
+    property vDescFinalTot: Double read FvDescFinalTot write FvDescFinalTot;
+    property vFreteLiqTot: Double read FvFreteLiqTot write FvFreteLiqTot;
+    property vFreteFinalTot: Double read FvFreteFinalTot write FvFreteFinalTot;
+    property vSegLiqTot: Double read FvSegLiqTot write FvSegLiqTot;
+    property vSegFinalTot: Double read FvSegFinalTot write FvSegFinalTot;
+    property vOutroLiqTot: Double read FvOutroLiqTot write FvOutroLiqTot;
+    property vOutroFinalTot: Double read FvOutroFinalTot write FvOutroFinalTot;
   end;
 
   { TTransporta }
@@ -2968,6 +3006,16 @@ begin
   cAtivSN := Source.cAtivSN;
   nDPI := Source.nDPI;
   identProd.Assign(Source.identProd);
+  vUnComFinal := Source.vUnComFinal;
+  vProdFinal := Source.vProdFinal;
+  vFreteLiq := Source.vFreteLiq;
+  vFreteFinal := Source.vFreteFinal;
+  vSegLiq := Source.vSegLiq;
+  vSegFinal := Source.vSegFinal;
+  vDescLiq := Source.vDescLiq;
+  vDescFinal := Source.vDescFinal;
+  vOutroLiq := Source.vOutroLiq;
+  vOutroFinal := Source.vOutroFinal;
 end;
 
 procedure TProd.setCFOP(const Value: string);
@@ -3326,6 +3374,15 @@ begin
   IBSCBSTot.Assign(Source.IBSCBSTot);
   vNFTot := Source.vNFTot;
   vProdLiqTot := Source.vProdLiqTot;
+  vProdFinalTot := Source.vProdFinalTot;
+  vDescLiqTot := Source.vDescLiqTot;
+  vDescFinalTot := Source.vDescFinalTot;
+  vFreteLiqTot := Source.vFreteLiqTot;
+  vFreteFinalTot := Source.vFreteFinalTot;
+  vSegLiqTot := Source.vSegLiqTot;
+  vSegFinalTot := Source.vSegFinalTot;
+  vOutroLiqTot := Source.vOutroLiqTot;
+  vOutroFinalTot := Source.vOutroFinalTot;
 end;
 
 constructor TTotal.Create();

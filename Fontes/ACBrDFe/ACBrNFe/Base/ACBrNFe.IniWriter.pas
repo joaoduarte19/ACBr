@@ -541,15 +541,25 @@ begin
   AINIRec.WriteFloat(sSecao, 'vProd', Prod.vProd);
   AINIRec.WriteFloat(sSecao, 'vUnComLiq', Prod.vUnComLiq);
   AINIRec.WriteFloat(sSecao, 'vProdLiq', Prod.vProdLiq);
+  AINIRec.WriteFloat(sSecao, 'vUnComFinal', Prod.vUnComFinal);
+  AINIRec.WriteFloat(sSecao, 'vProdFinal', Prod.vProdFinal);
   AINIRec.WriteString(sSecao, 'cEANTrib', Prod.cEANTrib);
   AINIRec.WriteString(sSecao, 'cBarraTrib', Prod.cBarraTrib);
   AINIRec.WriteString(sSecao, 'uTrib', Prod.uTrib);
   AINIRec.WriteFloat(sSecao, 'qTrib', Prod.qTrib);
   AINIRec.WriteFloat(sSecao, 'vUnTrib', Prod.vUnTrib);
   AINIRec.WriteFloat(sSecao, 'vFrete', Prod.vFrete);
+  AINIRec.WriteFloat(sSecao, 'vFreteLiq', Prod.vFreteLiq);
+  AINIRec.WriteFloat(sSecao, 'vFreteFinal', Prod.vFreteFinal);
   AINIRec.WriteFloat(sSecao, 'vSeg', Prod.vSeg);
+  AINIRec.WriteFloat(sSecao, 'vSegLiq', Prod.vSegLiq);
+  AINIRec.WriteFloat(sSecao, 'vSegFinal', Prod.vSegFinal);
   AINIRec.WriteFloat(sSecao, 'vDesc', Prod.vDesc);
+  AINIRec.WriteFloat(sSecao, 'vDescLiq', Prod.vDescLiq);
+  AINIRec.WriteFloat(sSecao, 'vDescFinal', Prod.vDescFinal);
   AINIRec.WriteFloat(sSecao, 'vOutro', Prod.vOutro);
+  AINIRec.WriteFloat(sSecao, 'vOutroLiq', Prod.vOutroLiq);
+  AINIRec.WriteFloat(sSecao, 'vOutroFinal', Prod.vOutroFinal);
   AINIRec.WriteString(sSecao, 'IndTot', indTotToStr(Prod.IndTot));
   AINIRec.WriteString(sSecao, 'xPed', Prod.xPed);
   AINIRec.WriteString(sSecao, 'nItemPed', Prod.nItemPed);
@@ -1267,6 +1277,16 @@ end;
 procedure TNFeIniWriter.Gerar_Total(AINIRec: TMemIniFile; Total: TTotal);
 begin
   AINIRec.WriteFloat('Total', 'vProdLiqTot', Total.vProdLiqTot);
+  AINIRec.WriteFloat('Total', 'vProdFinalTot', Total.vProdFinalTot);
+  AINIRec.WriteFloat('Total', 'vDescLiqTot', Total.vDescLiqTot);
+  AINIRec.WriteFloat('Total', 'vDescFinalTot', Total.vDescFinalTot);
+  AINIRec.WriteFloat('Total', 'vFreteLiqTot', Total.vFreteLiqTot);
+  AINIRec.WriteFloat('Total', 'vFreteFinalTot', Total.vFreteFinalTot);
+  AINIRec.WriteFloat('Total', 'vSegLiqTot', Total.vSegLiqTot);
+  AINIRec.WriteFloat('Total', 'vSegFinalTot', Total.vSegFinalTot);
+  AINIRec.WriteFloat('Total', 'vOutroLiqTot', Total.vOutroLiqTot);
+  AINIRec.WriteFloat('Total', 'vOutroFinalTot', Total.vOutroFinalTot);
+
   AINIRec.WriteFloat('Total', 'vBC', Total.ICMSTot.vBC);
   AINIRec.WriteFloat('Total', 'vICMS', Total.ICMSTot.vICMS);
   AINIRec.WriteFloat('Total', 'vICMSDeson', Total.ICMSTot.vICMSDeson);
@@ -1296,6 +1316,7 @@ begin
   AINIRec.WriteFloat('Total', 'vOutro', Total.ICMSTot.vOutro);
   AINIRec.WriteFloat('Total', 'vNF', Total.ICMSTot.vNF);
   AINIRec.WriteFloat('Total', 'vTotTrib', Total.ICMSTot.vTotTrib);
+
   AINIRec.WriteFloat('Total', 'vNFTot', Total.vNFTot);
 
   // Reforma Tributária
